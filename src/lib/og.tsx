@@ -10,7 +10,7 @@ export async function ogImage({ title, kicker }: { title: string; kicker: string
   const [bold, semi, mark] = await Promise.all([
     readFile(join(process.cwd(), "src/assets/PJS-800.ttf")),
     readFile(join(process.cwd(), "src/assets/PJS-600.ttf")),
-    readFile(join(process.cwd(), "public/brand/sayos-lockup.svg"), "base64"),
+    readFile(join(process.cwd(), "src/assets/brand/sayos-lockup.svg"), "base64"),
   ]);
   return new ImageResponse(
     (

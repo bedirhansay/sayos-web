@@ -1,25 +1,30 @@
 /* eslint-disable @next/next/no-img-element -- small static SVGs; next/image adds nothing here */
 import Link from "next/link";
 
+import lockupOnDark from "@/assets/brand/sayos-lockup.svg";
+import lockupOnLight from "@/assets/brand/sayos-lockup-light.svg";
+import markOnDark from "@/assets/brand/sayos-mark.svg";
+import markOnLight from "@/assets/brand/sayos-mark-light.svg";
 import { cn } from "@/lib/cn";
 
 /**
- * The SAYOS lockup. In the header (`compact`) the full menu leaves no room for the wordmark between 1280 and
- * 1535 px, so there the S mark stands alone; every other width shows mark and wordmark.
+ * The SAYOS lockup. The files are imported (not served from public/), so their URLs carry a content hash: a new logo
+ * shows at once, despite the long cache on static images.
  */
 export function Logo({ tone = "light", compact, className }: { tone?: "light" | "dark"; compact?: boolean; className?: string }) {
-  const suffix = tone === "light" ? "" : "-light";
+  const lockup = tone === "light" ? lockupOnDark : lockupOnLight;
+  const mark = tone === "light" ? markOnDark : markOnLight;
   return (
     <Link href="/" aria-label="SAYOS ana sayfa" className={cn("inline-flex min-h-11 shrink-0 items-center", className)}>
       <img
-        src={`/brand/sayos-lockup${suffix}.svg`}
+        src={lockup.src}
         alt="SAYOS"
-        width={122}
+        width={121}
         height={32}
         className={cn("h-8 w-[121px] max-w-none", compact && "xl:max-[1439px]:hidden")}
       />
       {compact && (
-        <img src={`/brand/sayos-mark${suffix}.svg`} alt="SAYOS" width={32} height={32} className="hidden size-7 max-w-none xl:max-[1439px]:block" />
+        <img src={mark.src} alt="SAYOS" width={32} height={32} className="hidden size-7 max-w-none xl:max-[1439px]:block" />
       )}
     </Link>
   );
