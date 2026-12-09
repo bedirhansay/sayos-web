@@ -14,7 +14,7 @@
           "Vergi bilgileri faturalarda ve ekstrelerde kullanılır",
           "Kaydet ile kaydedin"
         ],
-        "t": 5
+        "t": 8
       },
       {
         "title": "Ekip arkadaşı davet etmek",
@@ -27,7 +27,7 @@
           "Çalışacağı şubeyi seçin",
           "Davet gönder: kişiye e-postayla bağlantı gider"
         ],
-        "t": 46
+        "t": 53
       },
       {
         "title": "Roller ve yetkiler",
@@ -37,7 +37,7 @@
           "Her bölümde görüntüle, oluştur, güncelle, sil ve dışa aktar ayrı ayrı",
           "Kendi rolünüzü Rol ekle ile oluşturabilirsiniz"
         ],
-        "t": 83
+        "t": 93
       },
       {
         "title": "Modüller ve kullanım",
@@ -46,7 +46,7 @@
           "Kapalı modüller menüden kalkar, ekran sadeleşir",
           "Değişikliği Kaydet ile uygulayın"
         ],
-        "t": 107
+        "t": 125
       },
       {
         "title": "Şube eklemek",
@@ -58,12 +58,12 @@
           "Ekle ile kaydedin",
           "Ekibi şubeye Kullanıcılar sayfasından atarsınız"
         ],
-        "t": 127
+        "t": 146
       }
     ],
     "video": true,
     "file": "01-baslarken",
-    "seconds": 161,
+    "seconds": 185,
     "captions": true,
     "published": "2026-12-09"
   },

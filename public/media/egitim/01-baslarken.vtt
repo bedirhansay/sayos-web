@@ -1,125 +1,133 @@
 WEBVTT
 
 1
-00:00:05.267 --> 00:00:07.333
-Firma profili
+00:00:00.500 --> 00:00:07.567
+Başlarken: firma profilini doldurun, ekibinizi davet edin, rolleri, modülleri ve şubeleri ayarlayın.
 
 2
-00:00:08.500 --> 00:00:11.233
-Firma ayarları → Firma: şirketinizin temel bilgileri
+00:00:08.700 --> 00:00:10.767
+Firma profili
 
 3
-00:00:11.300 --> 00:00:15.967
-Logonuzu yükleyin, marka renginizi seçin
+00:00:12.100 --> 00:00:17.167
+Firma ayarlarındaki Firma sayfası, şirketinizin temel bilgilerini tutar.
 
 4
-00:00:16.033 --> 00:00:22.333
-Resmi unvanınızı yazın: faturalarda ve ekstrelerde görünür
+00:00:17.800 --> 00:00:21.500
+Buradan logonuzu yükler, marka renginizi seçersiniz.
 
 5
-00:00:22.400 --> 00:00:33.867
-Telefon ve adresi yazın
+00:00:22.533 --> 00:00:27.400
+Resmi unvanınızı yazın; faturalarda ve ekstrelerde bu unvan görünür.
 
 6
-00:00:33.933 --> 00:00:37.900
-Vergi bilgileri faturalarda ve ekstrelerde kullanılır
+00:00:28.900 --> 00:00:31.267
+Ardından telefonu ve adresi girin.
 
 7
-00:00:37.967 --> 00:00:46.100
-Kaydet ile kaydedin
+00:00:40.433 --> 00:00:44.233
+Vergi bilgileriniz de faturalarda ve ekstrelerde kullanılır.
 
 8
-00:00:46.433 --> 00:00:48.500
-Ekip arkadaşı davet etmek
+00:00:44.900 --> 00:00:46.867
+Son olarak Kaydet'e basın.
 
 9
-00:00:49.667 --> 00:00:52.167
-Kullanıcılar listesinde ekibinizi görürsünüz
+00:00:53.167 --> 00:00:55.233
+Ekip arkadaşı davet etmek
 
 10
-00:00:52.233 --> 00:00:56.367
-Davet et ile yeni bir ekip arkadaşı çağırın
+00:00:56.567 --> 00:01:00.300
+Kullanıcılar listesinde ekibinizin tamamını görürsünüz.
 
 11
-00:00:56.433 --> 00:01:04.767
-E-posta adresini ve adını yazın
+00:01:00.933 --> 00:01:04.400
+Yeni bir ekip arkadaşı çağırmak için Davet et'e basın.
 
 12
-00:01:04.833 --> 00:01:09.267
-Rolünü seçin: ne görebileceğini rol belirler
+00:01:05.133 --> 00:01:07.500
+E-posta adresini ve adını yazın.
 
 13
-00:01:09.333 --> 00:01:14.933
-Yöneticisini seçin: izin ve talepler önce ona gider
+00:01:13.567 --> 00:01:17.600
+Rolünü seçin; kişinin neleri görebileceğini rol belirler.
 
 14
-00:01:15.000 --> 00:01:17.633
-Çalışacağı şubeyi seçin
+00:01:18.267 --> 00:01:22.633
+Yöneticisini seçin; izin ve talepler önce yöneticisine gider.
 
 15
-00:01:17.700 --> 00:01:23.100
-Davet gönder: kişiye e-postayla bağlantı gider
+00:01:23.933 --> 00:01:25.833
+Çalışacağı şubeyi seçin.
 
 16
-00:01:23.433 --> 00:01:25.500
-Roller ve yetkiler
+00:01:26.600 --> 00:01:33.133
+Davet gönder'e basınca kişiye e-postayla bir bağlantı gider; adını ve şifresini kendisi belirler.
 
 17
-00:01:26.667 --> 00:01:29.433
-Hazır roller: İşletme sahibi, Ofis yöneticisi, Ekip yöneticisi, Personel
+00:01:33.900 --> 00:01:35.967
+Roller ve yetkiler
 
 18
-00:01:29.500 --> 00:01:33.700
-Bir rolü açıp yetkilerini inceleyin
+00:01:37.300 --> 00:01:44.467
+Sayos'ta dört hazır rol gelir: İşletme sahibi, Ofis yöneticisi, Ekip yöneticisi ve Personel.
 
 19
-00:01:33.767 --> 00:01:38.933
-Her bölümde görüntüle, oluştur, güncelle, sil ve dışa aktar ayrı ayrı
+00:01:45.100 --> 00:01:47.633
+Bir rolü açıp yetkilerini inceleyin.
 
 20
-00:01:39.000 --> 00:01:47.500
-Kendi rolünüzü Rol ekle ile oluşturabilirsiniz
+00:01:49.400 --> 00:01:56.600
+Her bölüm için görüntüleme, oluşturma, güncelleme, silme ve dışa aktarma yetkisi ayrı ayrı belirlenir.
 
 21
-00:01:47.833 --> 00:01:49.900
-Modüller ve kullanım
+00:01:57.233 --> 00:02:01.533
+Size uyan bir rol yoksa Rol ekle ile kendi rolünüzü oluşturun.
 
 22
-00:01:51.067 --> 00:01:53.933
-Modüller ve kullanım: kullanmadığınız bölümleri kapatın
+00:02:05.900 --> 00:02:07.967
+Modüller ve kullanım
 
 23
-00:01:54.000 --> 00:01:59.067
-Kapalı modüller menüden kalkar, ekran sadeleşir
+00:02:09.300 --> 00:02:13.367
+Modüller sayfasında kullanmadığınız bölümleri kapatabilirsiniz.
 
 24
-00:01:59.133 --> 00:02:06.767
-Değişikliği Kaydet ile uygulayın
+00:02:14.033 --> 00:02:17.900
+Kapattığınız modül menüden kalkar, ekran sadeleşir.
 
 25
-00:02:07.100 --> 00:02:09.167
-Şube eklemek
+00:02:19.167 --> 00:02:21.833
+Değişikliği Kaydet ile uygularsınız.
 
 26
-00:02:10.333 --> 00:02:12.733
-Şubeler: her ofisin kayıtları ayrı tutulur
+00:02:26.967 --> 00:02:29.033
+Şube eklemek
 
 27
-00:02:12.800 --> 00:02:16.867
-Şube ekle’ye tıklayın
+00:02:30.367 --> 00:02:34.167
+Şubeler sayfasında her ofisin kayıtları ayrı tutulur.
 
 28
-00:02:16.933 --> 00:02:20.633
-Kısa bir şube kodu verin
+00:02:34.833 --> 00:02:37.333
+Yeni şube için Şube ekle'ye basın.
 
 29
-00:02:20.700 --> 00:02:24.900
-Şube adını yazın
+00:02:38.967 --> 00:02:42.867
+Kısa bir şube kodu verin; kod sonradan değiştirilemez.
 
 30
-00:02:24.967 --> 00:02:29.333
-Ekle ile kaydedin
+00:02:43.533 --> 00:02:45.700
+Ardından şubenin adını yazın.
 
 31
-00:02:29.400 --> 00:02:37.067
-Ekibi şubeye Kullanıcılar sayfasından atarsınız
+00:02:47.800 --> 00:02:50.300
+Ekle'ye basınca şube listeye gelir.
+
+32
+00:02:52.267 --> 00:02:56.167
+Ekibinizi şubelere Kullanıcılar sayfasından atarsınız.
+
+33
+00:03:00.200 --> 00:03:03.400
+Sıradaki bölüm: Ana Sayfa ve kısayollar.
