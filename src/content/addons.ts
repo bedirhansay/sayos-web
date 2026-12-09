@@ -318,6 +318,10 @@ export const addons: Addon[] = [
     ],
     faq: [
       {
+        q: "Deneme süresinde açık mı?",
+        a: "Evet. 30 günlük denemede Müşteri portalı açıktır; müşterilerinizi ya da velileri davet edip deneyebilirsiniz. Süre bitince portal kapanır, veriler yerinde kalır.",
+      },
+      {
         q: "Müşterim başka müşterilerin bilgisini görebilir mi?",
         a: "Hayır. Her müşteri yalnız kendi carisini görür. Birden fazla carisi olan kişi girişten sonra hangi hesabı açacağını seçer.",
       },
@@ -367,6 +371,10 @@ export const addons: Addon[] = [
     ],
     faq: [
       {
+        q: "Deneme süresinde açık mı?",
+        a: "Evet. Kayıt olan her kurum 30 gün boyunca Eğitim ve veli portalını açık olarak dener. Süre bitince ek hizmet kapanır, veriler yerinde kalır; devam etmek için Ayarlar › Modüller’den talep edersiniz.",
+      },
+      {
         q: "Velinin görmesi için Müşteri portalı gerekir mi?",
         a: "Evet. Eğitim tek başına da çalışır; velinin program, yoklama, not ve taksitleri görmesi için Müşteri portalı açık olmalıdır.",
       },
@@ -381,7 +389,6 @@ export const addons: Addon[] = [
     ],
     more: { href: "/sectors/education-and-courses", label: "Kurslar ve eğitim kurumları için Sayos" },
     cta: { title: "Kurumunuzu Sayos’a taşıyalım", body: "Öğrenci listenizi gönderin, sınıfları ve velileri birlikte açalım." },
-    requestOnly: true,
   },
 ];
 

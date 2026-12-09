@@ -52,7 +52,7 @@ export const pricingFaq = [
   },
   {
     q: "Deneme süresi var mı?",
-    a: "Evet. Kayıt olan her firma 30 gün boyunca Kurumsal paketi dener. E-posta, Filo, Sayos AI, Müşteri portalı ve Eğitim ek hizmetleri bu sürede kapalıdır, talep ile açılır. Süre bitince firma Ücretsiz pakete geçer, verileri yerinde kalır.",
+    a: "Evet. Kayıt olan her firma 30 gün boyunca Kurumsal paketi dener. Eğitim ve Müşteri portalı bu sürede açıktır; E-posta, Filo ve Sayos AI ek hizmetleri kapalıdır, talep ile açılır. Süre bitince firma Ücretsiz pakete geçer, verileri yerinde kalır.",
   },
   {
     q: "Nasıl satın alırım?",
