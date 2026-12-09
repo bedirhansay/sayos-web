@@ -877,3 +877,13 @@ main :is(a.group, li > a[class*='rounded'], article[class*='rounded']):hover::af
     translate: 0 12px;
   }
 }
+
+/* Video captions, off until the visitor turns them on (owner 2026-12-09, films are voiced), in the site's type on a soft pine plate instead of the browser's black box (owner 2026-12-09). The
+   player sits in .frame, so ink is light and paper is the dark pine here. */
+video::cue {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-ink);
+  background-color: color-mix(in oklab, var(--color-paper) 80%, transparent);
+}

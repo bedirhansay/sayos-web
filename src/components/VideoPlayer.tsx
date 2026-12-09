@@ -39,6 +39,13 @@ export function VideoPlayer({ src, poster, title, duration, captions, aspect = "
     } else setPlaying(true);
   }, [seek]);
 
+  // cacheComponents keeps a page the visitor left in a hidden <Activity>: its DOM stays, so a playing video would go
+  // on sounding on the next page. Hiding runs effect cleanups, so pause there (owner 2026-12-09: film kept playing).
+  useEffect(() => {
+    const v = ref.current;
+    return () => v?.pause();
+  }, [playing]);
+
   return (
     <div
       className={cn("frame frame-dark on-dark relative bg-paper", className)}
@@ -59,7 +66,7 @@ export function VideoPlayer({ src, poster, title, duration, captions, aspect = "
             if (start.current) e.currentTarget.currentTime = start.current;
           }}
         >
-          {captions && <track kind="captions" src={captions} srcLang="tr" label="Türkçe" default />}
+          {captions && <track kind="captions" src={captions} srcLang="tr" label="Türkçe" />}
         </video>
       ) : (
         <button type="button" onClick={() => setPlaying(true)} className="group absolute inset-0 size-full text-left">
