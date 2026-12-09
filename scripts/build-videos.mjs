@@ -9,6 +9,8 @@
 //     kapak.jpg is the poster when present, else the busiest frame.
 // Lesson text never disappears with a video: a tutorial without a Sayos render keeps its steps (the text already in
 // tutorials.json) for the feature pages, with `video: false`, so no training page or link points to it.
+// What is live stays live: a published video or film whose source is not on this disk keeps its last entry while its
+// files are still in public/ (only a new render replaces it; taking one down is a deliberate edit of the json).
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -21,6 +23,11 @@ const promo = (...p) => join(src, "promo-video/out", ...p);
 const pub = (...p) => join(root, "public", ...p);
 const gen = (...p) => join(root, "src/content/generated", ...p);
 const force = process.argv.includes("--force");
+// A wrong SAYOS_SRC must stop the build, not unpublish every video (a worktree's parent is not the projects folder).
+if (!existsSync(promo())) {
+  console.error(`✗ ${promo()} not found: set SAYOS_SRC to the sayos projects folder`);
+  process.exit(1);
+}
 
 /** Films: each placed on one page of the site. Add a row when a new film is commissioned. */
 const FILMS = [
@@ -43,7 +50,7 @@ const TRAINING_SLUGS = {
   "odeme-planlari-ve-vadeler": "payment-plans-and-due-dates", "masraflar-ve-kategoriler": "expenses-and-categories",
   "dokumanlar-sozlesmeler-ve-demirbas": "documents-contracts-and-assets", "personel-ve-izinler": "staff-and-leave",
   "talepler-ve-onaylar": "requests-and-approvals", "raporlar": "reports", "ayarlar-ve-araclar": "settings-and-tools",
-  "sayos-ai": "sayos-ai",
+  "sayos-ai": "sayos-ai", "egitim": "education",
 };
 
 // Deliverables may still say Kâhya in places; the site says Sayos.
@@ -166,27 +173,39 @@ const NEW = promo("sayos-ogrenim");
 const renders = existsSync(NEW) ? readdirSync(NEW).filter((f) => /^\d\d-.+\.mp4$/.test(f)) : [];
 const fresh = new Map(readme(join(NEW, "BENIOKU.md")).map((t) => [t.no, t]));
 // The text already on the site (the last build's) is the base; a Sayos BENIOKU section replaces it video by video.
-const old = new Map(
-  (existsSync(gen("tutorials.json")) ? JSON.parse(readFileSync(gen("tutorials.json"), "utf8")) : []).map((t) => [
-    t.no,
-    { no: t.no, title: t.title, lessons: t.lessons },
-  ]),
-);
+const readJson = (p) => (existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : []);
+const old = new Map(readJson(gen("tutorials.json")).map((t) => [t.no, t]));
+const live = (files) => files.every((f) => existsSync(pub(f)));
 
 const tutorials = [];
 for (const no of [...new Set([...old.keys(), ...fresh.keys()])].sort()) {
   const t = fresh.get(no) ?? old.get(no);
   const n = fresh.get(no);
   const render = n?.file && renders.includes(`${n.file}.mp4`) ? n.file : null;
-  const entry = { no, slug: trainingSlug(t.title), title: t.title, lessons: t.lessons, video: false, file: "", seconds: 0, captions: false, published: "" };
+  const entry = { no, slug: trainingSlug(t.title), title: t.title, lessons: t.lessons.map((l) => ({ title: l.title, steps: l.steps })), video: false, file: "", seconds: 0, captions: false, published: "" };
   if (render) {
     const input = join(NEW, `${render}.mp4`);
     ffmpeg(input, ["-r", "15", ...h264(30, ["-tune", "stillimage", "-c:a", "aac", "-b:a", "64k", "-ac", "1"])], pub("media/egitim", `${render}.mp4`));
     const seconds = probe(input);
     await poster(input, pub("media/egitim", `${render}.webp`), { at: busiest(input, seconds) });
     const srt = join(NEW, `${render}.srt`);
-    if (existsSync(srt)) vtt(srt, pub("media/egitim", `${render}.vtt`));
+    if (existsSync(srt)) {
+      vtt(srt, pub("media/egitim", `${render}.vtt`));
+      // Each lesson opens on a card with its name, which is also its first caption: that cue is the lesson's start.
+      const cues = srtCues(srt);
+      let from = 0;
+      entry.lessons = t.lessons.map((l) => {
+        const cue = cues.find((c) => c.t >= from && c.text.trim() === l.title);
+        if (!cue) return l;
+        from = cue.t;
+        return { ...l, t: cue.t };
+      });
+    }
     Object.assign(entry, { video: true, file: render, seconds, captions: existsSync(srt), published: published(input) });
+  } else if (old.get(no)?.video && live([`media/egitim/${old.get(no).file}.mp4`, `media/egitim/${old.get(no).file}.webp`])) {
+    const o = old.get(no);
+    Object.assign(entry, { video: true, file: o.file, seconds: o.seconds, captions: o.captions, published: o.published, lessons: o.lessons });
+    console.warn(`! ${no} · ${t.title}: source render not here — the published video stays as it is`);
   } else if (n) {
     console.warn(`! ${no} · ${n.title}: BENIOKU section without its mp4 — text only, no video page yet`);
   }
@@ -200,6 +219,7 @@ writeFileSync(gen("tutorials.json"), JSON.stringify(tutorials, null, 2) + "\n");
 
 // ── Films ───────────────────────────────────────────────────────────────────────────────────────────────────────
 const films = [];
+const oldFilms = new Map(readJson(gen("films.json")).map((f) => [f.slug, f]));
 for (const f of FILMS) {
   const d = promo(f.dir);
   const mp4 = join(d, `${f.name}.mp4`);
@@ -207,7 +227,12 @@ for (const f of FILMS) {
   const chaptersFile = join(d, "bolumler.txt");
   const missing = [mp4, srt, chaptersFile].filter((p) => !existsSync(p));
   if (missing.length) {
-    console.warn(`! film ${f.slug}: not published, missing ${missing.map((p) => p.replace(d + "/", "")).join(", ")}`);
+    const what = missing.map((p) => p.replace(d + "/", "")).join(", ");
+    const kept = oldFilms.get(f.slug);
+    if (kept && live([`media/film/${f.slug}.mp4`, `media/film/${f.slug}.webp`])) {
+      films.push({ ...kept, title: f.title, summary: f.summary, addon: f.addon });
+      console.warn(`! film ${f.slug}: source incomplete (${what}) — the published film stays as it is`);
+    } else console.warn(`! film ${f.slug}: not published, missing ${what}`);
     continue;
   }
   const chapters = readFileSync(chaptersFile, "utf8")

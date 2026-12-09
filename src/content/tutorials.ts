@@ -11,14 +11,26 @@ export const tutorialSlugs = all.map((t) => t.slug);
  * on its own, as it is delivered; the hub, links and sitemap follow this list, never a hand-set switch.
  */
 export const tutorials: Tutorial[] = all.filter((t) => t.video);
-export const tutorialBySlug = (slug: string) => tutorials.find((t) => t.slug === slug);
+export const tutorialBySlug = (slug: string) =>
+  tutorials.find((t) => t.slug === slug);
 /** The training section exists once one video is published. */
 export const trainingVisible = tutorials.length > 0;
 /** A tutorial's lesson text whether or not its video is out yet (the feature pages' "Adım adım"). */
 export const lessonsBySlug = (slug: string) => all.find((t) => t.slug === slug);
 
+/** Where a lesson starts in its video (from its title card's caption); absent without captions. */
+export const lessonStart = (l: Tutorial["lessons"][number]) =>
+  "t" in l && typeof l.t === "number" ? l.t : undefined;
+/** The lessons that have a start: the video's chapters. */
+export const chapters = (t: Tutorial) =>
+  t.lessons.flatMap((l) =>
+    lessonStart(l) === undefined
+      ? []
+      : [{ t: lessonStart(l)!, title: l.title }],
+  );
 
-export const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+export const clock = (seconds: number) =>
+  `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 
 /** The lessons that fit a search snippet (155 characters), in order. */
 export const tutorialDescription = (t: Tutorial) => {

@@ -17,7 +17,10 @@ export type Film = {
 };
 
 export const films: Film[] = data as Film[];
-export const filmForAddon = (addon: string) => films.find((f) => f.addon === addon);
+export const filmForAddon = (addon: string) =>
+  films.find((f) => f.addon === addon);
+/** Where a film plays: its add-on page, at the film section. */
+export const filmPath = (f: Film) => `/solutions/${f.addon}#film`;
 export const filmMedia = (f: Film) => ({
   src: `/media/film/${f.slug}.mp4`,
   poster: `/media/film/${f.slug}.webp`,

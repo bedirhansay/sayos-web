@@ -1,5 +1,13 @@
 import type { Metadata } from "next";
-import type { BreadcrumbList, FAQPage, Organization, VideoObject, WebApplication, WebSite, WithContext } from "schema-dts";
+import type {
+  BreadcrumbList,
+  FAQPage,
+  Organization,
+  VideoObject,
+  WebApplication,
+  WebSite,
+  WithContext,
+} from "schema-dts";
 
 import { features } from "@/content/features";
 import { site } from "@/lib/site";
@@ -23,7 +31,12 @@ export function pageMetadata({
   image?: { url: string; width: number; height: number; alt?: string };
   type?: "website" | "article" | "video.other";
 }): Metadata {
-  const og = image ?? { url: "/og/sayos-og.jpg", width: 1200, height: 630, alt: site.fullName };
+  const og = image ?? {
+    url: "/og/sayos-og.jpg",
+    width: 1200,
+    height: 630,
+    alt: site.fullName,
+  };
   return {
     title,
     description,
@@ -37,7 +50,12 @@ export function pageMetadata({
       siteName: site.fullName,
       images: [{ ...og, alt: og.alt ?? title }],
     },
-    twitter: { card: "summary_large_image", title, description, images: [og.url] },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [og.url],
+    },
   };
 }
 
@@ -59,7 +77,11 @@ export function organizationLd(): WithContext<Organization> {
       availableLanguage: "tr",
       areaServed: "TR",
     },
-    address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: "TR" },
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: site.city,
+      addressCountry: "TR",
+    },
   };
 }
 
@@ -87,13 +109,22 @@ export function softwareLd(): WithContext<WebApplication> {
     applicationCategory: "BusinessApplication",
     applicationSubCategory: "Ofis yönetim yazılımı",
     operatingSystem: "Web",
-    browserRequirements: "Güncel bir tarayıcı (Chrome, Safari, Edge ya da Firefox); telefonda ana ekrana eklenebilir.",
+    browserRequirements:
+      "Güncel bir tarayıcı (Chrome, Safari, Edge ya da Firefox); telefonda ana ekrana eklenebilir.",
     inLanguage: "tr-TR",
     image: absoluteUrl("/og/sayos-og.jpg"),
-    screenshot: ["home", "cari", "mail", "project"].map((n) => absoluteUrl(`/screens/${n}.webp`)),
+    screenshot: ["home", "cari", "mail", "project"].map((n) =>
+      absoluteUrl(`/screens/${n}.webp`),
+    ),
     featureList: features.map((f) => f.name),
     // The Ücretsiz package is a real offer; paid packages are quoted, so they carry no list price.
-    offers: { "@type": "Offer", name: "Ücretsiz paket", price: "0", priceCurrency: "TRY", url: absoluteUrl("/pricing") },
+    offers: {
+      "@type": "Offer",
+      name: "Ücretsiz paket",
+      price: "0",
+      priceCurrency: "TRY",
+      url: absoluteUrl("/pricing"),
+    },
     publisher: { "@id": orgId },
   };
 }
@@ -110,16 +141,20 @@ export function faqLd(items: { q: string; a: string }[]): WithContext<FAQPage> {
   };
 }
 
-export function breadcrumbLd(items: { name: string; path: string }[]): WithContext<BreadcrumbList> {
+export function breadcrumbLd(
+  items: { name: string; path: string }[],
+): WithContext<BreadcrumbList> {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: [{ name: "Ana sayfa", path: "/" }, ...items].map((item, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      name: item.name,
-      item: absoluteUrl(item.path),
-    })),
+    itemListElement: [{ name: "Ana sayfa", path: "/" }, ...items].map(
+      (item, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: item.name,
+        item: absoluteUrl(item.path),
+      }),
+    ),
   };
 }
 
@@ -133,6 +168,8 @@ export function videoLd(v: {
   transcript?: string;
   /** YYYY-MM-DD; the Kâhya-era media went live 2026-10-20. */
   uploadDate?: string;
+  /** Chapters (start second + name) → key moments in search results. */
+  chapters?: { t: number; title: string }[];
 }): WithContext<VideoObject> {
   const m = Math.floor(v.seconds / 60);
   const s = v.seconds % 60;
@@ -149,5 +186,16 @@ export function videoLd(v: {
     inLanguage: "tr-TR",
     publisher: { "@id": orgId },
     ...(v.transcript ? { transcript: v.transcript } : {}),
+    ...(v.chapters?.length
+      ? {
+          hasPart: v.chapters.map((c, i) => ({
+            "@type": "Clip" as const,
+            name: c.title,
+            startOffset: c.t,
+            endOffset: v.chapters![i + 1]?.t ?? v.seconds,
+            url: `${absoluteUrl(v.pagePath)}?t=${c.t}`,
+          })),
+        }
+      : {}),
   };
 }

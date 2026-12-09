@@ -12,7 +12,8 @@ import type { Addon } from "@/content/addons";
 import { filmForAddon, filmMedia } from "@/content/films";
 import { faqLd, videoLd } from "@/lib/seo";
 
-const quote = (what: string) => `/contact?konu=fiyat&cozum=${encodeURIComponent(what)}`;
+const quote = (what: string) =>
+  `/contact?konu=fiyat&cozum=${encodeURIComponent(what)}`;
 
 /**
  * One add-on, on the same skeleton as the main solution pages (owner 2026-12-09: "bir standardı yok"): the shared
@@ -36,6 +37,7 @@ export function AddonPage({ a }: { a: Addon }) {
             pagePath: `/solutions/${a.slug}`,
             uploadDate: film.published,
             transcript: film.transcript.map((l) => l.text).join(" "),
+            chapters: film.chapters,
           })}
         />
       )}
@@ -73,15 +75,25 @@ export function AddonPage({ a }: { a: Addon }) {
             <h2 id="ne-zaman" className="title">
               Ne zaman gerekir
             </h2>
-            <p className="lead mt-4 text-muted">Bu cümlelerden biri size tanıdık geliyorsa {a.name} işinize yarar.</p>
+            <p className="lead mt-4 text-muted">
+              Bu cümlelerden biri size tanıdık geliyorsa {a.name} işinize yarar.
+            </p>
           </div>
           <ul className="mt-10 grid gap-4 md:grid-cols-3">
             {a.when.map((w) => (
-              <li key={w} className="relative overflow-hidden rounded-2xl bg-mist px-6 pb-6 pt-7">
-                <span aria-hidden className="absolute right-5 top-1 font-display text-[4.5rem] leading-none text-ink/[0.07]">
+              <li
+                key={w}
+                className="relative overflow-hidden rounded-2xl bg-mist px-6 pb-6 pt-7"
+              >
+                <span
+                  aria-hidden
+                  className="absolute right-5 top-1 font-display text-[4.5rem] leading-none text-ink/[0.07]"
+                >
                   ”
                 </span>
-                <p className="relative font-display text-[1.12rem] font-bold leading-snug tracking-[-0.01em]">“{w}”</p>
+                <p className="relative font-display text-[1.12rem] font-bold leading-snug tracking-[-0.01em]">
+                  “{w}”
+                </p>
               </li>
             ))}
           </ul>
@@ -95,13 +107,18 @@ export function AddonPage({ a }: { a: Addon }) {
           </h2>
           <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {a.has.map((h) => (
-              <li key={h.term} className="flex h-full gap-4 rounded-2xl border border-line bg-surface p-5">
+              <li
+                key={h.term}
+                className="flex h-full gap-4 rounded-2xl border border-line bg-surface p-5"
+              >
                 <span className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-brand-50 text-brand">
                   <Check aria-hidden size={18} />
                 </span>
                 <span className="min-w-0">
                   <span className="block font-semibold">{h.term}</span>
-                  <span className="mt-0.5 block text-[0.95rem] leading-relaxed text-muted">{h.text}</span>
+                  <span className="mt-0.5 block text-[0.95rem] leading-relaxed text-muted">
+                    {h.text}
+                  </span>
                 </span>
               </li>
             ))}
@@ -114,13 +131,19 @@ export function AddonPage({ a }: { a: Addon }) {
           <h2 id="nasil-acilir" className="title">
             Nasıl açılır
           </h2>
-          <StepPoints items={a.open.map((step) => ({ term: "", text: step }))} />
+          <StepPoints
+            items={a.open.map((step) => ({ term: "", text: step }))}
+          />
         </div>
       </section>
 
       <section aria-labelledby="sorular" className="bg-paper">
         <div className="wrap grid gap-8 py-14 md:py-20 lg:grid-cols-[minmax(0,0.34fr)_minmax(0,0.66fr)] lg:gap-16">
-          <FaqHead id="sorular" title={`${a.name} hakkında sorular`} more={a.more} />
+          <FaqHead
+            id="sorular"
+            title={`${a.name} hakkında sorular`}
+            more={a.more}
+          />
           <Faq items={a.faq} />
         </div>
       </section>
@@ -129,7 +152,11 @@ export function AddonPage({ a }: { a: Addon }) {
         tex
         title={a.cta.title}
         body={a.cta.body}
-        request={a.requestOnly ? { href: quote(a.name), label: `${a.name} için talep edin` } : undefined}
+        request={
+          a.requestOnly
+            ? { href: quote(a.name), label: `${a.name} için talep edin` }
+            : undefined
+        }
       />
     </>
   );

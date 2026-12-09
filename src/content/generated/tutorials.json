@@ -7,13 +7,14 @@
       {
         "title": "Firma profili",
         "steps": [
-          "Firma ayarları → Firma profili sayfasını açın",
+          "Firma ayarları → Firma: şirketinizin temel bilgileri",
           "Logonuzu yükleyin, marka renginizi seçin",
-          "İletişim bilgilerini düzenlemek için kaleme tıklayın",
+          "Resmi unvanınızı yazın: faturalarda ve ekstrelerde görünür",
           "Telefon ve adresi yazın",
-          "Uygula ile onaylayın, sonra Kaydet",
-          "Vergi bilgileri faturalarda ve ekstrelerde kullanılır"
-        ]
+          "Vergi bilgileri faturalarda ve ekstrelerde kullanılır",
+          "Kaydet ile kaydedin"
+        ],
+        "t": 5
       },
       {
         "title": "Ekip arkadaşı davet etmek",
@@ -25,42 +26,46 @@
           "Yöneticisini seçin: izin ve talepler önce ona gider",
           "Çalışacağı şubeyi seçin",
           "Davet gönder: kişiye e-postayla bağlantı gider"
-        ]
+        ],
+        "t": 46
       },
       {
         "title": "Roller ve yetkiler",
         "steps": [
           "Hazır roller: İşletme sahibi, Ofis yöneticisi, Ekip yöneticisi, Personel",
           "Bir rolü açıp yetkilerini inceleyin",
-          "Her modülde görüntüle, oluştur, güncelle, sil, onayla ayrı ayrı",
-          "Kendi rolünüzü Yeni Rol ile oluşturabilirsiniz"
-        ]
+          "Her bölümde görüntüle, oluştur, güncelle, sil ve dışa aktar ayrı ayrı",
+          "Kendi rolünüzü Rol ekle ile oluşturabilirsiniz"
+        ],
+        "t": 83
       },
       {
         "title": "Modüller ve kullanım",
         "steps": [
           "Modüller ve kullanım: kullanmadığınız bölümleri kapatın",
           "Kapalı modüller menüden kalkar, ekran sadeleşir",
-          "Çoklu şube: birden fazla ofisiniz varsa açın"
-        ]
+          "Değişikliği Kaydet ile uygulayın"
+        ],
+        "t": 107
       },
       {
         "title": "Şube eklemek",
         "steps": [
           "Şubeler: her ofisin kayıtları ayrı tutulur",
-          "Yeni Şube’ye tıklayın",
+          "Şube ekle’ye tıklayın",
           "Kısa bir şube kodu verin",
           "Şube adını yazın",
           "Ekle ile kaydedin",
           "Ekibi şubeye Kullanıcılar sayfasından atarsınız"
-        ]
+        ],
+        "t": 127
       }
     ],
-    "video": false,
-    "file": "",
-    "seconds": 0,
-    "captions": false,
-    "published": ""
+    "video": true,
+    "file": "01-baslarken",
+    "seconds": 161,
+    "captions": true,
+    "published": "2026-12-09"
   },
   {
     "no": "02",
