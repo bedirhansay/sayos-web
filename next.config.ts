@@ -1,7 +1,5 @@
 import type { NextConfig } from "next";
 
-import legacyRoutes from "./src/content/legacy-routes.json";
-
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
@@ -15,47 +13,6 @@ const securityHeaders = [
     value: "max-age=63072000; includeSubDomains; preload",
   },
 ];
-
-type Redirect = { source: string; destination: string; statusCode: 301 };
-const moved = (source: string, destination: string): Redirect => ({
-  source,
-  destination,
-  statusCode: 301,
-});
-
-/**
- * The Turkish addresses (until 2026-11-12) answer 301 to the English ones in one step, from
- * src/content/legacy-routes.json: every known page by its slug first (with anything under it, like the
- * opengraph image), then each section as a whole, so an address the map does not know still lands in the
- * right section.
- */
-function legacyRedirects(): Redirect[] {
-  const { sections, slugs } = legacyRoutes;
-  const section = (en: string) =>
-    Object.keys(sections).find(
-      (tr) => sections[tr as keyof typeof sections] === en,
-    )!;
-  const pages = Object.entries(slugs).flatMap(([en, map]) =>
-    Object.entries(map as Record<string, string>).map(([tr, slug]) =>
-      moved(`/${section(en)}/${tr}/:rest*`, `/${en}/${slug}/:rest*`),
-    ),
-  );
-  return [
-    // CRM is a solution, not a feature page; both feature addresses land on the solution.
-    moved("/ozellikler/crm", "/solutions/crm"),
-    moved("/features/crm", "/solutions/crm"),
-    // 2026-12-09 rename Kahya → SAYOS: the AI pages moved, the films and the AI tutorial were withdrawn.
-    moved("/features/kahya-ai", "/features/sayos-ai"),
-    moved("/solutions/kahya-ai", "/solutions/sayos-ai"),
-    moved("/training/kahya-ai", "/training"),
-    moved("/egitim/kahya-ai", "/training"),
-    moved("/film", "/"),
-    ...pages,
-    ...Object.entries(sections).map(([tr, en]) =>
-      moved(`/${tr}/:path*`, `/${en}/:path*`),
-    ),
-  ];
-}
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
@@ -72,16 +29,6 @@ const nextConfig: NextConfig = {
     // the sources are already WebP.
     formats: ["image/webp"],
     minimumCacheTTL: 60 * 60 * 24 * 30,
-  },
-  async redirects() {
-    // The site moved from kahya.sayos.com.tr to the bare sayos.com.tr on 2026-12-09; www answers too.
-    const toApex = ["kahya.sayos.com.tr", "www.sayos.com.tr"].map((value) => ({
-      source: "/:path*",
-      has: [{ type: "host" as const, value }],
-      destination: "https://sayos.com.tr/:path*",
-      permanent: true,
-    }));
-    return [...toApex, ...legacyRedirects()];
   },
   async headers() {
     return [
