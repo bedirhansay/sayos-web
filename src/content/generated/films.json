@@ -1,1 +1,243 @@
-[]
+[
+  {
+    "slug": "egitim-modulu",
+    "title": "Eğitim modülü tanıtım filmi",
+    "summary": "Öğrenci ve veli kaydından ödeme planına, yoklamadan veli portalına Eğitim modülü baştan sona.",
+    "addon": "education",
+    "captions": true,
+    "seconds": 363,
+    "published": "2026-12-09",
+    "chapters": [
+      {
+        "t": 0,
+        "title": "Giriş ve kurulum kontrolü"
+      },
+      {
+        "t": 15,
+        "title": "Kurulum"
+      },
+      {
+        "t": 74,
+        "title": "Sınıf ve ders programı"
+      },
+      {
+        "t": 132,
+        "title": "Öğrenci, veli ve ücret"
+      },
+      {
+        "t": 187,
+        "title": "Günlük işler"
+      },
+      {
+        "t": 265,
+        "title": "Veli portalı"
+      },
+      {
+        "t": 350,
+        "title": "Kurulum tamam"
+      }
+    ],
+    "transcript": [
+      {
+        "t": 1,
+        "text": "Sayos Eğitim ile kursunuzun bütün işini tek yerden yönetin; şimdi baştan sona birlikte kuralım."
+      },
+      {
+        "t": 7,
+        "text": "Kurulum kontrolü, Eğitim için eksik kalan adımları gösterir; biz de bu adımları sırayla tamamlayacağız."
+      },
+      {
+        "t": 17,
+        "text": "Önce Firma ayarlarında Modüller'e bakın; Eğitim açıksa sol menüde Eğitim görünür."
+      },
+      {
+        "t": 23,
+        "text": "Kurallar ve tanımlar altında Eğitim'e girin; Dönemler sekmesinde eğitim yılını açın."
+      },
+      {
+        "t": 29,
+        "text": "Dersler sekmesinde verdiğiniz dersleri ekleyin; adını ve kısa adını yazmanız yeter."
+      },
+      {
+        "t": 36,
+        "text": "Eklediğiniz ders artık ders programında seçilebilir."
+      },
+      {
+        "t": 40,
+        "text": "Ders türlerinde sınıf dersi ve özel ders için ders başı ücreti girin; yapılan her ders bu ücretle öğretmenin puantajına yazılır."
+      },
+      {
+        "t": 49,
+        "text": "Genel sekmesinde yoklama biçimini, devamsızlık eşiğini ve veliye hangi durumlarda bildirim gideceğini seçin."
+      },
+      {
+        "t": 57,
+        "text": "Öğretmenleri Ayarlar'daki Kullanıcılar'dan davet edin, rolünü Öğretmen seçin ve personel kaydını açın."
+      },
+      {
+        "t": 64,
+        "text": "E-postasını ve adını yazın, rolü Öğretmen yapın ve Personel kaydı da açılsın'ı işaretleyin; puantaj ve hakediş bu kayıttan yürür."
+      },
+      {
+        "t": 76,
+        "text": "Şimdi Eğitim menüsünde Sınıflar'a gelin; Sınıf ekle ile adını, dönemini, seviyesini ve kontenjanını yazın."
+      },
+      {
+        "t": 84,
+        "text": "Ders programında önce zil çizelgesini, yani ders saatlerini girin; program bu saatlere göre dizilir."
+      },
+      {
+        "t": 91,
+        "text": "İlk dersin saatini, ders süresini ve teneffüsü seçip Oluştur'a basın; bütün ders saatleri tek seferde dizilir."
+      },
+      {
+        "t": 99,
+        "text": "Sonra Programa ders ekle'ye basın; sınıfı, dersi, öğretmeni, günleri ve saati seçip kaydedin."
+      },
+      {
+        "t": 106,
+        "text": "Ücret türü, dersin öğretmenin puantajına hangi ücretle yazılacağını belirler."
+      },
+      {
+        "t": 112,
+        "text": "Günleri işaretleyin; seçtiğiniz her güne aynı saatte bir ders eklenir."
+      },
+      {
+        "t": 118,
+        "text": "Ders haftalık programda yerini alır; bir derse tıklayıp vekil atayabilir, taşıyabilir ya da iptal edebilirsiniz."
+      },
+      {
+        "t": 126,
+        "text": "Programı Excel'den aktarabilir ya da başka bir sınıftan kopyalayabilirsiniz."
+      },
+      {
+        "t": 134,
+        "text": "Öğrenciyi Öğrenciler sayfasında Öğrenci ekle ile kaydedin; yeni veli yazarsanız veli için bir cari açılır, ödemeler ve portal bu cariden yürür."
+      },
+      {
+        "t": 145,
+        "text": "Kayıt bölümünde sınıfını seçip ekleyin; öğrenci o sınıfın listesine girer."
+      },
+      {
+        "t": 150,
+        "text": "Öğrencileriniz çoksa Öğrenciler sayfasında İşlemler'den Excel ile toplu aktarın."
+      },
+      {
+        "t": 156,
+        "text": "Şablonu indirip doldurun ve yükleyin; veli mevcut bir cariyle eşleşir ya da yeni cari açılır."
+      },
+      {
+        "t": 164,
+        "text": "Ücreti sınıftan tek seferde planlayın: Taksit planı'na basın; yıllık ücreti, peşinatı ve taksit sayısını yazın."
+      },
+      {
+        "t": 172,
+        "text": "Önizlemeyi kontrol edip planı oluşturun; tutar her öğrencinin velisinin cari hesabına borç olarak yazılır."
+      },
+      {
+        "t": 180,
+        "text": "Öğrenci kartında sınıf, veli, devam, sınav, ödev ve ödeme durumu bir arada görünür."
+      },
+      {
+        "t": 189,
+        "text": "Her gün Yoklama ekranında günün dersleri sıralanır; dersin kartında Yoklama al'a basın."
+      },
+      {
+        "t": 196,
+        "text": "Herkes geldi sayılır; gelmeyeni Yok, geç kalanı Geç yapıp kaydedin."
+      },
+      {
+        "t": 201,
+        "text": "Gelmeyen öğrencinin velisine bildirim gider; yapılan ders de öğretmenin puantajına yazılır."
+      },
+      {
+        "t": 208,
+        "text": "Sınavlarda sonuçları girin ya da Excel'den yükleyin; ortalama ve sıralama kendiliğinden hesaplanır."
+      },
+      {
+        "t": 215,
+        "text": "Ödevlerde ödevi verin, kimin yaptığını tek ekranda işaretleyin."
+      },
+      {
+        "t": 220,
+        "text": "Hepsi yaptı ile başlayın, eksik bırakanı ayrıca işaretleyip kaydedin."
+      },
+      {
+        "t": 226,
+        "text": "Dönem sonunda karneyi şablondan sınıfa toplu oluşturun, doldurun ve velilere yayınlayın."
+      },
+      {
+        "t": 232,
+        "text": "Etkinliklerde kim geliyor, kim gelmiyor, kim yanıt vermedi anında görünür."
+      },
+      {
+        "t": 238,
+        "text": "Ücreti Düzenle'den girin; Diğer işlemlerdeki Borç yaz, geliyor diyenlerin velisinin carisine bu ücreti işler."
+      },
+      {
+        "t": 246,
+        "text": "Veliler öğretmene portaldan yazar; cevabı Mesajlar ekranından verirsiniz."
+      },
+      {
+        "t": 252,
+        "text": "Cevabınızı yazıp gönderin; veli onu portalda görür."
+      },
+      {
+        "t": 257,
+        "text": "Öğretmen aynı yoklamayı kendi telefonundan, alttaki artı menüsünde Yoklama al ile saniyeler içinde alır."
+      },
+      {
+        "t": 267,
+        "text": "Veli portalı için Firma ayarlarında Portal'a girin; Eğitim kurumu adlarını seçin ve velinin göreceği bölümleri açın."
+      },
+      {
+        "t": 275,
+        "text": "Sonra velinin cari kartında Portal'ın yanındaki artıya basın; e-posta zorunlu değil."
+      },
+      {
+        "t": 282,
+        "text": "Kod oluştur'a basınca giriş bağlantısı ve erişim kodu hazır olur; WhatsApp ile gönderebilirsiniz."
+      },
+      {
+        "t": 289,
+        "text": "Duyurular ile bütün velilere ya da yalnız seçtiğiniz sınıflara tek seferde haber verin; başlığı ve metni yazıp Yayınla'ya basın."
+      },
+      {
+        "t": 298,
+        "text": "Kim görsün bölümünde Sınıflar'ı seçin; Yayınla'ya basınca duyurunun kaç kişiye gideceğini görüp onaylarsınız."
+      },
+      {
+        "t": 305,
+        "text": "Önemli duyuruyu satırdaki menüden üste sabitleyin."
+      },
+      {
+        "t": 310,
+        "text": "Veli bağlantıyı telefonunda açıp Giriş yap'a basar; bu cihaz bir yıl boyunca hatırlanır."
+      },
+      {
+        "t": 316,
+        "text": "Veli duyuruyu telefonunda Okuldan duyurular'da görür; sabitlediğiniz duyuru en üstte durur."
+      },
+      {
+        "t": 323,
+        "text": "Veli ana sayfada çocuğunun gününü görür; Program'da haftanın derslerine bakar, Etkinlikler'de geziye katılıp katılmayacağını bildirir."
+      },
+      {
+        "t": 332,
+        "text": "Ödemeler'de taksitlerini, ödediklerini ve kalan tutarı görür."
+      },
+      {
+        "t": 338,
+        "text": "Satırdaki menüden Kim okudu'ya basın; duyuruyu kimin açtığını okuma tarihiyle görürsünüz."
+      },
+      {
+        "t": 344,
+        "text": "Portal'daki Kullanıcılar sayfası kimin girdiğini, kimin beklediğini gösterir."
+      },
+      {
+        "t": 350,
+        "text": "Kurulum kontrolü tamamlandı; Sayos Eğitim ile veli sormadan bilir, kurs işiniz düzende kalır."
+      }
+    ]
+  }
+]
