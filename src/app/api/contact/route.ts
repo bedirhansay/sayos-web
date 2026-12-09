@@ -60,10 +60,10 @@ export async function POST(req: Request) {
   const shown = rows.filter(([, v]) => v);
   try {
     await mailer.sendMail({
-      from: MAIL_FROM ?? `SAYOS <${site.email}>`,
+      from: MAIL_FROM ?? `Sayos <${site.email}>`,
       to: MAIL_TO ?? site.email,
       replyTo: email,
-      subject: `SAYOS sitesi: ${topic}, ${name}`,
+      subject: `Sayos sitesi: ${topic}, ${name}`,
       text: `${shown.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n${message}`,
       html: `<table>${shown
         .map(([k, v]) => `<tr><td style="color:#667;padding:2px 12px 2px 0">${k}</td><td>${esc(v)}</td></tr>`)

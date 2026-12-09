@@ -2,7 +2,7 @@
 @import "tailwindcss";
 
 /*
- * SAYOS palette, as in the logo, the app and the campaign deck:
+ * Sayos palette, as in the logo, the app and the campaign deck:
  * pine/petrol = dark bands and the app's brand green, brass = the logo's raised arm,
  * sage/mint = the logo's leg. The page is light (a cool off-white, as the app); green is its second tone: the
  * accents, the app windows and a few dark bands (.on-dark / .band-dark bring the night pine values back).
@@ -15,11 +15,13 @@
   --color-petrol-600: #14625b;
   --color-sage: #6fa58d;
   --color-mint: #bfdac8;
-  /* "brass" is the site's accent: SAYOS green. The logo's gold stays only on the main call to action. */
+  /* "brass" is the site's accent: Sayos green. The logo's gold stays only on the main call to action. */
   --color-brass: #127a65;
   --color-brass-300: #0e6b58;
-  --color-gold: #e3b261;
-  --color-gold-300: #f0cf94;
+  /* The call to action takes the logo's green (owner 2026-12-09: the gold is gone with the new logo). */
+  --color-cta: #127a65;
+  --color-cta-hover: #0e6b58;
+  --color-cta-ink: #ffffff;
   --color-brass-700: #8a6420;
 
   /* Site surfaces: light, as the app. The night pine values return inside .on-dark / .band-dark and .ui. */
@@ -42,7 +44,7 @@
   /* Every inner page h1: one step under the home opening (about 52px at 1440, 32px on a phone). */
   --text-display: clamp(2rem, 1.25rem + 2.2vw, 3.25rem);
   --text-display--line-height: 1.06;
-  --text-title: clamp(2rem, 1.4rem + 2.2vw, 3.3rem);
+  --text-title: clamp(1.85rem, 1.35rem + 1.7vw, 2.75rem);
   --text-title--line-height: 1.04;
   --text-lead: clamp(1.05rem, 1rem + 0.3vw, 1.22rem);
   --text-lead--line-height: 1.6;
@@ -72,10 +74,13 @@
   --color-brass: #86d4bb;
   --color-brass-300: #bfe8da;
   --color-danger: #ff8f73;
+  --color-cta: #4fd6aa;
+  --color-cta-hover: #8fd8bd;
+  --color-cta-ink: #06231d;
   color: var(--color-ink);
 }
 
-/* SAYOS's own screens as the app shows them in its dark mode (SAYOS green): deep petrol surfaces, green accents. */
+/* Sayos's own screens as the app shows them in its dark mode (Sayos green): deep petrol surfaces, green accents. */
 .ui,
 .frame {
   color-scheme: dark;
@@ -173,12 +178,12 @@ body {
   }
   /* The one bright thing on the page: the logo's brass arm */
   .btn-brass {
-    background: var(--color-gold);
-    color: #10201e;
-    box-shadow: 0 0 0 1px rgb(240 207 148 / 0.5) inset, 0 14px 40px -10px rgb(227 178 97 / 0.65);
+    background: var(--color-cta);
+    color: var(--color-cta-ink);
+    box-shadow: 0 10px 28px -12px color-mix(in oklab, var(--color-cta) 70%, transparent);
   }
   .btn-brass:hover {
-    background: var(--color-gold-300);
+    background: var(--color-cta-hover);
   }
   .btn-petrol {
     background: var(--color-petrol);
@@ -230,11 +235,12 @@ body {
     color: inherit;
   }
   /* Dark bands: pine with a soft green light from below, as in the deck */
+  /* Owner 2026-12-09 ("aşırı yeşil"): near-black ink with only a breath of the logo's mint, not a green slab. */
   .band-dark {
     background:
-      radial-gradient(55% 80% at 15% 100%, rgb(134 212 187 / 0.22), transparent 70%),
-      radial-gradient(60% 90% at 90% 0%, rgb(29 111 102 / 0.6), transparent 70%),
-      var(--color-pine-900);
+      radial-gradient(50% 70% at 12% 100%, rgb(79 214 170 / 0.1), transparent 70%),
+      radial-gradient(45% 70% at 92% 0%, rgb(18 122 101 / 0.22), transparent 70%),
+      #0b1312;
     color: #fff;
   }
   /* Opening of inner pages: the night page lit from the top corners */
@@ -453,7 +459,7 @@ body {
  * the app's real screen in a laptop. Nothing here moves except the slides' cross-fade (HomeHero.tsx).
  */
 .home-hero {
-  background: linear-gradient(160deg, var(--color-pine-900), var(--color-pine-950) 70%);
+  background: linear-gradient(160deg, #101a19, #070c0c 70%);
 }
 .home-hero-plane {
   position: absolute;
@@ -697,7 +703,7 @@ main :is(a.group, li > a[class*='rounded'], article[class*='rounded']):hover::af
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: linear-gradient(160deg, var(--color-pine-900), var(--color-pine-950) 70%);
+  background: linear-gradient(160deg, #101a19, #070c0c 70%);
 }
 .pine-tex::before {
   content: "";
@@ -737,7 +743,7 @@ main :is(a.group, li > a[class*='rounded'], article[class*='rounded']):hover::af
   }
 }
 .case-panel-pine {
-  background: linear-gradient(160deg, var(--color-pine-900), var(--color-pine-950) 70%);
+  background: linear-gradient(160deg, #101a19, #070c0c 70%);
 }
 .case-panel-sage {
   background: color-mix(in oklab, var(--color-sage) 34%, var(--color-surface));
@@ -811,4 +817,63 @@ main :is(a.group, li > a[class*='rounded'], article[class*='rounded']):hover::af
 .jump:hover {
   border-color: var(--color-brand);
   color: var(--color-brand);
+}
+
+/*
+ * Owner 2026-12-09 ("çok sade, arka plan yazıları ekleyelim"): a section's own word, huge and faint, behind its
+ * heading. Decoration only (aria-hidden by being generated content), never moving.
+ */
+.wm {
+  position: relative;
+  isolation: isolate;
+}
+.wm::before {
+  content: attr(data-wm);
+  position: absolute;
+  z-index: -1;
+  top: -0.42em;
+  left: -0.05em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(4.5rem, 2.5rem + 9vw, 11rem);
+  line-height: 1;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  color: color-mix(in oklab, var(--color-ink) 4%, transparent);
+  pointer-events: none;
+  user-select: none;
+}
+.wm-center::before {
+  left: 50%;
+  translate: -50% 0;
+}
+/* The logo's three drops as one ink: mint → bright mint → green, for one line of a headline. */
+.text-logo-grad {
+  background: linear-gradient(95deg, #bfdac8, #4fd6aa 45%, #8fd8bd);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* StepPoints: the line that joins the numbers, and the one-time staggered entrance (owner 2026-12-09). */
+.step-item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: calc(1.125rem - 0.5px);
+  top: 2.5rem;
+  bottom: 0.25rem;
+  width: 1px;
+  background: var(--color-line);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-steps] > .step-item {
+    transition:
+      opacity 0.45s ease-out,
+      translate 0.45s ease-out;
+    transition-delay: calc(var(--i) * 140ms);
+  }
+  [data-steps="armed"] > .step-item {
+    opacity: 0;
+    translate: 0 12px;
+  }
 }

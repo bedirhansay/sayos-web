@@ -51,7 +51,7 @@ export function CasePanel({
 }
 
 /**
- * One case row (softmoor's layout, SAYOS's colours): the panel on one side, the words on the other; `flip` puts the
+ * One case row (softmoor's layout, Sayos's colours): the panel on one side, the words on the other; `flip` puts the
  * panel on the right so a list of rows zigzags. Rows are ruled apart, not boxed.
  */
 export function CaseRow({

@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/solutions",
   title: "Çözümler: ofis yönetimi, CRM, finans ve cari",
   description:
-    "SAYOS üç çözümden oluşur: Ofis yönetimi, CRM ile Finans ve cari. E-posta, Stok, Teklif, Filo ve SAYOS AI gerektiğinde ek hizmet olarak açılır.",
+    "Sayos üç çözümden oluşur: Ofis yönetimi, CRM ile Finans ve cari. E-posta, Stok, Teklif, Filo ve Sayos AI gerektiğinde ek hizmet olarak açılır.",
 });
 
 const quote = (what: string) =>
@@ -61,7 +61,7 @@ export default function SolutionsPage() {
       <PageHero
         crumbs={[{ name: "Çözümler", path: "/solutions" }]}
         title="İhtiyacınız olanı seçin, gerisi gizli kalsın"
-        lead="SAYOS üç çözümden oluşur. Birini, ikisini ya da üçünü birden kullanabilirsiniz; kullanmadığınız menüden kalkar."
+        lead="Sayos üç çözümden oluşur. Birini, ikisini ya da üçünü birden kullanabilirsiniz; kullanmadığınız menüden kalkar."
       >
         <SectionJumps
           items={[
@@ -90,7 +90,7 @@ export default function SolutionsPage() {
                     priority={i === 0}
                     screen={{
                       src: `/media/home/${m.shot}.webp`,
-                      alt: `SAYOS ${s.name}: ${m.alt}. Örnek veri.`,
+                      alt: `Sayos ${s.name}: ${m.alt}. Örnek veri.`,
                       width: 2400,
                       height: 1520,
                     }}

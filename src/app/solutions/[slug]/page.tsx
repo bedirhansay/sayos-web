@@ -7,10 +7,11 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CasePanel, type CaseScreen, type CaseTone } from "@/components/CaseRow";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
+import { FaqHead } from "@/components/FaqHead";
 import { FeatureIcon } from "@/components/FeatureIcon";
 import { FeatureRow } from "@/components/FeatureRow";
 import { JsonLd } from "@/components/JsonLd";
-import { SectionHead } from "@/components/SectionHead";
+import { SolutionHero } from "@/components/SolutionHero";
 import { SectionJumps } from "@/components/SectionJumps";
 import { addonBySlug, addons } from "@/content/addons";
 import { featureBySlug } from "@/content/features";
@@ -85,41 +86,32 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
   return (
     <>
       <JsonLd data={faqLd(s.faq)} />
-      <section className="hero-tint overflow-hidden">
-        <div className="wrap grid grid-cols-[minmax(0,1fr)] gap-12 pb-16 pt-8 md:pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:pb-24">
-          <div className="min-w-0">
-            <Breadcrumbs
-              items={[
-                { name: "Çözümler", path: "/solutions" },
-                { name: s.name, path: `/solutions/${s.slug}` },
-              ]}
-            />
-            <h1 className="display mt-4 max-w-3xl">
-              {s.seo.h1}
-            </h1>
-            <p className="lead mt-5 max-w-xl text-muted">{s.lead}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href={site.app.register} className="btn btn-brass">
-                Ücretsiz başlayın
-              </a>
-              <a href={`/contact?konu=fiyat&cozum=${encodeURIComponent(s.name)}`} className="btn btn-line">
-                Fiyat talep et
-              </a>
-            </div>
-            <SectionJumps
-              items={[
-                { href: "#ne-yapar", label: "Ne yapar" },
-                { href: "#daha-fazla", label: s.moreJump },
-                { href: "#sorular", label: `${s.name} hakkında` },
-                ...(usedBy.length > 0 ? [{ href: "#sektorler", label: "Sektörler" }] : []),
-              ]}
-            />
-          </div>
-          <div className="min-w-0">
-            <CasePanel tone={v.tone} priority screen={v.hero} phone={v.phone} className="aspect-[16/11]" />
-          </div>
-        </div>
-      </section>
+      <SolutionHero
+        name={s.name}
+        slug={s.slug}
+        title={s.seo.h1}
+        lead={s.lead}
+        screen={v.hero}
+        tone={v.tone}
+        phone={v.phone}
+        actions={
+          <>
+            <a href={site.app.register} className="btn btn-brass">
+              Ücretsiz başlayın
+            </a>
+            <a href={`/contact?konu=fiyat&cozum=${encodeURIComponent(s.name)}`} className="btn btn-line">
+              Fiyat talep et
+            </a>
+          </>
+        }
+        jumps={[
+          { href: "#ne-yapar", label: "Ne yapar" },
+          { href: "#daha-fazla", label: s.moreJump },
+          ...(related.length > 0 ? [{ href: "#ozellikler", label: "İçinde neler var" }] : []),
+          { href: "#sorular", label: "Sorular" },
+          ...(usedBy.length > 0 ? [{ href: "#sektorler", label: "Sektörler" }] : []),
+        ]}
+      />
 
       <section className="bg-surface">
         <div className="wrap space-y-16 py-14 md:space-y-20 md:py-20">
@@ -141,69 +133,86 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
         </div>
       </section>
 
+      {/* Owner 2026-12-09 ("çok uzun bir section gibi duruyor"): what is inside, the questions, and where it is used
+          each get their own band. */}
+      {related.length > 0 && (
+        <section id="ozellikler" aria-labelledby="ozellikler-baslik" className="scroll-mt-28 bg-mist">
+          <div className="wrap py-14 md:py-20">
+            <div data-wm="İçinde" className="wm grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
+              <h2 id="ozellikler-baslik" className="title">
+                {s.name}: içinde neler var
+              </h2>
+              <p className="lead text-muted">Her biri ayrı bir özellik sayfasında adım adım anlatılıyor.</p>
+            </div>
+            <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((f) => (
+                <li key={f.slug}>
+                  <Link href={`/features/${f.slug}`} className="group flex h-full gap-4 rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-brand/40">
+                    <span className="grid size-11 shrink-0 place-items-center rounded-[10px] bg-brand-50 text-brand">
+                      <FeatureIcon slug={f.slug} size={20} />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block font-semibold group-hover:text-brand">{f.name}</span>
+                      <span className="mt-0.5 block text-[0.95rem] leading-relaxed text-muted">{f.summary}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
       <section aria-labelledby="sorular" className="bg-paper">
         <div className="wrap py-14 md:py-20">
-          <SectionHead id="sorular" title={`${s.name} hakkında`} lead="İçinde ne var, en çok ne soruluyor, yanında ne kullanılır." />
-          <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,0.44fr)_minmax(0,0.56fr)] lg:gap-16">
-            <div>
-              {related.length > 0 && (
-                <div id="ozellikler">
-                  <h3 className="text-[1.02rem] font-semibold">İçinde neler var</h3>
-                  <ul className="mt-3 border-t border-line">
-                    {related.map((f) => (
-                      <li key={f.slug} className="border-b border-line">
-                        <Link href={`/features/${f.slug}`} className="group flex gap-4 py-4">
-                          <span className="grid size-11 shrink-0 place-items-center rounded-[10px] bg-brand-50 text-brand">
-                            <FeatureIcon slug={f.slug} size={20} />
-                          </span>
-                          <span className="min-w-0">
-                            <span className="block font-semibold group-hover:text-brand">{f.name}</span>
-                            <span className="mt-0.5 block text-[0.95rem] leading-relaxed text-muted">{f.summary}</span>
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              <h3 className="mt-10 text-[1.02rem] font-semibold">Yanında kullanılan çözümler</h3>
-              <ul className="mt-3 border-t border-line">
-                {others.map((o) => (
-                  <li key={o.slug} className="border-b border-line">
-                    <Link href={`/solutions/${o.slug}`} className="group block py-4">
-                      <span className="block font-semibold group-hover:text-brand">{o.name}</span>
-                      <span className="mt-0.5 block text-[0.95rem] leading-relaxed text-muted">{o.summary}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-[1.02rem] font-semibold">Sık sorulanlar</h3>
-              <div className="mt-3">
-                <Faq items={s.faq} />
-              </div>
-            </div>
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,0.34fr)_minmax(0,0.66fr)] lg:gap-16">
+            <FaqHead id="sorular" title="Sık sorulanlar" more={{ href: "/faq", label: "Tüm sorular" }} />
+            <Faq items={s.faq} />
           </div>
+        </div>
+      </section>
 
+      <section id="sektorler" aria-labelledby="sektorler-baslik" className="scroll-mt-28 bg-surface">
+        <div className="wrap py-14 md:py-20">
           {usedBy.length > 0 && (
-            <div id="sektorler" className="mt-14 scroll-mt-28 md:mt-20">
-              <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
-                <h3 className="font-display text-[1.7rem] font-bold leading-tight tracking-[-0.02em]">Bu çözümü kullanan sektörler</h3>
-                <p className="lead text-muted">Her sektörün sayfasında bugün nerede takıldığı ve SAYOS’ta nasıl çözüldüğü yazar.</p>
+            <>
+              <div data-wm="Sektörler" className="wm grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
+                <h2 id="sektorler-baslik" className="title">
+                  Bu çözümü kullanan sektörler
+                </h2>
+                <p className="lead text-muted">Her sektörün sayfasında bugün nerede takıldığı ve Sayos’ta nasıl çözüldüğü yazar.</p>
               </div>
-              <ul className="mt-8 grid border-t border-line sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {usedBy.map((x) => (
-                  <li key={x.slug} className="border-b border-line">
-                    <Link href={`/sectors/${x.slug}`} className="group block min-h-full py-5 pr-6">
+                  <li key={x.slug}>
+                    <Link
+                      href={`/sectors/${x.slug}`}
+                      className="group block h-full rounded-2xl border border-line bg-paper p-5 transition-colors hover:border-brand/40"
+                    >
                       <span className="block font-semibold group-hover:text-brand">{x.name}</span>
                       <span className="mt-1 block text-[0.95rem] leading-relaxed text-muted">{x.lead}</span>
                     </Link>
                   </li>
                 ))}
               </ul>
-            </div>
+            </>
           )}
+          <div className={usedBy.length > 0 ? "mt-12 border-t border-line pt-8" : ""}>
+            <h3 className="font-semibold">Yanında kullanılan çözümler</h3>
+            <ul className="mt-4 flex flex-wrap gap-3">
+              {others.map((o) => (
+                <li key={o.slug}>
+                  <Link
+                    href={`/solutions/${o.slug}`}
+                    className="group flex min-h-11 flex-col rounded-xl border border-line bg-paper px-4 py-3 transition-colors hover:border-brand/40"
+                  >
+                    <span className="font-semibold group-hover:text-brand">{o.name}</span>
+                    <span className="text-sm text-muted">{o.summary}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 

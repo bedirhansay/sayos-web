@@ -63,7 +63,7 @@ export function SectorTabs({ sectors, mocks }: { sectors: Sector[]; mocks: Recor
             ))}
           </p>
           <Link href={`/sectors/${s.slug}`} className="btn btn-line mt-6">
-            {s.tab} için SAYOS
+            {s.tab} için Sayos
           </Link>
         </div>
         <div key={`m-${s.slug}`} className="stage stage-in min-w-0 p-2 sm:p-6">

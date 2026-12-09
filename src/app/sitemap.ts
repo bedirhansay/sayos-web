@@ -34,7 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       page(`/training/${t.slug}`, 0.6, {
         videos: [
           {
-            title: `SAYOS eğitimi: ${t.title}`,
+            title: `Sayos eğitimi: ${t.title}`,
             thumbnail_loc: absoluteUrl(`/media/egitim/${t.file}.webp`),
             description: t.lessons.map((l) => l.title).join(", "),
             content_loc: absoluteUrl(`/media/egitim/${t.file}.mp4`),

@@ -10,9 +10,9 @@ import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   path: "/training",
-  title: "Eğitim videoları: SAYOS nasıl kullanılır?",
+  title: "Eğitim videoları: Sayos nasıl kullanılır?",
   description:
-    "SAYOS’u modül modül anlatan 14 eğitim videosu: başlarken, cari, ödeme planları, görevler, e-posta, personel, talepler, raporlar ve SAYOS AI.",
+    "Sayos’u modül modül anlatan 14 eğitim videosu: başlarken, cari, ödeme planları, görevler, e-posta, personel, talepler, raporlar ve Sayos AI.",
 });
 
 export default function TutorialsPage() {
@@ -23,7 +23,7 @@ export default function TutorialsPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "ItemList",
-          name: "SAYOS eğitim videoları",
+          name: "Sayos eğitim videoları",
           itemListElement: tutorials.map((t, i) => ({
             "@type": "ListItem",
             position: i + 1,
@@ -34,7 +34,7 @@ export default function TutorialsPage() {
       />
       <PageHero
         crumbs={[{ name: "Eğitim", path: "/training" }]}
-        title="SAYOS’u adım adım öğrenin"
+        title="Sayos’u adım adım öğrenin"
         lead={`${tutorials.length} bölüm, toplam ${Math.round(total / 60)} dakika. Her bölüm uygulamanın gerçek kaydı. İşlemin adımları ekranın solunda numaralı olarak akar.`}
       />
       <section className="bg-paper">

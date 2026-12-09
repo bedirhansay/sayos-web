@@ -98,7 +98,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
           {related.length > 0 && (
             <aside aria-labelledby="ilgili" className="lg:sticky lg:top-28 lg:self-start">
               <h2 id="ilgili" className="font-semibold">
-                SAYOS&apos;da ilgili özellikler
+                Sayos&apos;da ilgili özellikler
               </h2>
               <ul className="mt-4 grid gap-2">
                 {related.map((f) => (

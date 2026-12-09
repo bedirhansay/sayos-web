@@ -229,7 +229,7 @@ export const mainNav: NavGroup[] = [
       aside: {
         eyebrow: "12 sektör",
         title: "Aynı uygulama, size göre açılır",
-        text: "Her sektör sayfasında SAYOS'un orada ne yaptığı ve ne yapmadığı açıkça yazar.",
+        text: "Her sektör sayfasında Sayos'un orada ne yaptığı ve ne yapmadığı açıkça yazar.",
         links: [{ href: "/sectors", label: "Tüm sektörler" }],
       },
     },

@@ -16,7 +16,7 @@ export function PageHero({
 }) {
   // The top padding clears the floating header (72px) plus the opening's own air.
   return (
-    <section className="hero-tint pb-12 pt-[104px] md:pb-16 md:pt-[120px]">
+    <section className="hero-tint pb-8 pt-[104px] md:pb-10 md:pt-[120px]">
       <div className="wrap">
         <Breadcrumbs items={crumbs} />
         <h1 className="display mt-4 max-w-4xl">

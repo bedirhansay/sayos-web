@@ -14,6 +14,14 @@ const topics = [
   { key: "diger", label: "Diğer" },
 ] as const;
 type Topic = (typeof topics)[number]["key"];
+
+/** Owner 2026-12-09 ("form aşırı sade, boş duruyor"): each field shows an example; the message one follows the topic. */
+const MESSAGE_EXAMPLE: Record<Topic, string> = {
+  fiyat: "Örnek: 8 kişilik bir muhasebe ofisiyiz; cari, tahsilat ve personel takibi için fiyat almak istiyoruz.",
+  demo: "Örnek: Bu hafta 30 dakikalık bir tanıtım rica ediyoruz; en uygun gün çarşamba öğleden sonra.",
+  aktarim: "Örnek: 400 müşteri ve açılış bakiyeleri Excel'de; aktarmak için ne hazırlamalıyız?",
+  diger: "Sorunuzu ya da isteğinizi birkaç cümleyle yazın.",
+};
 type Name = "name" | "email" | "message" | "kvkk";
 type Errors = Partial<Record<Name, string>>;
 
@@ -33,7 +41,7 @@ function check(f: FormData): Errors {
 
 const fieldCls = (bad?: string) =>
   cn(
-    "mt-2 w-full rounded-[10px] border bg-surface px-3.5 py-3 text-[0.98rem] text-ink outline-none transition-[border-color,box-shadow] duration-300 placeholder:text-muted/60",
+    "mt-2 w-full rounded-[10px] border bg-surface px-3.5 py-3 text-[0.98rem] text-ink outline-none transition-[border-color,box-shadow] duration-300 placeholder:text-muted/70",
     bad
       ? "border-danger/70 shadow-[0_0_0_4px_color-mix(in_oklab,var(--color-danger)_10%,transparent)]"
       : "border-line hover:border-ink/25 focus:border-brass/70 focus:shadow-[0_0_0_4px_color-mix(in_oklab,var(--color-brass)_12%,transparent)]",
@@ -146,7 +154,7 @@ export function ContactForm({ konu, cozum }: { konu?: string | null; cozum?: str
         </div>
         {topic === "demo" && (
           <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">
-            Size e-postayla uygun bir saat sorarız; görüntülü görüşmede SAYOS’u ofisinizin işine göre birlikte gezeriz.
+            Size e-postayla uygun bir saat sorarız; görüntülü görüşmede Sayos’u ofisinizin işine göre birlikte gezeriz.
           </p>
         )}
       </fieldset>
@@ -160,13 +168,20 @@ export function ContactForm({ konu, cozum }: { konu?: string | null; cozum?: str
             aria-invalid={!!errors.name}
             aria-describedby={errors.name ? "e-name" : undefined}
             onInput={() => recheck("name")}
+            placeholder="Ayşe Yılmaz"
             className={fieldCls(errors.name)}
           />
           <Hint id="e-name">{errors.name}</Hint>
         </label>
         <label className="block text-[0.98rem] font-medium text-ink/85">
           Firma
-          <input name="company" maxLength={160} autoComplete="organization" className={fieldCls()} />
+          <input
+            name="company"
+            maxLength={160}
+            autoComplete="organization"
+            placeholder="Yılmaz Danışmanlık"
+            className={fieldCls()}
+          />
         </label>
       </div>
       <label className="block text-[0.98rem] font-medium text-ink/85">
@@ -180,13 +195,21 @@ export function ContactForm({ konu, cozum }: { konu?: string | null; cozum?: str
           aria-invalid={!!errors.email}
           aria-describedby={errors.email ? "e-email" : undefined}
           onInput={() => recheck("email")}
+          placeholder="ayse@firmaniz.com.tr"
           className={fieldCls(errors.email)}
         />
         <Hint id="e-email">{errors.email}</Hint>
       </label>
       <label className="block text-[0.98rem] font-medium text-ink/85">
         Telefon <span className="font-normal text-muted">(isteğe bağlı)</span>
-        <input name="phone" type="tel" maxLength={40} autoComplete="tel" className={fieldCls()} />
+        <input
+          name="phone"
+          type="tel"
+          maxLength={40}
+          autoComplete="tel"
+          placeholder="0532 000 00 00"
+          className={fieldCls()}
+        />
       </label>
       <label className="block text-[0.98rem] font-medium text-ink/85">
         Mesajınız
@@ -201,6 +224,7 @@ export function ContactForm({ konu, cozum }: { konu?: string | null; cozum?: str
             setMessage(e.target.value);
             recheck("message");
           }}
+          placeholder={MESSAGE_EXAMPLE[topic]}
           className={cn(fieldCls(errors.message), "resize-y")}
         />
         <Hint id="e-message">{errors.message}</Hint>

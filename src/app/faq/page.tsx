@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/faq",
   title: "Sık sorulan sorular",
   description:
-    "SAYOS hakkında sık sorulanlar: satın alma, cari takibi, ödeme planları, e-posta, personel ve puantaj, dokümanlar ve SAYOS AI.",
+    "Sayos hakkında sık sorulanlar: satın alma, cari takibi, ödeme planları, e-posta, personel ve puantaj, dokümanlar ve Sayos AI.",
 });
 
 const fromFeature = (slug: string) => featureBySlug(slug)?.faq ?? [];
@@ -26,7 +26,7 @@ const topics = [
   { id: "personel", title: "Personel", items: fromFeature("staff-and-leave") },
   {
     id: "araclar",
-    title: "E-posta, dokümanlar ve SAYOS AI",
+    title: "E-posta, dokümanlar ve Sayos AI",
     items: [...fromFeature("email"), ...fromFeature("documents-and-contracts"), ...fromFeature("sayos-ai")],
   },
 ].filter((t) => t.items.length > 0);
@@ -44,12 +44,12 @@ export default function FaqPage() {
       </PageHero>
 
       <section aria-label="Sorular" className="bg-paper">
-        <div className="wrap py-6 md:py-10">
+        <div className="wrap pb-10 md:pb-14">
           {topics.map((t) => (
             <section
               key={t.id}
               aria-labelledby={t.id}
-              className="grid gap-4 border-t border-line py-10 first:border-t-0 md:py-12 lg:grid-cols-[minmax(0,0.26fr)_minmax(0,0.74fr)] lg:gap-16"
+              className="grid gap-4 border-t border-line py-10 first:border-t-0 first:pt-4 md:py-12 md:first:pt-6 lg:grid-cols-[minmax(0,0.26fr)_minmax(0,0.74fr)] lg:gap-16"
             >
               <div className="lg:sticky lg:top-28 lg:self-start">
                 <h2 id={t.id} className="font-display text-[1.6rem] font-bold leading-tight tracking-[-0.01em]">

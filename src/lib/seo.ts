@@ -81,7 +81,7 @@ export function softwareLd(): WithContext<WebApplication> {
     "@type": "WebApplication",
     "@id": `${SITE_URL}/#software`,
     name: site.fullName,
-    alternateName: "SAYOS",
+    alternateName: "Sayos",
     url: SITE_URL,
     description: site.description,
     applicationCategory: "BusinessApplication",

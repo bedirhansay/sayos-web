@@ -3,9 +3,11 @@ import Link from "next/link";
 
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
+import { FaqHead } from "@/components/FaqHead";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { SectionJumps } from "@/components/SectionJumps";
+import { PlanCards } from "@/components/PlanCards";
 import { PlanTable } from "@/components/PlanTable";
 import { pricingFaq } from "@/content/faq";
 import { promises, vsAccounting } from "@/content/solutions";
@@ -15,12 +17,12 @@ export const metadata: Metadata = pageMetadata({
   path: "/pricing",
   title: "Paketler ve fiyatlar",
   description:
-    "SAYOS paketleri yan yana: Ücretsiz, Başlangıç, Ekip, Büyüyen, Kurumsal. Kullanıcı, dosya alanı, modüller ve ek hizmetler; fiyat talep üzerine.",
+    "Sayos paketleri yan yana: Ücretsiz, Başlangıç, Ekip, Büyüyen, Kurumsal. Kullanıcı, dosya alanı, modüller ve ek hizmetler; fiyat talep üzerine.",
 });
 
 const quote = (what: string) => `/contact?konu=fiyat&cozum=${encodeURIComponent(what)}`;
 
-/** The one place for package facts: the table (add-ons per package in it), the promises with what SAYOS does not do, and the buying questions. */
+/** The one place for package facts: the table (add-ons per package in it), the promises with what Sayos does not do, and the buying questions. */
 export default function PricingPage() {
   return (
     <>
@@ -49,18 +51,29 @@ export default function PricingPage() {
       </PageHero>
 
       <section aria-labelledby="paketler" className="bg-paper">
-        <div className="wrap py-10 md:py-12">
+        <div className="wrap py-12 md:py-16">
           <h2 id="paketler" className="sr-only">
             Paketler
           </h2>
-          <PlanTable />
+          <PlanCards quoteHref={quote} />
+          <details className="group mt-10">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 font-semibold text-brand marker:hidden">
+              <span className="transition-transform group-open:rotate-90 motion-reduce:transition-none" aria-hidden>
+                ›
+              </span>
+              Tüm özellikleri tabloda karşılaştırın
+            </summary>
+            <div className="mt-4">
+              <PlanTable />
+            </div>
+          </details>
           <div className="mt-5 grid gap-2 text-sm leading-relaxed text-muted md:grid-cols-2 md:gap-10">
             <p>
               Ücretli paketlerin hepsinde üç çözüm de açılır. Hesabınızı açtıktan sonra uygulamada Ayarlar › Paket’ten
               de talep edebilirsiniz.
             </p>
             <p>
-              Tabloda olmayan iki ek hizmet: <span className="font-semibold text-ink">SAYOS AI</span> (her firmada ayda 100
+              Tabloda olmayan iki ek hizmet: <span className="font-semibold text-ink">Sayos AI</span> (her firmada ayda 100
               soru ücretsiz, daha fazlası ek hizmetle) ve <span className="font-semibold text-ink">Ticari paket</span> (Stok
               ve Teklif birlikte). Ek hizmetlerin ne yaptığı{" "}
               <Link href="/solutions#ek-hizmetler" className="link">
@@ -89,16 +102,16 @@ export default function PricingPage() {
           </div>
           <div>
             <h2 id="ne-yapmaz" className="title">
-              SAYOS ne yapar, ne yapmaz
+              Sayos ne yapar, ne yapmaz
             </h2>
             <p className="mt-4 max-w-2xl leading-relaxed text-muted">
-              SAYOS ofisin günlük işini yönetir: cari, tahsilat, görev, izin, müşteri. Fatura ve resmî kayıt muhasebe
+              Sayos ofisin günlük işini yönetir: cari, tahsilat, görev, izin, müşteri. Fatura ve resmî kayıt muhasebe
               programınızda kalır; ikisi yan yana çalışır.
             </p>
             <div className="mt-6 overflow-hidden rounded-[14px] border border-line">
               <div className="hidden grid-cols-[1fr_1.4fr_0.75fr] bg-mist text-sm font-semibold md:grid">
                 <span className="px-4 py-2.5">Konu</span>
-                <span className="px-4 py-2.5 text-brass">SAYOS</span>
+                <span className="px-4 py-2.5 text-brass">Sayos</span>
                 <span className="px-4 py-2.5 text-muted">Ön muhasebe programları</span>
               </div>
               <ul className="divide-y divide-line text-[0.95rem]">
@@ -106,7 +119,7 @@ export default function PricingPage() {
                   <li key={topic} className="grid gap-1 px-4 py-3 md:grid-cols-[1fr_1.4fr_0.75fr] md:gap-0 md:p-0">
                     <span className="font-semibold md:px-4 md:py-2.5">{topic}</span>
                     <span className="md:bg-brand-50/60 md:px-4 md:py-2.5">
-                      <span className="font-semibold md:hidden">SAYOS: </span>
+                      <span className="font-semibold md:hidden">Sayos: </span>
                       {ours}
                     </span>
                     <span className="text-muted md:px-4 md:py-2.5">
@@ -126,9 +139,7 @@ export default function PricingPage() {
 
       <section aria-labelledby="sorular" className="bg-mist">
         <div className="wrap grid gap-8 py-14 md:py-16 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
-          <h2 id="sorular" className="title">
-            Satın alma soruları
-          </h2>
+          <FaqHead id="sorular" title="Satın alma soruları" />
           <Faq items={pricingFaq} />
         </div>
       </section>

@@ -14,10 +14,10 @@ export const tutorialDescription = (t: Tutorial) => {
   let list = "";
   for (const l of t.lessons) {
     const next = `${list ? `${list}, ` : ""}${l.title.toLocaleLowerCase("tr")}`;
-    if (`SAYOS eğitim videosu: ${next}${tail}`.length > 155) break;
+    if (`Sayos eğitim videosu: ${next}${tail}`.length > 155) break;
     list = next;
   }
-  return `SAYOS eğitim videosu: ${list}${tail}`;
+  return `Sayos eğitim videosu: ${list}${tail}`;
 };
 
 export const anchor = (s: string) =>

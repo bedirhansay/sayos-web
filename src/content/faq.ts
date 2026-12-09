@@ -4,20 +4,20 @@ export const supportAnswer =
 
 export const generalFaq = [
   {
-    q: "SAYOS nedir?",
-    a: "SAYOS, küçük ve orta ölçekli ofisler için web tabanlı bir ofis yönetim yazılımıdır. Cari bakiyeleri, ödeme planlarını, görevleri ve projeleri, e-postayı, personel ve izinleri, talep ve onayları, dokümanları ve raporları tek yerde toplar.",
+    q: "Sayos nedir?",
+    a: "Sayos, küçük ve orta ölçekli ofisler için web tabanlı bir ofis yönetim yazılımıdır. Cari bakiyeleri, ödeme planlarını, görevleri ve projeleri, e-postayı, personel ve izinleri, talep ve onayları, dokümanları ve raporları tek yerde toplar.",
   },
   {
-    q: "SAYOS hangi çözümlerden oluşur?",
+    q: "Sayos hangi çözümlerden oluşur?",
     a: "Üç çözümden: Ofis yönetimi (ekip, görev, izin ve onaylar), CRM yani müşteri ilişkileri (görüşmeler ve takip günleri) ile Finans ve cari (cari, tahsilat, taksit, alacak ve borç raporları). İhtiyacınız olanı seçersiniz, kullanmadıklarınız menüde görünmez.",
   },
   {
     q: "Kurulum gerekir mi?",
-    a: "Hayır. SAYOS tarayıcıda çalışır. Bilgisayardan, tabletten ve telefondan açılır. Telefonda ana ekrana ekleyip uygulama gibi kullanabilirsiniz.",
+    a: "Hayır. Sayos tarayıcıda çalışır. Bilgisayardan, tabletten ve telefondan açılır. Telefonda ana ekrana ekleyip uygulama gibi kullanabilirsiniz.",
   },
   {
     q: "Muhasebe programımı bırakmam gerekir mi?",
-    a: "Hayır. SAYOS fatura kesmez ve resmî kayıt tutmaz. Faturanız ve beyannameniz muhasebe programınızda ya da müşavirinizde kalır. SAYOS cari, tahsilat, ekip ve müşteri takibini yönetir. Ay sonunda hareketlerinizi Mali müşavir paketi’yle tek dosyada müşavirinize verirsiniz.",
+    a: "Hayır. Sayos fatura kesmez ve resmî kayıt tutmaz. Faturanız ve beyannameniz muhasebe programınızda ya da müşavirinizde kalır. Sayos cari, tahsilat, ekip ve müşteri takibini yönetir. Ay sonunda hareketlerinizi Mali müşavir paketi’yle tek dosyada müşavirinize verirsiniz.",
   },
   {
     q: "Kim neyi görebilir?",
@@ -52,15 +52,15 @@ export const pricingFaq = [
   },
   {
     q: "Deneme süresi var mı?",
-    a: "Evet. Kayıt olan her firma 30 gün boyunca Kurumsal paketi dener. E-posta, Filo, SAYOS AI, Müşteri portalı ve Eğitim ek hizmetleri bu sürede kapalıdır, talep ile açılır. Süre bitince firma Ücretsiz pakete geçer, verileri yerinde kalır.",
+    a: "Evet. Kayıt olan her firma 30 gün boyunca Kurumsal paketi dener. E-posta, Filo, Sayos AI, Müşteri portalı ve Eğitim ek hizmetleri bu sürede kapalıdır, talep ile açılır. Süre bitince firma Ücretsiz pakete geçer, verileri yerinde kalır.",
   },
   {
     q: "Nasıl satın alırım?",
     a: "Paketi uygulamada Ayarlar › Paket’ten, ek hizmeti Ayarlar › Modüller’den talep edersiniz ya da bize e-posta gönderirsiniz. Ödeme bilgilerini size iletiriz. Ödeme gelince çözümünüz açılır ve faturanız kesilir.",
   },
   {
-    q: "SAYOS kartımdan otomatik ödeme alır mı?",
-    a: "Hayır. SAYOS’ta otomatik ödeme ve kartla ödeme yoktur. Paket talebiniz uygulama içinden alınır, ödeme bilgilerini size iletiriz, ekibimiz paketinizi açar.",
+    q: "Sayos kartımdan otomatik ödeme alır mı?",
+    a: "Hayır. Sayos’ta otomatik ödeme ve kartla ödeme yoktur. Paket talebiniz uygulama içinden alınır, ödeme bilgilerini size iletiriz, ekibimiz paketinizi açar.",
   },
   {
     q: "Sonradan başka bir çözüm ya da ek hizmet ekleyebilir miyim?",

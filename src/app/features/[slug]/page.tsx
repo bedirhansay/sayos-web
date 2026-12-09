@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
+import { FaqHead } from "@/components/FaqHead";
 import { FeatureParts } from "@/components/FeatureParts";
 import { FeatureIcon } from "@/components/FeatureIcon";
 import { Frame } from "@/components/Frame";
@@ -157,32 +158,39 @@ export default async function FeaturePage({ params }: PageProps<"/features/[slug
       <section aria-labelledby="sorular" className="bg-paper">
         <div className="wrap py-14 md:py-20">
           <div className="grid gap-8 lg:grid-cols-[minmax(0,0.34fr)_minmax(0,0.66fr)] lg:gap-16">
-            <h2 id="sorular" className="title">
-              Sorular
-            </h2>
+            <FaqHead id="sorular" title="Sorular" />
             <Faq items={f.faq} />
           </div>
-          <div className="mt-14 md:mt-20">
-            <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
-              <h3 className="font-display text-[1.7rem] font-bold leading-tight tracking-[-0.02em]">Diğer özellikler</h3>
-              <p className="lead text-muted">Her biri diğerine bağlı; kullanmadığınızı kapatın, menüden kalksın.</p>
-            </div>
-            <ul className="mt-8 grid border-t border-line sm:grid-cols-2 lg:grid-cols-3">
-              {others.map((o) => (
-                <li key={o.slug} className="border-b border-line">
-                  <Link href={`/features/${o.slug}`} className="group flex h-full gap-4 py-5 pr-6">
-                    <span className="grid size-11 shrink-0 place-items-center rounded-[10px] bg-brand-50 text-brand">
-                      <FeatureIcon slug={o.slug} size={20} />
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block font-semibold group-hover:text-brand">{o.name}</span>
-                      <span className="mt-0.5 block text-[0.95rem] leading-relaxed text-muted">{o.summary}</span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+        </div>
+      </section>
+
+      {/* Owner 2026-12-09 ("diğer özellikleri ayırmamışsın, dümdüz"): its own band and cards, apart from the questions. */}
+      <section aria-labelledby="diger-ozellikler" className="bg-mist">
+        <div className="wrap py-14 md:py-20">
+          <div data-wm="Özellikler" className="wm grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
+            <h2 id="diger-ozellikler" className="title">
+              Diğer özellikler
+            </h2>
+            <p className="lead text-muted">Her biri diğerine bağlı; kullanmadığınızı kapatın, menüden kalksın.</p>
           </div>
+          <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {others.map((o) => (
+              <li key={o.slug}>
+                <Link
+                  href={`/features/${o.slug}`}
+                  className="group flex h-full gap-4 rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-brand/40"
+                >
+                  <span className="grid size-11 shrink-0 place-items-center rounded-[10px] bg-brand-50 text-brand">
+                    <FeatureIcon slug={o.slug} size={20} />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-semibold group-hover:text-brand">{o.name}</span>
+                    <span className="mt-0.5 block text-[0.95rem] leading-relaxed text-muted">{o.summary}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
       <CtaBand

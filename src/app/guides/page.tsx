@@ -42,7 +42,7 @@ export default function GuidesPage() {
       <CtaBand
         tex
         title="Sorunuz rehberde yok mu?"
-        body="Ofisinizde neyi düzenlemek istediğinizi yazın, SAYOS’ta nasıl kurulacağını birlikte konuşalım."
+        body="Ofisinizde neyi düzenlemek istediğinizi yazın, Sayos’ta nasıl kurulacağını birlikte konuşalım."
       />
     </>
   );

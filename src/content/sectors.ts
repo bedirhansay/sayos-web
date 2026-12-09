@@ -1,7 +1,7 @@
 import type { Point, Solution } from "./solutions";
 
 /**
- * Sector landing pages. Each one is an example of how a kind of office uses SAYOS,
+ * Sector landing pages. Each one is an example of how a kind of office uses Sayos,
  * built only from features the app has. No customer names, no numbers we cannot show.
  */
 export type Sector = {
@@ -11,13 +11,13 @@ export type Sector = {
   tab: string;
   seo: { title: string; h1: string; description: string };
   lead: string;
-  /** "Bugün nerede takılıyor → SAYOS’ta nasıl" rows; each fix is a feature the app has, linked to its page. */
+  /** "Bugün nerede takılıyor → Sayos’ta nasıl" rows; each fix is a feature the app has, linked to its page. */
   rows: { pain: string; term: string; text: string; href: string }[];
   uses: { solution: Solution["slug"]; points: Point[] }[];
   /** Add-ons that matter for this sector. */
   addons?: string[];
   mock: "task" | "meetings" | "plan" | "stock" | "cari" | "cariList" | "package" | "offer" | "approvals" | "fleet" | "project" | "contracts";
-  /** What SAYOS does not do for this sector, said plainly on the page. */
+  /** What Sayos does not do for this sector, said plainly on the page. */
   notDone: string[];
   faq: { q: string; a: string }[];
 };
@@ -29,7 +29,7 @@ export const sectors: Sector[] = [
     tab: "Danışmanlık ve ajans",
     seo: {
       title: "Danışmanlık ve ajanslar için ofis yönetim programı",
-      h1: "Danışmanlık firmaları ve ajanslar için SAYOS",
+      h1: "Danışmanlık firmaları ve ajanslar için Sayos",
       description:
         "Müşteri işleri, projeler, görüşmeler ve tahsilat tek yerde: hangi iş kimde, hangi müşteriyle ne konuşuldu, kimden ne alacaklısınız.",
     },
@@ -66,7 +66,7 @@ export const sectors: Sector[] = [
         a: "Evet. Projeyi müşteriye, sorumluya ve ekibe bağlarsınız. Proje müşterinin cari kartında da görünür.",
       },
       {
-        q: "Müşteriden gelen e-postaları SAYOS’ta görebilir miyim?",
+        q: "Müşteriden gelen e-postaları Sayos’ta görebilir miyim?",
         a: "Evet, E-posta ek hizmetiyle. Kurumsal adresinizi bağlarsınız, her e-posta gönderen müşterinin kartıyla eşleşir.",
       },
     ],
@@ -77,7 +77,7 @@ export const sectors: Sector[] = [
     tab: "Mimarlık ve mühendislik",
     seo: {
       title: "Mimarlık ve mühendislik için ofis yönetim programı",
-      h1: "Mimarlık ve mühendislik ofisleri için SAYOS",
+      h1: "Mimarlık ve mühendislik ofisleri için Sayos",
       description:
         "Projeler, sözleşmeler, müşteri ödeme planları ve ekibin izinleri tek yerde. Proje ilerlemesini, sözleşme bitişini ve taksitleri izleyin.",
     },
@@ -121,7 +121,7 @@ export const sectors: Sector[] = [
     tab: "Emlak ofisi",
     seo: {
       title: "Emlak ofisleri için ofis yönetim programı",
-      h1: "Emlak ofisleri için SAYOS",
+      h1: "Emlak ofisleri için Sayos",
       description:
         "Müşteri görüşmeleri ve takip günleri, kira ve aidat vadeleri, sözleşme bitiş tarihleri tek yerde: kimi ne zaman arayacağınız belli.",
     },
@@ -153,8 +153,8 @@ export const sectors: Sector[] = [
     notDone: ["İlan ve portföy yönetimi", "İlan sitelerine aktarım", "SMS gönderimi"],
     faq: [
       {
-        q: "SAYOS’ta ilan ya da portföy yönetimi var mı?",
-        a: "Hayır. SAYOS ilan sitesi ya da portföy programı değildir. Müşteri görüşmelerini, ödemeleri, sözleşmeleri ve ofisin işini takip eder.",
+        q: "Sayos’ta ilan ya da portföy yönetimi var mı?",
+        a: "Hayır. Sayos ilan sitesi ya da portföy programı değildir. Müşteri görüşmelerini, ödemeleri, sözleşmeleri ve ofisin işini takip eder.",
       },
       {
         q: "Kira ödemesini hatırlatır mı?",
@@ -168,7 +168,7 @@ export const sectors: Sector[] = [
     tab: "Teknik servis",
     seo: {
       title: "Teknik servis için ofis yönetim programı",
-      h1: "Teknik servis ve bakım firmaları için SAYOS",
+      h1: "Teknik servis ve bakım firmaları için Sayos",
       description:
         "Servis işleri, ekibe dağıtılan görevler, parça stoğu ve müşteri tahsilatı tek yerde: işi kim üstlendi, depoda ne kaldı, kim ödemedi.",
     },
@@ -209,7 +209,7 @@ export const sectors: Sector[] = [
     tab: "Toptan ticaret",
     seo: {
       title: "Toptan ticaret için ofis yönetim programı",
-      h1: "Toptan ticaret ve dağıtım firmaları için SAYOS",
+      h1: "Toptan ticaret ve dağıtım firmaları için Sayos",
       description:
         "Müşteri ve tedarikçi carileri, vadeler, taksitler ve stok tek yerde: kimden ne alacaklısınız, hangi vade geçti, depoda ne kaldı.",
     },
@@ -240,8 +240,8 @@ export const sectors: Sector[] = [
     notDone: ["Fatura ve e-Fatura", "Bayi sipariş portalı (B2B)", "Plasiyer ve araç içi satış", "Banka bağlantısı (otomatik ekstre çekme)"],
     faq: [
       {
-        q: "SAYOS fatura keser mi?",
-        a: "Hayır. SAYOS satışları ve tahsilatları cari bakiyede takip eder. Fatura ve e-Fatura için muhasebe ya da e-Fatura programınızı kullanmaya devam edersiniz.",
+        q: "Sayos fatura keser mi?",
+        a: "Hayır. Sayos satışları ve tahsilatları cari bakiyede takip eder. Fatura ve e-Fatura için muhasebe ya da e-Fatura programınızı kullanmaya devam edersiniz.",
       },
       {
         q: "Satış girdiğimde stok düşer mi?",
@@ -255,7 +255,7 @@ export const sectors: Sector[] = [
     tab: "İnşaat ve taşeron",
     seo: {
       title: "İnşaat ve taşeron için ofis yönetim programı",
-      h1: "İnşaat ve taşeron firmaları için SAYOS",
+      h1: "İnşaat ve taşeron firmaları için Sayos",
       description:
         "Projeler, sözleşmeler, taşeron ve tedarikçi ödemeleri, saha ekibinin izinleri tek yerde: hangi projede ne yapıldı, kime ne ödenecek.",
     },
@@ -294,7 +294,7 @@ export const sectors: Sector[] = [
       },
       {
         q: "Metraja göre ödeme hesaplar mı?",
-        a: "Hayır. SAYOS metraj ve iş ilerlemesine göre ödeme hesaplamaz. Anlaşılan tutarları ödeme planıyla ve cari bakiyesiyle takip edersiniz.",
+        a: "Hayır. Sayos metraj ve iş ilerlemesine göre ödeme hesaplamaz. Anlaşılan tutarları ödeme planıyla ve cari bakiyesiyle takip edersiniz.",
       },
     ],
   },
@@ -304,7 +304,7 @@ export const sectors: Sector[] = [
     tab: "Lojistik ve nakliye",
     seo: {
       title: "Lojistik ve nakliye için ofis yönetim programı",
-      h1: "Lojistik ve nakliye firmaları için SAYOS",
+      h1: "Lojistik ve nakliye firmaları için Sayos",
       description:
         "Araçlar, seferler, araç bazında gelir gider (Filo ek hizmeti), müşteri carileri ve şoförlerin izin talepleri tek yerde.",
     },
@@ -336,12 +336,12 @@ export const sectors: Sector[] = [
     notDone: ["Araç konum (GPS) ve rota takibi", "Yük ve irsaliye yönetimi", "Fatura ve e-Fatura"],
     faq: [
       {
-        q: "Araçlarımı SAYOS’ta takip edebilir miyim?",
+        q: "Araçlarımı Sayos’ta takip edebilir miyim?",
         a: "Evet. Filo ek hizmettir; ücretli her pakete eklenir. Araçları, seferleri ve araç bazında gelir ve gideri kaydedersiniz.",
       },
       {
         q: "Araçların konumunu görebilir miyim?",
-        a: "Hayır. SAYOS’ta GPS ve rota takibi yoktur. Filo, araç ve sefer kayıtlarını ve gelir gideri tutar.",
+        a: "Hayır. Sayos’ta GPS ve rota takibi yoktur. Filo, araç ve sefer kayıtlarını ve gelir gideri tutar.",
       },
     ],
   },
@@ -351,7 +351,7 @@ export const sectors: Sector[] = [
     tab: "Güvenlik ve temizlik",
     seo: {
       title: "Güvenlik ve temizlik için ofis yönetim programı",
-      h1: "Güvenlik ve temizlik hizmet firmaları için SAYOS",
+      h1: "Güvenlik ve temizlik hizmet firmaları için Sayos",
       description:
         "Saha personelinin izin ve devam takibi, avans talepleri, müşteri sözleşmeleri ve aylık hizmet bedelleri tek yerde.",
     },
@@ -382,11 +382,11 @@ export const sectors: Sector[] = [
     faq: [
       {
         q: "Vardiya planı yapabilir miyim?",
-        a: "Hayır. SAYOS’ta vardiya planlama yoktur. İzin, günlük puantaj ve talepleri takip edersiniz.",
+        a: "Hayır. Sayos’ta vardiya planlama yoktur. İzin, günlük puantaj ve talepleri takip edersiniz.",
       },
       {
         q: "Personel izinlerini telefondan isteyebilir mi?",
-        a: "Evet. Personel SAYOS’u telefonundan açar, izin talebini gönderir. Yöneticisi onaylayınca izin takvime işlenir.",
+        a: "Evet. Personel Sayos’u telefonundan açar, izin talebini gönderir. Yöneticisi onaylayınca izin takvime işlenir.",
       },
     ],
   },
@@ -396,9 +396,9 @@ export const sectors: Sector[] = [
     tab: "Mali müşavir",
     seo: {
       title: "Mali müşavir büroları için ofis yönetim programı",
-      h1: "Mali müşavir büroları için SAYOS",
+      h1: "Mali müşavir büroları için Sayos",
       description:
-        "Büronun işlerini ekibe dağıtın, müşteri görüşmelerini kaydedin, aylık ücretleri takip edin; SAYOS kullanan müşteri ayı tek dosyada gönderir.",
+        "Büronun işlerini ekibe dağıtın, müşteri görüşmelerini kaydedin, aylık ücretleri takip edin; Sayos kullanan müşteri ayı tek dosyada gönderir.",
     },
     lead: "Her ay tekrar eden işler, çok sayıda mükellef ve aylık ücretler. Büronun kendi işi de düzenli olsun.",
     rows: [
@@ -429,12 +429,12 @@ export const sectors: Sector[] = [
     notDone: ["Beyanname hazırlama ve gönderme", "e-Defter ve resmî muhasebe kaydı", "Fatura ve e-Fatura"],
     faq: [
       {
-        q: "SAYOS muhasebe programımın yerine geçer mi?",
-        a: "Hayır. SAYOS büronun iş takibini, görüşmelerini ve ücret takibini tutar. Beyanname, e-Defter ve resmî kayıtlar için mevcut programınızı kullanırsınız.",
+        q: "Sayos muhasebe programımın yerine geçer mi?",
+        a: "Hayır. Sayos büronun iş takibini, görüşmelerini ve ücret takibini tutar. Beyanname, e-Defter ve resmî kayıtlar için mevcut programınızı kullanırsınız.",
       },
       {
         q: "Mali müşavir paketi nedir?",
-        a: "SAYOS kullanan bir firmanın seçtiği ayın hareketlerini, cari bakiyelerini ve ekstrelerini tek dosyada hazırladığı rapordur. Firma bu dosyayı indirip mali müşavirine gönderir.",
+        a: "Sayos kullanan bir firmanın seçtiği ayın hareketlerini, cari bakiyelerini ve ekstrelerini tek dosyada hazırladığı rapordur. Firma bu dosyayı indirip mali müşavirine gönderir.",
       },
     ],
   },
@@ -444,7 +444,7 @@ export const sectors: Sector[] = [
     tab: "Eğitim ve kurs",
     seo: {
       title: "Eğitim ve kurslar için ofis yönetim programı",
-      h1: "Eğitim kurumları ve kurslar için SAYOS",
+      h1: "Eğitim kurumları ve kurslar için Sayos",
       description:
         "Öğrenci ve veli taksitleri, ders programı, yoklama, veli portalı, kayıt adayı görüşmeleri ve eğitmen izinleri tek yerde.",
     },
@@ -500,7 +500,7 @@ export const sectors: Sector[] = [
     tab: "Hukuk bürosu",
     seo: {
       title: "Hukuk büroları için ofis yönetim programı",
-      h1: "Hukuk büroları için SAYOS",
+      h1: "Hukuk büroları için Sayos",
       description:
         "Müvekkil görüşmeleri, büro içi görevler, yetkiye göre açılan dokümanlar, sözleşmeler ve vekâlet ücreti taksitleri tek yerde.",
     },
@@ -534,7 +534,7 @@ export const sectors: Sector[] = [
     faq: [
       {
         q: "Dava ve duruşma takibi yapar mı?",
-        a: "Hayır. SAYOS’ta dava, duruşma ve UYAP takibi yoktur. Büronun müvekkil görüşmelerini, görevlerini, belgelerini ve tahsilatlarını tutar.",
+        a: "Hayır. Sayos’ta dava, duruşma ve UYAP takibi yoktur. Büronun müvekkil görüşmelerini, görevlerini, belgelerini ve tahsilatlarını tutar.",
       },
       {
         q: "Belgeleri herkes görebilir mi?",
@@ -548,7 +548,7 @@ export const sectors: Sector[] = [
     tab: "Üretim atölyesi",
     seo: {
       title: "Üretim atölyeleri için ofis yönetim programı",
-      h1: "Üretim atölyeleri ve imalathaneler için SAYOS",
+      h1: "Üretim atölyeleri ve imalathaneler için Sayos",
       description:
         "Müşteriye teklif, depodaki ürün ve malzeme, satış ve tahsilat tek yerde: teklif ne durumda, stokta ne kaldı, kim ödemedi.",
     },
@@ -578,7 +578,7 @@ export const sectors: Sector[] = [
     faq: [
       {
         q: "Üretim planlama ve reçete var mı?",
-        a: "Hayır. SAYOS’ta üretim emri, reçete ve maliyet hesabı yoktur. Teklif, stok ve tahsilat tarafını tutar.",
+        a: "Hayır. Sayos’ta üretim emri, reçete ve maliyet hesabı yoktur. Teklif, stok ve tahsilat tarafını tutar.",
       },
       {
         q: "Kabul edilen teklif satışa dönüşür mü?",

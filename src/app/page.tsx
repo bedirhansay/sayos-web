@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { DayTabs, type DayMoment, type DayPhone } from "@/components/DayTabs";
 import { Faq } from "@/components/Faq";
+import { FaqHead } from "@/components/FaqHead";
 import { HomeHero, type HeroSlide } from "@/components/home/HomeHero";
 import { Problems } from "@/components/home/Problems";
 import { JsonLd } from "@/components/JsonLd";
@@ -16,11 +17,11 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   ...pageMetadata({
     path: "/",
-    title: "SAYOS | Ofis yönetimi: cari, görev, CRM ve personel takibi",
+    title: "Sayos | Ofis yönetimi: cari, görev, CRM ve personel takibi",
     description: site.description,
   }),
   title: {
-    absolute: "SAYOS | Ofis yönetimi: cari, görev, CRM ve personel takibi",
+    absolute: "Sayos | Ofis yönetimi: cari, görev, CRM ve personel takibi",
   },
 };
 
@@ -30,9 +31,9 @@ const FINANS = { name: "Finans ve cari", href: "/solutions/finance" };
 
 /** The day's three phones: real 390 screens from the demo office. */
 const dayPhones: DayPhone[] = [
-  { src: "/media/home/gun-izin-tel.webp", alt: "SAYOS telefonda: izinler listesi. Örnek veri.", time: "09.10" },
-  { src: "/media/home/s3-gorusme-tel.webp", alt: "SAYOS telefonda: müşterinin görüşmeler sekmesi. Örnek veri.", time: "14.00" },
-  { src: "/media/home/s1-cari-tel.webp", alt: "SAYOS telefonda: cari kartında bakiye ve son tahsilat. Örnek veri.", time: "17.45" },
+  { src: "/media/home/gun-izin-tel.webp", alt: "Sayos telefonda: izinler listesi. Örnek veri.", time: "09.10" },
+  { src: "/media/home/s3-gorusme-tel.webp", alt: "Sayos telefonda: müşterinin görüşmeler sekmesi. Örnek veri.", time: "14.00" },
+  { src: "/media/home/s1-cari-tel.webp", alt: "Sayos telefonda: cari kartında bakiye ve son tahsilat. Örnek veri.", time: "17.45" },
 ];
 
 const day: DayMoment[] = [
@@ -97,7 +98,7 @@ const slides: HeroSlide[] = [
     lines: ["Kim ne borçlu,", "kimden ne zaman tahsilat var:", "tek ekranda."],
     points: ["Vadesi geçen ana sayfanıza düşer.", "Ekstreyi müşterinize linkle gönderirsiniz.", "Tahsilat açık taksitleri en eskiden kapatır."],
     href: "/solutions/finance",
-    shot: shot("s1-cari", "SAYOS’ta bir müşterinin cari kartı: bakiye, gecikmiş ödeme, sonraki vade ve hesap ekstresi."),
+    shot: shot("s1-cari", "Sayos’ta bir müşterinin cari kartı: bakiye, gecikmiş ödeme, sonraki vade ve hesap ekstresi."),
     phone: phone("s1-cari", "cari kart."),
     event: { title: "Tahsilat cariye işlendi", value: "+₺2.500,00" },
   },
@@ -106,7 +107,7 @@ const slides: HeroSlide[] = [
     lines: ["Bugün kim ne yapıyor,", "hangi iş", "nerede kaldı."],
     points: ["Görevi kişiye ya da takıma verirsiniz.", "İzin telefondan istenir, tek dokunuşla onaylanır.", "Onayınızı bekleyenler tek listede."],
     href: "/solutions/office-management",
-    shot: shot("s2-gorev", "SAYOS’ta görevler listesi: sorumlu, durum ve bitiş tarihi."),
+    shot: shot("s2-gorev", "Sayos’ta görevler listesi: sorumlu, durum ve bitiş tarihi."),
     phone: phone("s2-gorev", "görevler."),
     event: { title: "Görev tamamlandı", value: "Depo sayımı" },
   },
@@ -115,16 +116,16 @@ const slides: HeroSlide[] = [
     lines: ["Her görüşme kayıtta,", "takip günü", "ana sayfada."],
     points: ["Görüşme notu müşterinin kartında durur.", "Takip günü gelen görüşme ana sayfada önünüze çıkar.", "Temas koptuğunda sorumlu kişiye haber gider."],
     href: "/solutions/crm",
-    shot: shot("s3-gorusme", "SAYOS’ta bir müşterinin görüşmeleri: ziyaret, telefon ve e-posta kayıtları."),
+    shot: shot("s3-gorusme", "Sayos’ta bir müşterinin görüşmeleri: ziyaret, telefon ve e-posta kayıtları."),
     phone: phone("s3-gorusme", "görüşmeler."),
     event: { title: "Takip günü", value: "13 Kasım" },
   },
   {
     tag: "Teklif ve stok",
     lines: ["Teklif linkle gider,", "müşteri linkten kabul eder,", "tek tıkla satışa döner."],
-    points: ["Teklifi kendi antetinizle hazırlarsınız.", "Müşterinin teklifi açtığını görürsünüz.", "Kritik seviyeye inen ürünü SAYOS işaretler."],
+    points: ["Teklifi kendi antetinizle hazırlarsınız.", "Müşterinin teklifi açtığını görürsünüz.", "Kritik seviyeye inen ürünü Sayos işaretler."],
     href: "/solutions/quotes",
-    shot: shot("s4-teklif", "SAYOS’ta kabul edilmiş bir teklif: kalemler, indirim, KDV ve genel toplam, yanında Satışa dönüştür düğmesi."),
+    shot: shot("s4-teklif", "Sayos’ta kabul edilmiş bir teklif: kalemler, indirim, KDV ve genel toplam, yanında Satışa dönüştür düğmesi."),
     phone: phone("s4-teklif", "kabul edilmiş bir teklif."),
     event: { title: "Teklif kabul edildi", value: "₺10.260,00" },
   },
@@ -133,7 +134,7 @@ const slides: HeroSlide[] = [
     lines: ["Kim işte, kim gelmedi,", "kim kaç saat çalıştı:", "devam takibinde."],
     points: ["Giriş ve çıkış saatleri günlük puantaja yazılır.", "İzin telefondan istenir, onaylanınca işlenir.", "Yevmiye ve aylık hakediş personelin kartında."],
     href: "/features/staff-and-leave",
-    shot: shot("s5-puantaj", "SAYOS’ta devam takibi: şu an işte olanlar, çalışılan ve gelinmeyen günler, toplam süre."),
+    shot: shot("s5-puantaj", "Sayos’ta devam takibi: şu an işte olanlar, çalışılan ve gelinmeyen günler, toplam süre."),
     phone: phone("s5-puantaj", "devam takibi."),
     event: { title: "Şu an işte", value: "2 kişi" },
   },
@@ -181,7 +182,7 @@ const steps = [
 const faq = generalFaq.slice(0, 6);
 
 /** One rhythm for every band: a single h2, at most two lines under it, room above and below. */
-const band = "py-20 md:py-28 lg:py-32";
+const band = "py-14 md:py-20";
 
 export default function HomePage() {
   return (
@@ -194,12 +195,12 @@ export default function HomePage() {
       {/* 2. Which problems it solves: eight sentences from offices, each with its answer. */}
       <Problems />
 
-      {/* 3. What SAYOS does: three solutions, the two outward faces (portal, education), the add-ons in one line. */}
+      {/* 3. What Sayos does: three solutions, the two outward faces (portal, education), the add-ons in one line. */}
       <section aria-labelledby="ne-yapar" className="band-dark">
         <div className={`wrap ${band}`}>
-          <div className="max-w-2xl">
+          <div data-wm="Çözümler" className="wm max-w-2xl">
             <h2 id="ne-yapar" className="title">
-              SAYOS ne yapar
+              Sayos ne yapar
             </h2>
             <p className="lead mt-4 text-ink/75">
               Üç çözüm, aynı kayıtlar. Kullanmadığınızı kapatırsınız, menüden kalkar.
@@ -255,9 +256,9 @@ export default function HomePage() {
       {/* 4. One office day: pick an hour, see its screen. */}
       <section aria-labelledby="bir-gun">
         <div className={`wrap ${band}`}>
-          <div className="max-w-2xl">
+          <div data-wm="Bir gün" className="wm max-w-2xl">
             <h2 id="bir-gun" className="title">
-              SAYOS’ta bir ofis günü
+              Sayos’ta bir ofis günü
             </h2>
             <p className="lead mt-4 text-muted">
               Sabahki izin talebinden akşamki tahsilata kadar her iş bir kayıtta. Bir saate dokunun, o anın ekranını görün.
@@ -272,11 +273,11 @@ export default function HomePage() {
       {/* 5. How to start: three steps, in order. */}
       <section aria-labelledby="nasil-baslanir" className="bg-mist">
         <div className={`wrap ${band}`}>
-          <div className="max-w-2xl">
+          <div data-wm="Başlangıç" className="wm max-w-2xl">
             <h2 id="nasil-baslanir" className="title">
               Nasıl başlanır
             </h2>
-            <p className="lead mt-4 text-muted">Kurulum yok. SAYOS tarayıcıda çalışır; telefonda ana ekrana eklenir.</p>
+            <p className="lead mt-4 text-muted">Kurulum yok. Sayos tarayıcıda çalışır; telefonda ana ekrana eklenir.</p>
           </div>
           <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-12">
             {steps.map((s, i) => (
@@ -294,19 +295,12 @@ export default function HomePage() {
       <section aria-labelledby="sss">
         <div className={`wrap ${band}`}>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-            <div>
-              <h2 id="sss" className="title">
-                Aklınızdaki sorular
-              </h2>
-              <Link href="/faq" className="link mt-4 inline-flex min-h-11 items-center">
-                Tüm sorular
-              </Link>
-            </div>
+            <FaqHead id="sss" title="Aklınızdaki sorular" more={{ href: "/faq", label: "Tüm sorular" }} />
             <Faq items={faq} />
           </div>
           <div className="mt-20 flex flex-col gap-6 border-t border-line pt-12 md:flex-row md:items-center md:justify-between">
             <div>
-              <p className="font-display text-2xl font-bold tracking-[-0.02em]">Ofisinizi SAYOS’a taşıyın</p>
+              <p className="font-display text-2xl font-bold tracking-[-0.02em]">Ofisinizi Sayos’a taşıyın</p>
               <p className="mt-2 text-muted">Hesabınızı birkaç dakikada açarsınız. Sorunuz varsa bize yazın, biz döneriz.</p>
             </div>
             <div className="flex flex-wrap gap-3">

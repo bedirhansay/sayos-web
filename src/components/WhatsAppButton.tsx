@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 /** "Bize WhatsApp'tan yazın": a small button at the corner, only once the number is set. */
 export function WhatsAppButton() {
   if (!site.whatsapp) return null;
-  const text = encodeURIComponent("Merhaba, SAYOS hakkında bilgi almak istiyorum.");
+  const text = encodeURIComponent("Merhaba, Sayos hakkında bilgi almak istiyorum.");
   return (
     <a
       href={`https://wa.me/${site.whatsapp}?text=${text}`}

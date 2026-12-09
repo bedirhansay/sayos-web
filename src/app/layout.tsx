@@ -29,8 +29,8 @@ const body = Instrument_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "SAYOS | Ofis yönetim programı: cari, görev, personel ve izin takibi",
-    template: "%s | SAYOS",
+    default: "Sayos | Ofis yönetim programı: cari, görev, personel ve izin takibi",
+    template: "%s | Sayos",
   },
   description: site.description,
   applicationName: site.fullName,

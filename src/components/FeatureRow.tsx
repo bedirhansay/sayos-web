@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import type { Point } from "@/content/solutions";
 import { cn } from "@/lib/cn";
 
-import { Points } from "./Points";
+import { StepPoints } from "./StepPoints";
 
 /**
  * Text on one side, one or two drawn screens on the other; the second one overlaps
@@ -34,8 +34,8 @@ export function FeatureRow({
   return (
     <div
       className={cn(
-        "grid gap-10 lg:items-center lg:gap-14",
-        reverse ? "lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]" : "lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]",
+        "grid gap-10 lg:items-center lg:gap-16",
+        reverse ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)]" : "lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1fr)]",
       )}
     >
       <div className={cn(reverse && "lg:order-2")}>
@@ -43,7 +43,7 @@ export function FeatureRow({
           {title}
         </h2>
         <p className="lead mt-4 text-muted">{lead}</p>
-        {points && <Points items={points} className="mt-6" />}
+        {points && <StepPoints items={points} className="mt-7" />}
         {children}
       </div>
       <div className={cn("relative min-w-0", reverse && "lg:order-1", secondary && !phone && "lg:pb-16")}>

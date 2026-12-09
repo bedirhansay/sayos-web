@@ -6,11 +6,11 @@
 export const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://app.sayos.com.tr";
 
 export const site = {
-  name: "SAYOS",
-  fullName: "SAYOS",
+  name: "Sayos",
+  fullName: "Sayos",
   tagline: "Ofisinizin bütün parçaları, bir arada.",
   description:
-    "SAYOS; cari, görev, personel, izin, talep ve onayları tek yerde toplayan web tabanlı ofis yönetim programı. Küçük ve orta ölçekli ofisler için.",
+    "Sayos; cari, görev, personel, izin, talep ve onayları tek yerde toplayan web tabanlı ofis yönetim programı. Küçük ve orta ölçekli ofisler için.",
   // The marketing site's own address. Set NEXT_PUBLIC_SITE_URL in each environment.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://sayos.com.tr",
   email: "info@sayos.com.tr",

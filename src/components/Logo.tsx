@@ -8,23 +8,23 @@ import markOnLight from "@/assets/brand/sayos-mark-light.svg";
 import { cn } from "@/lib/cn";
 
 /**
- * The SAYOS lockup. The files are imported (not served from public/), so their URLs carry a content hash: a new logo
+ * The Sayos lockup. The files are imported (not served from public/), so their URLs carry a content hash: a new logo
  * shows at once, despite the long cache on static images.
  */
 export function Logo({ tone = "light", compact, className }: { tone?: "light" | "dark"; compact?: boolean; className?: string }) {
   const lockup = tone === "light" ? lockupOnDark : lockupOnLight;
   const mark = tone === "light" ? markOnDark : markOnLight;
   return (
-    <Link href="/" aria-label="SAYOS ana sayfa" className={cn("inline-flex min-h-11 shrink-0 items-center", className)}>
+    <Link href="/" aria-label="Sayos ana sayfa" className={cn("inline-flex min-h-11 shrink-0 items-center", className)}>
       <img
         src={lockup.src}
-        alt="SAYOS"
+        alt="Sayos"
         width={121}
         height={32}
         className={cn("h-8 w-[121px] max-w-none", compact && "xl:max-[1439px]:hidden")}
       />
       {compact && (
-        <img src={mark.src} alt="SAYOS" width={32} height={32} className="hidden size-7 max-w-none xl:max-[1439px]:block" />
+        <img src={mark.src} alt="Sayos" width={32} height={32} className="hidden size-7 max-w-none xl:max-[1439px]:block" />
       )}
     </Link>
   );

@@ -34,11 +34,11 @@ export const features: Feature[] = [
     summary: "Kim kime ne kadar borçlu, tek bakışta.",
     metaTitle: "Cari hesap takip programı",
     metaDescription:
-      "Müşteri ve tedarikçi carilerinizi SAYOS’ta tutun: satış, tahsilat, alış ve ödeme kaydı, yürüyen bakiye, WhatsApp ve e-postayla ekstre paylaşımı.",
+      "Müşteri ve tedarikçi carilerinizi Sayos’ta tutun: satış, tahsilat, alış ve ödeme kaydı, yürüyen bakiye, WhatsApp ve e-postayla ekstre paylaşımı.",
     title: "Kim, kime, ne kadar borçlu? Her an belli",
     lead:
       "Müşteri ve tedarikçi kartlarında bakiye ve tüm hareketler bir arada durur. Satışı, tahsilatı, alışı ve ödemeyi kaydedin. Bakiye anında güncellenir, ekstreyi paylaşın.",
-    screen: { src: "/screens/cari.webp", alt: "SAYOS’ta bir müşterinin cari kartı: bakiye, hareketler ve yürüyen bakiye" },
+    screen: { src: "/screens/cari.webp", alt: "Sayos’ta bir müşterinin cari kartı: bakiye, hareketler ve yürüyen bakiye" },
     tutorials: ["accounts", "payment-plans-and-due-dates"],
     parts: [
       {
@@ -51,7 +51,7 @@ export const features: Feature[] = [
           "Önceden kalan borç açılış bakiyesi olarak girilir.",
           "Müşteri, tedarikçi ve bakiyeler hazır şablonla Excel’den alınır.",
         ],
-        screen: { src: "/media/ozellikler/cari-liste.webp", alt: "SAYOS’ta cari listesi: müşteriler ve bakiyeleri. Örnek veri.", width: 2400, height: 906 },
+        screen: { src: "/media/ozellikler/cari-liste.webp", alt: "Sayos’ta cari listesi: müşteriler ve bakiyeleri. Örnek veri.", width: 2400, height: 906 },
       },
       {
         key: "ekstre",
@@ -75,7 +75,7 @@ export const features: Feature[] = [
           "Tahsilatı açık vadelere ve taksitlere işaretleyerek dağıtırsınız.",
           "Vadesi geçen tahsilat ana sayfanıza düşer.",
         ],
-        screen: { src: "/media/ozellikler/cari-tahsilat.webp", alt: "SAYOS’ta cari kartından tahsilat girişi: tutar, tarih ve açık taksitler. Örnek veri.", width: 2400, height: 1520 },
+        screen: { src: "/media/ozellikler/cari-tahsilat.webp", alt: "Sayos’ta cari kartından tahsilat girişi: tutar, tarih ve açık taksitler. Örnek veri.", width: 2400, height: 1520 },
       },
     ],
     points: [
@@ -102,8 +102,8 @@ export const features: Feature[] = [
     ],
     faq: [
       {
-        q: "SAYOS bir muhasebe programı mı?",
-        a: "Hayır. SAYOS alacak ve borçlarınızı cari bakiye olarak takip eder. Fatura kesmez ve bankanıza bağlanmaz. Resmî muhasebe için mali müşavirinize ayın kayıtlarını tek dosyada hazırlayan Mali müşavir paketi’ni kullanabilirsiniz.",
+        q: "Sayos bir muhasebe programı mı?",
+        a: "Hayır. Sayos alacak ve borçlarınızı cari bakiye olarak takip eder. Fatura kesmez ve bankanıza bağlanmaz. Resmî muhasebe için mali müşavirinize ayın kayıtlarını tek dosyada hazırlayan Mali müşavir paketi’ni kullanabilirsiniz.",
       },
       {
         q: "Müşterim ekstresini nasıl görür?",
@@ -121,11 +121,11 @@ export const features: Feature[] = [
     summary: "Taksit, kira ve aidat vadesinde hatırlatılır.",
     metaTitle: "Vade ve taksit takibi, ödeme planı",
     metaDescription:
-      "Taksitli tahsilat planları, düzenli ödemeler ve vade hatırlatmaları. Vadesi gelen ve geciken ödemeleri SAYOS’ta tek listede görün.",
+      "Taksitli tahsilat planları, düzenli ödemeler ve vade hatırlatmaları. Vadesi gelen ve geciken ödemeleri Sayos’ta tek listede görün.",
     title: "Vadeler kâğıtta değil, önünüzde",
     lead:
       "Taksitli anlaşmaları tek seferde kurun, kira ve abonelik gibi düzenli ödemeleri tanımlayın. Vadeler takvime ve Ana Sayfa’ya düşer. Zamanı gelince hatırlatılırsınız.",
-    screen: { src: "/screens/home.webp", alt: "SAYOS tahsilat planı: üç taksit, tahsil edilen ve kalan tutar" },
+    screen: { src: "/screens/home.webp", alt: "Sayos tahsilat planı: üç taksit, tahsil edilen ve kalan tutar" },
     second: { src: "/media/cozumler/finans-planlar.webp", alt: "Tahsilat planları listesi: sıradaki taksit, tahsil edilen ve kalan. Örnek veri." },
     tutorials: ["payment-plans-and-due-dates", "expenses-and-categories"],
     points: [
@@ -163,11 +163,11 @@ export const features: Feature[] = [
     summary: "İş kimde, ne durumda. Ekip aynı panoda.",
     metaTitle: "Görev ve ekip takip programı",
     metaDescription:
-      "Görev panosu, takımlara iş verme, takvim, toplantı ve duyurular. SAYOS ile ofisinizin işini ve ekibini tek panodan yönetin.",
+      "Görev panosu, takımlara iş verme, takvim, toplantı ve duyurular. Sayos ile ofisinizin işini ve ekibini tek panodan yönetin.",
     title: "Ekibin işi tek panoda",
     lead:
       "Görevleri kişiye ya da takıma verin, panoda Yapılacak’tan Tamamlandı’ya ilerletin. Toplantılar, vadeler, izinler ve teslimler aynı takvimde buluşur.",
-    screen: { src: "/screens/claim.webp", alt: "SAYOS’ta görev detayı: durum, sorumlu, takım ve proje" },
+    screen: { src: "/screens/claim.webp", alt: "Sayos’ta görev detayı: durum, sorumlu, takım ve proje" },
     second: { src: "/media/home/s2-gorev.webp", alt: "Görevler panosu: yapılacak, devam eden ve biten işler. Örnek veri." },
     tutorials: ["tasks-teams-and-calendar", "projects"],
     points: [
@@ -205,11 +205,11 @@ export const features: Feature[] = [
     summary: "Her işin ilerlemesi, bütçesi ve geçmişi.",
     metaTitle: "Proje takip programı",
     metaDescription:
-      "Müşteriye bağlı projeler, ilerleme ve proje sağlığı, görevler, toplantılar, dosyalar ve geçmiş. SAYOS ile projelerinizi tek yerde izleyin.",
+      "Müşteriye bağlı projeler, ilerleme ve proje sağlığı, görevler, toplantılar, dosyalar ve geçmiş. Sayos ile projelerinizi tek yerde izleyin.",
     title: "Her projenin ilerlemesi en üstte",
     lead:
       "Projeyi müşteriye, sorumluya ve ekibe bağlayın. Teslim tarihi ve bütçesini girin. Proje sayfasında ilerleme, görevler, toplantılar, dosyalar ve geçmiş ayrı sekmelerde durur.",
-    screen: { src: "/screens/project.webp", alt: "SAYOS proje detayı: ilerleme, bütçe, ekip ve görevler" },
+    screen: { src: "/screens/project.webp", alt: "Sayos proje detayı: ilerleme, bütçe, ekip ve görevler" },
     tutorials: ["projects", "tasks-teams-and-calendar"],
     points: [
       {
@@ -238,11 +238,11 @@ export const features: Feature[] = [
     summary: "Firmanın gelen kutusu, carisiyle birlikte.",
     metaTitle: "Ofis için ortak e-posta kutusu",
     metaDescription:
-      "Mevcut e-posta hesabınızı SAYOS’a bağlayın: gelen kutusu, gönderenin cari kaydı, tek tıkla e-postadan görev. IMAP/SMTP destekleyen sağlayıcılarla çalışır.",
+      "Mevcut e-posta hesabınızı Sayos’a bağlayın: gelen kutusu, gönderenin cari kaydı, tek tıkla e-postadan görev. IMAP/SMTP destekleyen sağlayıcılarla çalışır.",
     title: "Gelen kutunuz da burada",
     lead:
-      "Firmanızın e-postası SAYOS’un içinde. Kişiler, faturalar ve bültenler otomatik ayrılır. Gönderenin cari kaydı ve ekler yanında görünür. İş isteyen e-postayı göreve çevirin.",
-    screen: { src: "/screens/mail.webp", alt: "SAYOS e-posta: kendi e-posta kutunuzu bağlama ekranı" },
+      "Firmanızın e-postası Sayos’un içinde. Kişiler, faturalar ve bültenler otomatik ayrılır. Gönderenin cari kaydı ve ekler yanında görünür. İş isteyen e-postayı göreve çevirin.",
+    screen: { src: "/screens/mail.webp", alt: "Sayos e-posta: kendi e-posta kutunuzu bağlama ekranı" },
     tutorials: ["email"],
     points: [
       {
@@ -261,11 +261,11 @@ export const features: Feature[] = [
     faq: [
       {
         q: "Hangi e-posta hesaplarıyla çalışır?",
-        a: "IMAP ve SMTP destekleyen hesaplarla: hosting firmanızın kurumsal e-postası, Zoho, Yandex, Gmail ve iCloud (uygulama şifresiyle). SAYOS kendi e-posta sunucusunu işletmez, hesabınız sağlayıcınızda kalır.",
+        a: "IMAP ve SMTP destekleyen hesaplarla: hosting firmanızın kurumsal e-postası, Zoho, Yandex, Gmail ve iCloud (uygulama şifresiyle). Sayos kendi e-posta sunucusunu işletmez, hesabınız sağlayıcınızda kalır.",
       },
       {
-        q: "SAYOS benim yerime e-posta gönderir mi?",
-        a: "Hayır. E-postayı siz yazar ve gönderirsiniz. SAYOS AI yalnızca taslak hazırlar. Göndermek her zaman sizin elinizde.",
+        q: "Sayos benim yerime e-posta gönderir mi?",
+        a: "Hayır. E-postayı siz yazar ve gönderirsiniz. Sayos AI yalnızca taslak hazırlar. Göndermek her zaman sizin elinizde.",
       },
     ],
   },
@@ -279,7 +279,7 @@ export const features: Feature[] = [
     title: "İzin telefondan istenir, takvime kendiliğinden işlenir",
     lead:
       "Personeli işe giriş tarihi, departmanı ve görevine göre tutun. Çalışan izin talebini telefondan gönderir, yöneticisi onaylar. Çalışana bildirim gider, izin takvime işlenir.",
-    screen: { src: "/screens/izinler.webp", alt: "SAYOS’ta izin talepleri: personel, tarih, gün sayısı, durum ve onaylayan" },
+    screen: { src: "/screens/izinler.webp", alt: "Sayos’ta izin talepleri: personel, tarih, gün sayısı, durum ve onaylayan" },
     second: { src: "/media/home/s5-puantaj.webp", alt: "Devam takibi: personelin çalıştığı günler ve süreler. Örnek veri." },
     tutorials: ["staff-and-leave", "requests-and-approvals"],
     points: [
@@ -299,15 +299,15 @@ export const features: Feature[] = [
     faq: [
       {
         q: "Çalışanlarımın uygulama indirmesi gerekir mi?",
-        a: "Hayır. SAYOS tarayıcıda çalışır. Telefonda ana ekrana eklenip uygulama gibi açılabilir.",
+        a: "Hayır. Sayos tarayıcıda çalışır. Telefonda ana ekrana eklenip uygulama gibi açılabilir.",
       },
       {
         q: "İzne çıkan yöneticinin onayları ne olur?",
         a: "Yönetici, izin tarihleri için onaylarını bir vekile devreder. O tarihlerde talepler vekile gider.",
       },
       {
-        q: "SAYOS bordro hazırlar mı?",
-        a: "Hayır. SAYOS’ta günlük puantaj, yevmiye ve aylık hakediş toplamı tutulur; bordro ve SGK bildirgesi hazırlanmaz.",
+        q: "Sayos bordro hazırlar mı?",
+        a: "Hayır. Sayos’ta günlük puantaj, yevmiye ve aylık hakediş toplamı tutulur; bordro ve SGK bildirgesi hazırlanmaz.",
       },
     ],
   },
@@ -321,7 +321,7 @@ export const features: Feature[] = [
     title: "Onaylar tek dokunuşta",
     lead:
       "Avans, masraf, satın alma, belge… Talebi açan kişi, talebin kime gideceğini önceden görür. Onaylayan kişi kimin onayladığını ve sırada kimin olduğunu izler.",
-    screen: { src: "/screens/talepler.webp", alt: "SAYOS Talepler: onayımı bekleyen izin ve avans talepleri" },
+    screen: { src: "/screens/talepler.webp", alt: "Sayos Talepler: onayımı bekleyen izin ve avans talepleri" },
     tutorials: ["requests-and-approvals"],
     points: [
       {
@@ -358,7 +358,7 @@ export const features: Feature[] = [
     title: "Belgeler kaybolmaz, sözleşmeler sürpriz yapmaz",
     lead:
       "Dokümanları kimin göreceğini seçerek yükleyin. Sözleşmeleri bitiş tarihiyle girin. Bitmeden kaç gün önce hatırlatılacağını siz belirleyin. Hangi cihazın kimde olduğu zimmet kaydında.",
-    screen: { src: "/screens/contracts.webp", alt: "SAYOS sözleşmeler listesi ve bitiş tarihleri" },
+    screen: { src: "/screens/contracts.webp", alt: "Sayos sözleşmeler listesi ve bitiş tarihleri" },
     tutorials: ["documents-contracts-and-assets"],
     points: [
       {
@@ -399,7 +399,7 @@ export const features: Feature[] = [
     title: "Ayın durumu tek bakışta",
     lead:
       "Kimden ne alacaklı, kime ne borçlu olduğunuzu, ay ay gelir ve giderinizi ve nakdin gerçekte ne zaman girip çıktığını görün. Ayın kayıtlarını mali müşavirinize tek dosyada gönderin.",
-    screen: { src: "/screens/package.webp", alt: "SAYOS Mali müşavir paketi ekranı" },
+    screen: { src: "/screens/package.webp", alt: "Sayos Mali müşavir paketi ekranı" },
     tutorials: ["reports", "home-and-shortcuts"],
     points: [
       {
@@ -421,22 +421,22 @@ export const features: Feature[] = [
     ],
     faq: [
       {
-        q: "Mali müşavirim SAYOS’a giriş yapmak zorunda mı?",
+        q: "Mali müşavirim Sayos’a giriş yapmak zorunda mı?",
         a: "Hayır. Mali müşavir paketi’ni hazırlayıp indirir, dosyayı mali müşavirinize gönderirsiniz.",
       },
     ],
   },
   {
     slug: "sayos-ai",
-    name: "SAYOS AI",
+    name: "Sayos AI",
     summary: "Sorun, hazırlasın, siz onaylayın.",
-    metaTitle: "SAYOS AI: ofisiniz için yapay zekâ asistanı",
+    metaTitle: "Sayos AI: ofisiniz için yapay zekâ asistanı",
     metaDescription:
-      "SAYOS AI kayıtlarınızı okuyup soruları yanıtlar, günün özetini çıkarır, fişten kayıt taslağı hazırlar. Onayınız olmadan hiçbir şeyi kaydetmez.",
-    title: "Söyleyin, SAYOS hazırlasın, siz onaylayın",
+      "Sayos AI kayıtlarınızı okuyup soruları yanıtlar, günün özetini çıkarır, fişten kayıt taslağı hazırlar. Onayınız olmadan hiçbir şeyi kaydetmez.",
+    title: "Söyleyin, Sayos hazırlasın, siz onaylayın",
     lead:
-      "SAYOS AI ofisinizin kayıtlarına bakarak yanıt verir ve iş hazırlar: görev, not, tahsilat, toplantı, e-posta taslağı. Her öneri bir kart olarak gelir. Siz Onayla demeden hiçbir şey kaydedilmez.",
-    screen: { src: "/screens/ai.webp", alt: "Cari kartının üstünde açılan SAYOS paneli: bağlam etiketi, öneri çipleri ve Günün özeti, Tahsilat, Belgeden kayıt kartları. Örnek veri." },
+      "Sayos AI ofisinizin kayıtlarına bakarak yanıt verir ve iş hazırlar: görev, not, tahsilat, toplantı, e-posta taslağı. Her öneri bir kart olarak gelir. Siz Onayla demeden hiçbir şey kaydedilmez.",
+    screen: { src: "/screens/ai.webp", alt: "Cari kartının üstünde açılan Sayos paneli: bağlam etiketi, öneri çipleri ve Günün özeti, Tahsilat, Belgeden kayıt kartları. Örnek veri." },
     tutorials: ["sayos-ai"],
     points: [
       {
@@ -445,7 +445,7 @@ export const features: Feature[] = [
       },
       {
         title: "Fiş fotoğrafından kayıt",
-        body: "Fişin fotoğrafını ekleyin. SAYOS tedarikçiyi, tutarı ve tarihi okuyup alış kaydını hazırlar. Görsel saklanmaz.",
+        body: "Fişin fotoğrafını ekleyin. Sayos tedarikçiyi, tutarı ve tarihi okuyup alış kaydını hazırlar. Görsel saklanmaz.",
       },
       {
         title: "Tahsilat hatırlatmaları",
@@ -453,29 +453,29 @@ export const features: Feature[] = [
       },
       {
         title: "Her sayfadan Alt+K",
-        body: "Bulunduğunuz sayfayı bırakmadan SAYOS panelini açın, sorunuzu yazın.",
+        body: "Bulunduğunuz sayfayı bırakmadan Sayos panelini açın, sorunuzu yazın.",
       },
       {
         title: "Önce onay, sonra kayıt",
-        body: "SAYOS yalnız önerir. Kaydı sizin yetkinizle siz oluşturursunuz. E-posta göndermez, yalnız taslak hazırlar.",
+        body: "Sayos yalnız önerir. Kaydı sizin yetkinizle siz oluşturursunuz. E-posta göndermez, yalnız taslak hazırlar.",
       },
       {
         title: "“Bunu nasıl yaparım?”",
-        body: "Uygulamada bir şeyi nasıl yapacağınızı sorun. SAYOS adımları anlatır ve yetkiniz olan sayfaya götürür.",
+        body: "Uygulamada bir şeyi nasıl yapacağınızı sorun. Sayos adımları anlatır ve yetkiniz olan sayfaya götürür.",
       },
     ],
     faq: [
       {
-        q: "SAYOS AI kendi başına kayıt değiştirir mi?",
-        a: "Hayır. Yazan her iş bir öneri kartıdır. Siz Onayla’ya bastığınızda, sizin yetkinizle kaydedilir. SAYOS AI e-posta göndermez, yalnızca taslak hazırlar.",
+        q: "Sayos AI kendi başına kayıt değiştirir mi?",
+        a: "Hayır. Yazan her iş bir öneri kartıdır. Siz Onayla’ya bastığınızda, sizin yetkinizle kaydedilir. Sayos AI e-posta göndermez, yalnızca taslak hazırlar.",
       },
       {
-        q: "SAYOS AI herkes için açık mı?",
-        a: "Her firmada ayda 100 soru ücretsiz, daha fazlası SAYOS AI ek hizmetiyle. Firma yöneticisi veri işleme koşullarını onayladıktan sonra, yetkisi olan kullanıcılar kullanır.",
+        q: "Sayos AI herkes için açık mı?",
+        a: "Her firmada ayda 100 soru ücretsiz, daha fazlası Sayos AI ek hizmetiyle. Firma yöneticisi veri işleme koşullarını onayladıktan sonra, yetkisi olan kullanıcılar kullanır.",
       },
       {
         q: "Konuşmalar ne kadar saklanır?",
-        a: "SAYOS AI konuşmaları 180 gün sonra otomatik silinir. Fiş görselleri yalnızca okunur, saklanmaz.",
+        a: "Sayos AI konuşmaları 180 gün sonra otomatik silinir. Fiş görselleri yalnızca okunur, saklanmaz.",
       },
     ],
   },

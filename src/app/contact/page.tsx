@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/contact",
   title: "İletişim",
   description:
-    "SAYOS ekibine yazın: kurumsal plan teklifi, SAYOS AI ek hizmeti, kurulum ve veri aktarımı soruları için.",
+    "Sayos ekibine yazın: kurumsal plan teklifi, Sayos AI ek hizmeti, kurulum ve veri aktarımı soruları için.",
 });
 
 type Way = { Icon: LucideIcon; title: string; body: string; href?: string; cta?: string };
@@ -74,7 +74,7 @@ export default function ContactPage() {
       />
 
       <section aria-label="İletişim" className="bg-surface">
-        <div className="wrap pb-12 md:pb-16">
+        <div className="wrap py-10 md:py-14">
           <div className="grid overflow-hidden rounded-[20px] border border-line lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)]">
             <div className="pine-tex on-dark relative p-7 sm:p-9 lg:p-11">
               <h2 className="font-display text-[1.7rem] font-bold leading-tight tracking-[-0.02em]">
@@ -98,7 +98,7 @@ export default function ContactPage() {
                 ))}
               </ul>
               <p className="mt-10 border-t border-line pt-5 text-[0.98rem] leading-relaxed text-muted">
-                {site.fullName}, {site.city}. SAYOS’u yapan ekip destek taleplerine de kendisi bakar.
+                {site.fullName}, {site.city}. Sayos’u yapan ekip destek taleplerine de kendisi bakar.
               </p>
             </div>
 
