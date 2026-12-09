@@ -10,7 +10,7 @@
     "lint:design": "node tools/avoid-ai-design/detect.mjs src",
     "media": "node scripts/build-media.mjs",
     "typecheck": "tsc --noEmit",
-    "content": "node scripts/build-content.mjs"
+    "videos": "node scripts/build-videos.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

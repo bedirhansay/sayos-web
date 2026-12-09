@@ -1,3 +1,4 @@
+import { trainingVisible } from "@/content/tutorials";
 import { Clock, Mail, MessageCircle, MonitorSmartphone, PlayCircle, type LucideIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -84,7 +85,7 @@ export default function ContactPage() {
                 Formu yazmak istemezseniz bu yollardan biri de olur.
               </p>
               <ul className="mt-9 grid gap-7">
-                {ways.filter((w) => site.trainingVisible || w.href !== "/training").map(({ Icon, title, body, href, cta }) => (
+                {ways.filter((w) => trainingVisible || w.href !== "/training").map(({ Icon, title, body, href, cta }) => (
                   <li key={title} className="flex gap-4">
                     <span className="grid size-12 shrink-0 place-items-center rounded-[10px] border border-brass/35 bg-brass/10 text-brass">
                       <Icon size={21} aria-hidden />

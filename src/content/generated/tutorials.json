@@ -3,8 +3,6 @@
     "no": "01",
     "slug": "getting-started",
     "title": "Başlarken",
-    "file": "01-baslarken",
-    "seconds": 153,
     "lessons": [
       {
         "title": "Firma profili",
@@ -57,14 +55,17 @@
           "Ekibi şubeye Kullanıcılar sayfasından atarsınız"
         ]
       }
-    ]
+    ],
+    "video": false,
+    "file": "",
+    "seconds": 0,
+    "captions": false,
+    "published": ""
   },
   {
     "no": "02",
     "slug": "home-and-shortcuts",
     "title": "Ana Sayfa ve kısayollar",
-    "file": "02-ana-sayfa",
-    "seconds": 121,
     "lessons": [
       {
         "title": "Ana Sayfa",
@@ -111,14 +112,17 @@
           "Profil menüsünden tema, bildirim ve şifre ayarları"
         ]
       }
-    ]
+    ],
+    "video": false,
+    "file": "",
+    "seconds": 0,
+    "captions": false,
+    "published": ""
   },
   {
     "no": "03",
     "slug": "email",
     "title": "E-posta",
-    "file": "03-e-posta",
-    "seconds": 110,
     "lessons": [
       {
         "title": "Gelen kutusu",
@@ -153,14 +157,17 @@
           "Gönder: yanıt aynı yazışmada görünür"
         ]
       }
-    ]
+    ],
+    "video": false,
+    "file": "",
+    "seconds": 0,
+    "captions": false,
+    "published": ""
   },
   {
     "no": "04",
     "slug": "tasks-teams-and-calendar",
     "title": "Görevler, takımlar ve takvim",
-    "file": "04-gorevler-takimlar",
-    "seconds": 225,
     "lessons": [
       {
         "title": "Görev oluşturmak",
@@ -226,14 +233,17 @@
           "Yayınla: duyuru Ana Sayfa’da görünür"
         ]
       }
-    ]
+    ],
+    "video": false,
+    "file": "",
+    "seconds": 0,
+    "captions": false,
+    "published": ""
   },
   {
     "no": "05",
     "slug": "projects",
     "title": "Projeler",
-    "file": "05-projeler",
-    "seconds": 88,
     "lessons": [
       {
         "title": "Proje oluşturmak",
@@ -257,14 +267,17 @@
           "Geçmiş: projede kim, ne zaman, ne yaptı"
         ]
       }
-    ]
+    ],
+    "video": false,
+    "file": "",
+    "seconds": 0,
+    "captions": false,
+    "published": ""
   },
   {
     "no": "06",
     "slug": "accounts",
     "title": "Cari: müşteri ve tedarikçi",
-    "file": "06-cari",
-    "seconds": 209,
     "lessons": [
       {
         "title": "Yeni müşteri ve açılış bakiyesi",
@@ -328,14 +341,17 @@
           "Kaydet: kim, ne zaman konuştu herkes görür"
         ]
       }
-    ]
+    ],
+    "video": false,
+    "file": "",
+    "seconds": 0,
+    "captions": false,
+    "published": ""
   },
   {
     "no": "07",
     "slug": "payment-plans-and-due-dates",
     "title": "Ödeme planları ve vadeler",
-    "file": "07-odeme-planlari",
-    "seconds": 114,
     "lessons": [
       {
         "title": "Taksitli tahsilat planı",
@@ -370,14 +386,17 @@
           "Ekle: her ay vadesi gelince hatırlatılır"
         ]
       }
-    ]
+    ],
+    "video": false,
+    "file": "",
+    "seconds": 0,
+    "captions": false,
+    "published": ""
   },
   {
     "no": "08",
     "slug": "expenses-and-categories",
     "title": "Masraflar ve kategoriler",
-    "file": "08-masraflar",
-    "seconds": 84,
     "lessons": [
       {
         "title": "Masraf eklemek",
@@ -407,14 +426,17 @@
           "Bir kategoriye tıklayıp hareketlerini görün"
         ]
       }
-    ]
+    ],
+    "video": false,
+    "file": "",
+    "seconds": 0,
+    "captions": false,
+    "published": ""
   },
   {
     "no": "09",
     "slug": "documents-contracts-and-assets",
     "title": "Dokümanlar, sözleşmeler ve demirbaş",
-    "file": "09-dokumanlar",
-    "seconds": 147,
     "lessons": [
       {
         "title": "Doküman yüklemek",
@@ -457,14 +479,17 @@
           "Kaç kez açıldığını görün, istediğinizde kapatın"
         ]
       }
-    ]
+    ],
+    "video": false,
+    "file": "",
+    "seconds": 0,
+    "captions": false,
+    "published": ""
   },
   {
     "no": "10",
     "slug": "staff-and-leave",
     "title": "Personel ve izinler",
-    "file": "10-personel",
-    "seconds": 110,
     "lessons": [
       {
         "title": "Personel eklemek",
@@ -504,14 +529,17 @@
           "Onayla: çalışana bildirim gider, izin takvime işlenir"
         ]
       }
-    ]
+    ],
+    "video": false,
+    "file": "",
+    "seconds": 0,
+    "captions": false,
+    "published": ""
   },
   {
     "no": "11",
     "slug": "requests-and-approvals",
     "title": "Talepler ve onaylar",
-    "file": "11-talepler",
-    "seconds": 118,
     "lessons": [
       {
         "title": "Talep açmak",
@@ -551,14 +579,17 @@
           "Yeni Tip ile kendi formunuzu kurun"
         ]
       }
-    ]
+    ],
+    "video": false,
+    "file": "",
+    "seconds": 0,
+    "captions": false,
+    "published": ""
   },
   {
     "no": "12",
     "slug": "reports",
     "title": "Raporlar",
-    "file": "12-raporlar",
-    "seconds": 108,
     "lessons": [
       {
         "title": "Alacaklar ve borçlar",
@@ -599,14 +630,17 @@
           "Excel’e Aktar: gördüğünüz liste dosya olur"
         ]
       }
-    ]
+    ],
+    "video": false,
+    "file": "",
+    "seconds": 0,
+    "captions": false,
+    "published": ""
   },
   {
     "no": "13",
     "slug": "settings-and-tools",
     "title": "Ayarlar ve araçlar",
-    "file": "13-ayarlar",
-    "seconds": 125,
     "lessons": [
       {
         "title": "Otomasyonlar",
@@ -655,6 +689,11 @@
           "Kayıt eski yerine döner"
         ]
       }
-    ]
+    ],
+    "video": false,
+    "file": "",
+    "seconds": 0,
+    "captions": false,
+    "published": ""
   }
 ]

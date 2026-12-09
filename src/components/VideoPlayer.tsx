@@ -2,7 +2,7 @@
 
 import { Play } from "lucide-react";
 import { Img } from "@/components/Img";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { cn } from "@/lib/cn";
 
@@ -16,15 +16,28 @@ type Props = {
   aspect?: "16/9" | "9/16";
   className?: string;
   priority?: boolean;
+  /** Play from this second; a new object (`n` changes) jumps again, e.g. a chapter list under the film. */
+  seek?: { at: number; n: number };
 };
 
 /**
  * Poster first, video on demand: nothing heavier than the poster image loads
  * until the visitor presses play.
  */
-export function VideoPlayer({ src, poster, title, duration, captions, aspect = "16/9", className, priority }: Props) {
+export function VideoPlayer({ src, poster, title, duration, captions, aspect = "16/9", className, priority, seek }: Props) {
   const [playing, setPlaying] = useState(false);
   const ref = useRef<HTMLVideoElement>(null);
+  const start = useRef(0);
+
+  useEffect(() => {
+    if (!seek) return;
+    start.current = seek.at;
+    const v = ref.current;
+    if (v) {
+      v.currentTime = seek.at;
+      void v.play();
+    } else setPlaying(true);
+  }, [seek]);
 
   return (
     <div
@@ -42,6 +55,9 @@ export function VideoPlayer({ src, poster, title, duration, captions, aspect = "
           preload="auto"
           className="absolute inset-0 size-full object-contain"
           aria-label={title}
+          onLoadedMetadata={(e) => {
+            if (start.current) e.currentTarget.currentTime = start.current;
+          }}
         >
           {captions && <track kind="captions" src={captions} srcLang="tr" label="Türkçe" default />}
         </video>

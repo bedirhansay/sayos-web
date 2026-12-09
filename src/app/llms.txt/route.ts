@@ -2,7 +2,7 @@ import { supportAnswer } from "@/content/faq";
 import { features } from "@/content/features";
 import { guides } from "@/content/guides";
 import { planNames, planRows } from "@/content/plans";
-import { tutorials } from "@/content/tutorials";
+import { tutorials, trainingVisible } from "@/content/tutorials";
 import { absoluteUrl } from "@/lib/seo";
 import { sectors } from "@/content/sectors";
 import { extras, notIncluded, services, solutions } from "@/content/solutions";
@@ -50,9 +50,9 @@ export function GET() {
     "## Rehberler",
     ...guides.map((g) => `- [${g.title}](${absoluteUrl(`/guides/${g.slug}`)}): ${g.answer}`),
     "",
-    "## Eğitim",
-    ...(site.trainingVisible ? tutorials : []).map((t) => `- [${t.title}](${absoluteUrl(`/training/${t.slug}`)})`),
-    "",
+    ...(trainingVisible
+      ? ["## Eğitim", ...tutorials.map((t) => `- [${t.title}](${absoluteUrl(`/training/${t.slug}`)})`), ""]
+      : []),
     "## Bağlantılar",
     `- Uygulama: ${site.app.url}`,
     `- Kayıt: ${site.app.register}`,

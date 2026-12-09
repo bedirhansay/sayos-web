@@ -1,7 +1,6 @@
 // Builds web-ready media in public/ from the promo-video deliverables and the
 // app's brand folder. Re-run after a new render:  pnpm media [--force]
 // Source root defaults to the sibling Kahya project; override with KAHYA_SRC.
-import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -18,49 +17,10 @@ function fresh(target) {
   return force || !existsSync(target);
 }
 
-function ffmpeg(args, target) {
-  if (!fresh(target)) return;
-  console.log("→", target.replace(root + "/", ""));
-  execFileSync("ffmpeg", ["-v", "error", "-y", ...args, target], { stdio: "inherit" });
-}
-
-const h264 = (crf, extra = []) => [
-  "-c:v", "libx264", "-preset", "slow", "-crf", String(crf), "-pix_fmt", "yuv420p",
-  "-movflags", "+faststart", ...extra,
-];
-
 async function still(input, target, width, quality = 80) {
   if (!fresh(target)) return;
   console.log("→", target.replace(root + "/", ""));
   await sharp(input).resize({ width, withoutEnlargement: true }).webp({ quality }).toFile(target);
-}
-
-async function frame(video, at, target, width = 1280) {
-  if (!fresh(target)) return;
-  const tmp = target + ".png";
-  execFileSync("ffmpeg", ["-v", "error", "-y", "-ss", String(at), "-i", video, "-frames:v", "1", tmp]);
-  await still(tmp, target, width, 78);
-  execFileSync("rm", [tmp]);
-}
-
-// Tutorials cut to dark title cards and a blank loading screen between
-// lessons; the sampled frame with the most detail is the app UI itself.
-function busiest(video, duration) {
-  const detail = (at) =>
-    Number(
-      execFileSync("ffmpeg", ["-v", "error", "-ss", String(at), "-i", video, "-frames:v", "1", "-vf", "entropy,metadata=print:key=lavfi.entropy.entropy.normal.Y:file=-", "-f", "null", "-"])
-        .toString()
-        .match(/entropy\.normal\.Y=([\d.]+)/)?.[1] ?? 0,
-    );
-  const candidates = [0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6].map((r) => Math.round(duration * r));
-  const scored = candidates.map((at) => [at, detail(at)]);
-  return scored.reduce((best, cur) => (cur[1] > best[1] ? cur : best))[0];
-}
-
-function vtt(srt, target) {
-  if (!fresh(target)) return;
-  const body = readFileSync(srt, "utf8").replace(/\r/g, "").replace(/Kâhya/g, "Kahya").replace(/(\d\d:\d\d:\d\d),(\d\d\d)/g, "$1.$2");
-  writeFileSync(target, "WEBVTT\n\n" + body.trim() + "\n");
 }
 
 // Brand
@@ -77,38 +37,7 @@ for (const [size, name] of [[180, "apple-touch-icon.png"], [192, "icon-192.png"]
 // No hero loop (the home page shows app screens) and no OG copy: public/og/kahya-og.{jpg,webp} are kept in
 // this repo because the source card in promo-video/out/06-web-hero still reads "Kâhya AI" (2026-11-12).
 
-// Films (with voice-over and subtitles)
-for (const [dir, name, slug] of [["01-ana-film", "Kahya-tanitim", "kahya-tanitim"], ["02-reklam", "Kahya-reklam", "kahya-reklam"]]) {
-  const d = promo("out", dir);
-  ffmpeg(["-i", join(d, `${name}.mp4`), ...h264(25, ["-c:a", "aac", "-b:a", "128k"])], out("media/film", `${slug}.mp4`));
-  vtt(join(d, `${name}.srt`), out("media/film", `${slug}.vtt`));
-  // The source covers show the "Kâhya AI" card; the poster is a frame of the film instead.
-  await frame(join(d, `${name}.mp4`), slug === "kahya-tanitim" ? 20 : 14, out("media/film", `${slug}.webp`));
-}
-{
-  const d = promo("out/03-sosyal-dikey");
-  ffmpeg(["-i", join(d, "Kahya-reklam-dikey.mp4"), "-vf", "scale=720:-2", ...h264(26, ["-c:a", "aac", "-b:a", "128k"])], out("media/film/kahya-reklam-dikey.mp4"));
-  vtt(join(d, "Kahya-reklam-dikey.srt"), out("media/film/kahya-reklam-dikey.vtt"));
-  await frame(join(d, "Kahya-reklam-dikey.mp4"), 14, out("media/film/kahya-reklam-dikey.webp"), 720);
-}
-
-// Feature teasers (no voice-over)
-const teasers = promo("out/04-teaser");
-for (const f of readdirSync(teasers).filter((f) => f.endsWith(".mp4"))) {
-  const slug = f.replace("Kahya-teaser-", "").replace(".mp4", "");
-  ffmpeg(["-i", join(teasers, f), "-an", "-vf", "scale=1280:-2", ...h264(26)], out("media/teaser", `${slug}.mp4`));
-  await still(join(teasers, f.replace(".mp4", "-kapak.jpg")), out("media/teaser", `${slug}.webp`), 1280, 78);
-}
-
-// Tutorials: screen recordings, so still-image tuning keeps UI text sharp
-const tutorials = promo("out/07-ogrenim");
-for (const f of readdirSync(tutorials).filter((f) => f.endsWith(".mp4"))) {
-  const slug = f.replace(".mp4", "");
-  const input = join(tutorials, f);
-  ffmpeg(["-i", input, "-r", "15", ...h264(30, ["-tune", "stillimage", "-c:a", "aac", "-b:a", "64k", "-ac", "1"])], out("media/egitim", `${slug}.mp4`));
-  const duration = Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", input]).toString());
-  await frame(input, busiest(input, duration), out("media/egitim", `${slug}.webp`));
-}
+// Films and training videos: scripts/build-videos.mjs (pnpm videos). Teasers were Kâhya renders; none on the site.
 
 // App screenshots (desktop 2880×1800, phone 1170×2532)
 const ui = promo("public/ui3");
@@ -120,25 +49,15 @@ for (const f of readdirSync(ui).filter((f) => f.endsWith(".png") && !unused.has(
 }
 
 
-// Stills cropped from tutorial recordings: the app window sits at a fixed
-// 1440×898 area of each 1920×1080 frame (below the window's title bar).
-for (const [file, at, name] of [
-  ["11-talepler.mp4", 45, "talepler"],
-  ["10-personel.mp4", 60, "izinler"],
-]) {
-  const target = out("screens", `${name}.webp`);
-  if (!fresh(target)) continue;
-  const tmp = target + ".png";
-  execFileSync("ffmpeg", ["-v", "error", "-y", "-ss", String(at), "-i", join(tutorials, file), "-frames:v", "1", "-vf", "crop=1440:898:448:108", tmp]);
-  await still(tmp, target, 1440, 86);
-  execFileSync("rm", [tmp]);
-}
 // Tiny blurred previews, inlined as next/image placeholders so a slow image
 // shows its own colours and layout instead of an empty box.
-const blur = {};
+// /media/film and /media/egitim posters are build-videos' entries; kept as they are.
+const blur = Object.fromEntries(
+  Object.entries(JSON.parse(readFileSync(join(root, "src/content/generated/blur.json"), "utf8"))).filter(([k]) => /^\/media\/(film|egitim)\//.test(k)),
+);
 const walk = (dir) =>
   readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? walk(join(dir, d.name)) : [join(dir, d.name)]));
-for (const file of [...walk(out("screens")), ...walk(out("media"))].filter((f) => f.endsWith(".webp")).sort()) {
+for (const file of [...walk(out("screens")), ...walk(out("media"))].filter((f) => f.endsWith(".webp") && !/\/media\/(film|egitim)\//.test(f)).sort()) {
   const buf = await sharp(file).resize({ width: 16 }).webp({ quality: 50 }).toBuffer();
   blur[file.slice(out().length)] = `data:image/webp;base64,${buf.toString("base64")}`;
 }

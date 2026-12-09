@@ -1,4 +1,4 @@
-import { tutorialBySlug, tutorials } from "@/content/tutorials";
+import { tutorialBySlug, tutorialSlugs } from "@/content/tutorials";
 import { ogImage, ogSize } from "@/lib/og";
 
 export const size = ogSize;
@@ -6,7 +6,7 @@ export const contentType = "image/png";
 export const alt = "Sayos eğitim videosu";
 
 export function generateStaticParams() {
-  return tutorials.map((t) => ({ slug: t.slug }));
+  return tutorialSlugs.map((slug) => ({ slug }));
 }
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {

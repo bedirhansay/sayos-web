@@ -4,11 +4,13 @@ import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
 import { FaqHead } from "@/components/FaqHead";
+import { FilmSection } from "@/components/FilmSection";
 import { JsonLd } from "@/components/JsonLd";
 import { SolutionHero } from "@/components/SolutionHero";
 import { StepPoints } from "@/components/StepPoints";
 import type { Addon } from "@/content/addons";
-import { faqLd } from "@/lib/seo";
+import { filmForAddon, filmMedia } from "@/content/films";
+import { faqLd, videoLd } from "@/lib/seo";
 
 const quote = (what: string) => `/contact?konu=fiyat&cozum=${encodeURIComponent(what)}`;
 
@@ -18,9 +20,25 @@ const quote = (what: string) => `/contact?konu=fiyat&cozum=${encodeURIComponent(
  * numbered steps, then its questions. Which package carries it is told only on /fiyatlar.
  */
 export function AddonPage({ a }: { a: Addon }) {
+  // The add-on's film, once delivered (scripts/build-videos.mjs FILMS): right under the hero, chapters and text.
+  const film = filmForAddon(a.slug);
   return (
     <>
       <JsonLd data={faqLd(a.faq)} />
+      {film && (
+        <JsonLd
+          data={videoLd({
+            name: `Sayos ${film.title}`,
+            description: film.summary,
+            seconds: film.seconds,
+            contentUrl: filmMedia(film).src,
+            thumbnailUrl: filmMedia(film).poster,
+            pagePath: `/solutions/${a.slug}`,
+            uploadDate: film.published,
+            transcript: film.transcript.map((l) => l.text).join(" "),
+          })}
+        />
+      )}
       <SolutionHero
         name={a.name}
         slug={a.slug}
@@ -39,12 +57,15 @@ export function AddonPage({ a }: { a: Addon }) {
           </>
         }
         jumps={[
+          ...(film ? [{ href: "#film", label: "Tanıtım filmi" }] : []),
           { href: "#ne-zaman", label: "Ne zaman gerekir" },
           { href: "#neler-var", label: "Neler var" },
           { href: "#nasil-acilir", label: "Nasıl açılır" },
           { href: "#sorular", label: "Sorular" },
         ]}
       />
+
+      {film && <FilmSection film={film} />}
 
       <section aria-labelledby="ne-zaman" className="bg-surface">
         <div className="wrap py-14 md:py-20">

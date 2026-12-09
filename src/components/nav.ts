@@ -1,4 +1,4 @@
-import { site } from "@/lib/site";
+import { trainingVisible } from "@/content/tutorials";
 import {
   Bot,
   Boxes,
@@ -257,7 +257,7 @@ export const mainNav: NavGroup[] = [
         title: g.title,
         items: g.slugs.map(featureLink),
       })),
-      aside: site.trainingVisible
+      aside: trainingVisible
         ? {
             eyebrow: "Videolar",
             title: "Kısa videolarla öğrenin",
@@ -273,7 +273,7 @@ export const mainNav: NavGroup[] = [
     },
   },
   { href: "/pricing", label: "Fiyatlar" },
-  ...(site.trainingVisible ? [{ href: "/training", label: "Eğitim videoları" }] : []),
+  ...(trainingVisible ? [{ href: "/training", label: "Eğitim videoları" }] : []),
   { href: "/faq", label: "Sık sorulanlar" },
   { href: "/contact", label: "İletişim" },
 ];

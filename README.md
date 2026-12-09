@@ -19,7 +19,7 @@ pnpm build && pnpm start
 | Ne | Kaynak | Güncelleme |
 |---|---|---|
 | Videolar, ekran görüntüleri, logolar | `../../bihesap-kahya-app/promo-video/out`, `promo-video/public/ui3`, `web/public/brand` | `pnpm media` (yalnız eksikleri üretir; `--force` hepsini) |
-| Eğitim bölümleri ve adımları, film metinleri | `promo-video/out/07-ogrenim/BENIOKU.md`, film `.srt` dosyaları | `pnpm content` → `src/content/generated/*.json` |
+| Eğitim videoları ve filmler (video, kapak, altyazı, bölümler, metin) | `promo-video/out/sayos-ogrenim/` (NN-ad.mp4 + .srt + BENIOKU.md bölümü), film klasörü (ad.mp4 + ad.srt + bolumler.txt, isteğe bağlı kapak.jpg); film listesi `scripts/build-videos.mjs` FILMS | `pnpm videos` → `public/media/{egitim,film}` + `src/content/generated/{tutorials,films}.json`; eksik teslim yayınlanmaz, yalnız uyarı |
 | Özellik sayfaları | `src/content/features.ts` | elle; yalnız uygulamada olan özellikler |
 | Planlar ve fiyatlar | `src/lib/site.ts` | API plan seed'i (`api/src/modules/system/seeder/plan-seed.service.ts`) ile birlikte |
 

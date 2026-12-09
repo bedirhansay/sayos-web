@@ -13,7 +13,7 @@ import { Frame } from "@/components/Frame";
 import { JsonLd } from "@/components/JsonLd";
 import { SectionJumps } from "@/components/SectionJumps";
 import { featureBySlug, features } from "@/content/features";
-import { clock, tutorialBySlug } from "@/content/tutorials";
+import { clock, lessonsBySlug } from "@/content/tutorials";
 import { faqLd, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -43,7 +43,7 @@ export default async function FeaturePage({ params }: PageProps<"/features/[slug
   const f = featureBySlug(slug);
   if (!f) notFound();
 
-  const lessons = f.tutorials.map(tutorialBySlug).filter((t) => t !== undefined);
+  const lessons = f.tutorials.map(lessonsBySlug).filter((t) => t !== undefined);
   const main = lessons[0];
   const others = features.filter((o) => o.slug !== f.slug);
 
@@ -66,7 +66,7 @@ export default async function FeaturePage({ params }: PageProps<"/features/[slug
                 <a href={site.app.register} className="btn btn-petrol">
                   Ücretsiz başlayın
                 </a>
-                {main && site.trainingVisible && (
+                {main?.video && (
                   <Link href={`/training/${main.slug}`} className="btn btn-line">
                     <PlayCircle size={18} aria-hidden />
                     Nasıl kullanılır, {clock(main.seconds)}
@@ -129,7 +129,7 @@ export default async function FeaturePage({ params }: PageProps<"/features/[slug
             </h2>
             <p className="lead mt-4 max-w-2xl text-muted">
               Uygulamadaki gerçek adımlar.
-              {site.trainingVisible && (
+              {main.video && (
                 <>
                   {" "}
                   Tamamını{" "}

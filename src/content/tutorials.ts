@@ -2,8 +2,20 @@ import data from "./generated/tutorials.json";
 
 export type Tutorial = (typeof data)[number];
 
-export const tutorials: Tutorial[] = data;
+const all: Tutorial[] = data;
+/** Every tutorial's address, published or not: Next needs a non-empty list; an unpublished one answers 404. */
+export const tutorialSlugs = all.map((t) => t.slug);
+
+/**
+ * Published training videos: only those with a Sayos render (scripts/build-videos.mjs sets `video`). Each one appears
+ * on its own, as it is delivered; the hub, links and sitemap follow this list, never a hand-set switch.
+ */
+export const tutorials: Tutorial[] = all.filter((t) => t.video);
 export const tutorialBySlug = (slug: string) => tutorials.find((t) => t.slug === slug);
+/** The training section exists once one video is published. */
+export const trainingVisible = tutorials.length > 0;
+/** A tutorial's lesson text whether or not its video is out yet (the feature pages' "Adım adım"). */
+export const lessonsBySlug = (slug: string) => all.find((t) => t.slug === slug);
 
 
 export const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;

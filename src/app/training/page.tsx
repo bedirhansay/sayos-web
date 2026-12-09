@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { site } from "@/lib/site";
 import { Img } from "@/components/Img";
 import Link from "next/link";
 
 import { CtaBand } from "@/components/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
-import { clock, tutorials } from "@/content/tutorials";
+import { clock, tutorials, trainingVisible } from "@/content/tutorials";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -18,7 +17,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function TutorialsPage() {
-  if (!site.trainingVisible) notFound();
+  if (!trainingVisible) notFound();
   const total = tutorials.reduce((s, t) => s + t.seconds, 0);
   return (
     <>

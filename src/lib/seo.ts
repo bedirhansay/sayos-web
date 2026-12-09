@@ -131,6 +131,8 @@ export function videoLd(v: {
   thumbnailUrl: string;
   pagePath: string;
   transcript?: string;
+  /** YYYY-MM-DD; the Kâhya-era media went live 2026-10-20. */
+  uploadDate?: string;
 }): WithContext<VideoObject> {
   const m = Math.floor(v.seconds / 60);
   const s = v.seconds % 60;
@@ -143,8 +145,7 @@ export function videoLd(v: {
     contentUrl: absoluteUrl(v.contentUrl),
     thumbnailUrl: absoluteUrl(v.thumbnailUrl),
     embedUrl: absoluteUrl(v.pagePath),
-    // Every film and tutorial went live together (first commit of public/media, 2026-10-20).
-    uploadDate: "2026-10-20",
+    uploadDate: v.uploadDate ?? "2026-10-20",
     inLanguage: "tr-TR",
     publisher: { "@id": orgId },
     ...(v.transcript ? { transcript: v.transcript } : {}),

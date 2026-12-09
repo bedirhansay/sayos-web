@@ -1,12 +1,11 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/lib/site";
 
 import { features } from "@/content/features";
 import { guides } from "@/content/guides";
 import { sectors } from "@/content/sectors";
 import { addons } from "@/content/addons";
 import { solutions } from "@/content/solutions";
-import { tutorials } from "@/content/tutorials";
+import { tutorials, trainingVisible } from "@/content/tutorials";
 import { absoluteUrl } from "@/lib/seo";
 
 // The last meaningful content change (bump it with the next one); a fixed date keeps the build static.
@@ -30,8 +29,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...addons.map((a) => page(`/solutions/${a.slug}`, 0.7)),
     page("/sectors", 0.7),
     ...sectors.map((s) => page(`/sectors/${s.slug}`, 0.7)),
-    ...(site.trainingVisible ? [page("/training", 0.7)] : []),
-    ...(site.trainingVisible ? tutorials : []).map((t) =>
+    ...(trainingVisible ? [page("/training", 0.7)] : []),
+    ...tutorials.map((t) =>
       page(`/training/${t.slug}`, 0.6, {
         videos: [
           {

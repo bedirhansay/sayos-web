@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { site } from "@/lib/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -8,11 +7,11 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { VideoPlayer } from "@/components/VideoPlayer";
 import { features } from "@/content/features";
-import { anchor, clock, tutorialBySlug, tutorialDescription, tutorials } from "@/content/tutorials";
+import { anchor, clock, tutorialBySlug, tutorialDescription, tutorialSlugs, tutorials } from "@/content/tutorials";
 import { pageMetadata, videoLd } from "@/lib/seo";
 
 export function generateStaticParams() {
-  return tutorials.map((t) => ({ slug: t.slug }));
+  return tutorialSlugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/training/[slug]">): Promise<Metadata> {
@@ -36,7 +35,7 @@ export async function generateMetadata({ params }: PageProps<"/training/[slug]">
 export default async function TutorialPage({ params }: PageProps<"/training/[slug]">) {
   const { slug } = await params;
   const t = tutorialBySlug(slug);
-  if (!t || !site.trainingVisible) notFound();
+  if (!t) notFound();
   const index = tutorials.indexOf(t);
   const prev = tutorials[index - 1];
   const next = tutorials[index + 1];
@@ -52,6 +51,7 @@ export default async function TutorialPage({ params }: PageProps<"/training/[slu
           contentUrl: `/media/egitim/${t.file}.mp4`,
           thumbnailUrl: `/media/egitim/${t.file}.webp`,
           pagePath: `/training/${t.slug}`,
+          uploadDate: t.published || undefined,
           transcript: t.lessons.map((l) => `${l.title}: ${l.steps.join(". ")}.`).join("\n"),
         })}
       />
@@ -70,6 +70,7 @@ export default async function TutorialPage({ params }: PageProps<"/training/[slu
             poster={`/media/egitim/${t.file}.webp`}
             title={t.title}
             duration={clock(t.seconds)}
+            captions={t.captions ? `/media/egitim/${t.file}.vtt` : undefined}
             priority
           />
         </div>

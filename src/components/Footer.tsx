@@ -1,3 +1,4 @@
+import { trainingVisible } from "@/content/tutorials";
 import Link from "next/link";
 
 import { features } from "@/content/features";
@@ -35,7 +36,7 @@ const columns = [
     title: "Sayos",
     links: [
       { href: "/features/sayos-ai", label: "Sayos AI" },
-      ...(site.trainingVisible ? [{ href: "/training", label: "Eğitim videoları" }] : []),
+      ...(trainingVisible ? [{ href: "/training", label: "Eğitim videoları" }] : []),
       { href: "/guides", label: "Rehberler" },
       { href: "/faq", label: "Sık sorulanlar" },
       { href: "/contact", label: "İletişim" },
