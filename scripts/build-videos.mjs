@@ -31,8 +31,8 @@ const FILMS = [
     title: "Eğitim modülü tanıtım filmi",
     summary: "Öğrenci ve veli kaydından ödeme planına, yoklamadan veli portalına Eğitim modülü baştan sona.",
     addon: "education",
-    // The render has its subtitles burned in: the .srt only feeds the transcript, no caption track over them.
-    burnedIn: true,
+    // The site gets the clean render (subtitles as a track); -altyazili.mp4 next to it is for social media.
+    burnedIn: false,
   },
 ];
 
