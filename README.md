@@ -1,6 +1,6 @@
-# Kahya web sitesi
+# SAYOS web sitesi
 
-Kahya by biHesap'ın tanıtım sitesi. Next.js 16 (App Router, Cache Components), Tailwind CSS 4, TypeScript.
+SAYOS ofis yönetim programının tanıtım sitesi (sayos.com.tr). Next.js 16 (App Router, Cache Components), Tailwind CSS 4, TypeScript.
 Tüm sayfalar derleme anında statik üretilir.
 
 ## Çalıştırma

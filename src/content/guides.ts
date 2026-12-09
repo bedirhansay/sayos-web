@@ -1,6 +1,6 @@
 /**
  * Guides: plain answers to the questions an office asks before choosing software. The first paragraph answers the
- * question in a sentence or two (search and AI answers quote it). Kahya claims follow src/content/features.ts and
+ * question in a sentence or two (search and AI answers quote it). SAYOS claims follow src/content/features.ts and
  * the plan catalogue (src/content/plans.ts); no figures we cannot stand behind.
  */
 export type Guide = {
@@ -39,7 +39,7 @@ export const guides: Guide[] = [
         heading: "Muhasebe programından farkı ne?",
         body: [
           "Muhasebe programı resmî kayıt içindir: fatura, yevmiye, beyanname. Ofis yönetim programı ise ofisin günlük işini izler: görevler, müşteri görüşmeleri, cari bakiye, izinler, onaylar.",
-          "İkisi birbirinin yerine geçmez. Kahya da bir muhasebe programı değildir; fatura kesmez ve bankanıza bağlanmaz. Ay sonunda kayıtları mali müşavirinize tek dosyada gönderirsiniz.",
+          "İkisi birbirinin yerine geçmez. SAYOS da bir muhasebe programı değildir; fatura kesmez ve bankanıza bağlanmaz. Ay sonunda kayıtları mali müşavirinize tek dosyada gönderirsiniz.",
         ],
       },
       {
@@ -56,10 +56,10 @@ export const guides: Guide[] = [
         ],
       },
       {
-        heading: "Kahya bunları nasıl karşılıyor?",
-        screen: { src: "/media/home/s2-gorev.webp", alt: "Kahya’da görevler: sorumlusu ve bitiş tarihiyle iş listesi. Örnek veri." },
+        heading: "SAYOS bunları nasıl karşılıyor?",
+        screen: { src: "/media/home/s2-gorev.webp", alt: "SAYOS’ta görevler: sorumlusu ve bitiş tarihiyle iş listesi. Örnek veri." },
         body: [
-          "Kahya üç çözümden oluşur: Ofis yönetimi, CRM (müşteri ilişkileri) ile Finans ve cari. İhtiyacınız olanı açarsınız; menü yalnızca onları gösterir. Tarayıcıda çalışır, telefonda ana ekrana eklenir.",
+          "SAYOS üç çözümden oluşur: Ofis yönetimi, CRM (müşteri ilişkileri) ile Finans ve cari. İhtiyacınız olanı açarsınız; menü yalnızca onları gösterir. Tarayıcıda çalışır, telefonda ana ekrana eklenir.",
           "Kayıt olan her firma 30 gün Kurumsal paketi dener, süre bitince Ücretsiz pakete geçer ve verileri yerinde kalır. Veriler her gün yedeklenir; silinen kayıt 30 gün içinde geri alınır.",
         ],
       },
@@ -111,7 +111,7 @@ export const guides: Guide[] = [
       },
       {
         heading: "Cari takip programı ne kazandırır?",
-        screen: { src: "/media/ozellikler/cari-liste.webp", alt: "Kahya’da cari listesi: her müşterinin bakiyesi. Örnek veri." },
+        screen: { src: "/media/ozellikler/cari-liste.webp", alt: "SAYOS’ta cari listesi: her müşterinin bakiyesi. Örnek veri." },
         body: ["Bir cari takip programında:"],
         list: [
           "Her hareket kaydedildiği anda bakiye güncellenir; yürüyen bakiye satır satır görünür.",
@@ -124,8 +124,8 @@ export const guides: Guide[] = [
       {
         heading: "Excel'den geçiş zor mu?",
         body: [
-          "Değil. Kahya'da müşteri, tedarikçi ve açılış bakiyelerini hazır bir şablonla Excel'den içeri alırsınız; içeri almadan önce bir önizleme görürsünüz. İsterseniz bu aktarımı bizim ekibimiz yapar.",
-          "Kahya bir muhasebe programı değildir: fatura kesmez ve bankanıza bağlanmaz. Cari bakiyenizi takip eder; resmî kayıt için ayın hareketlerini mali müşavirinize tek dosyada gönderirsiniz.",
+          "Değil. SAYOS'ta müşteri, tedarikçi ve açılış bakiyelerini hazır bir şablonla Excel'den içeri alırsınız; içeri almadan önce bir önizleme görürsünüz. İsterseniz bu aktarımı bizim ekibimiz yapar.",
+          "SAYOS bir muhasebe programı değildir: fatura kesmez ve bankanıza bağlanmaz. Cari bakiyenizi takip eder; resmî kayıt için ayın hareketlerini mali müşavirinize tek dosyada gönderirsiniz.",
         ],
       },
     ],
@@ -136,7 +136,7 @@ export const guides: Guide[] = [
       },
       {
         q: "Mevcut Excel dosyalarımı aktarabilir miyim?",
-        a: "Evet. Kahya'da müşteri, tedarikçi ve açılış bakiyeleri hazır şablonla Excel'den aktarılır; aktarmadan önce önizleme görürsünüz.",
+        a: "Evet. SAYOS'ta müşteri, tedarikçi ve açılış bakiyeleri hazır şablonla Excel'den aktarılır; aktarmadan önce önizleme görürsünüz.",
       },
     ],
     related: ["accounts", "payment-plans", "reports"],
@@ -181,10 +181,10 @@ export const guides: Guide[] = [
         ],
       },
       {
-        heading: "Kahya'da izin takibi",
-        screen: { src: "/screens/izinler.webp", alt: "Kahya’da izin talepleri: personel, tarih, gün sayısı ve durum. Örnek veri." },
+        heading: "SAYOS'ta izin takibi",
+        screen: { src: "/screens/izinler.webp", alt: "SAYOS’ta izin talepleri: personel, tarih, gün sayısı ve durum. Örnek veri." },
         body: [
-          "Kahya'da çalışan izni telefondan ister; talep yöneticinin Onayınızı bekleyenler listesine düşer. Onaylanan izin takvime ve puantaja işlenir, kalan hak personel kartında görünür.",
+          "SAYOS'ta çalışan izni telefondan ister; talep yöneticinin Onayınızı bekleyenler listesine düşer. Onaylanan izin takvime ve puantaja işlenir, kalan hak personel kartında görünür.",
           "Avans, masraf ve satın alma talepleri de aynı onay akışından geçer. Onay adımlarını siz belirlersiniz, yokken yerinize birine vekâlet verebilirsiniz.",
         ],
       },
@@ -230,9 +230,9 @@ export const guides: Guide[] = [
         ],
       },
       {
-        heading: "Kahya'da kasa ve banka",
+        heading: "SAYOS'ta kasa ve banka",
         body: [
-          "Kahya'da Kasa ve banka bölümüyle kasalarınızı, banka hesaplarınızı ve kredi kartlarınızı bakiyeleriyle tutarsınız. Hesap eklerken ad yeter; banka, şube, IBAN, kartın son 4 hanesi, limiti, hesap kesim ve son ödeme günü isteğe bağlı. Hesap TL, dolar ya da euro olarak açılır.",
+          "SAYOS'ta Kasa ve banka bölümüyle kasalarınızı, banka hesaplarınızı ve kredi kartlarınızı bakiyeleriyle tutarsınız. Hesap eklerken ad yeter; banka, şube, IBAN, kartın son 4 hanesi, limiti, hesap kesim ve son ödeme günü isteğe bağlı. Hesap TL, dolar ya da euro olarak açılır.",
           "Hesabı eklerken açılış bakiyesini ve tarihini, kredi kartında açılıştaki kart borcunu yazarsınız. Kasa ve bankada bakiye, kartta kart borcu, kullanılabilir limit ve son ödeme günü görünür.",
         ],
       },
@@ -244,20 +244,20 @@ export const guides: Guide[] = [
         ],
       },
       {
-        heading: "Kahya ne yapmaz?",
+        heading: "SAYOS ne yapmaz?",
         body: [
-          "Kahya bankanıza bağlanmaz, hesap hareketlerini kendiliğinden çekmez ve fatura kesmez.",
+          "SAYOS bankanıza bağlanmaz, hesap hareketlerini kendiliğinden çekmez ve fatura kesmez.",
         ],
       },
     ],
     faq: [
       {
-        q: "Kasa ve banka Kahya'da var mı?",
+        q: "Kasa ve banka SAYOS'ta var mı?",
         a: "Evet. Kasa ve banka ücretli paketlerin hepsinde dahildir; Ücretsiz pakette yoktur. Yalnız cari takibi yapıyorsanız Ayarlar › Modüller’den kapatırsınız.",
       },
       {
         q: "Kasa ve banka kayıtları resmî kaydın yerine geçer mi?",
-        a: "Hayır. Kahya resmî kayıt tutmaz; kasa ve banka kayıtları ofisin günlük takibi içindir. Resmî defterleriniz muhasebe programınızda ya da müşavirinizde kalır.",
+        a: "Hayır. SAYOS resmî kayıt tutmaz; kasa ve banka kayıtları ofisin günlük takibi içindir. Resmî defterleriniz muhasebe programınızda ya da müşavirinizde kalır.",
       },
     ],
     related: ["accounts", "payment-plans", "reports"],

@@ -1,7 +1,7 @@
 import { SectionHead } from "@/components/SectionHead";
 import { vsScattered } from "@/content/solutions";
 
-/** Excel, WhatsApp and paper against Kahya, one everyday question per row. */
+/** Excel, WhatsApp and paper against SAYOS, one everyday question per row. */
 export function VsScattered() {
   return (
     <section aria-labelledby="karsilastir">
@@ -9,13 +9,13 @@ export function VsScattered() {
         <SectionHead
           id="karsilastir"
           title="Excel, WhatsApp ve kâğıt yerine"
-          lead="Bir ofisin her gün sorduğu sorular. Dağınık araçlarla ve Kahya ile cevabı nerede?"
+          lead="Bir ofisin her gün sorduğu sorular. Dağınık araçlarla ve SAYOS ile cevabı nerede?"
         />
         <div className="mt-12 overflow-hidden rounded-2xl border border-line">
           <div className="hidden grid-cols-[1fr_1fr_1.2fr] bg-mist text-sm font-semibold md:grid">
             <span className="px-5 py-3">Soru</span>
             <span className="px-5 py-3 text-muted">Excel, WhatsApp, kâğıt</span>
-            <span className="px-5 py-3 text-brass">Kahya</span>
+            <span className="px-5 py-3 text-brass">SAYOS</span>
           </div>
           <ul className="divide-y divide-line">
             {vsScattered.map(([q, before, after]) => (
@@ -29,7 +29,7 @@ export function VsScattered() {
                 </span>
                 <span className="flex gap-2 md:bg-brand-50/60 md:px-5 md:py-4">
                   <span>
-                    <span className="font-semibold text-ink md:sr-only">Kahya ile: </span>
+                    <span className="font-semibold text-ink md:sr-only">SAYOS ile: </span>
                     {after}
                   </span>
                 </span>

@@ -190,7 +190,7 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
             <div id="sektorler" className="mt-14 scroll-mt-28 md:mt-20">
               <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
                 <h3 className="font-display text-[1.7rem] font-bold leading-tight tracking-[-0.02em]">Bu çözümü kullanan sektörler</h3>
-                <p className="lead text-muted">Her sektörün sayfasında bugün nerede takıldığı ve Kahya’da nasıl çözüldüğü yazar.</p>
+                <p className="lead text-muted">Her sektörün sayfasında bugün nerede takıldığı ve SAYOS’ta nasıl çözüldüğü yazar.</p>
               </div>
               <ul className="mt-8 grid border-t border-line sm:grid-cols-2 lg:grid-cols-3">
                 {usedBy.map((x) => (

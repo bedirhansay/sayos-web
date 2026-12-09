@@ -1,4 +1,3 @@
-import films from "./generated/films.json";
 import data from "./generated/tutorials.json";
 
 export type Tutorial = (typeof data)[number];
@@ -6,7 +5,6 @@ export type Tutorial = (typeof data)[number];
 export const tutorials: Tutorial[] = data;
 export const tutorialBySlug = (slug: string) => tutorials.find((t) => t.slug === slug);
 
-export const filmTranscripts = films;
 
 export const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 
@@ -16,10 +14,10 @@ export const tutorialDescription = (t: Tutorial) => {
   let list = "";
   for (const l of t.lessons) {
     const next = `${list ? `${list}, ` : ""}${l.title.toLocaleLowerCase("tr")}`;
-    if (`Kahya eğitim videosu: ${next}${tail}`.length > 155) break;
+    if (`SAYOS eğitim videosu: ${next}${tail}`.length > 155) break;
     list = next;
   }
-  return `Kahya eğitim videosu: ${list}${tail}`;
+  return `SAYOS eğitim videosu: ${list}${tail}`;
 };
 
 export const anchor = (s: string) =>

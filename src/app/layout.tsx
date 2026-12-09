@@ -29,8 +29,8 @@ const body = Instrument_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Kahya | Ofis yönetim programı: cari, görev, personel ve izin takibi",
-    template: "%s | Kahya",
+    default: "SAYOS | Ofis yönetim programı: cari, görev, personel ve izin takibi",
+    template: "%s | SAYOS",
   },
   description: site.description,
   applicationName: site.fullName,
@@ -47,9 +47,9 @@ export const metadata: Metadata = {
     siteName: site.fullName,
     locale: "tr_TR",
     type: "website",
-    images: [{ url: "/og/kahya-og.jpg", width: 1200, height: 630, alt: site.fullName }],
+    images: [{ url: "/og/sayos-og.jpg", width: 1200, height: 630, alt: site.fullName }],
   },
-  twitter: { card: "summary_large_image", images: ["/og/kahya-og.jpg"] },
+  twitter: { card: "summary_large_image", images: ["/og/sayos-og.jpg"] },
   robots: { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-video-preview": -1 } },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,

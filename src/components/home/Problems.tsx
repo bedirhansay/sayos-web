@@ -6,7 +6,7 @@ import { ProblemsMore } from "./ProblemsMore";
 type Problem = { icon: LucideIcon; said: string; answer: string; href: string; link: string };
 
 /**
- * Eight everyday office problems, each in the customer's words, each answered by a live Kahya feature.
+ * Eight everyday office problems, each in the customer's words, each answered by a live SAYOS feature.
  * Every answer is a sentence that already stands on a feature page; nothing here is promised ahead.
  */
 const problems: Problem[] = [
@@ -41,7 +41,7 @@ const problems: Problem[] = [
   {
     icon: Boxes,
     said: "Stok sayımı kafadan yapılıyor.",
-    answer: "Ürünler ve depolar tek listede. Kritik seviyeye ineni Kahya işaretler, satışta seçilen ürün stoktan düşer.",
+    answer: "Ürünler ve depolar tek listede. Kritik seviyeye ineni SAYOS işaretler, satışta seçilen ürün stoktan düşer.",
     href: "/solutions/inventory",
     link: "Stok ve depolar",
   },
@@ -95,7 +95,7 @@ export function Problems() {
           <h2 id="sorunlar" className="title">
             Hangi sorunları çözer
           </h2>
-          <p className="lead mt-4 text-muted">Ofislerden en sık duyduğumuz sekiz cümle ve Kahya’daki karşılıkları.</p>
+          <p className="lead mt-4 text-muted">Ofislerden en sık duyduğumuz sekiz cümle ve SAYOS’taki karşılıkları.</p>
         </div>
         <ul className="mt-10 grid border-t border-line md:grid-cols-2 md:gap-x-12">
           {problems.slice(0, 4).map((p) => (

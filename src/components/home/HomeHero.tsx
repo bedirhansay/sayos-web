@@ -34,7 +34,7 @@ const sectorsShort: [string, string][] = [
 const pad = (n: number) => String(n + 1).padStart(2, "0");
 
 /**
- * The home opening: five slides, each a real Kahya screen on a laptop and on a phone. The only motion on the page: a cross-fade every 8 s,
+ * The home opening: five slides, each a real SAYOS screen on a laptop and on a phone. The only motion on the page: a cross-fade every 8 s,
  * paused under the pointer or keyboard focus; with reduced motion the first slide stays.
  */
 export function HomeHero({ slides }: { slides: HeroSlide[] }) {
@@ -76,7 +76,7 @@ export function HomeHero({ slides }: { slides: HeroSlide[] }) {
       <div className="wrap grid gap-10 pb-12 pt-[104px] md:pt-[128px] lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-center lg:gap-14 lg:pb-16">
         <div className="home-in min-w-0">
           <h1 id="giris" className="sr-only">
-            Kahya: küçük ve orta ölçekli ofisler için ofis yönetim programı; cari, görev, personel ve müşteri takibi tek yerde
+            SAYOS: küçük ve orta ölçekli ofisler için ofis yönetim programı; cari, görev, personel ve müşteri takibi tek yerde
           </h1>
           <p className="text-[0.95rem] font-semibold text-brand">
             <span className="tabular-nums">{pad(i)}</span> / {s.tag}
@@ -211,7 +211,7 @@ export function HomeHero({ slides }: { slides: HeroSlide[] }) {
         <Trust className="lg:hidden" />
       </div>
 
-      <nav aria-label="Kahya'nın hazır geldiği sektörler" className="relative border-t border-line">
+      <nav aria-label="SAYOS'un hazır geldiği sektörler" className="relative border-t border-line">
         <div className="wrap flex flex-wrap items-center gap-x-6 gap-y-1 py-4 text-[0.92rem]">
           <span className="text-muted">Hazır gelir:</span>
           {sectorsShort.map(([slug, name]) => (

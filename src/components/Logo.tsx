@@ -1,20 +1,26 @@
-import Image from "next/image";
+/* eslint-disable @next/next/no-img-element -- small static SVGs; next/image adds nothing here */
 import Link from "next/link";
 
 import { cn } from "@/lib/cn";
 
-export function Logo({ tone = "light", className }: { tone?: "light" | "dark"; className?: string }) {
+/**
+ * The SAYOS lockup. In the header (`compact`) the full menu leaves no room for the wordmark between 1280 and
+ * 1535 px, so there the S mark stands alone; every other width shows mark and wordmark.
+ */
+export function Logo({ tone = "light", compact, className }: { tone?: "light" | "dark"; compact?: boolean; className?: string }) {
+  const suffix = tone === "light" ? "" : "-light";
   return (
-    <Link href="/" aria-label="Kahya ana sayfa" className={cn("inline-flex min-h-11 items-center", className)}>
-      <Image
-        src={tone === "light" ? "/brand/kahya-lockup.svg" : "/brand/kahya-lockup-light.svg"}
-        alt="Kahya"
-        width={120}
-        height={40}
-        priority
-        unoptimized
-        className="h-8 w-auto"
+    <Link href="/" aria-label="SAYOS ana sayfa" className={cn("inline-flex min-h-11 shrink-0 items-center", className)}>
+      <img
+        src={`/brand/sayos-lockup${suffix}.svg`}
+        alt="SAYOS"
+        width={122}
+        height={32}
+        className={cn("h-8 w-[122px] max-w-none", compact && "xl:hidden 2xl:block")}
       />
+      {compact && (
+        <img src={`/brand/sayos-mark${suffix}.svg`} alt="SAYOS" width={32} height={32} className="hidden size-5 max-w-none xl:block 2xl:hidden" />
+      )}
     </Link>
   );
 }

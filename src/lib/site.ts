@@ -2,17 +2,17 @@
  * Company and product facts the site relies on. Prices are not published: solutions and
  * add-ons are quoted on request (src/content/solutions.ts).
  */
-// The web app lives on its own subdomain; this site is kahya.sayos.com.tr.
+// The web app lives on its own subdomain; this site is sayos.com.tr.
 export const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://kahyaapp.sayos.com.tr";
 
 export const site = {
-  name: "Kahya",
-  fullName: "Kahya by Sayos",
+  name: "SAYOS",
+  fullName: "SAYOS",
   tagline: "Ofisinizin bütün parçaları, bir arada.",
   description:
-    "Kahya; cari, görev, personel, izin, talep ve onayları tek yerde toplayan web tabanlı ofis yönetim programı. Küçük ve orta ölçekli ofisler için.",
+    "SAYOS; cari, görev, personel, izin, talep ve onayları tek yerde toplayan web tabanlı ofis yönetim programı. Küçük ve orta ölçekli ofisler için.",
   // The marketing site's own address. Set NEXT_PUBLIC_SITE_URL in each environment.
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://kahya.sayos.com.tr",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://sayos.com.tr",
   email: "info@sayos.com.tr",
   // WhatsApp Business number, digits only with the country code (905xxxxxxxxx); the chat button shows once it is set.
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "",

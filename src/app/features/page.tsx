@@ -26,7 +26,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/features",
   title: "Özellikler: cari, görev, e-posta, personel, onay",
   description:
-    "Kahya’nın modülleri: cari takibi, ödeme planları, görevler, projeler, e-posta, personel ve izin, talep ve onay, dokümanlar, raporlar ve Kahya AI.",
+    "SAYOS’un modülleri: cari takibi, ödeme planları, görevler, projeler, e-posta, personel ve izin, talep ve onay, dokümanlar, raporlar ve SAYOS AI.",
 });
 
 const toolIcons: Record<string, LucideIcon> = {
@@ -141,7 +141,7 @@ export default function FeaturesPage() {
             Ek hizmetler
           </h2>
           <p className="max-w-2xl leading-relaxed text-muted">
-            E-posta, Stok, Teklif, Filo ve Kahya AI gibi ek hizmetler ihtiyacınız olunca açılır.{" "}
+            E-posta, Stok, Teklif, Filo ve SAYOS AI gibi ek hizmetler ihtiyacınız olunca açılır.{" "}
             <Link href="/solutions#ek-hizmetler" className="link">
               Ek hizmetlerin hepsi
             </Link>

@@ -19,11 +19,11 @@
       "e-posta": "email",
       "stok": "inventory",
       "teklif": "quotes",
-      "kahya-ai": "kahya-ai",
       "filo": "fleet",
       "ticari-paket": "business-pack",
       "musteri-portali": "customer-portal",
-      "egitim": "education"
+      "egitim": "education",
+      "kahya-ai": "sayos-ai"
     },
     "features": {
       "cari-takibi": "accounts",
@@ -35,7 +35,7 @@
       "talep-ve-onay": "requests-and-approvals",
       "dokuman-ve-sozlesme": "documents-and-contracts",
       "raporlar": "reports",
-      "kahya-ai": "kahya-ai"
+      "kahya-ai": "sayos-ai"
     },
     "sectors": {
       "danismanlik-ve-ajans": "consulting-and-agencies",
@@ -70,8 +70,7 @@
       "personel-ve-izinler": "staff-and-leave",
       "talepler-ve-onaylar": "requests-and-approvals",
       "raporlar": "reports",
-      "ayarlar-ve-araclar": "settings-and-tools",
-      "kahya-ai": "kahya-ai"
+      "ayarlar-ve-araclar": "settings-and-tools"
     }
   }
 }

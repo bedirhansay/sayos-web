@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
  * band until they are redesigned.
  */
 export function CtaBand({
-  title = "Ofisinizi Kahya’ya taşıyın",
+  title = "Ofisinizi SAYOS’a taşıyın",
   body = "Hesabınızı birkaç dakikada açabilirsiniz. Sorunuz varsa bize yazın, biz dönelim.",
   tex = false,
   request,

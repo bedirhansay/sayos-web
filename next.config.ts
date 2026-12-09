@@ -44,6 +44,12 @@ function legacyRedirects(): Redirect[] {
     // CRM is a solution, not a feature page; both feature addresses land on the solution.
     moved("/ozellikler/crm", "/solutions/crm"),
     moved("/features/crm", "/solutions/crm"),
+    // 2026-12-09 rename Kahya → SAYOS: the AI pages moved, the films and the AI tutorial were withdrawn.
+    moved("/features/kahya-ai", "/features/sayos-ai"),
+    moved("/solutions/kahya-ai", "/solutions/sayos-ai"),
+    moved("/training/kahya-ai", "/training"),
+    moved("/egitim/kahya-ai", "/training"),
+    moved("/film", "/"),
     ...pages,
     ...Object.entries(sections).map(([tr, en]) =>
       moved(`/${tr}/:path*`, `/${en}/:path*`),
@@ -68,7 +74,14 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
   async redirects() {
-    return legacyRedirects();
+    // The site moved from kahya.sayos.com.tr to the bare sayos.com.tr on 2026-12-09; www answers too.
+    const toApex = ["kahya.sayos.com.tr", "www.sayos.com.tr"].map((value) => ({
+      source: "/:path*",
+      has: [{ type: "host" as const, value }],
+      destination: "https://sayos.com.tr/:path*",
+      permanent: true,
+    }));
+    return [...toApex, ...legacyRedirects()];
   },
   async headers() {
     return [

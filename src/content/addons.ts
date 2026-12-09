@@ -4,7 +4,7 @@
  * Package facts (which plan carries what) live only on /pricing, so each page links there.
  */
 export type Addon = {
-  slug: "email" | "inventory" | "quotes" | "kahya-ai" | "fleet" | "business-pack" | "customer-portal" | "education";
+  slug: "email" | "inventory" | "quotes" | "sayos-ai" | "fleet" | "business-pack" | "customer-portal" | "education";
   name: string;
   seo: { title: string; description: string };
   title: string;
@@ -40,11 +40,11 @@ export const addons: Addon[] = [
     seo: {
       title: "E-posta ek hizmeti: firma e-postası carisiyle birlikte",
       description:
-        "Kurumsal e-posta hesabınızı Kahya’ya bağlayın: gelen kutusu sekmelere ayrılır, gönderenin cari kaydı yanında durur, iş isteyen e-posta göreve döner.",
+        "Kurumsal e-posta hesabınızı SAYOS’a bağlayın: gelen kutusu sekmelere ayrılır, gönderenin cari kaydı yanında durur, iş isteyen e-posta göreve döner.",
     },
     title: "Firma e-postası, gönderenin carisiyle yan yana",
     lead: "Mevcut e-posta hesabınızı bağlarsınız. Kişiler, faturalar ve bültenler ayrı sekmelere düşer; e-postayı açınca gönderenin cari kaydı ve ekleri yanında görünür.",
-    screen: { src: "/screens/mail.webp", alt: "Kahya e-posta: kendi e-posta kutunuzu bağlama ekranı.", width: 2000, height: 1250 },
+    screen: { src: "/screens/mail.webp", alt: "SAYOS e-posta: kendi e-posta kutunuzu bağlama ekranı.", width: 2000, height: 1250 },
     when: [
       "Müşteri e-postaları ekipte birinin kişisel kutusunda kalıyor.",
       "Fatura ve bülten kalabalığında iş isteyen e-posta gözden kaçıyor.",
@@ -69,12 +69,12 @@ export const addons: Addon[] = [
         a: "Hayır. Bağladığınız kutuları yalnız siz görürsünüz. Ortak kutular ayrıca tanımlanır ve kimin göreceğini siz seçersiniz.",
       },
       {
-        q: "Kahya benim yerime e-posta gönderir mi?",
-        a: "Hayır. E-postayı siz yazar ve gönderirsiniz. Kahya AI yalnız taslak hazırlar.",
+        q: "SAYOS benim yerime e-posta gönderir mi?",
+        a: "Hayır. E-postayı siz yazar ve gönderirsiniz. SAYOS AI yalnız taslak hazırlar.",
       },
     ],
     more: { href: "/features/email", label: "E-posta özelliğinin ayrıntısı" },
-    cta: { title: "E-postanızı Kahya’ya bağlayalım", body: "Hangi sağlayıcıyı kullandığınızı yazın, bağlantıyı birlikte kuralım." },
+    cta: { title: "E-postanızı SAYOS’a bağlayalım", body: "Hangi sağlayıcıyı kullandığınızı yazın, bağlantıyı birlikte kuralım." },
   },
   {
     slug: "inventory",
@@ -86,7 +86,7 @@ export const addons: Addon[] = [
     },
     title: "Satış girildikçe stok kendiliğinden düşer",
     lead: "Sattığınız ve aldığınız ürünlerin depodaki miktarını tutar. Satış ve alışta ürün seçtiğinizde miktar kendiliğinden düşer ya da eklenir; elle giriş, çıkış, sayım ve transfer de yapılır.",
-    screen: { src: "/media/cozumler/stok.webp", alt: "Kahya’da ürünler ve hizmetler: stok miktarı ve satış fiyatı. Örnek veri.", width: 2400, height: 1520 },
+    screen: { src: "/media/cozumler/stok.webp", alt: "SAYOS’ta ürünler ve hizmetler: stok miktarı ve satış fiyatı. Örnek veri.", width: 2400, height: 1520 },
     when: [
       "Depoda ne kaldığını sayım yapmadan bilemiyorsunuz.",
       "Satışı bir yere, stoğu başka bir Excel’e yazıyorsunuz.",
@@ -132,7 +132,7 @@ export const addons: Addon[] = [
     },
     title: "Teklif linkle gider, kabul edilince satışa döner",
     lead: "Müşterinize ya da henüz cari olmayan bir adaya fiyat teklifi hazırlar, bağlantıyla gönderir ve kararını izlersiniz. Kabul edilen teklif tek adımda satışa dönüşür.",
-    screen: { src: "/media/home/s4-teklif.webp", alt: "Kahya’da kabul edilmiş bir teklif: kalemler, indirim, KDV ve genel toplam. Örnek veri.", width: 2400, height: 1520 },
+    screen: { src: "/media/home/s4-teklif.webp", alt: "SAYOS’ta kabul edilmiş bir teklif: kalemler, indirim, KDV ve genel toplam. Örnek veri.", width: 2400, height: 1520 },
     when: [
       "Teklifi Word’de yazıp PDF olarak yolluyorsunuz.",
       "Müşterinin teklife baktığını telefonla sorarak öğreniyorsunuz.",
@@ -164,16 +164,16 @@ export const addons: Addon[] = [
     cta: { title: "İlk teklifinizi birlikte hazırlayalım", body: "Logonuzu ve şartlarınızı gönderin, şablonunuzu kuralım." },
   },
   {
-    slug: "kahya-ai",
-    name: "Kahya AI",
+    slug: "sayos-ai",
+    name: "SAYOS AI",
     seo: {
-      title: "Kahya AI ek hizmeti: sorun, hazırlasın, siz onaylayın",
+      title: "SAYOS AI ek hizmeti: sorun, hazırlasın, siz onaylayın",
       description:
-        "Kahya AI kayıtlarınıza bakarak yanıt verir, günün özetini çıkarır, fişten alış kaydı ve tahsilat hatırlatması hazırlar. Siz onaylamadan hiçbir şey kaydedilmez.",
+        "SAYOS AI kayıtlarınıza bakarak yanıt verir, günün özetini çıkarır, fişten alış kaydı ve tahsilat hatırlatması hazırlar. Siz onaylamadan hiçbir şey kaydedilmez.",
     },
-    title: "Sorun, Kahya hazırlasın, siz onaylayın",
-    lead: "Kahya AI ofisinizin kayıtlarına bakarak yanıt verir ve iş hazırlar: görev, not, tahsilat, toplantı, e-posta taslağı. Her öneri bir kart olarak gelir; siz Onayla demeden hiçbir şey kaydedilmez.",
-    screen: { src: "/screens/ai.webp", alt: "Cari kartının üstünde açılan Kahya paneli: bağlam etiketi, öneri çipleri ve Günün özeti, Tahsilat, Belgeden kayıt kartları.", width: 2000, height: 1250 },
+    title: "Sorun, SAYOS hazırlasın, siz onaylayın",
+    lead: "SAYOS AI ofisinizin kayıtlarına bakarak yanıt verir ve iş hazırlar: görev, not, tahsilat, toplantı, e-posta taslağı. Her öneri bir kart olarak gelir; siz Onayla demeden hiçbir şey kaydedilmez.",
+    screen: { src: "/screens/ai.webp", alt: "Cari kartının üstünde açılan SAYOS paneli: bağlam etiketi, öneri çipleri ve Günün özeti, Tahsilat, Belgeden kayıt kartları.", width: 2000, height: 1250 },
     when: [
       "Gün başında neyin geciktiğini birkaç ekrandan topluyorsunuz.",
       "Fişleri akşam tek tek elle giriyorsunuz.",
@@ -183,30 +183,30 @@ export const addons: Addon[] = [
       { term: "Günün özeti", text: "Rakamlar, görevler, vadeler ve uzun süredir aranmayan müşteriler." },
       { term: "Fiş fotoğrafından kayıt", text: "Tedarikçiyi, tutarı ve tarihi okuyup alış kaydını hazırlar. Görsel saklanmaz." },
       { term: "Tahsilat hatırlatmaları", text: "Vadesi geçenler için WhatsApp ekstre linki ya da e-posta taslağını toplu hazırlar." },
-      { term: "Her sayfadan Alt+K", text: "Bulunduğunuz sayfayı bırakmadan Kahya panelini açarsınız." },
+      { term: "Her sayfadan Alt+K", text: "Bulunduğunuz sayfayı bırakmadan SAYOS panelini açarsınız." },
       { term: "“Bunu nasıl yaparım?”", text: "Adımları anlatır ve yetkiniz olan sayfaya götürür." },
     ],
     open: [
       "Her firmada ayda 100 soru ücretsizdir; denemek için bir şey açmanız gerekmez.",
       "Firma yöneticisi veri işleme koşullarını onaylar; yetkisi olan kullanıcılar kullanmaya başlar.",
-      "Daha fazla soru için Ayarlar › Modüller’den Kahya AI ek hizmetini talep edin.",
+      "Daha fazla soru için Ayarlar › Modüller’den SAYOS AI ek hizmetini talep edin.",
     ],
     faq: [
       {
-        q: "Kahya AI kendi başına kayıt değiştirir mi?",
+        q: "SAYOS AI kendi başına kayıt değiştirir mi?",
         a: "Hayır. Yazan her iş bir öneri kartıdır. Siz Onayla’ya bastığınızda, sizin yetkinizle kaydedilir. E-posta göndermez, yalnız taslak hazırlar.",
       },
       {
         q: "Konuşmalar ne kadar saklanır?",
-        a: "Kahya AI konuşmaları 180 gün sonra otomatik silinir. Fiş görselleri yalnız okunur, saklanmaz.",
+        a: "SAYOS AI konuşmaları 180 gün sonra otomatik silinir. Fiş görselleri yalnız okunur, saklanmaz.",
       },
       {
         q: "Deneme süresinde açık mı?",
-        a: "30 günlük denemede Kahya AI ek hizmeti kapalıdır; ayda 100 ücretsiz soru her firmada açıktır.",
+        a: "30 günlük denemede SAYOS AI ek hizmeti kapalıdır; ayda 100 ücretsiz soru her firmada açıktır.",
       },
     ],
-    more: { href: "/features/kahya-ai", label: "Kahya AI’ın ayrıntısı" },
-    cta: { title: "Kahya AI’ı kendi verinizle görün", body: "Hesabınızı açın, ayda 100 soru ücretsiz. Sorunuz varsa yazın." },
+    more: { href: "/features/sayos-ai", label: "SAYOS AI’ın ayrıntısı" },
+    cta: { title: "SAYOS AI’ı kendi verinizle görün", body: "Hesabınızı açın, ayda 100 soru ücretsiz. Sorunuz varsa yazın." },
   },
   {
     slug: "fleet",
@@ -214,11 +214,11 @@ export const addons: Addon[] = [
     seo: {
       title: "Filo ek hizmeti: araçlar, seferler, araç bazında kâr",
       description:
-        "Araçlarınızı ve seferlerinizi Kahya’da tutun. Her gelir ve gider araca ya da sefere yazılır; araç ve sefer kârlılığı raporda hazır.",
+        "Araçlarınızı ve seferlerinizi SAYOS’ta tutun. Her gelir ve gider araca ya da sefere yazılır; araç ve sefer kârlılığı raporda hazır.",
     },
     title: "Her aracın geliri, gideri ve kârı ayrı ayrı",
     lead: "Filonuzdaki araçları ekler, sefer, gelir ve gider takibini araç bazında tutarsınız. Araç ve sefer kârlılığı raporu yıl yıl hazır gelir.",
-    screen: { src: "/media/cozumler/filo.webp", alt: "Kahya’da araç ve sefer kârlılığı: her aracın geliri, gideri, kârı ve marjı. Örnek veri.", width: 2400, height: 1520 },
+    screen: { src: "/media/cozumler/filo.webp", alt: "SAYOS’ta araç ve sefer kârlılığı: her aracın geliri, gideri, kârı ve marjı. Örnek veri.", width: 2400, height: 1520 },
     when: [
       "Yakıt ve bakım fişleri hangi araca ait, ay sonunda çıkaramıyorsunuz.",
       "Bir seferin kâr mı zarar mı ettiğini hesap makinesiyle buluyorsunuz.",
@@ -246,7 +246,7 @@ export const addons: Addon[] = [
         a: "Kapattığınız bölüm menüde görünmez; hiçbir veri silinmez. Yeniden açınca kayıtlarınız yerinde durur.",
       },
     ],
-    cta: { title: "Filonuzu Kahya’ya taşıyalım", body: "Kaç aracınız olduğunu yazın, nasıl başlayacağınızı birlikte planlayalım." },
+    cta: { title: "Filonuzu SAYOS’a taşıyalım", body: "Kaç aracınız olduğunu yazın, nasıl başlayacağınızı birlikte planlayalım." },
   },
   {
     slug: "business-pack",
@@ -258,7 +258,7 @@ export const addons: Addon[] = [
     },
     title: "Teklif, satış ve stok tek akışta",
     lead: "Stok ve Teklif’i birlikte açar. Kabul edilen teklif satışa döner; satışta seçilen ürünün miktarı depodan kendiliğinden düşer.",
-    screen: { src: "/media/cozumler/stok.webp", alt: "Kahya’da ürünler ve hizmetler: stok miktarı ve satış fiyatı. Örnek veri.", width: 2400, height: 1520 },
+    screen: { src: "/media/cozumler/stok.webp", alt: "SAYOS’ta ürünler ve hizmetler: stok miktarı ve satış fiyatı. Örnek veri.", width: 2400, height: 1520 },
     when: [
       "Hem teklif veriyor hem ürün satıyorsunuz.",
       "Paketinizde Stok dahil değil, Teklif de ayrıca lazım.",
@@ -296,7 +296,7 @@ export const addons: Addon[] = [
     },
     title: "Müşteriniz borcunu ve taksitini kendisi görür, sizi aramaz",
     lead: "Müşterinize kendi hesabını açarsınız. Firmanızın adı ve logosuyla açılan portalda bakiyesini, sıradaki ödemesini, hesap ekstresini, paylaştığınız belgeleri ve duyurularınızı görür; ödediğini oradan bildirir.",
-    screen: { src: "/media/portal/musteri-hesap.webp", alt: "Kahya müşteri portalı: bir firma müşterisinin ödenecek tutarı, sıradaki ödemesi ve ödeme planları. Örnek veri.", width: 2400, height: 1500 },
+    screen: { src: "/media/portal/musteri-hesap.webp", alt: "SAYOS müşteri portalı: bir firma müşterisinin ödenecek tutarı, sıradaki ödemesi ve ödeme planları. Örnek veri.", width: 2400, height: 1500 },
     phone: { src: "/media/portal/odemeler-tel.webp", alt: "Telefonda veli portalı: ödemeler ve sıradaki taksit. Örnek veri.", time: "09.41" },
     when: [
       "Ne kadar borcu kaldığını soran müşteri her gün telefon ediyor.",
@@ -341,8 +341,8 @@ export const addons: Addon[] = [
         "Kurslar ve eğitim kurumları için öğrenci ve sınıflar, ders programı, telefondan yoklama, sınav, ödev ve karne. Veli çocuğunun programını, notlarını ve taksitlerini portaldan görür.",
     },
     title: "Yoklama telefondan, not ve taksit velinin cebinde",
-    lead: "Öğrencilerinizi, sınıflarınızı ve ders programınızı Kahya’da tutarsınız. Öğretmen yoklamayı telefondan alır, sınav ve ödevi girer; veli çocuğunun programını, yoklamasını, notlarını ve taksitlerini portaldan görür.",
-    screen: { src: "/media/egitim-modul/ogrenci.webp", alt: "Kahya Eğitim: öğrenci kartı; veli, devam, ödeme, haftalık program ve kardeşler. Örnek veri.", width: 2400, height: 1500 },
+    lead: "Öğrencilerinizi, sınıflarınızı ve ders programınızı SAYOS’ta tutarsınız. Öğretmen yoklamayı telefondan alır, sınav ve ödevi girer; veli çocuğunun programını, yoklamasını, notlarını ve taksitlerini portaldan görür.",
+    screen: { src: "/media/egitim-modul/ogrenci.webp", alt: "SAYOS Eğitim: öğrenci kartı; veli, devam, ödeme, haftalık program ve kardeşler. Örnek veri.", width: 2400, height: 1500 },
     phone: { src: "/media/egitim-modul/veli-ana-tel.webp", alt: "Veli portalı telefonda: çocuklar, devam, gecikmiş ödeme ve bölümler. Örnek veri.", time: "09.41" },
     when: [
       "Yoklama kâğıtta, devamsızlığı ay sonunda sayıyorsunuz.",
@@ -375,12 +375,12 @@ export const addons: Addon[] = [
         a: "Hayır. Öğretmen yalnız atandığı sınıfların yoklamasını, ödevini ve sınavını görür; velinin bakiyesi, ekstresi ve taksitleri görünmez.",
       },
       {
-        q: "Kahya AI öğrenci bilgilerini okur mu?",
-        a: "Hayır. Kahya AI öğrenci kayıtlarını, notları ve sağlık bilgisini okumaz.",
+        q: "SAYOS AI öğrenci bilgilerini okur mu?",
+        a: "Hayır. SAYOS AI öğrenci kayıtlarını, notları ve sağlık bilgisini okumaz.",
       },
     ],
-    more: { href: "/sectors/education-and-courses", label: "Kurslar ve eğitim kurumları için Kahya" },
-    cta: { title: "Kurumunuzu Kahya’ya taşıyalım", body: "Öğrenci listenizi gönderin, sınıfları ve velileri birlikte açalım." },
+    more: { href: "/sectors/education-and-courses", label: "Kurslar ve eğitim kurumları için SAYOS" },
+    cta: { title: "Kurumunuzu SAYOS’a taşıyalım", body: "Öğrenci listenizi gönderin, sınıfları ve velileri birlikte açalım." },
     requestOnly: true,
   },
 ];

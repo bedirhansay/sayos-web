@@ -45,7 +45,7 @@ export default async function TutorialPage({ params }: PageProps<"/training/[slu
     <>
       <JsonLd
         data={videoLd({
-          name: `Kahya eğitimi: ${t.title}`,
+          name: `SAYOS eğitimi: ${t.title}`,
           description: tutorialDescription(t),
           seconds: t.seconds,
           contentUrl: `/media/egitim/${t.file}.mp4`,

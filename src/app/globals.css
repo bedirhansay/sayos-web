@@ -2,7 +2,7 @@
 @import "tailwindcss";
 
 /*
- * Kahya palette, as in the logo, the app and the campaign deck:
+ * SAYOS palette, as in the logo, the app and the campaign deck:
  * pine/petrol = dark bands and the app's brand green, brass = the logo's raised arm,
  * sage/mint = the logo's leg. The page is light (a cool off-white, as the app); green is its second tone: the
  * accents, the app windows and a few dark bands (.on-dark / .band-dark bring the night pine values back).
@@ -15,7 +15,7 @@
   --color-petrol-600: #14625b;
   --color-sage: #6fa58d;
   --color-mint: #bfdac8;
-  /* "brass" is the site's accent: Kahya green. The logo's gold stays only on the main call to action. */
+  /* "brass" is the site's accent: SAYOS green. The logo's gold stays only on the main call to action. */
   --color-brass: #127a65;
   --color-brass-300: #0e6b58;
   --color-gold: #e3b261;
@@ -75,7 +75,7 @@
   color: var(--color-ink);
 }
 
-/* Kahya's own screens as the app shows them in its dark mode (Kahya green): deep petrol surfaces, green accents. */
+/* SAYOS's own screens as the app shows them in its dark mode (SAYOS green): deep petrol surfaces, green accents. */
 .ui,
 .frame {
   color-scheme: dark;

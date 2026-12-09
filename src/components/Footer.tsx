@@ -32,10 +32,9 @@ const columns = [
     links: features.slice(0, 6).map((f) => ({ href: `/features/${f.slug}`, label: f.name })),
   },
   {
-    title: "Kahya",
+    title: "SAYOS",
     links: [
-      { href: "/features/kahya-ai", label: "Kahya AI" },
-      { href: "/film", label: "Tanıtım filmi" },
+      { href: "/features/sayos-ai", label: "SAYOS AI" },
       { href: "/training", label: "Eğitim videoları" },
       { href: "/guides", label: "Rehberler" },
       { href: "/faq", label: "Sık sorulanlar" },
@@ -96,7 +95,7 @@ export function Footer() {
       <div className="border-t border-line">
         <div className="wrap flex flex-col gap-2 py-6 text-sm sm:flex-row sm:items-center sm:justify-between">
           <p>
-            Kahya, bir{" "}
+            SAYOS, bir{" "}
             <a href={site.companyUrl} className="font-semibold text-ink hover:text-brass">
               Sayos
             </a>{" "}

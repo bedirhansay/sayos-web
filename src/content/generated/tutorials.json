@@ -123,7 +123,7 @@
       {
         "title": "Gelen kutusu",
         "steps": [
-          "E-posta: firmanızın gelen kutusu Kahya’nın içinde",
+          "E-posta: firmanızın gelen kutusu SAYOS’un içinde",
           "Sekmeler: Kişiler, Faturalar, Bültenler otomatik ayrılır",
           "Bir e-postayı açın",
           "Ekler ve gönderenin cari kaydı yanında",
@@ -611,7 +611,7 @@
       {
         "title": "Otomasyonlar",
         "steps": [
-          "Otomasyonlar: hatırlatmaları Kahya yapar",
+          "Otomasyonlar: hatırlatmaları SAYOS yapar",
           "Vadeden kaç gün önce hatırlatılsın: 1, 3 ya da 7 gün",
           "Görev ve sözleşme bitiş tarihleri de hatırlatılır",
           "Haftalık özet, temas kopan müşteri, tekrarlayan görevler"
@@ -653,34 +653,6 @@
           "Aradığınız kaydı bulun",
           "Geri yükle’ye tıklayın",
           "Kayıt eski yerine döner"
-        ]
-      }
-    ]
-  },
-  {
-    "no": "14",
-    "slug": "kahya-ai",
-    "title": "Kahya AI",
-    "file": "14-kahya-ai",
-    "seconds": 75,
-    "lessons": [
-      {
-        "title": "Kahya’ya sormak",
-        "steps": [
-          "Kahya: menüden açın, sorunuzu yazın",
-          "Hazır sorulardan birine tıklayın",
-          "Kahya yanıtı hazırlar",
-          "Yeni konuşma başlatın",
-          "Görev isteyin: Kahya taslağı hazırlar",
-          "Kontrol edip Oluştur’a basın"
-        ]
-      },
-      {
-        "title": "Her sayfadan Kahya paneli",
-        "steps": [
-          "Her sayfadan Alt+K ile Kahya panelini açın",
-          "Sorunuzu seçin ya da yazın",
-          "Yanıt, bulunduğunuz sayfayı bırakmadan gelir"
         ]
       }
     ]

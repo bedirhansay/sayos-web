@@ -22,9 +22,9 @@ export function Header() {
       {/* Logo | menu in the true centre | sign-in and start, like a product's own bar. */}
       <div className="wrap pt-2.5">
         <div className="hdr-pill relative grid h-[56px] grid-cols-[1fr_auto] items-center gap-6 rounded-[18px] pl-4 pr-1.5 xl:grid-cols-[1fr_auto_1fr] lg:pl-5">
-          <Logo tone="dark" />
+          <Logo tone="dark" compact />
           <nav aria-label="Ana menü" className="hidden xl:block">
-            <ul className="flex items-center gap-1 text-[0.95rem] font-medium text-ink/70">
+            <ul className="flex items-center gap-1 whitespace-nowrap text-[0.95rem] font-medium text-ink/70">
               {mainNav.map((item) => (
                 <li key={item.href} className={cn("flex h-[56px] items-center", item.mega && "group")}>
                   <Link

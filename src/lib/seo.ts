@@ -23,7 +23,7 @@ export function pageMetadata({
   image?: { url: string; width: number; height: number; alt?: string };
   type?: "website" | "article" | "video.other";
 }): Metadata {
-  const og = image ?? { url: "/og/kahya-og.jpg", width: 1200, height: 630, alt: site.fullName };
+  const og = image ?? { url: "/og/sayos-og.jpg", width: 1200, height: 630, alt: site.fullName };
   return {
     title,
     description,
@@ -81,7 +81,7 @@ export function softwareLd(): WithContext<WebApplication> {
     "@type": "WebApplication",
     "@id": `${SITE_URL}/#software`,
     name: site.fullName,
-    alternateName: "Kahya",
+    alternateName: "SAYOS",
     url: SITE_URL,
     description: site.description,
     applicationCategory: "BusinessApplication",
@@ -89,7 +89,7 @@ export function softwareLd(): WithContext<WebApplication> {
     operatingSystem: "Web",
     browserRequirements: "Güncel bir tarayıcı (Chrome, Safari, Edge ya da Firefox); telefonda ana ekrana eklenebilir.",
     inLanguage: "tr-TR",
-    image: absoluteUrl("/og/kahya-og.jpg"),
+    image: absoluteUrl("/og/sayos-og.jpg"),
     screenshot: ["home", "cari", "mail", "project"].map((n) => absoluteUrl(`/screens/${n}.webp`)),
     featureList: features.map((f) => f.name),
     // The Ücretsiz package is a real offer; paid packages are quoted, so they carry no list price.

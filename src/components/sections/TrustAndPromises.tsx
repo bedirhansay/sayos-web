@@ -22,7 +22,7 @@ export function Trust() {
             <SectionHead
               id="guven"
               title="Verileriniz sizin, kontrol sizde"
-              lead="Kahya’yı ekibinize güvenle açmanız için temel kurallar."
+              lead="SAYOS’u ekibinize güvenle açmanız için temel kurallar."
             />
             <p className="mt-6 max-w-md border-l-2 border-brand pl-4 leading-relaxed text-muted">{homeTrustLine}</p>
           </div>

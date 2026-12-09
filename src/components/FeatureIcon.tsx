@@ -11,7 +11,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-import { KahyaGlyph } from "@/components/KahyaGlyph";
+import { BrandGlyph } from "@/components/BrandGlyph";
 
 const icons: Record<string, LucideIcon> = {
   "accounts": Wallet,
@@ -27,6 +27,6 @@ const icons: Record<string, LucideIcon> = {
 
 export function FeatureIcon({ slug, size = 20, className }: { slug: string; size?: number; className?: string }) {
   const Icon = icons[slug];
-  if (!Icon) return <KahyaGlyph size={size} className={className} />;
+  if (!Icon) return <BrandGlyph size={size} className={className} />;
   return <Icon size={size} aria-hidden className={className} />;
 }

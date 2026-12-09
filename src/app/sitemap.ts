@@ -29,23 +29,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...addons.map((a) => page(`/solutions/${a.slug}`, 0.7)),
     page("/sectors", 0.7),
     ...sectors.map((s) => page(`/sectors/${s.slug}`, 0.7)),
-    page("/film", 0.6, {
-      videos: [
-        {
-          title: "Kahya tanıtım filmi",
-          thumbnail_loc: absoluteUrl("/media/film/kahya-tanitim.webp"),
-          description: "Kahya’nın bir ofis gününde nasıl kullanıldığını anlatan tanıtım filmi.",
-          content_loc: absoluteUrl("/media/film/kahya-tanitim.mp4"),
-          duration: 131,
-        },
-      ],
-    }),
     page("/training", 0.7),
     ...tutorials.map((t) =>
       page(`/training/${t.slug}`, 0.6, {
         videos: [
           {
-            title: `Kahya eğitimi: ${t.title}`,
+            title: `SAYOS eğitimi: ${t.title}`,
             thumbnail_loc: absoluteUrl(`/media/egitim/${t.file}.webp`),
             description: t.lessons.map((l) => l.title).join(", "),
             content_loc: absoluteUrl(`/media/egitim/${t.file}.mp4`),

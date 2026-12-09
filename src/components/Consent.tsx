@@ -5,9 +5,9 @@ import { useEffect, useState } from "react";
 import { site } from "@/lib/site";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
-const KEY = "kahya-consent";
+const KEY = "sayos-consent";
 /** The footer's "Çerez tercihleri" asks for the banner again with this event. */
-export const CONSENT_EVENT = "kahya:consent";
+export const CONSENT_EVENT = "sayos:consent";
 
 type Choice = "granted" | "denied";
 

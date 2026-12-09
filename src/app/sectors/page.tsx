@@ -10,9 +10,9 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   path: "/sectors",
-  title: "Sektörlere göre ofis yönetim programı: 12 sektörde Kahya",
+  title: "Sektörlere göre ofis yönetim programı: 12 sektörde SAYOS",
   description:
-    "Toptan ticaret, inşaat, nakliye, mali müşavir, hukuk, emlak ve 6 sektör daha: her sektörde Kahya’nın hangi işi nasıl tuttuğunu görün.",
+    "Toptan ticaret, inşaat, nakliye, mali müşavir, hukuk, emlak ve 6 sektör daha: her sektörde SAYOS’un hangi işi nasıl tuttuğunu görün.",
 });
 
 /** The twelve sectors, grouped by the work that fills their day; each group has its own panel colour. */
@@ -30,7 +30,7 @@ const groups: {
     title: "Alacak, vade ve stok",
     lead: "Satan, üreten ve servis veren işler: kimin vadesi geçti, hangi teklif kabul edildi, stok nerede?",
     tone: "cream",
-    screen: { src: "/media/cozumler/stok.webp", alt: "Kahya’da ürünler ve stok miktarları. Örnek veri." },
+    screen: { src: "/media/cozumler/stok.webp", alt: "SAYOS’ta ürünler ve stok miktarları. Örnek veri." },
     phone: { src: "/media/home/s4-teklif-tel.webp", alt: "Telefonda kabul edilen teklif." },
     slugs: ["wholesale-and-distribution", "manufacturing-workshops", "technical-service", "education-and-courses"],
   },
@@ -39,7 +39,7 @@ const groups: {
     title: "Proje, saha ve personel",
     lead: "Şantiyede, yolda ve sahada çalışan ekipler: iş kimde, kim izinli, proje nerede?",
     tone: "sage",
-    screen: { src: "/media/home/s5-puantaj.webp", alt: "Kahya’da devam takibi: personelin çalıştığı günler. Örnek veri." },
+    screen: { src: "/media/home/s5-puantaj.webp", alt: "SAYOS’ta devam takibi: personelin çalıştığı günler. Örnek veri." },
     phone: { src: "/media/cozumler/ofis-izinler-tel.webp", alt: "Telefonda izin talepleri." },
     slugs: ["construction-and-subcontracting", "architecture-and-engineering", "logistics-and-transport", "security-and-cleaning"],
   },
@@ -48,7 +48,7 @@ const groups: {
     title: "Müşteri, görüşme ve belge",
     lead: "Müşteriyle konuşarak iş yapan bürolar: en son ne konuşuldu, hangi belge nerede, hangi tarih yaklaşıyor?",
     tone: "mist",
-    screen: { src: "/screens/contracts.webp", alt: "Kahya’da sözleşmeler listesi: bitiş tarihi ve kalan süre. Örnek veri.", width: 2000, height: 1250 },
+    screen: { src: "/screens/contracts.webp", alt: "SAYOS’ta sözleşmeler listesi: bitiş tarihi ve kalan süre. Örnek veri.", width: 2000, height: 1250 },
     phone: { src: "/media/home/s3-gorusme-tel.webp", alt: "Telefonda müşterinin görüşmeleri." },
     slugs: ["consulting-and-agencies", "law-firms", "accounting-firms", "real-estate"],
   },
@@ -59,8 +59,8 @@ export default function SectorsPage() {
     <>
       <PageHero
         crumbs={[{ name: "Sektörler", path: "/sectors" }]}
-        title="Sizin gibi bir ofiste Kahya"
-        lead="Aynı uygulama, farklı işler. Sektörünüzü seçin; bugün nerede takıldığınızı ve Kahya’da nasıl çözüldüğünü görün."
+        title="Sizin gibi bir ofiste SAYOS"
+        lead="Aynı uygulama, farklı işler. Sektörünüzü seçin; bugün nerede takıldığınızı ve SAYOS’ta nasıl çözüldüğünü görün."
       >
         <SectionJumps label="Sektör grupları" items={groups.map((g) => ({ href: `#${g.id}`, label: g.title }))} />
       </PageHero>
@@ -106,7 +106,7 @@ export default function SectorsPage() {
       <CtaBand
         tex
         title="Sektörünüz listede yok mu?"
-        body="İşinizi birkaç cümleyle anlatın, Kahya’yı nasıl kuracağınızı birlikte konuşalım."
+        body="İşinizi birkaç cümleyle anlatın, SAYOS’u nasıl kuracağınızı birlikte konuşalım."
       />
     </>
   );

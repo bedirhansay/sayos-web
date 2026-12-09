@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/contact",
   title: "İletişim",
   description:
-    "Kahya ekibine yazın: kurumsal plan teklifi, Kahya AI ek hizmeti, kurulum ve veri aktarımı soruları için.",
+    "SAYOS ekibine yazın: kurumsal plan teklifi, SAYOS AI ek hizmeti, kurulum ve veri aktarımı soruları için.",
 });
 
 type Way = { Icon: LucideIcon; title: string; body: string; href?: string; cta?: string };
@@ -98,7 +98,7 @@ export default function ContactPage() {
                 ))}
               </ul>
               <p className="mt-10 border-t border-line pt-5 text-[0.98rem] leading-relaxed text-muted">
-                {site.fullName}, {site.city}. Kahya’yı yapan ekip destek taleplerine de kendisi bakar.
+                {site.fullName}, {site.city}. SAYOS’u yapan ekip destek taleplerine de kendisi bakar.
               </p>
             </div>
 

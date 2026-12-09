@@ -1,5 +1,5 @@
 /**
- * The three solutions Kahya is sold as, and the add-ons on top. Wording follows the campaign
+ * The three solutions SAYOS is sold as, and the add-ons on top. Wording follows the campaign
  * deck (promo-video/out/13-sunum-pdf). Only what the app does today: no cash/bank accounts,
  * e-invoice, SMS, pipeline, online payment or third-party integrations.
  */
@@ -53,7 +53,7 @@ export const solutions: Solution[] = [
     },
     more: {
       title: "Bütün ekip içeride",
-      lead: "Kahya yalnız yöneticinin değil, bütün ekibin aracı. Herkes kendi işini kendi ekranından yürütür.",
+      lead: "SAYOS yalnız yöneticinin değil, bütün ekibin aracı. Herkes kendi işini kendi ekranından yürütür.",
       points: [
         { term: "İzin", text: "personel telefondan ister, yönetici tek dokunuşla onaylar." },
         { term: "Puantaj", text: "her gün giriş-çıkış saati ve yevmiyesiyle; ayın hakediş toplamı personelin kartında." },
@@ -64,8 +64,8 @@ export const solutions: Solution[] = [
     features: ["tasks", "staff-and-leave", "requests-and-approvals", "projects", "documents-and-contracts"],
     faq: [
       {
-        q: "Çalışanlarım Kahya’yı kullanmak için ayrı bir uygulama indirmeli mi?",
-        a: "Hayır. Kahya tarayıcıda çalışır. Çalışan telefonundan açıp ana ekrana ekler, izin talebini oradan gönderir.",
+        q: "Çalışanlarım SAYOS’u kullanmak için ayrı bir uygulama indirmeli mi?",
+        a: "Hayır. SAYOS tarayıcıda çalışır. Çalışan telefonundan açıp ana ekrana ekler, izin talebini oradan gönderir.",
       },
       {
         q: "Bir görevi kişiye değil takıma verebilir miyim?",
@@ -116,8 +116,8 @@ export const solutions: Solution[] = [
     features: ["accounts", "email"],
     faq: [
       {
-        q: "Kahya’nın CRM’i satış hunisi (pipeline) içeriyor mu?",
-        a: "Hayır. Kahya’nın CRM çözümü müşteri kartı, görüşme kaydı ve takip günü üzerine kuruludur. Fırsat ve satış hunisi yönetimi yoktur.",
+        q: "SAYOS’un CRM’i satış hunisi (pipeline) içeriyor mu?",
+        a: "Hayır. SAYOS’un CRM çözümü müşteri kartı, görüşme kaydı ve takip günü üzerine kuruludur. Fırsat ve satış hunisi yönetimi yoktur.",
       },
       {
         q: "Takip günü gelen müşteriyi nasıl görürüm?",
@@ -166,12 +166,12 @@ export const solutions: Solution[] = [
     features: ["accounts", "payment-plans", "reports"],
     faq: [
       {
-        q: "Kahya fatura keser mi, bankama bağlanır mı?",
-        a: "Hayır. Kahya’da finans, cari bakiye takibidir: kimden alacaklı, kime borçlu olduğunuz. Fatura ve e-Fatura kesmez, bankanıza bağlanıp ekstre çekmez. Kasa, banka hesabı ve kredi kartı bakiyelerini ücretli paketlerdeki Kasa ve banka bölümünde tutarsınız; yalnız cari takibi yapıyorsanız bölümü kapatırsınız.",
+        q: "SAYOS fatura keser mi, bankama bağlanır mı?",
+        a: "Hayır. SAYOS’ta finans, cari bakiye takibidir: kimden alacaklı, kime borçlu olduğunuz. Fatura ve e-Fatura kesmez, bankanıza bağlanıp ekstre çekmez. Kasa, banka hesabı ve kredi kartı bakiyelerini ücretli paketlerdeki Kasa ve banka bölümünde tutarsınız; yalnız cari takibi yapıyorsanız bölümü kapatırsınız.",
       },
       {
         q: "Muhasebe programımı bırakmam gerekir mi?",
-        a: "Hayır. Kahya fatura kesmez ve resmî kayıt tutmaz. Faturanız ve beyannameniz muhasebe programınızda ya da müşavirinizde kalır. Kahya cari, tahsilat, ekip ve müşteri takibini yönetir. Ay sonunda hareketlerinizi Mali müşavir paketi’yle tek dosyada müşavirinize verirsiniz.",
+        a: "Hayır. SAYOS fatura kesmez ve resmî kayıt tutmaz. Faturanız ve beyannameniz muhasebe programınızda ya da müşavirinizde kalır. SAYOS cari, tahsilat, ekip ve müşteri takibini yönetir. Ay sonunda hareketlerinizi Mali müşavir paketi’yle tek dosyada müşavirinize verirsiniz.",
       },
       {
         q: "Eski carilerimi ve açılış bakiyelerimi aktarabilir miyim?",
@@ -196,7 +196,7 @@ export const extras: Extra[] = [
   },
   {
     name: "Stok",
-    body: "Ürünler ve depolar tek listede. Kritik seviyeye ineni Kahya işaretler, satışta seçilen ürün stoktan düşer.",
+    body: "Ürünler ve depolar tek listede. Kritik seviyeye ineni SAYOS işaretler, satışta seçilen ürün stoktan düşer.",
     plan: "Ekip, Büyüyen ve Kurumsal’da dahil; Başlangıç’ta ek hizmet.",
     href: "/solutions/inventory",
   },
@@ -213,10 +213,10 @@ export const extras: Extra[] = [
     href: "/solutions/business-pack",
   },
   {
-    name: "Kahya AI",
-    body: "Sorun, Kahya kendi verinizden yanıtlasın. Görev ve kayıt taslağı hazırlar, siz onaylamadan hiçbir şey kaydedilmez.",
+    name: "SAYOS AI",
+    body: "Sorun, SAYOS kendi verinizden yanıtlasın. Görev ve kayıt taslağı hazırlar, siz onaylamadan hiçbir şey kaydedilmez.",
     plan: "Her firmada ayda 100 soru ücretsiz; daha fazlası ek hizmetle.",
-    href: "/solutions/kahya-ai",
+    href: "/solutions/sayos-ai",
   },
   {
     name: "Filo",
@@ -246,7 +246,7 @@ export const services: Omit<Extra, "plan">[] = [
   },
   {
     name: "Kurumsal e-posta",
-    body: "ad@firmaniz.com.tr adresleri, kurulumu ve Kahya’ya bağlanması dahil.",
+    body: "ad@firmaniz.com.tr adresleri, kurulumu ve SAYOS’a bağlanması dahil.",
   },
   {
     name: "Web sitesi",
@@ -254,7 +254,7 @@ export const services: Omit<Extra, "plan">[] = [
   },
 ];
 
-/** What Kahya does not do. Shown as is, so nobody buys it for the wrong job. */
+/** What SAYOS does not do. Shown as is, so nobody buys it for the wrong job. */
 export const notIncluded = [
   "Fatura, e-Fatura ve resmî muhasebe kaydı",
   "Banka bağlantısı (otomatik ekstre çekme)",
@@ -287,7 +287,7 @@ export const trust = [
 export const homeTrustLine =
   "Her firmanın verisi ayrı tutulur ve bu her sürümde testle denetlenir. Verinizin tamamını istediğiniz an dışarı alırsınız.";
 
-/** Questions an office asks every day: scattered tools against Kahya (moved from the home to /features). */
+/** Questions an office asks every day: scattered tools against SAYOS (moved from the home to /features). */
 export const vsScattered: readonly (readonly [string, string, string])[] = [
   ["İş kimde, ne durumda?", "Mesaj grubunda soruluyor.", "Görev sorumlusu ve durumuyla herkesin önünde."],
   ["Bu hafta kim izinli?", "İzin kâğıdı ya da mesaj.", "İzin telefondan istenir, onaylanınca takvime işlenir."],
@@ -301,7 +301,7 @@ export const vsScattered: readonly (readonly [string, string, string])[] = [
   ["Ay sonunda ne gönderilecek?", "Dosyalar tek tek toplanıyor.", "Mali müşavir paketi tek dosya olarak hazırlanır."],
 ];
 
-/** H13 §4 — what Kahya does and does not do, beside accounting programs in general (no product named). */
+/** H13 §4 — what SAYOS does and does not do, beside accounting programs in general (no product named). */
 export const vsAccounting: readonly (readonly [string, string, string])[] = [
   ["Cari, tahsilat, taksit, vade", "Var", "Var"],
   ["Görev, izin, onay akışı", "Var", "Ürüne göre"],
@@ -316,18 +316,18 @@ export const vsAccounting: readonly (readonly [string, string, string])[] = [
   ["Bankaya canlı bağlantı", "Yok", "Ürüne göre"],
   ["Fatura, e-Fatura, e-Arşiv", "Yok. Faturanız muhasebe programınızda ya da müşavirinizde kalır", "Var"],
   ["Resmî muhasebe kaydı", "Yok. Ayın hareketleri müşavirinize tek pakette gider", "Ürüne göre"],
-  ["Kontör (e-Fatura / SMS kredisi)", "Yok, çünkü Kahya e-Fatura ve SMS satmaz", "Var"],
+  ["Kontör (e-Fatura / SMS kredisi)", "Yok, çünkü SAYOS e-Fatura ve SMS satmaz", "Var"],
 ];
 
 /** H13 §5 — four promises (maestro 2026-11-10: the unverified "know what you pay" promise is out). */
 export const promises: Point[] = [
   {
     term: "Kartınızdan habersiz para çekilmez.",
-    text: "Kahya’da otomatik ödeme yoktur. Paketiniz biterse ücretsiz pakete geçersiniz, verileriniz yerinde kalır.",
+    text: "SAYOS’ta otomatik ödeme yoktur. Paketiniz biterse ücretsiz pakete geçersiniz, verileriniz yerinde kalır.",
   },
   {
     term: "Kontör satmayız.",
-    text: "Kahya AI’ın aylık soru sınırı vardır; sınır dolunca durur, faturanıza bir şey eklenmez.",
+    text: "SAYOS AI’ın aylık soru sınırı vardır; sınır dolunca durur, faturanıza bir şey eklenmez.",
   },
   {
     term: "Destek talebiniz kaybolmaz.",

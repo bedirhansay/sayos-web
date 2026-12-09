@@ -15,12 +15,12 @@ export const metadata: Metadata = pageMetadata({
   path: "/pricing",
   title: "Paketler ve fiyatlar",
   description:
-    "Kahya paketleri yan yana: Ücretsiz, Başlangıç, Ekip, Büyüyen, Kurumsal. Kullanıcı, dosya alanı, modüller ve ek hizmetler; fiyat talep üzerine.",
+    "SAYOS paketleri yan yana: Ücretsiz, Başlangıç, Ekip, Büyüyen, Kurumsal. Kullanıcı, dosya alanı, modüller ve ek hizmetler; fiyat talep üzerine.",
 });
 
 const quote = (what: string) => `/contact?konu=fiyat&cozum=${encodeURIComponent(what)}`;
 
-/** The one place for package facts: the table (add-ons per package in it), the promises with what Kahya does not do, and the buying questions. */
+/** The one place for package facts: the table (add-ons per package in it), the promises with what SAYOS does not do, and the buying questions. */
 export default function PricingPage() {
   return (
     <>
@@ -60,7 +60,7 @@ export default function PricingPage() {
               de talep edebilirsiniz.
             </p>
             <p>
-              Tabloda olmayan iki ek hizmet: <span className="font-semibold text-ink">Kahya AI</span> (her firmada ayda 100
+              Tabloda olmayan iki ek hizmet: <span className="font-semibold text-ink">SAYOS AI</span> (her firmada ayda 100
               soru ücretsiz, daha fazlası ek hizmetle) ve <span className="font-semibold text-ink">Ticari paket</span> (Stok
               ve Teklif birlikte). Ek hizmetlerin ne yaptığı{" "}
               <Link href="/solutions#ek-hizmetler" className="link">
@@ -89,25 +89,25 @@ export default function PricingPage() {
           </div>
           <div>
             <h2 id="ne-yapmaz" className="title">
-              Kahya ne yapar, ne yapmaz
+              SAYOS ne yapar, ne yapmaz
             </h2>
             <p className="mt-4 max-w-2xl leading-relaxed text-muted">
-              Kahya ofisin günlük işini yönetir: cari, tahsilat, görev, izin, müşteri. Fatura ve resmî kayıt muhasebe
+              SAYOS ofisin günlük işini yönetir: cari, tahsilat, görev, izin, müşteri. Fatura ve resmî kayıt muhasebe
               programınızda kalır; ikisi yan yana çalışır.
             </p>
             <div className="mt-6 overflow-hidden rounded-[14px] border border-line">
               <div className="hidden grid-cols-[1fr_1.4fr_0.75fr] bg-mist text-sm font-semibold md:grid">
                 <span className="px-4 py-2.5">Konu</span>
-                <span className="px-4 py-2.5 text-brass">Kahya</span>
+                <span className="px-4 py-2.5 text-brass">SAYOS</span>
                 <span className="px-4 py-2.5 text-muted">Ön muhasebe programları</span>
               </div>
               <ul className="divide-y divide-line text-[0.95rem]">
-                {vsAccounting.map(([topic, kahya, others]) => (
+                {vsAccounting.map(([topic, ours, others]) => (
                   <li key={topic} className="grid gap-1 px-4 py-3 md:grid-cols-[1fr_1.4fr_0.75fr] md:gap-0 md:p-0">
                     <span className="font-semibold md:px-4 md:py-2.5">{topic}</span>
                     <span className="md:bg-brand-50/60 md:px-4 md:py-2.5">
-                      <span className="font-semibold md:hidden">Kahya: </span>
-                      {kahya}
+                      <span className="font-semibold md:hidden">SAYOS: </span>
+                      {ours}
                     </span>
                     <span className="text-muted md:px-4 md:py-2.5">
                       <span className="font-semibold md:hidden">Ön muhasebe programları: </span>

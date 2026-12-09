@@ -136,7 +136,7 @@ const featureIcons: Record<string, LucideIcon> = {
   "requests-and-approvals": CheckCheck,
   "documents-and-contracts": FileText,
   reports: ChartColumn,
-  "kahya-ai": Bot,
+  "sayos-ai": Bot,
 };
 
 const featureGroups: { title: string; slugs: string[] }[] = [
@@ -150,7 +150,7 @@ const featureGroups: { title: string; slugs: string[] }[] = [
   },
   {
     title: "Belge ve iletişim",
-    slugs: ["documents-and-contracts", "email", "kahya-ai"],
+    slugs: ["documents-and-contracts", "email", "sayos-ai"],
   },
 ];
 
@@ -229,7 +229,7 @@ export const mainNav: NavGroup[] = [
       aside: {
         eyebrow: "12 sektör",
         title: "Aynı uygulama, size göre açılır",
-        text: "Her sektör sayfasında Kahya'nın orada ne yaptığı ve ne yapmadığı açıkça yazar.",
+        text: "Her sektör sayfasında SAYOS'un orada ne yaptığı ve ne yapmadığı açıkça yazar.",
         links: [{ href: "/sectors", label: "Tüm sektörler" }],
       },
     },
@@ -253,7 +253,6 @@ export const mainNav: NavGroup[] = [
         text: "Her özelliğin nasıl kullanıldığını birkaç dakikalık videolarda gösteriyoruz.",
         links: [
           { href: "/training", label: "Eğitim videoları" },
-          { href: "/film", label: "Tanıtım filmi" },
         ],
       },
     },

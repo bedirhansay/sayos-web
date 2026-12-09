@@ -5,12 +5,12 @@ import { ImageResponse } from "next/og";
 
 export const ogSize = { width: 1200, height: 630 };
 
-/** Branded share card: pine field, the Kahya mark, one headline. */
+/** Branded share card: pine field, the SAYOS lockup, one headline. */
 export async function ogImage({ title, kicker }: { title: string; kicker: string }) {
   const [bold, semi, mark] = await Promise.all([
     readFile(join(process.cwd(), "src/assets/PJS-800.ttf")),
     readFile(join(process.cwd(), "src/assets/PJS-600.ttf")),
-    readFile(join(process.cwd(), "public/brand/kahya-mark.svg"), "base64"),
+    readFile(join(process.cwd(), "public/brand/sayos-lockup.svg"), "base64"),
   ]);
   return new ImageResponse(
     (
@@ -29,9 +29,7 @@ export async function ogImage({ title, kicker }: { title: string; kicker: string
       >
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`data:image/svg+xml;base64,${mark}`} width={64} height={64} alt="" />
-          <div style={{ fontSize: 40, fontWeight: 800, letterSpacing: -1 }}>Kahya</div>
-          <div style={{ fontSize: 24, fontWeight: 600, color: "rgba(248,246,239,0.55)", marginTop: 8 }}>by Sayos</div>
+          <img src={`data:image/svg+xml;base64,${mark}`} height={60} width={229} alt="SAYOS" />
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
           <div style={{ fontSize: 28, fontWeight: 600, color: "#e3b261" }}>{kicker}</div>

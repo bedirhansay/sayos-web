@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/faq",
   title: "Sık sorulan sorular",
   description:
-    "Kahya hakkında sık sorulanlar: satın alma, cari takibi, ödeme planları, e-posta, personel ve puantaj, dokümanlar ve Kahya AI.",
+    "SAYOS hakkında sık sorulanlar: satın alma, cari takibi, ödeme planları, e-posta, personel ve puantaj, dokümanlar ve SAYOS AI.",
 });
 
 const fromFeature = (slug: string) => featureBySlug(slug)?.faq ?? [];
@@ -26,8 +26,8 @@ const topics = [
   { id: "personel", title: "Personel", items: fromFeature("staff-and-leave") },
   {
     id: "araclar",
-    title: "E-posta, dokümanlar ve Kahya AI",
-    items: [...fromFeature("email"), ...fromFeature("documents-and-contracts"), ...fromFeature("kahya-ai")],
+    title: "E-posta, dokümanlar ve SAYOS AI",
+    items: [...fromFeature("email"), ...fromFeature("documents-and-contracts"), ...fromFeature("sayos-ai")],
   },
 ].filter((t) => t.items.length > 0);
 

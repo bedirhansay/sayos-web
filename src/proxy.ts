@@ -27,7 +27,7 @@ export function proxy(request: NextRequest) {
   if (slugs && slug && rest.length === 0 && !slugs.has(decodeURIComponent(slug))) {
     // A path no route owns: Next serves the prerendered not-found page with status 404.
     const url = request.nextUrl.clone();
-    url.pathname = "/_kahya/not-found";
+    url.pathname = "/_sayos/not-found";
     return NextResponse.rewrite(url);
   }
   return NextResponse.next();
