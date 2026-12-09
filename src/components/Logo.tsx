@@ -16,10 +16,10 @@ export function Logo({ tone = "light", compact, className }: { tone?: "light" | 
         alt="SAYOS"
         width={122}
         height={32}
-        className={cn("h-8 w-[122px] max-w-none", compact && "xl:hidden 2xl:block")}
+        className={cn("h-8 w-[121px] max-w-none", compact && "xl:max-[1439px]:hidden")}
       />
       {compact && (
-        <img src={`/brand/sayos-mark${suffix}.svg`} alt="SAYOS" width={32} height={32} className="hidden size-5 max-w-none xl:block 2xl:hidden" />
+        <img src={`/brand/sayos-mark${suffix}.svg`} alt="SAYOS" width={32} height={32} className="hidden size-7 max-w-none xl:max-[1439px]:block" />
       )}
     </Link>
   );

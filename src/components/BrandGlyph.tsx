@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- a 1 KB static SVG; next/image adds nothing here */
 
-/** SAYOS's own K mark, used wherever the site points at SAYOS AI (instead of a generic sparkle). */
+/** SAYOS's three-drop mark, used wherever the site points at SAYOS AI (instead of a generic sparkle). */
 export function BrandGlyph({ size = 20, tone = "light", className }: { size?: number; tone?: "light" | "dark"; className?: string }) {
   return (
     <img

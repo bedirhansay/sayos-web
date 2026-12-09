@@ -29,7 +29,7 @@ export async function ogImage({ title, kicker }: { title: string; kicker: string
       >
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`data:image/svg+xml;base64,${mark}`} height={60} width={229} alt="SAYOS" />
+          <img src={`data:image/svg+xml;base64,${mark}`} height={60} width={226} alt="SAYOS" />
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
           <div style={{ fontSize: 28, fontWeight: 600, color: "#e3b261" }}>{kicker}</div>

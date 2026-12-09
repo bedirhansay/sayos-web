@@ -94,13 +94,7 @@ export function Footer() {
       </div>
       <div className="border-t border-line">
         <div className="wrap flex flex-col gap-2 py-6 text-sm sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            SAYOS, bir{" "}
-            <a href={site.companyUrl} className="font-semibold text-ink hover:text-brass">
-              Sayos
-            </a>{" "}
-            ürünüdür.
-          </p>
+          <p>© SAYOS</p>
           <p className="flex flex-wrap items-center gap-x-4">
             Görüntülerdeki firma ve kişiler örnek veridir.
             <ConsentLink className="min-h-11 underline-offset-4 hover:text-ink hover:underline" />
