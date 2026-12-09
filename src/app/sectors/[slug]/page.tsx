@@ -55,9 +55,11 @@ export default async function SectorPage({ params }: PageProps<"/sectors/[slug]"
   const others = sectors.filter((o) => o.slug !== s.slug);
   const faq = [
     ...s.faq,
+    // Owner 2026-12-09 ("yok demek kötü"): what Sayos leaves to other programs is said as working side by side, and
+    // SMS as the firm's own account it connects (a decided feature: open it by writing to us).
     {
-      q: "Sayos’ta bu işler için neler yok?",
-      a: `Şunlar Sayos’ta yok: ${s.notDone.join("; ")}. Bunlar için kullandığınız programla devam edersiniz; Sayos ofisin iş, cari ve personel tarafını tutar.`,
+      q: "Sayos hangi programlarla birlikte kullanılır?",
+      a: `${s.notDone.join(", ")} için bugün kullandığınız programla devam edersiniz; Sayos onların yanında ofisin iş, cari ve personel tarafını tutar. Kayıtlarınızı Excel ve PDF olarak dışarı alırsınız; eski kayıtları Excel’den taşımak için bize yazın. SMS için kendi SMS hesabınızı (Netgsm, İleti Merkezi) bağlarsınız: hatırlatma ve bildirimler o hesaptan gider. Açtırmak için bize yazın.`,
     },
   ];
 

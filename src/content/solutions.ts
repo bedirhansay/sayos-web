@@ -1,7 +1,7 @@
 /**
  * The three solutions Sayos is sold as, and the add-ons on top. Wording follows the campaign
  * deck (promo-video/out/13-sunum-pdf). Only what the app does today: no cash/bank accounts,
- * e-invoice, SMS, pipeline, online payment or third-party integrations.
+ * e-invoice, bulk marketing SMS, pipeline, online payment or third-party integrations.
  */
 export type Point = { term: string; text: string };
 
@@ -258,7 +258,7 @@ export const services: Omit<Extra, "plan">[] = [
 export const notIncluded = [
   "Fatura, e-Fatura ve resmî muhasebe kaydı",
   "Banka bağlantısı (otomatik ekstre çekme)",
-  "Toplu SMS gönderimi",
+  "Reklam amaçlı toplu SMS (bilgilendirme SMS’leri kendi hesabınızdan gider)",
   "Satış hunisi ve fırsat yönetimi",
   "Online ödeme ve kartla satın alma",
   "Başka programlarla entegrasyon",
@@ -316,7 +316,7 @@ export const vsAccounting: readonly (readonly [string, string, string])[] = [
   ["Bankaya canlı bağlantı", "Yok", "Ürüne göre"],
   ["Fatura, e-Fatura, e-Arşiv", "Yok. Faturanız muhasebe programınızda ya da müşavirinizde kalır", "Var"],
   ["Resmî muhasebe kaydı", "Yok. Ayın hareketleri müşavirinize tek pakette gider", "Ürüne göre"],
-  ["Kontör (e-Fatura / SMS kredisi)", "Yok, çünkü Sayos e-Fatura ve SMS satmaz", "Var"],
+  ["Kontör (e-Fatura / SMS kredisi)", "Satmayız: SMS’ler bağladığınız kendi SMS hesabınızdan gider", "Var"],
 ];
 
 /** H13 §5 — four promises (maestro 2026-11-10: the unverified "know what you pay" promise is out). */

@@ -18,6 +18,7 @@ export type Sector = {
   addons?: string[];
   mock: "task" | "meetings" | "plan" | "stock" | "cari" | "cariList" | "package" | "offer" | "approvals" | "fleet" | "project" | "contracts";
   /** What Sayos does not do for this sector, said plainly on the page. */
+  /** Work a sector keeps doing in the program it already uses; said as "yan yana çalışır", never "yok" (owner 2026-12-09). */
   notDone: string[];
   faq: { q: string; a: string }[];
 };
@@ -150,7 +151,7 @@ export const sectors: Sector[] = [
       },
     ],
     mock: "plan",
-    notDone: ["İlan ve portföy yönetimi", "İlan sitelerine aktarım", "SMS gönderimi"],
+    notDone: ["İlan ve portföy yönetimi", "İlan sitelerine aktarım"],
     faq: [
       {
         q: "Sayos’ta ilan ya da portföy yönetimi var mı?",
@@ -478,7 +479,7 @@ export const sectors: Sector[] = [
     ],
     addons: ["Eğitim", "Müşteri portalı", "E-posta"],
     mock: "plan",
-    notDone: ["SMS gönderimi", "Kartla online ödeme", "e-Okul bağlantısı"],
+    notDone: ["Kartla online ödeme", "e-Okul"],
     faq: [
       {
         q: "Öğrenci taksitlerini takip edebilir miyim?",
