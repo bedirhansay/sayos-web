@@ -182,15 +182,16 @@
       {
         "title": "Görev oluşturmak",
         "steps": [
-          "Görevler panosu: Yapılacak, Devam ediyor, Tamamlandı",
-          "Yeni Görev’e tıklayın",
+          "Görevler panosu: işler durumlarına göre sütunlarda",
+          "Görev ekle’ye tıklayın",
           "Görev başlığını yazın",
           "Önceliği seçin",
           "Projeye bağlayın",
           "Bitiş tarihini seçin",
           "Sorumluyu seçin; takip edenler de eklenebilir",
           "Ekle: görev sorumlunun ekranına düşer"
-        ]
+        ],
+        "t": 9
       },
       {
         "title": "Görevi takıma vermek",
@@ -200,7 +201,8 @@
           "Takımı seçin; sorumluyu boş bırakın",
           "Görev takımın iş havuzuna düşer",
           "Ekle"
-        ]
+        ],
+        "t": 53
       },
       {
         "title": "Takımdan görevi almak",
@@ -209,7 +211,8 @@
           "Görevi açın",
           "Üstlen: görevi alırsınız, ekip görür",
           "Durumu ilerletin: Devam ediyor → Tamamlandı"
-        ]
+        ],
+        "t": 86
       },
       {
         "title": "Takımlar",
@@ -219,19 +222,21 @@
           "Genel bakış: açık görevler ve yaklaşan teslimler",
           "Üyeler: kim takımda, kim lider",
           "Görevler: takımın iş havuzu"
-        ]
+        ],
+        "t": 109
       },
       {
         "title": "Toplantı planlamak",
         "steps": [
           "Takvim: toplantılar, vadeler, izinler ve teslimler bir arada",
-          "Toplantı Planla’ya tıklayın",
+          "Toplantı planla’ya tıklayın",
           "Konuyu yazın",
           "Gününü seçin; başlangıç ve bitiş saati",
           "Müşteri ve projeye bağlayın",
           "Katılımcıları davet edin; bildirim alırlar",
           "Planla"
-        ]
+        ],
+        "t": 140
       },
       {
         "title": "Duyuru yayınlamak",
@@ -239,16 +244,17 @@
           "Duyurular: tüm ekibe ya da seçili kişilere",
           "Başlığı yazın",
           "Duyuru metnini yazın",
-          "Kimler görsün: tüm firma ya da seçili kişi ve takımlar",
-          "Yayınla: duyuru Ana Sayfa’da görünür"
-        ]
+          "Kim görsün: tüm firma ya da seçili kişiler",
+          "Yayınla: duyuru ekibinize ulaşır"
+        ],
+        "t": 195
       }
     ],
-    "video": false,
-    "file": "",
-    "seconds": 0,
-    "captions": false,
-    "published": ""
+    "video": true,
+    "file": "04-gorevler-takimlar",
+    "seconds": 234,
+    "captions": true,
+    "published": "2026-12-09"
   },
   {
     "no": "05",
