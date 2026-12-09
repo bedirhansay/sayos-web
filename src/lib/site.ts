@@ -18,6 +18,11 @@ export const site = {
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "",
   // The contact form posts to the site's own endpoint (src/app/api/contact), which mails support through Resend.
   contactApi: "/api/contact",
+  /**
+   * The training videos still show the old product name; they stay hidden (no links, no sitemap, the pages 404)
+   * until they are re-recorded as Sayos (owner 2026-12-09, trademark notice). Flip to true when the new ones are in.
+   */
+  trainingVisible: false,
   company: "Sayos",
   companyUrl: "https://sayos.com.tr",
   city: "Bolu",

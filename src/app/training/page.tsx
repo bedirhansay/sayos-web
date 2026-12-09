@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { site } from "@/lib/site";
 import { Img } from "@/components/Img";
 import Link from "next/link";
 
@@ -16,6 +18,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function TutorialsPage() {
+  if (!site.trainingVisible) notFound();
   const total = tutorials.reduce((s, t) => s + t.seconds, 0);
   return (
     <>

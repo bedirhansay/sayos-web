@@ -66,7 +66,7 @@ export default async function FeaturePage({ params }: PageProps<"/features/[slug
                 <a href={site.app.register} className="btn btn-petrol">
                   Ücretsiz başlayın
                 </a>
-                {main && (
+                {main && site.trainingVisible && (
                   <Link href={`/training/${main.slug}`} className="btn btn-line">
                     <PlayCircle size={18} aria-hidden />
                     Nasıl kullanılır, {clock(main.seconds)}
@@ -128,11 +128,17 @@ export default async function FeaturePage({ params }: PageProps<"/features/[slug
               Adım adım
             </h2>
             <p className="lead mt-4 max-w-2xl text-muted">
-              Uygulamadaki gerçek adımlar. Tamamını{" "}
-              <Link href={`/training/${main.slug}`} className="link">
-                {main.title}
-              </Link>{" "}
-              eğitim videosunda izleyin.
+              Uygulamadaki gerçek adımlar.
+              {site.trainingVisible && (
+                <>
+                  {" "}
+                  Tamamını{" "}
+                  <Link href={`/training/${main.slug}`} className="link">
+                    {main.title}
+                  </Link>{" "}
+                  eğitim videosunda izleyin.
+                </>
+              )}
             </p>
             <div className="mt-10 grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
               {main.lessons.slice(0, 3).map((lesson) => (

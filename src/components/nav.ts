@@ -1,3 +1,4 @@
+import { site } from "@/lib/site";
 import {
   Bot,
   Boxes,
@@ -256,18 +257,23 @@ export const mainNav: NavGroup[] = [
         title: g.title,
         items: g.slugs.map(featureLink),
       })),
-      aside: {
-        eyebrow: "Videolar",
-        title: "Kısa videolarla öğrenin",
-        text: "Her özelliğin nasıl kullanıldığını birkaç dakikalık videolarda gösteriyoruz.",
-        links: [
-          { href: "/training", label: "Eğitim videoları" },
-        ],
-      },
+      aside: site.trainingVisible
+        ? {
+            eyebrow: "Videolar",
+            title: "Kısa videolarla öğrenin",
+            text: "Her özelliğin nasıl kullanıldığını birkaç dakikalık videolarda gösteriyoruz.",
+            links: [{ href: "/training", label: "Eğitim videoları" }],
+          }
+        : {
+            eyebrow: "Rehberler",
+            title: "Adım adım anlatım",
+            text: "Sık yapılan işlerin uygulamada nasıl yapıldığını rehberlerde yazıyla anlatıyoruz.",
+            links: [{ href: "/guides", label: "Rehberler" }],
+          },
     },
   },
   { href: "/pricing", label: "Fiyatlar" },
-  { href: "/training", label: "Eğitim videoları" },
+  ...(site.trainingVisible ? [{ href: "/training", label: "Eğitim videoları" }] : []),
   { href: "/faq", label: "Sık sorulanlar" },
   { href: "/contact", label: "İletişim" },
 ];

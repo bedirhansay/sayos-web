@@ -84,7 +84,7 @@ export default function ContactPage() {
                 Formu yazmak istemezseniz bu yollardan biri de olur.
               </p>
               <ul className="mt-9 grid gap-7">
-                {ways.map(({ Icon, title, body, href, cta }) => (
+                {ways.filter((w) => site.trainingVisible || w.href !== "/training").map(({ Icon, title, body, href, cta }) => (
                   <li key={title} className="flex gap-4">
                     <span className="grid size-12 shrink-0 place-items-center rounded-[10px] border border-brass/35 bg-brass/10 text-brass">
                       <Icon size={21} aria-hidden />

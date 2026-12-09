@@ -35,7 +35,7 @@ const columns = [
     title: "Sayos",
     links: [
       { href: "/features/sayos-ai", label: "Sayos AI" },
-      { href: "/training", label: "Eğitim videoları" },
+      ...(site.trainingVisible ? [{ href: "/training", label: "Eğitim videoları" }] : []),
       { href: "/guides", label: "Rehberler" },
       { href: "/faq", label: "Sık sorulanlar" },
       { href: "/contact", label: "İletişim" },

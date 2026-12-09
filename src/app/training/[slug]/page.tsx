@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { site } from "@/lib/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -35,7 +36,7 @@ export async function generateMetadata({ params }: PageProps<"/training/[slug]">
 export default async function TutorialPage({ params }: PageProps<"/training/[slug]">) {
   const { slug } = await params;
   const t = tutorialBySlug(slug);
-  if (!t) notFound();
+  if (!t || !site.trainingVisible) notFound();
   const index = tutorials.indexOf(t);
   const prev = tutorials[index - 1];
   const next = tutorials[index + 1];

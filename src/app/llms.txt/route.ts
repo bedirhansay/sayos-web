@@ -51,7 +51,7 @@ export function GET() {
     ...guides.map((g) => `- [${g.title}](${absoluteUrl(`/guides/${g.slug}`)}): ${g.answer}`),
     "",
     "## Eğitim",
-    ...tutorials.map((t) => `- [${t.title}](${absoluteUrl(`/training/${t.slug}`)})`),
+    ...(site.trainingVisible ? tutorials : []).map((t) => `- [${t.title}](${absoluteUrl(`/training/${t.slug}`)})`),
     "",
     "## Bağlantılar",
     `- Uygulama: ${site.app.url}`,
