@@ -42,6 +42,8 @@ export type NavLink = {
 export type MegaMenu = {
   columns: { title: string; items: NavLink[] }[];
   aside: { eyebrow: string; title: string; text: string; links: NavLink[] };
+  /** One sector-specific solution shown wide under the columns (owner 2026-12-09: Eğitim, a niche of its own). */
+  spotlight?: { href: string; label: string; text: string; points: string[]; more: NavLink };
 };
 
 export type NavGroup = {
@@ -200,6 +202,13 @@ export const mainNav: NavGroup[] = [
           })),
         },
       ],
+      spotlight: {
+        href: "/solutions/education",
+        label: "Eğitim kurumları için",
+        text: "Kurs, etüt merkezi ve özel okullar için ayrı çözüm: öğrenci, veli ve öğretmen aynı uygulamada.",
+        points: ["Sınıf ve ders programı", "Telefondan yoklama", "Sınav, ödev ve karne", "Veli portalı ve taksitler"],
+        more: { href: "/sectors/education-and-courses", label: "Eğitim kurumları sayfası" },
+      },
       aside: {
         eyebrow: "Ek hizmetler",
         title: "İhtiyaç olunca açılır",
