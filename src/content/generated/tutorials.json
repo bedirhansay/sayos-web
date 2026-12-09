@@ -80,7 +80,8 @@
           "Bu hafta vadesi gelen tahsilat ve ödemeler",
           "Odak: şimdi, bu hafta ve takipteki işleriniz",
           "Aşağıda nakit akışı, kurlar, ekip ve projeler"
-        ]
+        ],
+        "t": 9
       },
       {
         "title": "Ana Sayfa’yı özelleştirmek",
@@ -90,16 +91,18 @@
           "Tutamaçtan sürükleyerek sıralayın, yan panele taşıyın",
           "Varsayılana dön ile ilk hâline getirin",
           "Kapat"
-        ]
+        ],
+        "t": 44
       },
       {
         "title": "Hızlı ara ve hızlı oluştur",
         "steps": [
-          "Hızlı ara (⌘K) ile her şeye ulaşın",
+          "Ara ya da oluştur (⌘K) ile her şeye ulaşın",
           "Bir müşteri, görev ya da işlem adı yazın",
           "Sonuca tıklayın, doğrudan kaydı açar",
-          "“+” Hızlı oluştur: açık kayda göre tahsilat, satış, not…"
-        ]
+          "Aynı kutu işi de başlatır: açık kayıt için Tahsilat al"
+        ],
+        "t": 74
       },
       {
         "title": "Favoriler",
@@ -107,22 +110,24 @@
           "Sık açtığınız bir kaydı açın",
           "Yıldıza tıklayıp favorilere ekleyin",
           "Favoriler menüde, tek tık uzağınızda"
-        ]
+        ],
+        "t": 101
       },
       {
         "title": "Bildirimler ve bekleyenler",
         "steps": [
           "Zil: onayınızı bekleyenler ve bildirimler",
-          "Bir bildirime tıklayınca ilgili kayıt açılır",
-          "Profil menüsünden tema, bildirim ve şifre ayarları"
-        ]
+          "Bekleyenler: onayınızı bekleyen izinler ve geciken işler",
+          "Profil menüsünden tema, profil ve kullanıcı ayarları"
+        ],
+        "t": 123
       }
     ],
-    "video": false,
-    "file": "",
-    "seconds": 0,
-    "captions": false,
-    "published": ""
+    "video": true,
+    "file": "02-ana-sayfa",
+    "seconds": 148,
+    "captions": true,
+    "published": "2026-12-09"
   },
   {
     "no": "03",
