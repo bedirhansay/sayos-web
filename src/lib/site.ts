@@ -2,8 +2,8 @@
  * Company and product facts the site relies on. Prices are not published: solutions and
  * add-ons are quoted on request (src/content/solutions.ts).
  */
-// The web app lives on its own subdomain; this site is sayos.com.tr.
-export const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://kahyaapp.sayos.com.tr";
+// The web app lives on its own subdomain (app.sayos.com.tr); this site is sayos.com.tr.
+export const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://app.sayos.com.tr";
 
 export const site = {
   name: "SAYOS",
