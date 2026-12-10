@@ -434,32 +434,35 @@
           "Tutarı girin",
           "Kategoriyi seçin: raporlar kategoriye göre ayrılır",
           "Açıklama ve belge numarası",
-          "Kaydet"
-        ]
+          "Ekle"
+        ],
+        "t": 8
       },
       {
         "title": "Kategori eklemek",
         "steps": [
           "Kategoriler: gelir ve giderlerinizi gruplar",
-          "Yeni Kategori’ye tıklayın",
+          "Kategori ekle’ye tıklayın",
           "Kategori adını yazın",
           "Tipi seçin: Gider",
           "Ekle"
-        ]
+        ],
+        "t": 42
       },
       {
         "title": "Masraf dağılımı",
         "steps": [
           "Masraf dağılımı: para nereye gidiyor?",
           "Bir kategoriye tıklayıp hareketlerini görün"
-        ]
+        ],
+        "t": 71
       }
     ],
-    "video": false,
-    "file": "",
-    "seconds": 0,
-    "captions": false,
-    "published": ""
+    "video": true,
+    "file": "08-masraflar",
+    "seconds": 98,
+    "captions": true,
+    "published": "2026-12-10"
   },
   {
     "no": "09",
@@ -470,49 +473,53 @@
         "title": "Doküman yüklemek",
         "steps": [
           "Dokümanlar: firmanın tüm belgeleri tek yerde",
-          "Doküman Yükle’ye tıklayın",
+          "Doküman yükle’ye tıklayın",
           "Dosyayı seçin ya da sürükleyin",
           "Başlık ve kategori",
           "Kimler görsün: özel, seçili kişiler ya da şirket",
           "Yükle"
-        ]
+        ],
+        "t": 10
       },
       {
         "title": "Sözleşme ve hatırlatma",
         "steps": [
           "Sözleşmeler: bitmeden hatırlatılır",
-          "Yeni Sözleşme’ye tıklayın",
+          "Sözleşme ekle’ye tıklayın",
           "Sözleşme adı ve karşı taraf",
           "Başlangıç ve bitiş tarihi",
           "Bitişten kaç gün önce hatırlatılsın",
           "Bedeli girin ve ekleyin"
-        ]
+        ],
+        "t": 53
       },
       {
         "title": "Demirbaş ve zimmet",
         "steps": [
           "Demirbaş ve Zimmet: kimde hangi cihaz var",
-          "Yeni Demirbaş’a tıklayın",
+          "Demirbaş ekle’ye tıklayın",
           "Adı, marka ve seri no",
           "Ekle",
           "Demirbaşın kartını açın",
           "Zimmet ver: cihazı alan kişiyi seçin",
           "Kaydet: kimde, ne zamandan beri olduğu kayda geçer"
-        ]
+        ],
+        "t": 95
       },
       {
         "title": "Paylaşılan linkler",
         "steps": [
           "Paylaşılan linkler: dışarıya açtığınız her ekstre ve belge",
           "Kaç kez açıldığını görün, istediğinizde kapatın"
-        ]
+        ],
+        "t": 139
       }
     ],
-    "video": false,
-    "file": "",
-    "seconds": 0,
-    "captions": false,
-    "published": ""
+    "video": true,
+    "file": "09-dokumanlar",
+    "seconds": 161,
+    "captions": true,
+    "published": "2026-12-10"
   },
   {
     "no": "10",
