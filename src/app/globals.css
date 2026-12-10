@@ -779,6 +779,37 @@ main :is(a.group, li > a[class*='rounded'], article[class*='rounded']):hover::af
     translate: -50% -0.5rem;
   }
 }
+/* A mega-menu stage (owner 2026-12-10): the same tinted panel, smaller; the phone rises from below and is cut by the
+   stage's bottom edge, and lifts a little on hover. */
+.mega-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 10rem;
+  overflow: hidden;
+}
+.mega-stage-tall {
+  height: 9.5rem;
+}
+.mega-stage .mega-phone {
+  position: absolute;
+  top: 1.1rem;
+  left: 50%;
+  width: 8rem;
+  translate: -50% 0;
+}
+.mega-stage .mega-phone-lg {
+  top: 1.25rem;
+  width: 8.5rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mega-stage .mega-phone {
+    transition: translate 0.2s ease-out;
+  }
+  a:is(:hover, :focus-visible) > .mega-stage .mega-phone {
+    translate: -50% -0.45rem;
+  }
+}
 /* the desktop screen runs off the panel's right and bottom edge, as if the window were larger than the panel */
 .case-shot {
   position: absolute;

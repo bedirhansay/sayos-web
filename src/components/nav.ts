@@ -1,5 +1,6 @@
-import { trainingVisible } from "@/content/tutorials";
+import { trainingVisible, tutorials } from "@/content/tutorials";
 import {
+  BookOpen,
   Bot,
   Boxes,
   Briefcase,
@@ -18,6 +19,7 @@ import {
   LayoutGrid,
   ListChecks,
   Mail,
+  Play,
   Scale,
   ShieldCheck,
   Truck,
@@ -28,23 +30,49 @@ import {
 } from "lucide-react";
 
 import { features } from "@/content/features";
-import { addonBySlug } from "@/content/addons";
+import { addonBySlug, addons } from "@/content/addons";
+import { guides } from "@/content/guides";
 import { addonIcons } from "./addon-icons";
+import type { CaseTone } from "./CaseRow";
 import { sectors } from "@/content/sectors";
 import { extras, solutions } from "@/content/solutions";
+
+export type NavPhone = { src: string; time: string };
 
 export type NavLink = {
   href: string;
   label: string;
   hint?: string;
   icon?: LucideIcon;
-  bullets?: string[];
+  /** Picture tiles only (Çözümler): the tinted stage and the real phone screen rising out of it. */
+  tone?: CaseTone;
+  phone?: NavPhone;
 };
 
+/**
+ * One desktop dropdown (owner 2026-12-10: the old text-list panels "ilgi çekici değil"). All three share one frame:
+ * the links, an optional featured card on the right and a foot bar with the "Tüm …" link. `tiles` turns the single
+ * column into picture tiles (Çözümler); otherwise the columns are icon-chip lists. The phone menu reads `columns` only.
+ */
 export type MegaMenu = {
+  label: string;
   columns: { title: string; items: NavLink[] }[];
-  aside: { eyebrow: string; title: string; text: string; links: NavLink[] };
-  /** One sector-specific solution shown wide under the columns (owner 2026-12-09: Eğitim, a niche of its own). */
+  tiles?: boolean;
+  /** Small icon grid in the foot bar (Çözümler: the add-ons). */
+  extras?: { title: string; text: string; links: NavLink[] };
+  /** The right-hand card: one thing worth opening, with its real screen or a figure. */
+  feature?: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    href: string;
+    cta: string;
+    phone?: NavPhone;
+    icon?: LucideIcon;
+    figure?: string;
+  };
+  foot?: string;
+  all: NavLink;
 };
 
 export type NavGroup = {
@@ -60,11 +88,37 @@ const solutionIcons: Record<string, LucideIcon> = {
   "finance": Wallet,
 };
 
-const solutionBullets: Record<string, string[]> = {
-  "office-management": ["Görevler ve takvim", "İzin ve onaylar", "E-posta → görev", "Talepler ve duyurular"],
-  crm: ["Müşteri kartı", "Görüşme kaydı", "Takip günü", "Son görüşmeler"],
-  "finance": ["Cari ve ekstre", "Tahsilat", "Ödeme planları", "Kasa ve banka"],
+/** Each solution's tile: the same tone and phone screen as its row on /solutions, so the menu previews the page. */
+const solutionTiles: Record<string, { tone: CaseTone; hint: string; phone: NavPhone }> = {
+  "office-management": {
+    tone: "pine",
+    hint: "Görev, izin, onay ve takvim.",
+    phone: { src: "/media/home/s2-gorev-tel.webp", time: "11:30" },
+  },
+  crm: {
+    tone: "sage",
+    hint: "Müşteri kartı, görüşme ve takip günü.",
+    phone: { src: "/media/home/s3-gorusme-tel.webp", time: "14:00" },
+  },
+  finance: {
+    tone: "cream",
+    hint: "Cari, tahsilat ve taksit planları.",
+    phone: { src: "/media/home/s1-cari-tel.webp", time: "17:45" },
+  },
 };
+
+/** The add-ons that sit on top of any solution (Eğitim is a solution tile of its own). */
+const addonLinks: NavLink[] = extras
+  .filter((e) => e.href && e.href !== "/solutions/education")
+  .map((e) => {
+    const slug = e.href!.replace("/solutions/", "") as keyof typeof addonIcons;
+    return {
+      href: e.href!,
+      label: e.soon ? `${e.name} (yakında)` : e.name,
+      hint: addons.find((a) => a.slug === slug)?.short,
+      icon: addonIcons[slug],
+    };
+  });
 
 const sectorMeta: Record<string, { icon: LucideIcon; hint: string }> = {
   "consulting-and-agencies": {
@@ -200,40 +254,38 @@ export const mainNav: NavGroup[] = [
       { href: "/solutions", label: "Çözümler, ek hizmetler ve hizmetler" },
     ],
     mega: {
+      label: "Çözümler",
+      tiles: true,
       columns: [
         {
           title: "Çözümler",
           items: [
             ...solutions.map((s) => ({
               href: `/solutions/${s.slug}`,
-              label: s.subtitle ? `${s.name} · ${s.subtitle}` : s.name,
-              hint: s.summary,
+              label: s.name,
               icon: solutionIcons[s.slug],
-              bullets: solutionBullets[s.slug],
+              ...solutionTiles[s.slug],
             })),
             {
               href: "/solutions/education",
               label: "Eğitim kurumları",
-              hint: "Kurs, etüt merkezi ve özel okullar: öğrenci, veli ve öğretmen aynı uygulamada.",
+              hint: "Öğrenci, veli ve öğretmen bir arada.",
               icon: GraduationCap,
-              bullets: ["Sınıf ve ders programı", "Telefondan yoklama", "Sınav, ödev ve karne", "Veli portalı ve taksitler"],
+              tone: "mist",
+              phone: {
+                src: "/media/egitim-modul/veli-ana-tel.webp",
+                time: "09:41",
+              },
             },
           ],
         },
       ],
-      aside: {
-        eyebrow: "Ek hizmetler",
-        title: "İhtiyaç olunca açılır",
-        text: "Çözümlerin üzerine, ihtiyaç olduğunda eklenir.",
-        links: [
-          // Eğitim is a card on the left; the list keeps the add-ons that sit on top of any solution.
-          ...extras.filter((e) => e.href !== "/solutions/education").map((e) => ({
-            href: e.href ?? "/solutions#ek-hizmetler",
-            label: e.soon ? `${e.name} (yakında)` : e.name,
-          })),
-          { href: "/solutions", label: "Tüm çözümler ve hizmetler" },
-        ],
+      extras: {
+        title: "Ek hizmetler",
+        text: "Her çözümün üzerine, ihtiyaç olunca açılır.",
+        links: addonLinks,
       },
+      all: { href: "/solutions", label: "Tüm çözümler ve hizmetler" },
     },
   },
   {
@@ -244,16 +296,24 @@ export const mainNav: NavGroup[] = [
       label: s.name,
     })),
     mega: {
+      label: "Sektörler",
       columns: sectorGroups.map((g) => ({
         title: g.title,
         items: g.slugs.map(sectorLink),
       })),
-      aside: {
-        eyebrow: "12 sektör",
-        title: "Aynı uygulama, size göre açılır",
-        text: "Her sektör sayfasında Sayos'un orada ne yaptığı ve ne yapmadığı açıkça yazar.",
-        links: [{ href: "/sectors", label: "Tüm sektörler" }],
+      feature: {
+        eyebrow: "Öne çıkan sektör",
+        title: "Eğitim ve kurs",
+        text: "Taksitli kayıt, telefondan yoklama ve veli portalı tek uygulamada.",
+        href: "/sectors/education-and-courses",
+        cta: "Sektöre bakın",
+        phone: {
+          src: "/media/egitim-modul/veli-ana-tel.webp",
+          time: "09:41",
+        },
       },
+      foot: "Her sektör sayfasında Sayos’un orada ne yaptığı açıkça yazar.",
+      all: { href: "/sectors", label: `Tüm sektörler (${sectors.length})` },
     },
   },
   {
@@ -261,23 +321,32 @@ export const mainNav: NavGroup[] = [
     label: "Özellikler",
     children: featureGroups.flatMap((g) => g.slugs.map(featureLink)),
     mega: {
+      label: "Özellikler",
       columns: featureGroups.map((g) => ({
         title: g.title,
         items: g.slugs.map(featureLink),
       })),
-      aside: trainingVisible
+      feature: trainingVisible
         ? {
             eyebrow: "Videolar",
             title: "Kısa videolarla öğrenin",
             text: "Her özelliğin nasıl kullanıldığını birkaç dakikalık videolarda gösteriyoruz.",
-            links: [{ href: "/training", label: "Eğitim videoları" }],
+            href: "/training",
+            cta: "Eğitim videoları",
+            icon: Play,
+            figure: `${tutorials.length} video`,
           }
         : {
             eyebrow: "Rehberler",
             title: "Adım adım anlatım",
             text: "Sık yapılan işlerin uygulamada nasıl yapıldığını rehberlerde yazıyla anlatıyoruz.",
-            links: [{ href: "/guides", label: "Rehberler" }],
+            href: "/guides",
+            cta: "Rehberler",
+            icon: BookOpen,
+            figure: `${guides.length} rehber`,
           },
+      foot: "Her özellik sayfasında gerçek ekranlar ve nasıl kullanıldığı var.",
+      all: { href: "/features", label: "Tüm özellikler" },
     },
   },
   { href: "/pricing", label: "Fiyatlar" },

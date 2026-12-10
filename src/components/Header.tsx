@@ -1,11 +1,11 @@
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import Link from "next/link";
 
-import { cn } from "@/lib/cn";
 import { site } from "@/lib/site";
 
 import { HeaderShell } from "./HeaderShell";
 import { Logo } from "./Logo";
+import { MegaItem } from "./MegaItem";
 import { MegaPanel } from "./MegaPanel";
 import { MobileMenu } from "./MobileMenu";
 import { mainNav } from "./nav";
@@ -25,8 +25,8 @@ export function Header() {
           <Logo tone="dark" compact />
           <nav aria-label="Ana menü" className="hidden xl:block">
             <ul className="flex items-center gap-1 whitespace-nowrap text-[0.95rem] font-medium text-ink/70">
-              {mainNav.map((item) => (
-                <li key={item.href} className={cn("flex h-[56px] items-center", item.mega && "group")}>
+              {mainNav.map((item) => {
+                const link = (
                   <Link
                     href={item.href}
                     className="relative inline-flex items-center gap-1 rounded-lg px-3.5 py-2 transition-colors hover:bg-ink/[0.04] hover:text-ink group-hover:text-ink"
@@ -36,13 +36,22 @@ export function Header() {
                       <ChevronDown
                         size={14}
                         aria-hidden
-                        className="opacity-60 transition duration-300 group-hover:rotate-180"
+                        className="opacity-60 transition duration-300 group-hover:rotate-180 group-focus-within:rotate-180 group-data-[closed]:rotate-0 motion-reduce:transition-none"
                       />
                     )}
                   </Link>
-                  {item.mega && <MegaPanel menu={item.mega} />}
-                </li>
-              ))}
+                );
+                return item.mega ? (
+                  <MegaItem key={item.href}>
+                    {link}
+                    <MegaPanel menu={item.mega} id={`mega-${item.href.slice(1)}`} />
+                  </MegaItem>
+                ) : (
+                  <li key={item.href} className="flex h-[56px] items-center">
+                    {link}
+                  </li>
+                );
+              })}
             </ul>
           </nav>
           <div className="flex items-center justify-end gap-2.5">
