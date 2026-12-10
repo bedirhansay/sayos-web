@@ -319,6 +319,18 @@
         "t": 8
       },
       {
+        "title": "Cari kartını okumak",
+        "steps": [
+          "Bakiye: Borçlu ise müşteri size borçlu",
+          "Sonraki vade ve son tahsilat bir bakışta",
+          "Bilgiler ve kişiler: yetkiliyi Ekle ile ekleyin",
+          "İşlem geçmişi: her hareket ve yürüyen bakiye",
+          "Hareketleri arayın ya da tipe göre süzün",
+          "Özet: toplam borç, alacak ve hareket sayısı"
+        ],
+        "t": 55
+      },
+      {
         "title": "Satış kaydı",
         "steps": [
           "Cari kartı: solda bakiye, sağda tüm hareketler",
@@ -326,9 +338,10 @@
           "Tutarı girin",
           "Açıklama yazın",
           "KDV oranını seçin",
+          "Vade: 30 gün; parası hemen alındıysa anahtarı açın",
           "Ekle: bakiye anında artar"
         ],
-        "t": 55
+        "t": 99
       },
       {
         "title": "Tahsilat",
@@ -339,7 +352,40 @@
           "Ekle: borç anında azalır",
           "Hareket listede, yürüyen bakiyesiyle"
         ],
-        "t": 87
+        "t": 157
+      },
+      {
+        "title": "Tahsilat takibi",
+        "steps": [
+          "Müşteriyi aradınız: Tahsilat sonucu yaz",
+          "Sonucu seçin: Söz verdi",
+          "Söz tarihi ve tutarı",
+          "Kısa bir not",
+          "Kaydet: söz tarihi gelince hatırlatılırsınız",
+          "Sonraki adım: Planla ile bir sonraki işi koyun"
+        ],
+        "t": 184
+      },
+      {
+        "title": "İade ve düzeltme",
+        "steps": [
+          "Müşteriye para iade ederken: İade yap",
+          "Tutar, hesap ve açıklama",
+          "Ekle: iade bakiyeye işlenir",
+          "Küçük farklar için: Düzeltme",
+          "Borç mu alacak mı, tutar ve neden",
+          "Ekle: düzeltme ayrı bir satır olarak görünür"
+        ],
+        "t": 241
+      },
+      {
+        "title": "Hareketi düzeltmek",
+        "steps": [
+          "Yanlış girilen hareketi düzeltmek için satırın menüsü",
+          "Düzenle, Tekrarla, Linki kopyala ya da Sil",
+          "Düzenle: tutarı ya da tarihi değiştirin, bakiye yeniden hesaplanır"
+        ],
+        "t": 317
       },
       {
         "title": "Ekstre paylaşmak",
@@ -351,7 +397,7 @@
           "Ekstreyi gör: dönem hareketleri ve yürüyen bakiye",
           "Müşteri linkten ekstreyi kendisi görür, giriş gerekmez"
         ],
-        "t": 114
+        "t": 342
       },
       {
         "title": "Tedarikçi: alış ve ödeme",
@@ -361,7 +407,7 @@
           "Gelen faturayı Alış olarak girin",
           "Ödediğinizde Ödeme yap ile kaydedin"
         ],
-        "t": 158
+        "t": 384
       },
       {
         "title": "Görüşme ve notlar",
@@ -372,13 +418,13 @@
           "Konu ve özet yazın",
           "Ekle: kim, ne zaman konuştu herkes görür"
         ],
-        "t": 198
+        "t": 426
       }
     ],
     "video": true,
     "file": "06-cari",
-    "v": "9415e6f7",
-    "seconds": 234,
+    "v": "e40e3b87",
+    "seconds": 463,
     "captions": true,
     "published": "2026-12-10"
   },
@@ -402,6 +448,26 @@
         "t": 9
       },
       {
+        "title": "Satışı taksitlendirmek",
+        "steps": [
+          "Satışı taksitle yaptıysanız: Satış ekle",
+          "Tutar ve açıklama",
+          "Taksitlendir: satış taksitlere bölünür",
+          "Plan adı ve taksit sayısı; taksitler aşağıda listelenir",
+          "Ekle: satış ve taksitler birlikte kaydedilir"
+        ],
+        "t": 52
+      },
+      {
+        "title": "Cari kartında planlar",
+        "steps": [
+          "Cari kartında Planlar: bu müşterinin bütün planları",
+          "Sıradaki taksit ve kalan tutar satırda",
+          "Plan listesinde Tahsilat al ile taksidi doğrudan kapatın"
+        ],
+        "t": 87
+      },
+      {
         "title": "Vadesi gelenler",
         "steps": [
           "Vadesi gelenler: geciken ve yaklaşan taksitler",
@@ -409,7 +475,7 @@
           "Tarihi kontrol edin; taksit cariye tahsilat olarak işlenir",
           "Tahsilatı kaydet"
         ],
-        "t": 58
+        "t": 108
       },
       {
         "title": "Düzenli tahsilat",
@@ -421,13 +487,26 @@
           "Kimden alınacağını seçin, plana ad verin",
           "Ekle: vadeler Vadesi gelenler listesine düşer"
         ],
-        "t": 82
+        "t": 132
+      },
+      {
+        "title": "Tedarikçiye ödeme planı",
+        "steps": [
+          "Tedarikçiye taksitle ödeyecekseniz: Ödeme planı ekle",
+          "Plan adını yazın",
+          "Toplam tutar ve taksit sayısı",
+          "İlk vadeyi seçin",
+          "Borcu cariye işle: alışı ayrıca girmediyseniz açın",
+          "Ekle: ödeme günleri takvime düşer",
+          "Ödeme planları sekmesi: tedarikçilere ödeyecekleriniz"
+        ],
+        "t": 171
       }
     ],
     "video": true,
     "file": "07-odeme-planlari",
-    "v": "811727e8",
-    "seconds": 129,
+    "v": "162a8452",
+    "seconds": 229,
     "captions": true,
     "published": "2026-12-10"
   },
