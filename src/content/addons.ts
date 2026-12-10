@@ -50,6 +50,7 @@ export const addons: Addon[] = [
     title: "Firma e-postası, gönderenin carisiyle yan yana",
     lead: "Mevcut e-posta hesabınızı bağlarsınız. Kişiler, faturalar ve bültenler ayrı sekmelere düşer; e-postayı açınca gönderenin cari kaydı ve ekleri yanında görünür.",
     screen: { src: "/screens/mail.webp", alt: "Sayos e-posta: kendi e-posta kutunuzu bağlama ekranı.", width: 2000, height: 1250 },
+    phone: { src: "/media/cozumler/eposta-tel.webp", alt: "Sayos telefonda: carilerle eşleşmiş gelen kutusu. Örnek veri.", time: "09.55" },
     when: [
       "Müşteri e-postaları ekipte birinin kişisel kutusunda kalıyor.",
       "Fatura ve bülten kalabalığında iş isteyen e-posta gözden kaçıyor.",
@@ -93,6 +94,7 @@ export const addons: Addon[] = [
     title: "Satış girildikçe stok kendiliğinden düşer",
     lead: "Sattığınız ve aldığınız ürünlerin depodaki miktarını tutar. Satış ve alışta ürün seçtiğinizde miktar kendiliğinden düşer ya da eklenir; elle giriş, çıkış, sayım ve transfer de yapılır.",
     screen: { src: "/media/cozumler/stok.webp", alt: "Sayos’ta ürünler ve hizmetler: stok miktarı ve satış fiyatı. Örnek veri.", width: 2400, height: 1520 },
+    phone: { src: "/media/cozumler/stok-tel.webp", alt: "Sayos telefonda: ürün listesi, kritik seviyedeki toner işaretli. Örnek veri.", time: "10.20" },
     when: [
       "Depoda ne kaldığını sayım yapmadan bilemiyorsunuz.",
       "Satışı bir yere, stoğu başka bir Excel’e yazıyorsunuz.",
@@ -183,6 +185,7 @@ export const addons: Addon[] = [
     title: "Sorun, Sayos hazırlasın, siz onaylayın",
     lead: "Sayos AI ofisinizin kayıtlarına bakarak yanıt verir ve iş hazırlar: görev, not, tahsilat, toplantı, e-posta taslağı. Her öneri bir kart olarak gelir; siz Onayla demeden hiçbir şey kaydedilmez.",
     screen: { src: "/screens/ai.webp", alt: "Cari kartının üstünde açılan Sayos paneli: bağlam etiketi, öneri çipleri ve Günün özeti, Tahsilat, Belgeden kayıt kartları.", width: 2000, height: 1250 },
+    phone: { src: "/media/cozumler/ai-tel.webp", alt: "Sayos AI telefonda: carinin bakiyesi ve son tahsilatı, kaynağıyla. Örnek veri.", time: "11.05" },
     when: [
       "Gün başında neyin geciktiğini birkaç ekrandan topluyorsunuz.",
       "Fişleri akşam tek tek elle giriyorsunuz.",
@@ -229,6 +232,7 @@ export const addons: Addon[] = [
     title: "Her aracın geliri, gideri ve kârı ayrı ayrı",
     lead: "Filonuzdaki araçları ekler, sefer, gelir ve gider takibini araç bazında tutarsınız. Araç ve sefer kârlılığı raporu yıl yıl hazır gelir.",
     screen: { src: "/media/cozumler/filo.webp", alt: "Sayos’ta araç ve sefer kârlılığı: her aracın geliri, gideri, kârı ve marjı. Örnek veri.", width: 2400, height: 1520 },
+    phone: { src: "/media/cozumler/filo-tel.webp", alt: "Sayos telefonda: araçlar, muayene ve sigorta günleriyle. Örnek veri.", time: "08.40" },
     when: [
       "Yakıt ve bakım fişleri hangi araca ait, ay sonunda çıkaramıyorsunuz.",
       "Bir seferin kâr mı zarar mı ettiğini hesap makinesiyle buluyorsunuz.",
@@ -271,6 +275,7 @@ export const addons: Addon[] = [
     title: "Teklif, satış ve stok tek akışta",
     lead: "Stok ve Teklif’i birlikte açar. Kabul edilen teklif satışa döner; satışta seçilen ürünün miktarı depodan kendiliğinden düşer.",
     screen: { src: "/media/cozumler/stok.webp", alt: "Sayos’ta ürünler ve hizmetler: stok miktarı ve satış fiyatı. Örnek veri.", width: 2400, height: 1520 },
+    phone: { src: "/media/cozumler/stok-tel.webp", alt: "Sayos telefonda: ürün listesi. Örnek veri.", time: "10.20" },
     when: [
       "Hem teklif veriyor hem ürün satıyorsunuz.",
       "Paketinizde Stok dahil değil, Teklif de ayrıca lazım.",
