@@ -1,4 +1,4 @@
-import { Check, GraduationCap } from "lucide-react";
+import { Check } from "lucide-react";
 import Link from "next/link";
 
 import { cn } from "@/lib/cn";
@@ -20,42 +20,13 @@ export function MegaPanel({ menu }: { menu: MegaMenu }) {
           {menu.columns.map((col) => (
             <div key={col.title}>
               <p className="eyebrow mb-3 text-muted">{col.title}</p>
-              <ul className={cn(cards ? "grid grid-cols-[repeat(3,minmax(0,1fr))] gap-3" : "grid gap-1")}>
+              <ul className={cn(cards ? "grid grid-cols-2 gap-x-4 gap-y-1" : "grid gap-1")}>
                 {col.items.map((item) => (
                   <li key={item.href}>{cards ? <Card item={item} /> : <Row item={item} />}</li>
                 ))}
               </ul>
             </div>
           ))}
-          {menu.spotlight && (
-            <div className="flex flex-col gap-4 rounded-xl border border-line bg-mist p-4 sm:flex-row sm:items-center">
-              <span className="grid size-11 shrink-0 place-items-center rounded-[10px] bg-surface text-brand">
-                <GraduationCap size={22} aria-hidden />
-              </span>
-              <span className="min-w-0 flex-1">
-                <Link href={menu.spotlight.href} className="font-bold hover:text-brand">
-                  {menu.spotlight.label}
-                </Link>
-                <span className="mt-0.5 block text-[0.83rem] leading-snug text-muted">{menu.spotlight.text}</span>
-                <span className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[0.8rem] font-medium text-ink/80">
-                  {menu.spotlight.points.map((p) => (
-                    <span key={p} className="inline-flex items-center gap-1.5">
-                      <Check size={13} className="text-brand" aria-hidden />
-                      {p}
-                    </span>
-                  ))}
-                </span>
-              </span>
-              <span className="flex shrink-0 flex-col gap-1 text-[0.82rem] font-semibold">
-                <Link href={menu.spotlight.href} className="text-brand hover:underline">
-                  İncele
-                </Link>
-                <Link href={menu.spotlight.more.href} className="text-muted hover:text-brand">
-                  {menu.spotlight.more.label}
-                </Link>
-              </span>
-            </div>
-          )}
         </div>
         <div className="band-dark flex flex-col rounded-xl p-5">
           <p className="eyebrow text-brass-300">{menu.aside.eyebrow}</p>
@@ -105,28 +76,25 @@ function Row({ item }: { item: NavLink }) {
 function Card({ item }: { item: NavLink }) {
   const Icon = item.icon;
   return (
-    <Link
-      href={item.href}
-      className="group/c flex h-full flex-col rounded-xl border border-line bg-surface p-4 transition-colors duration-200 hover:border-brand"
-    >
-      <span className="flex items-center justify-between">
-        {Icon && (
-          <Icon size={20} aria-hidden className="text-brand" />
-        )}
-      </span>
-      <span className="mt-4 block font-bold leading-tight">{item.label}</span>
-      {item.hint && <span className="mt-1.5 block text-[0.83rem] leading-snug text-muted">{item.hint}</span>}
-      {item.bullets && (
-        <span className="mt-3 grid gap-1.5 border-t border-line pt-3 text-[0.82rem] font-medium">
-          {item.bullets.map((b) => (
-            <span key={b} className="flex items-center gap-2">
-              {b}
-            </span>
-          ))}
+    <Link href={item.href} className="group/c -mx-1 flex h-full gap-4 rounded-xl p-4 transition-colors duration-200 hover:bg-mist">
+      {Icon && (
+        <span className="grid size-11 shrink-0 place-items-center rounded-[12px] bg-brand-50 text-brand ring-1 ring-brand/15 transition-colors group-hover/c:bg-brand group-hover/c:text-paper">
+          <Icon size={20} aria-hidden strokeWidth={1.8} />
         </span>
       )}
-      <span className="mt-auto inline-flex items-center gap-1 pt-4 text-[0.82rem] font-semibold text-brand">
-        İncele
+      <span className="min-w-0">
+        <span className="block font-bold leading-tight group-hover/c:text-brand">{item.label}</span>
+        {item.hint && <span className="mt-1 block text-[0.83rem] leading-snug text-muted">{item.hint}</span>}
+        {item.bullets && (
+          <span className="mt-2.5 grid grid-cols-2 gap-x-3 gap-y-1 text-[0.8rem] font-medium text-ink/80">
+            {item.bullets.map((b) => (
+              <span key={b} className="flex min-w-0 items-center gap-1.5">
+                <Check size={13} className="shrink-0 text-brand" aria-hidden />
+                <span className="truncate">{b}</span>
+              </span>
+            ))}
+          </span>
+        )}
       </span>
     </Link>
   );

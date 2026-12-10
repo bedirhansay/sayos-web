@@ -86,7 +86,6 @@ export default function SolutionsPage() {
                   <CasePanel
                     className="aspect-[16/9]"
                     tone={m.tone}
-                    no={s.no}
                     priority={i === 0}
                     screen={{
                       src: `/media/home/${m.shot}.webp`,

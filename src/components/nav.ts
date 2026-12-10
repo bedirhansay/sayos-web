@@ -40,7 +40,6 @@ export type NavLink = {
   label: string;
   hint?: string;
   icon?: LucideIcon;
-  no?: string;
   bullets?: string[];
 };
 
@@ -48,7 +47,6 @@ export type MegaMenu = {
   columns: { title: string; items: NavLink[] }[];
   aside: { eyebrow: string; title: string; text: string; links: NavLink[] };
   /** One sector-specific solution shown wide under the columns (owner 2026-12-09: Eğitim, a niche of its own). */
-  spotlight?: { href: string; label: string; text: string; points: string[]; more: NavLink };
 };
 
 export type NavGroup = {
@@ -205,35 +203,38 @@ export const mainNav: NavGroup[] = [
         label: s.name,
         hint: s.summary,
       })),
+      { href: "/solutions/education", label: "Eğitim kurumları" },
       { href: "/solutions", label: "Çözümler, ek hizmetler ve hizmetler" },
     ],
     mega: {
       columns: [
         {
-          title: "Üç çözüm, tek uygulama",
-          items: solutions.map((s) => ({
-            href: `/solutions/${s.slug}`,
-            label: s.subtitle ? `${s.name} · ${s.subtitle}` : s.name,
-            hint: s.summary,
-            icon: solutionIcons[s.slug],
-            no: s.no,
-            bullets: solutionBullets[s.slug],
-          })),
+          title: "Çözümler",
+          items: [
+            ...solutions.map((s) => ({
+              href: `/solutions/${s.slug}`,
+              label: s.subtitle ? `${s.name} · ${s.subtitle}` : s.name,
+              hint: s.summary,
+              icon: solutionIcons[s.slug],
+              bullets: solutionBullets[s.slug],
+            })),
+            {
+              href: "/solutions/education",
+              label: "Eğitim kurumları",
+              hint: "Kurs, etüt merkezi ve özel okullar: öğrenci, veli ve öğretmen aynı uygulamada.",
+              icon: GraduationCap,
+              bullets: ["Sınıf ve ders programı", "Telefondan yoklama", "Sınav, ödev ve karne", "Veli portalı ve taksitler"],
+            },
+          ],
         },
       ],
-      spotlight: {
-        href: "/solutions/education",
-        label: "Eğitim kurumları için",
-        text: "Kurs, etüt merkezi ve özel okullar için ayrı çözüm: öğrenci, veli ve öğretmen aynı uygulamada.",
-        points: ["Sınıf ve ders programı", "Telefondan yoklama", "Sınav, ödev ve karne", "Veli portalı ve taksitler"],
-        more: { href: "/sectors/education-and-courses", label: "Eğitim kurumları sayfası" },
-      },
       aside: {
         eyebrow: "Ek hizmetler",
         title: "İhtiyaç olunca açılır",
         text: "Çözümlerin üzerine, ihtiyaç olduğunda eklenir.",
         links: [
-          ...extras.map((e) => ({
+          // Eğitim is a card on the left; the list keeps the add-ons that sit on top of any solution.
+          ...extras.filter((e) => e.href !== "/solutions/education").map((e) => ({
             href: e.href ?? "/solutions#ek-hizmetler",
             label: e.soon ? `${e.name} (yakında)` : e.name,
           })),

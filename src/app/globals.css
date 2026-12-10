@@ -768,21 +768,6 @@ main :is(a.group, li > a[class*='rounded'], article[class*='rounded']):hover::af
   bottom: -14%;
   width: 27%;
 }
-.case-no {
-  position: absolute;
-  top: 0.6rem;
-  left: 1.1rem;
-  font-family: var(--font-display);
-  font-size: clamp(3rem, 6vw, 5rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  color: rgb(12 31 28 / 0.09);
-  pointer-events: none;
-}
-.case-panel-pine .case-no {
-  color: rgb(191 218 200 / 0.12);
-}
 @media (prefers-reduced-motion: no-preference) {
   .case-panel .case-shot {
     transition: translate 0.15s ease-out;

@@ -12,7 +12,6 @@ export function CasePanel({
   tone,
   screen,
   phone,
-  no,
   priority,
   className,
 }: {
@@ -20,16 +19,10 @@ export function CasePanel({
   tone: CaseTone;
   screen: CaseScreen;
   phone?: { src: string; alt: string; time: string };
-  no?: string;
   priority?: boolean;
 }) {
   return (
     <div className={cn("case-panel", `case-panel-${tone}`, className)}>
-      {no && (
-        <span aria-hidden className="case-no">
-          {no}
-        </span>
-      )}
       <div className="case-shot">
         <Image
           src={screen.src}
