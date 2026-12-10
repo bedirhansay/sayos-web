@@ -36,7 +36,7 @@ const FILMS = [
     slug: "egitim-modulu",
     dir: "sayos-egitim-filmi",
     name: "Sayos-Egitim-Filmi",
-    title: "Eğitim modülü tanıtım filmi",
+    title: "Eğitim",
     summary: "Öğrenci ve veli kaydından ödeme planına, yoklamadan veli portalına Eğitim modülü baştan sona.",
     addon: "education",
     // The site gets the clean render (subtitles as a track); -altyazili.mp4 next to it is for social media.
