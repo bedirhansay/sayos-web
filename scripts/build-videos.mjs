@@ -51,7 +51,15 @@ const TRAINING_SLUGS = {
   "odeme-planlari-ve-vadeler": "payment-plans-and-due-dates", "masraflar-ve-kategoriler": "expenses-and-categories",
   "dokumanlar-sozlesmeler-ve-demirbas": "documents-contracts-and-assets", "personel-ve-izinler": "staff-and-leave",
   "talepler-ve-onaylar": "requests-and-approvals", "raporlar": "reports", "ayarlar-ve-araclar": "settings-and-tools",
-  "sayos-ai": "sayos-ai", "egitim": "education",
+  "sayos-ai": "sayos-ai", "egitim": "education", "kasa-banka-ve-hareketler": "cash-and-bank", "stok": "stock",
+  "ayarlar-ve-destek": "settings-and-support",
+};
+
+// Training videos the owner holds back although their render is here (a module not on sale yet): the lesson text is
+// kept, the video is not published. Remove the row when the owner opens it; the next `pnpm videos` publishes it.
+const HELD = {
+  "15": "Kasa ve banka: sahip satışa açana kadar gizli (2026-12-10)",
+  "17": "video ekibinin 'siteye hazır' notu bekleniyor (2026-12-10)",
 };
 
 // Deliverables may still say Kâhya in places; the site says Sayos.
@@ -180,7 +188,8 @@ const tutorials = [];
 for (const no of [...new Set([...old.keys(), ...fresh.keys()])].sort()) {
   const t = fresh.get(no) ?? old.get(no);
   const n = fresh.get(no);
-  const render = n?.file && renders.includes(`${n.file}.mp4`) ? n.file : null;
+  const render = n?.file && renders.includes(`${n.file}.mp4`) && !HELD[no] ? n.file : null;
+  if (HELD[no]) console.warn(`! ${no} · ${t.title}: held — ${HELD[no]}`);
   const entry = { no, slug: trainingSlug(t.title), title: t.title, lessons: t.lessons.map((l) => ({ title: l.title, steps: l.steps })), video: false, file: "", v: "", seconds: 0, captions: false, published: "" };
   if (render) {
     const input = join(NEW, `${render}.mp4`);
@@ -207,7 +216,7 @@ for (const no of [...new Set([...old.keys(), ...fresh.keys()])].sort()) {
     const o = old.get(no);
     Object.assign(entry, { video: true, file: o.file, v: o.v ?? mediaVersion(...["mp4", "webp", "vtt"].map((x) => pub("media/egitim", `${o.file}.${x}`))), seconds: o.seconds, captions: o.captions, published: o.published, lessons: o.lessons });
     console.warn(`! ${no} · ${t.title}: source render not here — the published video stays as it is`);
-  } else if (n) {
+  } else if (n && !HELD[no]) {
     console.warn(`! ${no} · ${n.title}: BENIOKU section without its mp4 — text only, no video page yet`);
   }
   tutorials.push(entry);

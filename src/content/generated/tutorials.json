@@ -890,5 +890,224 @@
     "seconds": 103,
     "captions": true,
     "published": "2026-12-10"
+  },
+  {
+    "no": "15",
+    "slug": "cash-and-bank",
+    "title": "Kasa, banka ve hareketler",
+    "lessons": [
+      {
+        "title": "Kasa ve banka hesabı",
+        "steps": [
+          "Kasa ve banka: paranızın durduğu her yer",
+          "Hesap ekle; türü Kasa",
+          "Hesap adı ve açılış bakiyesi",
+          "Ekle",
+          "Banka hesabı için türü Banka seçin",
+          "Banka bilgileri isteğe bağlı; ad ve açılış bakiyesi yeter",
+          "Ekle: tahsilat ve ödemelerde bu hesaplar seçilir",
+          "Banka hesapları kendi sekmesinde"
+        ]
+      },
+      {
+        "title": "Hesapsız hareketler",
+        "steps": [
+          "Hesap seçmeden kaydedilen tahsilat ve ödemeler burada bekler",
+          "Kasa-bankayı hiç kullanmasanız da kayıtlarınız kaybolmaz; yalnızca bir hesaba bağlı olmaz",
+          "Banka üzerinden geçen hareketleri seçin",
+          "Hesaba ata; hesabı seçin",
+          "Ata: tutarlar banka bakiyesine eklenir"
+        ]
+      },
+      {
+        "title": "Virman",
+        "steps": [
+          "Virman: hesaplar arasında para aktarmak",
+          "Kaynak ve hedef hesabı seçin",
+          "Tutar ve açıklama",
+          "Kaydet: kasa azalır, banka artar"
+        ]
+      },
+      {
+        "title": "Kredi kartı",
+        "steps": [
+          "Kredi kartları: kart borcunu ve kalan limiti izleyin",
+          "Hesap ekle; türü Kart",
+          "Kartın bankası",
+          "Son dört hane ve limit",
+          "Kesim ve son ödeme günü",
+          "Ekle: kartla ödenen masraflar kart borcunu artırır"
+        ]
+      },
+      {
+        "title": "Çek ve senet",
+        "steps": [
+          "Çek ve senet: müşteriden aldığınız ve verdiğiniz kâğıtlar",
+          "Çek / senet ekle; alınan çek",
+          "Müşteriyi seçin",
+          "Seri no, tutar ve vade",
+          "Çekin bankası ve keşidecisi",
+          "Kaydet: çek portföyde vadesini bekler"
+        ]
+      },
+      {
+        "title": "Banka ekstresi",
+        "steps": [
+          "Ekstreler: bankanın hesap dökümünü yükleyin",
+          "Ekstreyi bankanızın internet şubesinden Excel ya da CSV olarak indirin",
+          "Tarih, açıklama ve tutar sütunlarını bir kez seçin",
+          "Satırlar bekliyor olarak gelir; aynı satır iki kez yazılmaz"
+        ]
+      },
+      {
+        "title": "Hareketler",
+        "steps": [
+          "Hareketler: bütün para giriş ve çıkışları tek listede",
+          "İşlem tipi her satırda: tahsilat, ödeme, masraf, virman",
+          "Satırın menüsünden düzeltin ya da silin"
+        ]
+      }
+    ],
+    "video": false,
+    "file": "",
+    "v": "",
+    "seconds": 0,
+    "captions": false,
+    "published": ""
+  },
+  {
+    "no": "16",
+    "slug": "stock",
+    "title": "Stok",
+    "lessons": [
+      {
+        "title": "Ürün kartı",
+        "steps": [
+          "Ürünler ve hizmetler: sattığınız her şeyin kartı",
+          "Ürün ekle; türü Ürün",
+          "Ad ve stok kodu",
+          "Satış ve alış fiyatı",
+          "Stok takibi: kritik seviye ve açılış miktarı",
+          "Ekle: stok satışla düşer, alışla artar"
+        ],
+        "t": 7
+      },
+      {
+        "title": "Stok girişi ve çıkışı",
+        "steps": [
+          "Ürün kartında stok miktarı ve geçmişi",
+          "Mal geldiğinde Giriş",
+          "Miktar ve kısa bir not",
+          "Kaydet: stok artar, hareket geçmişe yazılır",
+          "Çıkış da aynı yoldan; fire ya da iç kullanım için"
+        ],
+        "t": 45
+      },
+      {
+        "title": "Satışta ürün",
+        "steps": [
+          "Satış ekle",
+          "Ürün ya da hizmet ekle ve ürünü seçin",
+          "Miktarı yazın; fiyat karttan gelir",
+          "Açıklama ve vade",
+          "Ekle: satış cariye, ürün stoktan düşer",
+          "Ürün kartında stok 10 adet azaldı"
+        ],
+        "t": 76
+      },
+      {
+        "title": "Sayım",
+        "steps": [
+          "Sayım: depoyu topluca sayın, farkları tek onayla düzeltin",
+          "Sayım başlat; depoyu seçin",
+          "Başlat",
+          "Saydığınız miktarı yazın",
+          "Fark önizleme: sistemdeki ile sayılan arasındaki fark",
+          "Onayla: stok sayılan miktara düzelir"
+        ],
+        "t": 114
+      },
+      {
+        "title": "Depolar ve stok raporları",
+        "steps": [
+          "Depolar: her deponun çeşidi, miktarı ve değeri",
+          "Birden çok depoda malı depolar arasında aktarabilirsiniz",
+          "Stok raporları: stok kaç gün yeter, atıl stok"
+        ],
+        "t": 152
+      }
+    ],
+    "video": true,
+    "file": "16-stok",
+    "v": "fded2c38",
+    "seconds": 183,
+    "captions": true,
+    "published": "2026-12-10"
+  },
+  {
+    "no": "17",
+    "slug": "settings-and-support",
+    "title": "Ayarlar ve destek",
+    "lessons": [
+      {
+        "title": "Profilim",
+        "steps": [
+          "Kullanıcı ayarları: her kişinin kendine ait ayarları",
+          "Ad ve telefon",
+          "Şifre ve son giriş",
+          "Firmadaki yeriniz: rol, şube, yönetici ve takım"
+        ]
+      },
+      {
+        "title": "Görünüm",
+        "steps": [
+          "Görünüm: tema ve yazı boyutu",
+          "Listeler: görünüm biçimi ve yoğunluk",
+          "Kenar menüsü: genişlik ve yerleşim",
+          "Varsayılana dön ile hepsi ilk haline döner"
+        ]
+      },
+      {
+        "title": "Ekran kilidi ve takvim",
+        "steps": [
+          "Ekran kilidi: boşta kalınca ekran kilitlenir",
+          "Ayrılırken: profil menüsünden Ekranı kilitle",
+          "Takvim aboneliği: işlerinizi telefon takviminizde görün"
+        ]
+      },
+      {
+        "title": "Ön tanımlar",
+        "steps": [
+          "Firma ayarları › Ön tanımlar: bütün firma için kurallar",
+          "Para birimi ve döviz kuru",
+          "Stok: eksi stoğa izin verme",
+          "Kasa ve banka: hesap seçimi zorunlu olsun mu"
+        ]
+      },
+      {
+        "title": "KVKK ve veri",
+        "steps": [
+          "Veri dışa aktarma: firmanızın verisinin kopyası",
+          "Silme talepleri: verisinin silinmesini isteyen kişiler için",
+          "Kabul ettiğiniz politikalar"
+        ]
+      },
+      {
+        "title": "Destek",
+        "steps": [
+          "Destek: sorunuzu buradan yazın",
+          "Konu ve kategori",
+          "Mesajı yazın",
+          "Gönder: yanıt bu sayfada ve bildirimlerde görünür",
+          "Talebiniz listede; yanıt geldiğinde burada görünür"
+        ]
+      }
+    ],
+    "video": false,
+    "file": "",
+    "v": "",
+    "seconds": 0,
+    "captions": false,
+    "published": ""
   }
 ]
