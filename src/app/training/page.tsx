@@ -85,8 +85,8 @@ export default function TutorialsPage() {
                 </Link>
               </li>
             ))}
-            {/* Module films sit in the same list, after the chapters, in the same card. */}
-            {films.map((f) => (
+            {/* Owner 2026-12-10: module films continue the chapter numbers (Bölüm 14, 15 …), same card. */}
+            {films.map((f, i) => (
               <li key={f.slug}>
                 <Link href={filmPath(f)} className="group block">
                   <div className="frame relative aspect-video overflow-hidden">
@@ -101,8 +101,8 @@ export default function TutorialsPage() {
                       {clock(f.seconds)}
                     </span>
                   </div>
-                  <p className="mt-4 text-sm font-bold text-brass-700">
-                    Modül filmi
+                  <p className="mt-4 text-sm font-bold text-brass-700 tabular-nums">
+                    Bölüm {String(tutorials.length + i + 1).padStart(2, "0")}
                   </p>
                   <h2 className="mt-1 text-xl font-semibold group-hover:text-brand">
                     {f.title}

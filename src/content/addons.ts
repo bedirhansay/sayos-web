@@ -386,6 +386,18 @@ export const addons: Addon[] = [
         q: "Sayos AI öğrenci bilgilerini okur mu?",
         a: "Hayır. Sayos AI öğrenci kayıtlarını, notları ve sağlık bilgisini okumaz.",
       },
+      {
+        q: "Dil kursu, etüt merkezi ya da özel ders veren kurumlar için uygun mu?",
+        a: "Evet. Sınıf, ders programı, yoklama, sınav ve veli takibi kurs, etüt merkezi, dil kursu ve özel eğitim kurumlarında aynı şekilde çalışır; kullanmadığınız bölümü (sınav, karne, etkinlik) kapatırsınız.",
+      },
+      {
+        q: "Mevcut öğrenci ve veli listemizi nasıl aktarırız?",
+        a: "Öğrenciler sayfasında İçe aktar ile Excel listenizi yüklersiniz; yüklemeden önce önizleme ve hata kontrolü yapılır. İsterseniz listenizi bize gönderin, aktarımı birlikte yapalım.",
+      },
+      {
+        q: "Kurs yönetim programının ücreti ne kadar?",
+        a: "Eğitim, Sayos paketlerinin üzerine ek hizmet olarak açılır. Paketler ve ücretleri Fiyatlar sayfasında; 30 günlük denemede Eğitim ve veli portalı açıktır.",
+      },
     ],
     more: { href: "/sectors/education-and-courses", label: "Kurslar ve eğitim kurumları için Sayos" },
     cta: { title: "Kurumunuzu Sayos’a taşıyalım", body: "Öğrenci listenizi gönderin, sınıfları ve velileri birlikte açalım." },

@@ -67,8 +67,10 @@ export function PlanCards({ quoteHref }: { quoteHref: (plan: string) => string }
               </p>
               <ul className="mt-2.5 grid gap-2">
                 {(p.added.length ? p.added : ["Daha fazla kullanıcı ve alan"]).map((a) => (
-                  <li key={a} className="flex gap-2 text-sm leading-snug">
-                    <Check size={16} className="mt-0.5 shrink-0 text-brand" aria-hidden />
+                  <li key={a} className="flex gap-2.5 text-sm leading-snug">
+                    <span aria-hidden className="mt-px grid size-[18px] shrink-0 place-items-center rounded-full bg-brand text-paper">
+                      <Check size={11} strokeWidth={3.25} />
+                    </span>
                     {a}
                   </li>
                 ))}
@@ -78,8 +80,10 @@ export function PlanCards({ quoteHref }: { quoteHref: (plan: string) => string }
                   <p className="mt-4 text-xs font-semibold text-muted">Ek hizmet olarak</p>
                   <ul className="mt-2 grid gap-1.5">
                     {p.extras.map((a) => (
-                      <li key={a} className="flex gap-2 text-sm leading-snug text-muted">
-                        <Plus size={15} className="mt-0.5 shrink-0" aria-hidden />
+                      <li key={a} className="flex gap-2.5 text-sm leading-snug">
+                        <span aria-hidden className="mt-px grid size-[18px] shrink-0 place-items-center rounded-full bg-brand-50 text-brand ring-1 ring-inset ring-brand/25">
+                          <Plus size={11} strokeWidth={3.25} />
+                        </span>
                         {a}
                       </li>
                     ))}
