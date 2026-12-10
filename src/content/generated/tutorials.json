@@ -734,7 +734,7 @@
           "Yaşlandırma: alacaklar kaç gündür bekliyor",
           "Excel ya da PDF olarak indirin"
         ],
-        "t": 10
+        "t": 11
       },
       {
         "title": "Gelir, gider ve nakit",
@@ -743,7 +743,7 @@
           "Tahsilat / Ödeme: nakit gerçekte ne zaman girdi, çıktı",
           "Aylık kategori raporu: hangi gider kalemi büyüyor"
         ],
-        "t": 33
+        "t": 34
       },
       {
         "title": "Cari ekstre raporu",
@@ -751,7 +751,17 @@
           "Cari ekstre: bir cari seçin, dönemin dökümü hazır",
           "Yürüyen bakiye ile her hareketin etkisi görünür"
         ],
-        "t": 56
+        "t": 57
+      },
+      {
+        "title": "Personel, görev ve onay",
+        "steps": [
+          "Personel özeti: dönemin tahakkuku, ödemesi ve izni",
+          "Bakiye: personele borç mu, personelden alacak mı",
+          "Görev özeti: kişi başına açık ve geciken görevler",
+          "Onay süreleri: talepler ne kadar sürede karara bağlanıyor"
+        ],
+        "t": 78
       },
       {
         "title": "Mali müşavir paketi",
@@ -760,7 +770,7 @@
           "Paketi hazırla’ya tıklayın",
           "İndirip mali müşavirinize gönderin"
         ],
-        "t": 77
+        "t": 108
       },
       {
         "title": "Excel’e aktarmak",
@@ -769,13 +779,13 @@
           "Listeyi süzün: örneğin bir arama yazın",
           "İşlemler → Excel’e aktar: gördüğünüz liste dosya olur"
         ],
-        "t": 99
+        "t": 130
       }
     ],
     "video": true,
     "file": "12-raporlar",
-    "v": "98f3567a",
-    "seconds": 129,
+    "v": "1f9c4aea",
+    "seconds": 160,
     "captions": true,
     "published": "2026-12-10"
   },
