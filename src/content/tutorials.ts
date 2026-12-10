@@ -1,4 +1,5 @@
 import data from "./generated/tutorials.json";
+import { versioned } from "./media";
 
 export type Tutorial = (typeof data)[number];
 
@@ -56,3 +57,12 @@ export const anchor = (s: string) =>
     .replace(/â/g, "a")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
+
+/** A published tutorial's files, at addresses that change with their content. */
+export const tutorialMedia = (t: Tutorial) => ({
+  src: versioned(t.v, `/media/egitim/${t.file}.mp4`),
+  poster: versioned(t.v, `/media/egitim/${t.file}.webp`),
+  captions: t.captions
+    ? versioned(t.v, `/media/egitim/${t.file}.vtt`)
+    : undefined,
+});

@@ -11,6 +11,7 @@
 // tutorials.json) for the feature pages, with `video: false`, so no training page or link points to it.
 // What is live stays live: a published video or film whose source is not on this disk keeps its last entry while its
 // files are still in public/ (only a new render replaces it; taking one down is a deliberate edit of the json).
+import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -156,6 +157,13 @@ async function poster(video, target, { cover, at, width = 1280 }) {
   if (!cover) execFileSync("rm", [input]);
 }
 
+/** A short hash of a video's published files: it goes into their address, so a re-render is a new URL for every cache. */
+const mediaVersion = (...files) => {
+  const h = createHash("sha1");
+  for (const f of files) if (existsSync(f)) h.update(readFileSync(f));
+  return h.digest("hex").slice(0, 8);
+};
+
 /** Every render opens on its title card; by 2.5 s its text has settled. */
 const OPENING_CARD_AT = 2.5;
 
@@ -173,7 +181,7 @@ for (const no of [...new Set([...old.keys(), ...fresh.keys()])].sort()) {
   const t = fresh.get(no) ?? old.get(no);
   const n = fresh.get(no);
   const render = n?.file && renders.includes(`${n.file}.mp4`) ? n.file : null;
-  const entry = { no, slug: trainingSlug(t.title), title: t.title, lessons: t.lessons.map((l) => ({ title: l.title, steps: l.steps })), video: false, file: "", seconds: 0, captions: false, published: "" };
+  const entry = { no, slug: trainingSlug(t.title), title: t.title, lessons: t.lessons.map((l) => ({ title: l.title, steps: l.steps })), video: false, file: "", v: "", seconds: 0, captions: false, published: "" };
   if (render) {
     const input = join(NEW, `${render}.mp4`);
     ffmpeg(input, ["-r", "15", ...h264(30, ["-tune", "stillimage", "-c:a", "aac", "-b:a", "64k", "-ac", "1"])], pub("media/egitim", `${render}.mp4`));
@@ -193,10 +201,11 @@ for (const no of [...new Set([...old.keys(), ...fresh.keys()])].sort()) {
         return { ...l, t: cue.t };
       });
     }
-    Object.assign(entry, { video: true, file: render, seconds, captions: existsSync(srt), published: published(input) });
+    const v = mediaVersion(...["mp4", "webp", "vtt"].map((x) => pub("media/egitim", `${render}.${x}`)));
+    Object.assign(entry, { video: true, file: render, v, seconds, captions: existsSync(srt), published: published(input) });
   } else if (old.get(no)?.video && live([`media/egitim/${old.get(no).file}.mp4`, `media/egitim/${old.get(no).file}.webp`])) {
     const o = old.get(no);
-    Object.assign(entry, { video: true, file: o.file, seconds: o.seconds, captions: o.captions, published: o.published, lessons: o.lessons });
+    Object.assign(entry, { video: true, file: o.file, v: o.v ?? mediaVersion(...["mp4", "webp", "vtt"].map((x) => pub("media/egitim", `${o.file}.${x}`))), seconds: o.seconds, captions: o.captions, published: o.published, lessons: o.lessons });
     console.warn(`! ${no} · ${t.title}: source render not here — the published video stays as it is`);
   } else if (n) {
     console.warn(`! ${no} · ${n.title}: BENIOKU section without its mp4 — text only, no video page yet`);
@@ -222,7 +231,7 @@ for (const f of FILMS) {
     const what = missing.map((p) => p.replace(d + "/", "")).join(", ");
     const kept = oldFilms.get(f.slug);
     if (kept && live([`media/film/${f.slug}.mp4`, `media/film/${f.slug}.webp`])) {
-      films.push({ ...kept, title: f.title, summary: f.summary, addon: f.addon });
+      films.push({ ...kept, v: kept.v ?? mediaVersion(...["mp4", "webp", "vtt"].map((x) => pub("media/film", `${f.slug}.${x}`))), title: f.title, summary: f.summary, addon: f.addon });
       console.warn(`! film ${f.slug}: source incomplete (${what}) — the published film stays as it is`);
     } else console.warn(`! film ${f.slug}: not published, missing ${what}`);
     continue;
@@ -239,6 +248,7 @@ for (const f of FILMS) {
   await poster(mp4, pub("media/film", `${f.slug}.webp`), { cover, at: OPENING_CARD_AT });
   films.push({
     slug: f.slug,
+    v: mediaVersion(...["mp4", "webp", "vtt"].map((x) => pub("media/film", `${f.slug}.${x}`))),
     title: f.title,
     summary: f.summary,
     addon: f.addon,

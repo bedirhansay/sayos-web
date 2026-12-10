@@ -30,6 +30,10 @@ const nextConfig: NextConfig = {
     formats: ["image/webp"],
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
+  // `/media/v/<version>/…` is the file itself (src/content/media.ts): the version only changes the URL.
+  async rewrites() {
+    return [{ source: "/media/v/:v/:path*", destination: "/media/:path*" }];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
@@ -51,6 +55,17 @@ const nextConfig: NextConfig = {
           {
             key: "Cache-Control",
             value: "public, max-age=604800, stale-while-revalidate=86400",
+          },
+        ],
+      },
+      {
+        // A versioned media address (src/content/media.ts) never changes content: cache it for good
+        // (after the rule above, so this header wins).
+        source: "/media/v/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
           },
         ],
       },

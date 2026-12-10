@@ -1,8 +1,11 @@
 import data from "./generated/films.json";
+import { versioned } from "./media";
 
 /** A film with voice-over, built by scripts/build-videos.mjs only when its video, subtitles and chapters are all in. */
 export type Film = {
   slug: string;
+  /** Content version of its files (scripts/build-videos.mjs): part of every media address. */
+  v: string;
   title: string;
   summary: string;
   /** The add-on page (/solutions/<addon>) that shows it. */
@@ -22,7 +25,9 @@ export const filmForAddon = (addon: string) =>
 /** Where a film plays: its add-on page, at the film section. */
 export const filmPath = (f: Film) => `/solutions/${f.addon}#film`;
 export const filmMedia = (f: Film) => ({
-  src: `/media/film/${f.slug}.mp4`,
-  poster: `/media/film/${f.slug}.webp`,
-  captions: f.captions ? `/media/film/${f.slug}.vtt` : undefined,
+  src: versioned(f.v, `/media/film/${f.slug}.mp4`),
+  poster: versioned(f.v, `/media/film/${f.slug}.webp`),
+  captions: f.captions
+    ? versioned(f.v, `/media/film/${f.slug}.vtt`)
+    : undefined,
 });

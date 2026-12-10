@@ -5,7 +5,7 @@ import { guides } from "@/content/guides";
 import { sectors } from "@/content/sectors";
 import { addons } from "@/content/addons";
 import { solutions } from "@/content/solutions";
-import { tutorials, trainingVisible } from "@/content/tutorials";
+import { tutorialMedia, tutorials, trainingVisible } from "@/content/tutorials";
 import { absoluteUrl } from "@/lib/seo";
 
 // The last meaningful content change (bump it with the next one); a fixed date keeps the build static.
@@ -13,7 +13,11 @@ import { absoluteUrl } from "@/lib/seo";
 const updated = new Date("2026-11-12");
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const page = (path: string, priority: number, extra: Partial<MetadataRoute.Sitemap[number]> = {}) => ({
+  const page = (
+    path: string,
+    priority: number,
+    extra: Partial<MetadataRoute.Sitemap[number]> = {},
+  ) => ({
     url: absoluteUrl(path),
     lastModified: updated,
     priority,
@@ -22,7 +26,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     page("/", 1),
     page("/features", 0.9),
-    ...features.map((f) => page(`/features/${f.slug}`, 0.8, { images: [absoluteUrl(f.screen.src)] })),
+    ...features.map((f) =>
+      page(`/features/${f.slug}`, 0.8, { images: [absoluteUrl(f.screen.src)] }),
+    ),
     page("/solutions", 0.9),
     page("/pricing", 0.8),
     ...solutions.map((s) => page(`/solutions/${s.slug}`, 0.9)),
@@ -35,16 +41,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
         videos: [
           {
             title: `Sayos eğitimi: ${t.title}`,
-            thumbnail_loc: absoluteUrl(`/media/egitim/${t.file}.webp`),
+            thumbnail_loc: absoluteUrl(tutorialMedia(t).poster),
             description: t.lessons.map((l) => l.title).join(", "),
-            content_loc: absoluteUrl(`/media/egitim/${t.file}.mp4`),
+            content_loc: absoluteUrl(tutorialMedia(t).src),
             duration: t.seconds,
           },
         ],
       }),
     ),
     page("/guides", 0.6),
-    ...guides.map((g) => page(`/guides/${g.slug}`, 0.6, { lastModified: new Date(g.updated) })),
+    ...guides.map((g) =>
+      page(`/guides/${g.slug}`, 0.6, { lastModified: new Date(g.updated) }),
+    ),
     page("/faq", 0.6),
     page("/contact", 0.4),
   ];

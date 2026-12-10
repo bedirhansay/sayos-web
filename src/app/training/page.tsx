@@ -7,7 +7,12 @@ import { CtaBand } from "@/components/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { filmMedia, filmPath, films } from "@/content/films";
-import { clock, tutorials, trainingVisible } from "@/content/tutorials";
+import {
+  clock,
+  tutorialMedia,
+  tutorials,
+  trainingVisible,
+} from "@/content/tutorials";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
 // The count and the topics follow what is published, video by video.
@@ -60,7 +65,7 @@ export default function TutorialsPage() {
                 <Link href={`/training/${t.slug}`} className="group block">
                   <div className="frame relative aspect-video overflow-hidden">
                     <Img
-                      src={`/media/egitim/${t.file}.webp`}
+                      src={tutorialMedia(t).poster}
                       alt={`${t.title} eğitim videosunun kapağı`}
                       fill
                       sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"

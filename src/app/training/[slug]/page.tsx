@@ -18,6 +18,7 @@ import {
   lessonStart,
   tutorialBySlug,
   tutorialDescription,
+  tutorialMedia,
   tutorialSlugs,
   tutorials,
 } from "@/content/tutorials";
@@ -65,8 +66,8 @@ export default async function TutorialPage({
           name: `Sayos eğitimi: ${t.title}`,
           description: tutorialDescription(t),
           seconds: t.seconds,
-          contentUrl: `/media/egitim/${t.file}.mp4`,
-          thumbnailUrl: `/media/egitim/${t.file}.webp`,
+          contentUrl: tutorialMedia(t).src,
+          thumbnailUrl: tutorialMedia(t).poster,
           pagePath: `/training/${t.slug}`,
           uploadDate: t.published || undefined,
           transcript: t.lessons
@@ -88,11 +89,11 @@ export default async function TutorialPage({
           <div className="wrap">
             <ChapteredPlayer
               id="oynatici"
-              src={`/media/egitim/${t.file}.mp4`}
-              poster={`/media/egitim/${t.file}.webp`}
+              src={tutorialMedia(t).src}
+              poster={tutorialMedia(t).poster}
               title={t.title}
               duration={clock(t.seconds)}
-              captions={t.captions ? `/media/egitim/${t.file}.vtt` : undefined}
+              captions={tutorialMedia(t).captions}
               priority
             />
           </div>
