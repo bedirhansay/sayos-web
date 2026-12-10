@@ -175,18 +175,18 @@ export default function SolutionsPage() {
               return (
                 <li
                   key={e.name}
-                  className={`case-panel case-panel-${tone} flex min-h-[17rem] flex-col p-6 sm:p-7`}
+                  className={`case-panel case-panel-${tone} flex aspect-auto flex-col p-6 sm:p-7`}
                 >
-                  <span className="grid size-14 place-items-center rounded-[12px] bg-surface/85 text-brand">
+                  <span className="grid size-14 shrink-0 place-items-center self-start rounded-[12px] bg-surface/85 text-brand">
                     <Icon size={26} aria-hidden strokeWidth={1.6} />
                   </span>
-                  <h3 className="mt-auto pt-10 text-[1.25rem] font-bold tracking-[-0.01em]">
+                  <h3 className="mt-8 text-[1.25rem] font-bold tracking-[-0.01em]">
                     {e.name}
                   </h3>
                   <p className="mt-1.5 leading-relaxed text-ink/80">{e.body}</p>
                   <a
                     href={quote(e.name)}
-                    className="link mt-3 inline-flex min-h-11 items-center"
+                    className="link mt-auto inline-flex min-h-11 items-center self-start pt-3"
                   >
                     {e.name} için yazın
                   </a>
