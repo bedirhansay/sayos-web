@@ -58,7 +58,7 @@ export const sectors: Sector[] = [
         points: [{ term: "Taksit ve tahsilat", text: "ödeme planıyla vadeler takipte, tahsilat bakiyeye hemen yansır." }],
       },
     ],
-    addons: ["E-posta", "Teklif"],
+    addons: ["E-posta"],
     mock: "meetings",
     notDone: ["Fatura ve e-Fatura", "Zaman çizelgesi ve saatlik faturalama", "Satış hunisi ve fırsat yönetimi"],
     faq: [
@@ -236,7 +236,7 @@ export const sectors: Sector[] = [
         points: [{ term: "Görüşmeler", text: "müşteriyle yapılan her görüşme kartında, takip günüyle." }],
       },
     ],
-    addons: ["Stok", "Teklif", "Filo", "E-posta"],
+    addons: ["Stok", "Filo", "E-posta"],
     mock: "cariList",
     notDone: ["Fatura ve e-Fatura", "Bayi sipariş portalı (B2B)", "Plasiyer ve araç içi satış", "Banka bağlantısı (otomatik ekstre çekme)"],
     faq: [
@@ -573,7 +573,7 @@ export const sectors: Sector[] = [
         points: [{ term: "Görüşmeler", text: "müşteriyle konuşulanlar kartında, takip günüyle." }],
       },
     ],
-    addons: ["Teklif", "Stok"],
+    addons: ["Stok"],
     mock: "offer",
     notDone: ["Üretim emri ve iş planlama", "Reçete ve maliyet hesabı", "Fatura ve e-Fatura"],
     faq: [
@@ -583,7 +583,7 @@ export const sectors: Sector[] = [
       },
       {
         q: "Kabul edilen teklif satışa dönüşür mü?",
-        a: "Evet. Teklif Kurumsal pakette dahil, diğer paketlerde ek hizmet. Müşteri teklifi linkten açıp kabul eder, kabul edilen teklif tek tıkla satışa döner.",
+        a: "Evet. Teklif ücretli paketlerin hepsinde dahildir; Ayarlar › Modüller’den açarsınız. Müşteri teklifi linkten açıp kabul eder, kabul edilen teklif tek tıkla satışa döner.",
       },
     ],
   },

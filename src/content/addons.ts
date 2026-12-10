@@ -4,7 +4,7 @@
  * Package facts (which plan carries what) live only on /pricing, so each page links there.
  */
 export type Addon = {
-  slug: "email" | "inventory" | "quotes" | "sayos-ai" | "fleet" | "business-pack" | "customer-portal" | "education";
+  slug: "email" | "inventory" | "quotes" | "sayos-ai" | "fleet" | "customer-portal" | "education";
   name: string;
   /** One line for menus and the add-on tiles: what it does, in the customer's words. */
   short: string;
@@ -30,8 +30,11 @@ export type Addon = {
    * "Ücretsiz başlayın", which would open an account without it. Off again once the add-on is on sale.
    */
   requestOnly?: boolean;
-  /** A bundle of other add-ons (Ticari paket = Stok + Teklif): named under the add-on tiles, not a tile of its own. */
-  bundle?: Addon["slug"][];
+  /**
+   * Not an add-on any more: every paid package carries it, off by default, switched on in Ayarlar › Modüller (owner
+   * 2026-12-10: Teklif). The page keeps the add-on skeleton but asks nobody to request or pay; add-on lists skip it.
+   */
+  included?: boolean;
 };
 
 const request =
@@ -132,10 +135,11 @@ export const addons: Addon[] = [
   },
   {
     slug: "quotes",
+    included: true,
     name: "Teklif",
     short: "Teklif hazırlayın; kabul edilince satışa ve taksitlere dönsün.",
     seo: {
-      title: "Teklif ek hizmeti: linkle teklif, tek adımda satış",
+      title: "Teklif: linkle teklif, tek adımda satış",
       description:
         "Kendi şablonunuzla teklif hazırlayın, link, WhatsApp ya da e-postayla gönderin. Müşteri giriş yapmadan açıp kabul eder, teklif tek adımda satışa döner.",
     },
@@ -156,8 +160,12 @@ export const addons: Addon[] = [
       { term: "Satışa dönüştür", text: "Satış formu teklifin satırları, KDV’si ve tutarıyla dolu açılır." },
       { term: "İç not", text: "Yalnız ekibinize görünür; PDF’e ve müşteri sayfasına girmez." },
     ],
-    open: [request, "Ayarlar › Teklif şablonları’ndan logonuzu ve şartlarınızı girin.", "Teklifler › Yeni teklif ile ilk teklifinizi hazırlayıp gönderin."],
+    open: ["Ayarlar › Modüller’den Teklif’i açın.", "Ayarlar › Teklif şablonları’ndan logonuzu ve şartlarınızı girin.", "Teklifler › Yeni teklif ile ilk teklifinizi hazırlayıp gönderin."],
     faq: [
+      {
+        q: "Teklif hangi paketlerde var?",
+        a: "Başlangıç, Ekip, Büyüyen ve Kurumsal paketlerin hepsinde dahildir; Ücretsiz pakette yoktur. Firmanızda kapalı gelir, Ayarlar › Modüller’den açarsınız.",
+      },
       {
         q: "Gönderdiğim teklifi değiştirebilir miyim?",
         a: "İlk gönderimden sonra teklif değiştirilemez; değişiklik için kopyalayıp yenisini gönderirsiniz.",
@@ -261,47 +269,6 @@ export const addons: Addon[] = [
       },
     ],
     cta: { title: "Filonuzu Sayos’a taşıyalım", body: "Kaç aracınız olduğunu yazın, nasıl başlayacağınızı birlikte planlayalım." },
-  },
-  {
-    slug: "business-pack",
-    bundle: ["inventory", "quotes"],
-    name: "Ticari paket",
-    short: "Stok ve Teklif birlikte, tek ek hizmetle.",
-    seo: {
-      title: "Ticari paket: Stok ve Teklif birlikte",
-      description:
-        "Stok ve Teklif tek ek hizmette. Teklif kabul edilince satışa döner, satışta seçilen ürün stoktan düşer.",
-    },
-    title: "Teklif, satış ve stok tek akışta",
-    lead: "Stok ve Teklif’i birlikte açar. Kabul edilen teklif satışa döner; satışta seçilen ürünün miktarı depodan kendiliğinden düşer.",
-    screen: { src: "/media/cozumler/stok.webp", alt: "Sayos’ta ürünler ve hizmetler: stok miktarı ve satış fiyatı. Örnek veri.", width: 2400, height: 1520 },
-    phone: { src: "/media/cozumler/stok-tel.webp", alt: "Sayos telefonda: ürün listesi. Örnek veri.", time: "10.20" },
-    when: [
-      "Hem teklif veriyor hem ürün satıyorsunuz.",
-      "Paketinizde Stok dahil değil, Teklif de ayrıca lazım.",
-      "Teklif, satış ve depo üç ayrı yerde tutuluyor.",
-    ],
-    has: [
-      { term: "Teklif", text: "Kendi şablonunuzla, linkle gönderim, açıldı bilgisi ve tek adımda satışa dönüşüm." },
-      { term: "Stok", text: "Ürünler, depolar, kritik seviye ve stok hareketleri." },
-      { term: "Birlikte", text: "Teklifteki ürün satışa döndüğünde stoktan düşer." },
-    ],
-    open: [request, "Ayarlar › Modüller’den Stok ve Teklif’i açın.", "Önce ürünlerinizi girin, sonra tekliflerinizi bu ürünlerle hazırlayın."],
-    faq: [
-      {
-        q: "Paketimde Stok zaten varsa?",
-        a: "O zaman yalnız Teklif ek hizmetini almanız yeterli. Hangi pakette ne olduğu Paketler ve fiyatlar sayfasında.",
-      },
-      {
-        q: "Sonradan yalnız birini kapatabilir miyim?",
-        a: "Ayarlar › Modüller’den kapattığınız bölüm menüde görünmez; hiçbir veri silinmez.",
-      },
-      {
-        q: "Ayrı ayrı almaktan farkı ne?",
-        a: "İkisini tek ek hizmetle açarsınız; talebi de tek seferde verirsiniz.",
-      },
-    ],
-    cta: { title: "Teklif ve stokla başlayalım", body: "Ürün listenizi ve teklif şablonunuzu gönderin, ikisini birlikte kuralım." },
   },
   {
     slug: "customer-portal",

@@ -1,4 +1,4 @@
-import { AtSign, Boxes, Car, DoorOpen, FileSignature, GraduationCap, PackagePlus, Sparkles, type LucideIcon } from "lucide-react";
+import { AtSign, Boxes, Car, DoorOpen, FileSignature, GraduationCap, Sparkles, type LucideIcon } from "lucide-react";
 
 import type { Addon } from "@/content/addons";
 
@@ -9,7 +9,6 @@ export const addonIcons: Record<Addon["slug"], LucideIcon> = {
   quotes: FileSignature,
   "sayos-ai": Sparkles,
   fleet: Car,
-  "business-pack": PackagePlus,
   "customer-portal": DoorOpen,
   education: GraduationCap,
 };

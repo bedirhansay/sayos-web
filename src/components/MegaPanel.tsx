@@ -176,7 +176,7 @@ function Foot({ menu }: { menu: MegaMenu }) {
             <p className="text-[0.95rem] font-semibold">{menu.extras.title}</p>
             <p className="mt-0.5 text-[0.82rem] leading-snug text-muted">{menu.extras.text}</p>
           </div>
-          <ul className="grid min-w-0 flex-1 grid-cols-4 gap-1.5 2xl:grid-cols-7">
+          <ul className="flex min-w-0 flex-1 flex-wrap gap-x-2 gap-y-1.5">
             {menu.extras.links.map((l) => {
               const Icon = l.icon;
               return (
@@ -188,7 +188,7 @@ function Foot({ menu }: { menu: MegaMenu }) {
                     <span className="grid size-8 shrink-0 place-items-center rounded-[9px] bg-surface text-brand ring-1 ring-line transition-colors group-hover/x:bg-brand group-hover/x:text-paper group-hover/x:ring-brand">
                       {Icon && <Icon size={15} aria-hidden strokeWidth={1.9} />}
                     </span>
-                    <span className="truncate">{l.label}</span>
+                    <span className="whitespace-nowrap">{l.label}</span>
                   </Link>
                 </li>
               );

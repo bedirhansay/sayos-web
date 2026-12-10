@@ -45,7 +45,7 @@ export function GET() {
     `Rakamlar sitede yayınlanmaz. Fiyat kullanıcı sayısına (paket: Ücretsiz, Başlangıç, Ekip, Büyüyen ve Kurumsal) ve ek hizmetlere göre verilir: ${site.email}. Kayıt olan firma 30 gün Kurumsal paketi dener, sonra Ücretsiz pakete geçer. Ayrıntılar: ${absoluteUrl("/pricing")}`,
     "",
     "## Paketler",
-    `Paketler: ${planNames.join(", ")}. Kullanıcı: ${planRows[0].cells.join(" / ")}. Dosya alanı: ${planRows[1].cells.join(" / ")}. Ücretsiz pakette 1 şube, 50 cari (müşteri ve tedarikçi) ve 3 personel; ücretli paketlerde sınırsız. Stok Ekip ve üstünde dahil, Başlangıç'ta ek hizmet. Teklif Kurumsal'da dahil, diğer ücretli paketlerde ek hizmet. Filo ve E-posta her ücretli pakette ek hizmettir. Kasa ve banka hiçbir pakete dahil değil; Ücretsiz dahil her pakete ek hizmet olarak eklenir. Açık olmayan ek hizmet menüde görünmez. Karşılaştırma: ${absoluteUrl("/pricing")}`,
+    `Paketler: ${planNames.join(", ")}. Kullanıcı: ${planRows[0].cells.join(" / ")}. Dosya alanı: ${planRows[1].cells.join(" / ")}. Ücretsiz pakette 1 şube, 50 cari (müşteri ve tedarikçi) ve 3 personel; ücretli paketlerde sınırsız. Stok Ekip ve üstünde dahil, Başlangıç'ta ek hizmet. Teklif ile Kasa ve banka bütün ücretli paketlerde dahildir, Ücretsiz'de yoktur; firmada kapalı gelir, Ayarlar › Modüller'den açılır. Filo, E-posta, Müşteri portalı ve Eğitim her ücretli pakette ek hizmettir. Açık olmayan ek hizmet menüde görünmez. Karşılaştırma: ${absoluteUrl("/pricing")}`,
     "",
     "## Rehberler",
     ...guides.map((g) => `- [${g.title}](${absoluteUrl(`/guides/${g.slug}`)}): ${g.answer}`),

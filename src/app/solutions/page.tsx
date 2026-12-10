@@ -17,7 +17,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/solutions",
   title: "Çözümler: ofis yönetimi, CRM, finans ve eğitim kurumları",
   description:
-    "Sayos dört çözümden oluşur: Ofis yönetimi, CRM, Finans ve cari ile Eğitim kurumları. E-posta, Stok, Teklif, Filo ve Sayos AI gerektiğinde ek hizmet olarak açılır.",
+    "Sayos dört çözümden oluşur: Ofis yönetimi, CRM, Finans ve cari ile Eğitim kurumları. Teklif ücretli paketlerde dahil; E-posta, Stok, Filo ve Sayos AI gerektiğinde ek hizmet olarak açılır.",
 });
 
 const quote = (what: string) =>

@@ -11,6 +11,7 @@ import { StepPoints } from "@/components/StepPoints";
 import type { Addon } from "@/content/addons";
 import { filmForAddon, filmLd } from "@/content/films";
 import { faqLd } from "@/lib/seo";
+import { site } from "@/lib/site";
 
 const quote = (what: string) =>
   `/contact?konu=fiyat&cozum=${encodeURIComponent(what)}`;
@@ -18,7 +19,8 @@ const quote = (what: string) =>
 /**
  * One add-on, on the same skeleton as the main solution pages (owner 2026-12-09: "bir standardı yok"): the shared
  * hero with the real screen, when you need it as the office says it, what it holds as cards, how it is switched on as
- * numbered steps, then its questions. Which package carries it is told only on /fiyatlar.
+ * numbered steps, then its questions. Which package carries it is told only on /fiyatlar. An `included` one (Teklif)
+ * is in every paid package: its buttons start the trial instead of asking for it.
  */
 export function AddonPage({ a }: { a: Addon }) {
   // The add-on's film, once delivered (scripts/build-videos.mjs FILMS): right under the hero, chapters and text.
@@ -35,14 +37,26 @@ export function AddonPage({ a }: { a: Addon }) {
         screen={a.screen}
         phone={a.phone}
         actions={
-          <>
-            <a href={quote(a.name)} className="btn btn-brass">
-              {a.name} için talep edin
-            </a>
-            <Link href="/pricing#ek-hizmetler" className="btn btn-line">
-              Hangi pakette olduğu
-            </Link>
-          </>
+          a.included ? (
+            // In every paid package (owner 2026-12-10): nothing to request, the trial already has it.
+            <>
+              <a href={site.app.register} className="btn btn-brass">
+                Ücretsiz başlayın
+              </a>
+              <Link href="/pricing" className="btn btn-line">
+                Hangi pakette olduğu
+              </Link>
+            </>
+          ) : (
+            <>
+              <a href={quote(a.name)} className="btn btn-brass">
+                {a.name} için talep edin
+              </a>
+              <Link href="/pricing#ek-hizmetler" className="btn btn-line">
+                Hangi pakette olduğu
+              </Link>
+            </>
+          )
         }
         jumps={[
           ...(film ? [{ href: "#film", label: "Tanıtım filmi" }] : []),

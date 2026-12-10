@@ -34,6 +34,11 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [{ source: "/media/v/:v/:path*", destination: "/media/:path*" }];
   },
+  // Retired pages, kept alive for old links (308). Ticari paket (Stok + Teklif) ended 2026-12-10 when Teklif joined
+  // every paid package; Stok is the add-on left of it.
+  async redirects() {
+    return [{ source: "/solutions/business-pack", destination: "/solutions/inventory", permanent: true }];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

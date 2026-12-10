@@ -11,17 +11,14 @@ import { PhoneFrame } from "./PhoneFrame";
 
 const tones: CaseTone[] = ["sage", "cream", "mist"];
 
-const list = (names: string[]) =>
-  names.length < 2 ? (names[0] ?? "") : `${names.slice(0, -1).join(", ")} ve ${names[names.length - 1]}`;
-
 /**
  * The add-ons as tiles (owner 2026-12-10: the phone screens read well, small desktop shots did not): the add-on's
  * phone screen rising out of a tinted stage, its icon (the menus' one), one line and which package carries it.
- * A bundle (Ticari paket) is a sentence under the tiles; `exclude` leaves out what the page shows elsewhere.
+ * What every paid package already carries (`included`, e.g. Teklif) is not an add-on and is left out; `exclude` leaves
+ * out what the page shows elsewhere.
  */
 export function AddonList({ className, exclude = [] }: { className?: string; exclude?: Addon["slug"][] }) {
-  const shown = addons.filter((a) => !a.bundle && !exclude.includes(a.slug));
-  const bundles = addons.filter((a) => a.bundle);
+  const shown = addons.filter((a) => !a.included && !exclude.includes(a.slug));
   const plan = (a: Addon) => extras.find((e) => e.name === a.name)?.plan;
   return (
     <div className={className}>
@@ -58,15 +55,6 @@ export function AddonList({ className, exclude = [] }: { className?: string; exc
           );
         })}
       </ul>
-      {bundles.map((b) => (
-        <p key={b.slug} className="mt-6 text-muted">
-          {list((b.bundle ?? []).map((s) => addons.find((a) => a.slug === s)?.name ?? s))} birlikte gerekiyorsa{" "}
-          <Link href={`/solutions/${b.slug}`} className="link">
-            {b.name}
-          </Link>{" "}
-          {(b.bundle ?? []).length === 2 ? "ikisini" : "hepsini"} tek ek hizmetle açar.
-        </p>
-      ))}
     </div>
   );
 }

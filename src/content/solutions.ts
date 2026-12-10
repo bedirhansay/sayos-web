@@ -109,7 +109,7 @@ export const solutions: Solution[] = [
       lead: "Görüşmeyi kim yaptıysa müşteri kartına yazar. Ertesi gün telefonu başka biri açsa da konu kaldığı yerden devam eder.",
       points: [
         { term: "Müşteri kartı", text: "iletişim bilgileri, kişiler, notlar ve görüşme geçmişi aynı yerde." },
-        { term: "Teklif", text: "kendi antetinizle hazırlayın, müşteri linkten açıp kabul etsin. Ek hizmet." },
+        { term: "Teklif", text: "kendi antetinizle hazırlayın, müşteri linkten açıp kabul etsin. Ücretli paketlerde dahil." },
         { term: "E-posta", text: "müşterinin e-postaları kartında görünür. Ek hizmet." },
       ],
     },
@@ -125,7 +125,7 @@ export const solutions: Solution[] = [
       },
       {
         q: "Teklif hazırlayabilir miyim?",
-        a: "Evet. Teklif Kurumsal pakette dahil, diğer paketlerde ek hizmet. Kendi antetinizle teklif hazırlarsınız, müşteri linkten açıp kabul eder, kabul edilen teklif satışa dönüşür.",
+        a: "Evet. Teklif ücretli paketlerin hepsinde dahildir; firmanızda kapalı gelir, Ayarlar › Modüller’den açarsınız. Kendi antetinizle teklif hazırlarsınız, müşteri linkten açıp kabul eder, kabul edilen teklif satışa dönüşür.",
       },
     ],
   },
@@ -144,7 +144,8 @@ export const solutions: Solution[] = [
       { term: "Cari", text: "bakiye ve hesap ekstresi her müşteri ve tedarikçide." },
       { term: "Tahsilat", text: "anında kayıtta, bakiyeye hemen yansır." },
       { term: "Taksit", text: "ödeme planıyla vadeler takipte." },
-      { term: "Kasa ve banka", text: "paranın hangi kasada, hangi hesapta durduğu; istemeyen kapatır." },
+      { term: "Kasa ve banka", text: "paranın hangi kasada, hangi hesapta durduğu; Ayarlar › Modüller’den açılır." },
+      { term: "Teklif", text: "kabul edilen teklif satışa, istenirse taksit planına döner." },
       { term: "Ana Sayfa", text: "para kartları ve vadesi geçenler." },
     ],
     seo: {
@@ -167,7 +168,7 @@ export const solutions: Solution[] = [
     faq: [
       {
         q: "Sayos fatura keser mi, bankama bağlanır mı?",
-        a: "Hayır. Sayos’ta finans, cari bakiye takibidir: kimden alacaklı, kime borçlu olduğunuz. Fatura ve e-Fatura kesmez, bankanıza bağlanıp ekstre çekmez. Kasa, banka hesabı ve kredi kartı bakiyelerini ücretli paketlerdeki Kasa ve banka bölümünde tutarsınız; yalnız cari takibi yapıyorsanız bölümü kapatırsınız.",
+        a: "Hayır. Sayos’ta finans, cari bakiye takibidir: kimden alacaklı, kime borçlu olduğunuz. Fatura ve e-Fatura kesmez, bankanıza bağlanıp ekstre çekmez. Kasa, banka hesabı ve kredi kartı bakiyelerini ücretli paketlerdeki Kasa ve banka bölümünde tutarsınız; bölüm kapalı gelir, Ayarlar › Modüller’den açarsınız.",
       },
       {
         q: "Muhasebe programımı bırakmam gerekir mi?",
@@ -199,18 +200,6 @@ export const extras: Extra[] = [
     body: "Ürünler ve depolar tek listede. Kritik seviyeye ineni Sayos işaretler, satışta seçilen ürün stoktan düşer.",
     plan: "Ekip, Büyüyen ve Kurumsal’da dahil; Başlangıç’ta ek hizmet.",
     href: "/solutions/inventory",
-  },
-  {
-    name: "Teklif",
-    body: "Kendi antetinizle, istenirse taksit planı ve indirimle teklif hazırlarsınız. Müşteri linkten açıp kabul eder, kabul edilen teklif satışa döner.",
-    plan: "Kurumsal’da dahil; diğer ücretli paketlerde ek hizmet.",
-    href: "/solutions/quotes",
-  },
-  {
-    name: "Ticari paket",
-    body: "Stok ve Teklif birlikte, tek ek hizmetle.",
-    plan: "Stok paketinize dahil değilse ikisini birlikte açmanın yolu.",
-    href: "/solutions/business-pack",
   },
   {
     name: "Sayos AI",

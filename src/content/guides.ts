@@ -253,7 +253,7 @@ export const guides: Guide[] = [
     faq: [
       {
         q: "Kasa ve banka Sayos'ta var mı?",
-        a: "Evet. Kasa ve banka ücretli paketlerin hepsinde dahildir; Ücretsiz pakette yoktur. Yalnız cari takibi yapıyorsanız Ayarlar › Modüller’den kapatırsınız.",
+        a: "Evet. Kasa ve banka ücretli paketlerin hepsinde dahildir; Ücretsiz pakette yoktur. Firmanızda kapalı gelir, Ayarlar › Modüller’den açarsınız.",
       },
       {
         q: "Kasa ve banka kayıtları resmî kaydın yerine geçer mi?",

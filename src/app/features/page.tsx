@@ -34,7 +34,7 @@ export const metadata: Metadata = pageMetadata({
     "Sayos’un modülleri: cari, ödeme planı, teklif, stok, görev, proje, personel, onay, filo, eğitim, müşteri portalı, e-posta, doküman, rapor ve Sayos AI.",
 });
 
-/** Add-ons that are not already a feature above (E-posta and Sayos AI are; Ticari paket is Stok + Teklif). */
+/** Add-on pages that are not already a feature above (E-posta and Sayos AI are); Teklif is in every paid package. */
 const addonCards = (
   ["education", "quotes", "customer-portal", "inventory", "fleet"] as const
 )
@@ -167,8 +167,10 @@ export default function FeaturesPage() {
                 <p className="mt-2 max-w-lg leading-relaxed text-muted">
                   {a.extra?.body ?? a.lead}
                 </p>
-                {a.extra?.plan ? (
-                  <p className="mt-2 text-sm text-muted">{a.extra.plan}</p>
+                {a.extra?.plan || a.included ? (
+                  <p className="mt-2 text-sm text-muted">
+                    {a.extra?.plan ?? "Ücretli paketlerin hepsinde dahil; Ayarlar › Modüller’den açılır."}
+                  </p>
                 ) : null}
               </Link>
             </li>
