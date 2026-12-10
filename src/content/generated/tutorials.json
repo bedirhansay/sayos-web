@@ -382,41 +382,44 @@
         "title": "Taksitli tahsilat planı",
         "steps": [
           "Tahsilat planları: taksitli anlaşmalarınız",
-          "Yeni Tahsilat Planı’na tıklayın",
-          "Aylık tekrarlı: eşit taksitleri tek seferde kurun",
-          "Plan adını yazın",
+          "Tahsilat planı ekle’ye tıklayın",
+          "Taksitli: eşit taksitleri tek seferde kurun",
           "Kimden alınacağını seçin",
-          "Aylık tutar ve her ayın kaçında",
-          "Başlangıç ve bitiş ayı: 3 taksit oluşur",
-          "Planı Ekle: vadeler takvime ve Ana Sayfa’ya düşer"
-        ]
+          "Plan adını yazın",
+          "Toplam tutar ve taksit sayısı",
+          "İlk vadeyi seçin; taksitler aydan aya sıralanır",
+          "Ekle: vadeler takvime ve Ana Sayfa’ya düşer"
+        ],
+        "t": 9
       },
       {
         "title": "Vadesi gelenler",
         "steps": [
           "Vadesi gelenler: geciken ve yaklaşan taksitler",
-          "Ödeme geldiyse Tahsilatı işle’ye tıklayın",
+          "Ödeme geldiyse Ödemeyi onayla’ya tıklayın",
           "Tarihi kontrol edin; taksit cariye tahsilat olarak işlenir",
-          "Tahsilatı Kaydet"
-        ]
+          "Tahsilatı kaydet"
+        ],
+        "t": 58
       },
       {
-        "title": "Düzenli ödeme",
+        "title": "Düzenli tahsilat",
         "steps": [
-          "Düzenli ödemeler: kira, aidat, abonelikler",
-          "Yeni Düzenli Ödeme’ye tıklayın",
-          "Adını yazın, sıklığı seçin",
-          "Masraf kategorisini seçin",
-          "Tutar ve ilk ödeme tarihi",
-          "Ekle: her ay vadesi gelince hatırlatılır"
-        ]
+          "Düzenli planlar: bakım, abonelik, kira geliri",
+          "Tahsilat planı ekle → Düzenli",
+          "Sıklığı seçin, tutarı yazın",
+          "İlk ödeme tarihini seçin",
+          "Kimden alınacağını seçin, plana ad verin",
+          "Ekle: vadeler Vadesi gelenler listesine düşer"
+        ],
+        "t": 82
       }
     ],
-    "video": false,
-    "file": "",
-    "seconds": 0,
-    "captions": false,
-    "published": ""
+    "video": true,
+    "file": "07-odeme-planlari",
+    "seconds": 129,
+    "captions": true,
+    "published": "2026-12-10"
   },
   {
     "no": "08",
