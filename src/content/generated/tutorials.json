@@ -138,25 +138,27 @@
         "title": "Gelen kutusu",
         "steps": [
           "E-posta: firmanızın gelen kutusu Sayos’un içinde",
-          "Sekmeler: Kişiler, Faturalar, Bültenler otomatik ayrılır",
+          "Tümü menüsü: okunmamış, kişiler, faturalar",
           "Bir e-postayı açın",
           "Ekler ve gönderenin cari kaydı yanında",
-          "Yanıtla, ilet ya da göreve çevir"
-        ]
+          "Yanıtla; ilet ve göreve çevir ⋯ menüsünde"
+        ],
+        "t": 8
       },
       {
         "title": "E-postayı göreve çevirmek",
         "steps": [
           "İş isteyen e-postayı açın",
-          "Göreve çevir’e tıklayın",
+          "⋯ menüsünden Göreve çevir’e tıklayın",
           "Başlık e-postadan gelir; ekleri kopyalamak isteğe bağlı",
-          "Görev oluştur",
+          "Çevir",
           "Görev açılır: Düzenle ile sorumlu ve tarih verin",
           "Projeyi seçin",
           "Takıma verin: takımdan biri görevi alır",
           "Bitiş tarihini seçin",
           "Kaydet: e-posta ile görev birbirine bağlı kalır"
-        ]
+        ],
+        "t": 41
       },
       {
         "title": "Yanıtlamak",
@@ -165,14 +167,15 @@
           "Yanıtla’ya tıklayın",
           "Yanıtınızı yazın",
           "Gönder: yanıt aynı yazışmada görünür"
-        ]
+        ],
+        "t": 87
       }
     ],
-    "video": false,
-    "file": "",
-    "seconds": 0,
-    "captions": false,
-    "published": ""
+    "video": true,
+    "file": "03-e-posta",
+    "seconds": 118,
+    "captions": true,
+    "published": "2026-12-10"
   },
   {
     "no": "04",
