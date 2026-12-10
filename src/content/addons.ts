@@ -6,6 +6,8 @@
 export type Addon = {
   slug: "email" | "inventory" | "quotes" | "sayos-ai" | "fleet" | "business-pack" | "customer-portal" | "education";
   name: string;
+  /** One line for menus and the add-on tiles: what it does, in the customer's words. */
+  short: string;
   seo: { title: string; description: string };
   title: string;
   lead: string;
@@ -28,6 +30,8 @@ export type Addon = {
    * "Ücretsiz başlayın", which would open an account without it. Off again once the add-on is on sale.
    */
   requestOnly?: boolean;
+  /** A bundle of other add-ons (Ticari paket = Stok + Teklif): named under the add-on tiles, not a tile of its own. */
+  bundle?: Addon["slug"][];
 };
 
 const request =
@@ -37,6 +41,7 @@ export const addons: Addon[] = [
   {
     slug: "email",
     name: "E-posta",
+    short: "Kurumsal e-postanız Sayos’ta; her e-posta kendi carisine bağlanır.",
     seo: {
       title: "E-posta ek hizmeti: firma e-postası carisiyle birlikte",
       description:
@@ -79,6 +84,7 @@ export const addons: Addon[] = [
   {
     slug: "inventory",
     name: "Stok",
+    short: "Ürün, depo ve miktar; satışta kendiliğinden düşer.",
     seo: {
       title: "Stok ek hizmeti: barkod, depo sayımı ve stok raporları",
       description:
@@ -125,6 +131,7 @@ export const addons: Addon[] = [
   {
     slug: "quotes",
     name: "Teklif",
+    short: "Teklif hazırlayın; kabul edilince satışa ve taksitlere dönsün.",
     seo: {
       title: "Teklif ek hizmeti: linkle teklif, tek adımda satış",
       description:
@@ -133,6 +140,7 @@ export const addons: Addon[] = [
     title: "Teklif linkle gider, kabul edilince satışa döner",
     lead: "Müşterinize ya da henüz cari olmayan bir adaya fiyat teklifi hazırlar, bağlantıyla gönderir ve kararını izlersiniz. Kabul edilen teklif tek adımda satışa dönüşür.",
     screen: { src: "/media/home/s4-teklif.webp", alt: "Sayos’ta kabul edilmiş bir teklif: kalemler, indirim, KDV ve genel toplam. Örnek veri.", width: 2400, height: 1520 },
+    phone: { src: "/media/home/s4-teklif-tel.webp", alt: "Aynı teklif telefonda. Örnek veri.", time: "16.20" },
     when: [
       "Teklifi Word’de yazıp PDF olarak yolluyorsunuz.",
       "Müşterinin teklife baktığını telefonla sorarak öğreniyorsunuz.",
@@ -166,6 +174,7 @@ export const addons: Addon[] = [
   {
     slug: "sayos-ai",
     name: "Sayos AI",
+    short: "Sorun, kendi verinizden yanıtlasın; onayınız olmadan kaydetmez.",
     seo: {
       title: "Sayos AI ek hizmeti: sorun, hazırlasın, siz onaylayın",
       description:
@@ -211,6 +220,7 @@ export const addons: Addon[] = [
   {
     slug: "fleet",
     name: "Filo",
+    short: "Araç, yakıt, bakım ve muayene günleri.",
     seo: {
       title: "Filo ek hizmeti: araçlar, seferler, araç bazında kâr",
       description:
@@ -250,7 +260,9 @@ export const addons: Addon[] = [
   },
   {
     slug: "business-pack",
+    bundle: ["inventory", "quotes"],
     name: "Ticari paket",
+    short: "Stok ve Teklif birlikte, tek ek hizmetle.",
     seo: {
       title: "Ticari paket: Stok ve Teklif birlikte",
       description:
@@ -289,6 +301,7 @@ export const addons: Addon[] = [
   {
     slug: "customer-portal",
     name: "Müşteri portalı",
+    short: "Müşteri ve veli ekstresini, taksitini kendisi görür.",
     seo: {
       title: "Müşteri portalı: müşteriniz borcunu kendisi görür",
       description:
@@ -339,6 +352,7 @@ export const addons: Addon[] = [
   {
     slug: "education",
     name: "Eğitim",
+    short: "Öğrenci, sınıf, yoklama, sınav ve veli tek yerde.",
     seo: {
       title: "Kurs ve etüt yönetim programı: öğrenci, yoklama, veli",
       description:

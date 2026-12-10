@@ -1,9 +1,6 @@
 import { trainingVisible } from "@/content/tutorials";
 import {
   Bot,
-  Car,
-  DoorOpen,
-  FileSignature,
   Boxes,
   Briefcase,
   Building2,
@@ -32,6 +29,7 @@ import {
 
 import { features } from "@/content/features";
 import { addonBySlug } from "@/content/addons";
+import { addonIcons } from "./addon-icons";
 import { sectors } from "@/content/sectors";
 import { extras, solutions } from "@/content/solutions";
 
@@ -148,13 +146,8 @@ const featureIcons: Record<string, LucideIcon> = {
  * Add-ons listed among the features (owner 2026-12-10: "ek hizmetler olarak değil, direkt özellik olarak"); their page
  * is /solutions/<slug>, the hint is a menu-length line.
  */
-const addonFeatures: Record<string, { hint: string; icon: LucideIcon }> = {
-  quotes: { hint: "Teklif hazırlayın; kabul edilince satışa ve taksitlere dönsün.", icon: FileSignature },
-  inventory: { hint: "Ürün, depo ve miktar; satışta kendiliğinden düşer.", icon: Boxes },
-  fleet: { hint: "Araç, yakıt, bakım ve muayene günleri.", icon: Car },
-  education: { hint: "Öğrenci, sınıf, yoklama, sınav ve veli tek yerde.", icon: GraduationCap },
-  "customer-portal": { hint: "Müşteri ve veli ekstresini, taksitini kendisi görür.", icon: DoorOpen },
-};
+/** The add-ons listed among the features (their hint and icon come from the add-on content). */
+const addonFeatures = new Set<string>(["quotes", "inventory", "fleet", "education", "customer-portal"]);
 
 const featureGroups: { title: string; slugs: string[] }[] = [
   {
@@ -182,8 +175,8 @@ const sectorLink = (slug: string): NavLink => {
 };
 
 const featureLink = (slug: string): NavLink => {
-  const addon = addonFeatures[slug];
-  if (addon) return { href: `/solutions/${slug}`, label: addonBySlug(slug)!.name, hint: addon.hint, icon: addon.icon };
+  const addon = addonFeatures.has(slug) ? addonBySlug(slug) : undefined;
+  if (addon) return { href: `/solutions/${slug}`, label: addon.name, hint: addon.short, icon: addonIcons[addon.slug] };
   const f = features.find((x) => x.slug === slug)!;
   return {
     href: `/features/${f.slug}`,

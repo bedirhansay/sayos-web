@@ -751,6 +751,34 @@ main :is(a.group, li > a[class*='rounded'], article[class*='rounded']):hover::af
 .case-panel-mist {
   background: var(--color-mist);
 }
+/* an add-on tile's stage: the phone rises from below and is cut by the stage's bottom edge */
+.addon-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 12rem;
+  overflow: hidden;
+}
+@media (min-width: 640px) {
+  .addon-stage {
+    height: 15rem;
+  }
+}
+.addon-stage .addon-phone {
+  position: absolute;
+  top: 1.75rem;
+  left: 50%;
+  width: min(46%, 11rem);
+  translate: -50% 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .addon-stage .addon-phone {
+    transition: translate 0.2s ease-out;
+  }
+  a:hover > .addon-stage .addon-phone {
+    translate: -50% -0.5rem;
+  }
+}
 /* the desktop screen runs off the panel's right and bottom edge, as if the window were larger than the panel */
 .case-shot {
   position: absolute;

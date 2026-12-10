@@ -153,7 +153,7 @@ export default function SolutionsPage() {
               sayfasında.
             </p>
           </div>
-          <AddonList className="mt-8" />
+          <AddonList className="mt-8" exclude={["education"]} />
         </div>
       </section>
 
