@@ -1,6 +1,9 @@
 import { trainingVisible } from "@/content/tutorials";
 import {
   Bot,
+  Car,
+  DoorOpen,
+  FileSignature,
   Boxes,
   Briefcase,
   Building2,
@@ -28,6 +31,7 @@ import {
 } from "lucide-react";
 
 import { features } from "@/content/features";
+import { addonBySlug } from "@/content/addons";
 import { sectors } from "@/content/sectors";
 import { extras, solutions } from "@/content/solutions";
 
@@ -142,18 +146,30 @@ const featureIcons: Record<string, LucideIcon> = {
   "sayos-ai": Bot,
 };
 
+/**
+ * Add-ons listed among the features (owner 2026-12-10: "ek hizmetler olarak değil, direkt özellik olarak"); their page
+ * is /solutions/<slug>, the hint is a menu-length line.
+ */
+const addonFeatures: Record<string, { hint: string; icon: LucideIcon }> = {
+  quotes: { hint: "Teklif hazırlayın; kabul edilince satışa ve taksitlere dönsün.", icon: FileSignature },
+  inventory: { hint: "Ürün, depo ve miktar; satışta kendiliğinden düşer.", icon: Boxes },
+  fleet: { hint: "Araç, yakıt, bakım ve muayene günleri.", icon: Car },
+  education: { hint: "Öğrenci, sınıf, yoklama, sınav ve veli tek yerde.", icon: GraduationCap },
+  "customer-portal": { hint: "Müşteri ve veli ekstresini, taksitini kendisi görür.", icon: DoorOpen },
+};
+
 const featureGroups: { title: string; slugs: string[] }[] = [
   {
     title: "Para ve cari",
-    slugs: ["accounts", "payment-plans", "reports"],
+    slugs: ["accounts", "payment-plans", "quotes", "inventory", "reports"],
   },
   {
     title: "Ekip ve iş",
-    slugs: ["tasks", "projects", "staff-and-leave", "requests-and-approvals"],
+    slugs: ["tasks", "projects", "staff-and-leave", "requests-and-approvals", "fleet"],
   },
   {
-    title: "Belge ve iletişim",
-    slugs: ["documents-and-contracts", "email", "sayos-ai"],
+    title: "Müşteri ve iletişim",
+    slugs: ["education", "customer-portal", "email", "documents-and-contracts", "sayos-ai"],
   },
 ];
 
@@ -168,6 +184,8 @@ const sectorLink = (slug: string): NavLink => {
 };
 
 const featureLink = (slug: string): NavLink => {
+  const addon = addonFeatures[slug];
+  if (addon) return { href: `/solutions/${slug}`, label: addonBySlug(slug)!.name, hint: addon.hint, icon: addon.icon };
   const f = features.find((x) => x.slug === slug)!;
   return {
     href: `/features/${f.slug}`,
@@ -247,11 +265,7 @@ export const mainNav: NavGroup[] = [
   {
     href: "/features",
     label: "Özellikler",
-    children: features.map((f) => ({
-      href: `/features/${f.slug}`,
-      label: f.name,
-      hint: f.summary,
-    })),
+    children: featureGroups.flatMap((g) => g.slugs.map(featureLink)),
     mega: {
       columns: featureGroups.map((g) => ({
         title: g.title,

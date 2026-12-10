@@ -28,7 +28,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/features",
   title: "Özellikler: cari, görev, e-posta, personel, onay",
   description:
-    "Sayos’un modülleri: cari, ödeme planı, görev, proje, e-posta, personel, onay, doküman, rapor ve Sayos AI; ek hizmet olarak Eğitim, Teklif, Stok ve Filo.",
+    "Sayos’un modülleri: cari, ödeme planı, teklif, stok, görev, proje, personel, onay, filo, eğitim, müşteri portalı, e-posta, doküman, rapor ve Sayos AI.",
 });
 
 /** Add-ons that are not already a feature above (E-posta and Sayos AI are; Ticari paket is Stok + Teklif). */
@@ -141,46 +141,23 @@ export default function FeaturesPage() {
               </li>
             );
           })}
+          {/* Owner 2026-12-10: Eğitim, Teklif, Portal, Stok and Filo are features like the others, not a separate block. */}
+          {addonCards.map((a, i) => (
+            <li key={a.slug} id={a.slug} className="scroll-mt-28">
+              <Link href={`/solutions/${a.slug}`} className="group block">
+                <CasePanel
+                  className="aspect-[2/1]"
+                  tone={tones[(features.length + i) % tones.length]}
+                  screen={a.screen}
+                />
+                <h2 className="mt-5 text-2xl font-bold tracking-[-0.02em] group-hover:text-brand">{a.name}</h2>
+                <p className="mt-2 max-w-lg leading-relaxed text-muted">{a.extra?.body ?? a.lead}</p>
+                {a.extra?.plan ? <p className="mt-2 text-sm text-muted">{a.extra.plan}</p> : null}
+              </Link>
+            </li>
+          ))}
         </ul>
       </section>
-      <section aria-labelledby="ek-hizmetler" className="bg-mist">
-        <div className="wrap py-12 md:py-16">
-          <div className="flex flex-col gap-3 md:flex-row md:items-baseline md:justify-between md:gap-10">
-            <h2 id="ek-hizmetler" className="title">
-              Ek hizmetler
-            </h2>
-            <p className="max-w-xl leading-relaxed text-muted">
-              İşinize göre açılır, kapatınca menüden kalkar.{" "}
-              <Link href="/solutions#ek-hizmetler" className="link">
-                Ek hizmetlerin hepsi
-              </Link>
-            </p>
-          </div>
-          <ul className="mt-10 grid gap-x-10 gap-y-10 md:grid-cols-2">
-            {addonCards.map((a, i) => (
-              <li key={a.slug} id={a.slug} className="scroll-mt-28">
-                <Link href={`/solutions/${a.slug}`} className="group block">
-                  <CasePanel
-                    className="aspect-[2/1]"
-                    tone={(["sage", "cream", "pine"] as const)[i % 3]}
-                    screen={a.screen}
-                  />
-                  <h3 className="mt-5 text-2xl font-bold tracking-[-0.02em] group-hover:text-brand">
-                    {a.name}
-                  </h3>
-                  <p className="mt-2 max-w-lg leading-relaxed text-muted">
-                    {a.extra?.body ?? a.lead}
-                  </p>
-                  {a.extra?.plan ? (
-                    <p className="mt-2 text-sm text-muted">{a.extra.plan}</p>
-                  ) : null}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       <section aria-labelledby="araclar" className="bg-paper">
         <div className="wrap py-12 md:py-16">
           <h2 id="araclar" className="title max-w-2xl">
