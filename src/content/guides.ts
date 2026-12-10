@@ -59,7 +59,7 @@ export const guides: Guide[] = [
         heading: "Sayos bunları nasıl karşılıyor?",
         screen: { src: "/media/home/s2-gorev.webp", alt: "Sayos’ta görevler: sorumlusu ve bitiş tarihiyle iş listesi. Örnek veri." },
         body: [
-          "Sayos üç çözümden oluşur: Ofis yönetimi, CRM (müşteri ilişkileri) ile Finans ve cari. İhtiyacınız olanı açarsınız; menü yalnızca onları gösterir. Tarayıcıda çalışır, telefonda ana ekrana eklenir.",
+          "Sayos’ta Ofis yönetimi, CRM (müşteri ilişkileri) ile Finans ve cari çözümleri var; kurs ve okullar için Eğitim de eklenir. İhtiyacınız olanı açarsınız; menü yalnızca onları gösterir. Tarayıcıda çalışır, telefonda ana ekrana eklenir.",
           "Kayıt olan her firma 30 gün Kurumsal paketi dener, süre bitince Ücretsiz pakete geçer ve verileri yerinde kalır. Veriler her gün yedeklenir; silinen kayıt 30 gün içinde geri alınır.",
         ],
       },

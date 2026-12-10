@@ -195,7 +195,7 @@ export default function HomePage() {
       {/* 2. Which problems it solves: eight sentences from offices, each with its answer. */}
       <Problems />
 
-      {/* 3. What Sayos does: three solutions, the two outward faces (portal, education), the add-ons in one line. */}
+      {/* 3. What Sayos does: the office solutions, the two outward faces (portal, education), the add-ons in one line. */}
       <section aria-labelledby="ne-yapar" className="band-dark">
         <div className={`wrap ${band}`}>
           <div data-wm="Çözümler" className="wm max-w-2xl">
@@ -203,7 +203,7 @@ export default function HomePage() {
               Sayos ne yapar
             </h2>
             <p className="lead mt-4 text-ink/75">
-              Üç çözüm, aynı kayıtlar. Kullanmadığınızı kapatırsınız, menüden kalkar.
+              Ofis, müşteri ve para aynı kayıtlarda; eğitim kurumlarına ayrı bir çözüm. Kullanmadığınızı kapatırsınız, menüden kalkar.
             </p>
           </div>
           <ul className="mt-12 grid gap-4 md:grid-cols-3">

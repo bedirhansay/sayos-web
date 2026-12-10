@@ -9,7 +9,7 @@ export const generalFaq = [
   },
   {
     q: "Sayos hangi çözümlerden oluşur?",
-    a: "Üç çözümden: Ofis yönetimi (ekip, görev, izin ve onaylar), CRM yani müşteri ilişkileri (görüşmeler ve takip günleri) ile Finans ve cari (cari, tahsilat, taksit, alacak ve borç raporları). İhtiyacınız olanı seçersiniz, kullanmadıklarınız menüde görünmez.",
+    a: "Dört çözümden: Ofis yönetimi (ekip, görev, izin ve onaylar), CRM yani müşteri ilişkileri (görüşmeler ve takip günleri), Finans ve cari (cari, tahsilat, taksit, alacak ve borç raporları) ile kurs, etüt merkezi ve özel okullar için Eğitim (öğrenci, sınıf, yoklama, sınav ve veli portalı). İhtiyacınız olanı seçersiniz, kullanmadıklarınız menüde görünmez.",
   },
   {
     q: "Kurulum gerekir mi?",

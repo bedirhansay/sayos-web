@@ -9,14 +9,15 @@ import { AddonList } from "@/components/AddonList";
 import { PageHero } from "@/components/PageHero";
 import { SectionJumps } from "@/components/SectionJumps";
 import { Trust } from "@/components/sections/TrustAndPromises";
+import { addonBySlug } from "@/content/addons";
 import { services, solutions } from "@/content/solutions";
 import { pageMetadata, softwareLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   path: "/solutions",
-  title: "Çözümler: ofis yönetimi, CRM, finans ve cari",
+  title: "Çözümler: ofis yönetimi, CRM, finans ve eğitim kurumları",
   description:
-    "Sayos üç çözümden oluşur: Ofis yönetimi, CRM ile Finans ve cari. E-posta, Stok, Teklif, Filo ve Sayos AI gerektiğinde ek hizmet olarak açılır.",
+    "Sayos dört çözümden oluşur: Ofis yönetimi, CRM, Finans ve cari ile Eğitim kurumları. E-posta, Stok, Teklif, Filo ve Sayos AI gerektiğinde ek hizmet olarak açılır.",
 });
 
 const quote = (what: string) =>
@@ -54,6 +55,35 @@ const media: Record<
   },
 };
 
+const education = addonBySlug("education")!;
+
+/** The page's rows: the three solutions, then Eğitim kurumları (owner 2026-12-10: four solutions, not three). */
+const rows = [
+  ...solutions.map((s) => {
+    const m = media[s.slug];
+    return {
+      slug: s.slug,
+      name: s.name,
+      subtitle: s.subtitle,
+      summary: s.summary,
+      points: s.points.slice(0, 2),
+      tone: m.tone,
+      screen: { src: `/media/home/${m.shot}.webp`, alt: `Sayos ${s.name}: ${m.alt}. Örnek veri.`, width: 2400, height: 1520 },
+      phone: { src: `/media/home/${m.phone}-tel.webp`, alt: `Aynı ekran telefonda: ${m.alt}.`, time: m.time },
+    };
+  }),
+  {
+    slug: education.slug,
+    name: "Eğitim kurumları",
+    subtitle: "Kurs, etüt merkezi, özel okul",
+    summary: education.short,
+    points: education.has.slice(0, 2),
+    tone: "mist" as CaseTone,
+    screen: education.screen!,
+    phone: education.phone,
+  },
+];
+
 export default function SolutionsPage() {
   return (
     <>
@@ -61,11 +91,11 @@ export default function SolutionsPage() {
       <PageHero
         crumbs={[{ name: "Çözümler", path: "/solutions" }]}
         title="İhtiyacınız olanı seçin, gerisi gizli kalsın"
-        lead="Sayos üç çözümden oluşur. Birini, ikisini ya da üçünü birden kullanabilirsiniz; kullanmadığınız menüden kalkar."
+        lead="Sayos dört çözümden oluşur. İhtiyacınız olanları seçersiniz; kullanmadığınız menüden kalkar."
       >
         <SectionJumps
           items={[
-            ...solutions.map((s) => ({ href: `#${s.slug}`, label: s.name })),
+            ...rows.map((r) => ({ href: `#${r.slug}`, label: r.name })),
             { href: "#ek-hizmetler", label: "Ek hizmetler" },
             { href: "#hizmetler", label: "Hizmetler" },
             { href: "#guven", label: "Verileriniz" },
@@ -75,8 +105,7 @@ export default function SolutionsPage() {
 
       <section aria-label="Çözümler" className="bg-surface">
         <div className="wrap py-12 md:py-16">
-          {solutions.map((s, i) => {
-            const m = media[s.slug];
+          {rows.map((s, i) => {
             return (
               <CaseRow
                 key={s.slug}
@@ -85,19 +114,10 @@ export default function SolutionsPage() {
                 panel={
                   <CasePanel
                     className="aspect-[16/9]"
-                    tone={m.tone}
+                    tone={s.tone}
                     priority={i === 0}
-                    screen={{
-                      src: `/media/home/${m.shot}.webp`,
-                      alt: `Sayos ${s.name}: ${m.alt}. Örnek veri.`,
-                      width: 2400,
-                      height: 1520,
-                    }}
-                    phone={{
-                      src: `/media/home/${m.phone}-tel.webp`,
-                      alt: `Aynı ekran telefonda: ${m.alt}.`,
-                      time: m.time,
-                    }}
+                    screen={s.screen}
+                    phone={s.phone}
                   />
                 }
               >
@@ -114,7 +134,7 @@ export default function SolutionsPage() {
                 )}
                 <p className="lead mt-4 text-muted">{s.summary}</p>
                 <ul className="mt-6 grid gap-2.5">
-                  {s.points.slice(0, 2).map((p) => (
+                  {s.points.map((p) => (
                     <li key={p.term} className="border-t border-line pt-2.5">
                       <strong className="font-semibold">{p.term}:</strong>{" "}
                       <span className="text-muted">{p.text}</span>

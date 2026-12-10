@@ -69,7 +69,7 @@ export default function PricingPage() {
           </details>
           <div className="mt-5 grid gap-2 text-sm leading-relaxed text-muted md:grid-cols-2 md:gap-10">
             <p>
-              Ücretli paketlerin hepsinde üç çözüm de açılır. Hesabınızı açtıktan sonra uygulamada Ayarlar › Paket’ten
+              Ücretli paketlerin hepsinde Ofis yönetimi, CRM ile Finans ve cari açılır; Eğitim ek hizmet olarak eklenir. Hesabınızı açtıktan sonra uygulamada Ayarlar › Paket’ten
               de talep edebilirsiniz.
             </p>
             <p>
