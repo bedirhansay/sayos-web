@@ -629,15 +629,10 @@ body {
 
 /*
  * Site motion (owner 2026-11-11: "a little touch, not zero"): one calm moment on the first paint (the home opening's
- * words and device rise 12px in 360ms; an inner page's opening fades in 300ms), the hero slides crossfade, and what
+ * words and device rise 12px in 360ms; an inner page's opening rises in 300ms), the hero slides crossfade, and what
  * the reader does answers back (hover/focus 150–200ms, accordion, tabs, menu). Nothing fades in on scroll, nothing
  * loops, no word-by-word headlines; with reduced motion nothing moves.
  */
-@keyframes sm-fade {
-  from {
-    opacity: 0;
-  }
-}
 @keyframes home-in {
   from {
     opacity: 0;
@@ -651,8 +646,9 @@ body {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  /* an inner page's opening only rises, like the home's text column: opaque on the first frame, so LCP is not held back */
   main > section.hero-tint > .wrap {
-    animation: sm-fade 0.3s ease-out both;
+    animation: home-rise 0.3s ease-out both;
   }
   .home-hero .home-in {
     animation: home-rise 0.36s ease-out both;

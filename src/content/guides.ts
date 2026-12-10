@@ -205,7 +205,7 @@ export const guides: Guide[] = [
   {
     slug: "how-to-track-cash-and-bank",
     title: "Kasa ve banka takibi nasıl yapılır?",
-    metaTitle: "Kasa ve banka takibi nasıl yapılır? Hesap ve kart bakiyesi",
+    metaTitle: "Kasa ve banka takibi nasıl yapılır?",
     metaDescription:
       "Kasa, banka hesabı ve kredi kartı bakiyelerini düzenli izlemenin yolu. Küçük bir ofiste paranın nerede durduğunu düzenli tutmak için pratik bir sıra.",
     answer:

@@ -26,22 +26,22 @@ export function Trust() {
             />
             <p className="mt-6 max-w-md border-l-2 border-brand pl-4 leading-relaxed text-muted">{homeTrustLine}</p>
           </div>
-          <dl className="grid gap-x-10 sm:grid-cols-2">
+          <ul className="grid gap-x-10 sm:grid-cols-2">
             {trust.map((t) => {
               const Icon = icons[t.term] ?? ShieldCheck;
               return (
-                <div key={t.term} className="flex gap-4 border-t border-line py-6">
+                <li key={t.term} className="flex gap-4 border-t border-line py-6">
                   <span className="grid size-12 shrink-0 place-items-center rounded-[10px] bg-brand-50 text-brand">
                     <Icon size={22} aria-hidden strokeWidth={1.75} />
                   </span>
                   <div className="min-w-0">
-                    <dt className="text-[1.02rem] font-semibold">{t.term}</dt>
-                    <dd className="mt-1 leading-relaxed text-muted">{t.text}</dd>
+                    <p className="text-[1.02rem] font-semibold">{t.term}</p>
+                    <p className="mt-1 leading-relaxed text-muted">{t.text}</p>
                   </div>
-                </div>
+                </li>
               );
             })}
-          </dl>
+          </ul>
         </div>
       </div>
     </section>

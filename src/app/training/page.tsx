@@ -19,11 +19,9 @@ import { absoluteUrl, pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   path: "/training",
   title: "Eğitim videoları: Sayos nasıl kullanılır?",
-  description: `Sayos’u modül modül anlatan ${tutorials.length} eğitim videosu${
+  description: `Sayos’u modül modül anlatan ${tutorials.length} kısa eğitim videosu${
     films.length ? ` ve ${films.length} tanıtım filmi` : ""
-  }: ${[...tutorials.map((t) => t.title), ...films.map((f) => f.title)]
-    .join(", ")
-    .toLocaleLowerCase("tr")}.`,
+  }: başlarken, cari, ödeme planları, görevler, e-posta, personel, onaylar ve raporlar.`,
 });
 
 export default function TutorialsPage() {

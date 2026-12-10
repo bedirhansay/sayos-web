@@ -290,7 +290,7 @@ export const addons: Addon[] = [
     slug: "customer-portal",
     name: "Müşteri portalı",
     seo: {
-      title: "Müşteri portalı: müşteriniz borcunu ve taksitlerini kendisi görür",
+      title: "Müşteri portalı: müşteriniz borcunu kendisi görür",
       description:
         "Müşteriniz e-postasına gelen kodla şifresiz girer; bakiyesini, sıradaki taksitini, hesap ekstresini, belgelerini, tekliflerini ve duyurularınızı telefonundan görür.",
     },
@@ -340,9 +340,9 @@ export const addons: Addon[] = [
     slug: "education",
     name: "Eğitim",
     seo: {
-      title: "Eğitim ek hizmeti: kurs ve okul için öğrenci, yoklama, sınav, veli",
+      title: "Kurs ve etüt yönetim programı: öğrenci, yoklama, veli",
       description:
-        "Kurslar ve eğitim kurumları için öğrenci ve sınıflar, ders programı, telefondan yoklama, sınav, ödev ve karne. Veli çocuğunun programını, notlarını ve taksitlerini portaldan görür.",
+        "Kurslar için öğrenci ve sınıflar, ders programı, telefondan yoklama, sınav ve ödev. Veli programı, notları ve taksitleri portaldan görür.",
     },
     title: "Yoklama telefondan, not ve taksit velinin cebinde",
     lead: "Öğrencilerinizi, sınıflarınızı ve ders programınızı Sayos’ta tutarsınız. Öğretmen yoklamayı telefondan alır, sınav ve ödevi girer; veli çocuğunun programını, yoklamasını, notlarını ve taksitlerini portaldan görür.",

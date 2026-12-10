@@ -28,7 +28,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/features",
   title: "Özellikler: cari, görev, e-posta, personel, onay",
   description:
-    "Sayos’un modülleri: cari takibi, ödeme planları, görevler, projeler, e-posta, personel ve izin, talep ve onay, dokümanlar, raporlar ve Sayos AI; ek hizmet olarak Eğitim, Teklif, Müşteri portalı, Stok ve Filo.",
+    "Sayos’un modülleri: cari, ödeme planı, görev, proje, e-posta, personel, onay, doküman, rapor ve Sayos AI; ek hizmet olarak Eğitim, Teklif, Stok ve Filo.",
 });
 
 /** Add-ons that are not already a feature above (E-posta and Sayos AI are; Ticari paket is Stok + Teklif). */
@@ -186,24 +186,24 @@ export default function FeaturesPage() {
           <h2 id="araclar" className="title max-w-2xl">
             Her gün işinizi hızlandıran küçük şeyler
           </h2>
-          <dl className="mt-10 grid gap-x-10 border-t border-line sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-10 grid gap-x-10 border-t border-line sm:grid-cols-2 lg:grid-cols-3">
             {tools.map(([t, d]) => {
               const Icon = toolIcons[t] ?? Search;
               return (
-                <div key={t} className="flex gap-4 border-b border-line py-5">
+                <li key={t} className="flex gap-4 border-b border-line py-5">
                   <span className="grid size-11 shrink-0 place-items-center rounded-[10px] bg-brand-50 text-brand">
                     <Icon size={20} aria-hidden strokeWidth={1.75} />
                   </span>
                   <div className="min-w-0">
-                    <dt className="font-semibold">{t}</dt>
-                    <dd className="mt-1 text-[0.95rem] leading-relaxed text-muted">
+                    <p className="font-semibold">{t}</p>
+                    <p className="mt-1 text-[0.95rem] leading-relaxed text-muted">
                       {d}
-                    </dd>
+                    </p>
                   </div>
-                </div>
+                </li>
               );
             })}
-          </dl>
+          </ul>
         </div>
       </section>
       <CtaBand

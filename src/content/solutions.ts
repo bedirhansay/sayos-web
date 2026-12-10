@@ -46,7 +46,7 @@ export const solutions: Solution[] = [
       { term: "Ana Sayfa › Ekip bugün", text: "kim izinde, ne zaman dönüyor." },
     ],
     seo: {
-      title: "Ofis yönetim programı: görev, personel, izin ve onay takibi",
+      title: "Ofis yönetim programı: görev, izin ve onay takibi",
       h1: "Ofis yönetim programı: görev, izin ve onaylar tek yerde",
       description:
         "Görevleri kişiye ya da takıma verin, izin ve avans taleplerini telefondan alın, onayları tek listeden verin; Görev özeti raporu ekibin durumunu gösterir.",
@@ -148,7 +148,7 @@ export const solutions: Solution[] = [
       { term: "Ana Sayfa", text: "para kartları ve vadesi geçenler." },
     ],
     seo: {
-      title: "Cari hesap takip programı: tahsilat, taksit ve alacak takibi",
+      title: "Cari hesap takip programı: tahsilat ve taksit takibi",
       h1: "Cari hesap takip programı: kim kime borçlu, tek bakışta",
       description:
         "Müşteri ve tedarikçi carilerini, tahsilat ve ödemeleri, taksitli planları takip edin; ekstreyi paylaşın, ay sonunda mali müşavire tek dosya gönderin.",
