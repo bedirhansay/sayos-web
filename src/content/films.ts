@@ -28,14 +28,24 @@ export type Film = {
   transcript: { t: number; text: string }[];
 };
 
-type Raw = Omit<Film, "kind" | "place"> & Partial<Pick<Film, "kind" | "place">>;
+type Raw = Omit<Film, "kind" | "place"> &
+  Partial<Pick<Film, "kind" | "place">> & {
+    /** Further pages that play the same film, each with its own heading. */
+    also?: { place: string; title: string; summary?: string }[];
+  };
 
-/** Films built before `kind` / `place` existed were all module films on their add-on page. */
-export const films: Film[] = (data as Raw[]).map((f) => ({
-  ...f,
-  kind: f.kind ?? "module",
-  place: f.place ?? `/solutions/${f.addon}`,
-}));
+/**
+ * One entry per page that plays a film: a film shown on several pages (`also`) keeps its files and text and takes
+ * that page's heading. Films built before `kind` / `place` existed were all module films on their add-on page.
+ */
+export const films: Film[] = (data as Raw[]).flatMap(({ also = [], ...f }) => {
+  const film: Film = {
+    ...f,
+    kind: f.kind ?? "module",
+    place: f.place ?? `/solutions/${f.addon}`,
+  };
+  return [film, ...also.map((a) => ({ ...film, ...a }))];
+});
 /** The modules' films: the training hub numbers them after the training videos. */
 export const moduleFilms = films.filter((f) => f.kind === "module");
 export const filmForAddon = (addon: string) =>
@@ -56,7 +66,7 @@ export const filmMedia = (f: Film) => ({
 /** The film's VideoObject for search engines, on the page that plays it. */
 export const filmLd = (f: Film) =>
   videoLd({
-    name: `Sayos ${f.title}`,
+    name: f.title.startsWith("Sayos") ? f.title : `Sayos ${f.title}`,
     description: f.summary,
     seconds: f.seconds,
     contentUrl: filmMedia(f).src,

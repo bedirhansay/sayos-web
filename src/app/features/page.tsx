@@ -105,7 +105,7 @@ const size = (src: string) =>
     : [2000, 1250];
 
 export default function FeaturesPage() {
-  // "Sayos nedir?" (owner 2026-12-10): the long film, right under the hero, before the module list.
+  // "Sayos nedir?" (owner 2026-12-10): the promo film (the home page's, owner 2026-12-11), right under the hero, before the module list.
   const film = filmForPlace("/features");
   return (
     <>

@@ -272,7 +272,7 @@ export default function HomePage() {
       {/* 2. Which problems it solves: eight sentences from offices, each with its answer. */}
       <Problems />
 
-      {/* 2b. The 80-second film (owner 2026-12-10): the same questions answered on the real screens. */}
+      {/* 2b. The 3-minute promo film (owner 2026-12-11): the same questions answered on the real screens. */}
       {film && <FilmSection film={film} />}
 
       {/* 3. What Sayos does: the office solutions, the two outward faces (portal, education), the add-ons in one line. */}

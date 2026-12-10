@@ -34,28 +34,19 @@ if (!existsSync(promo())) {
  * Films: each placed on one page of the site (`place`, at its #film section). Add a row when a new film is
  * commissioned. `kind`: "module" (an add-on's film: needs bolumler.txt, numbered on the training hub) or "promo" (the
  * advertisement: no chapters). `cover`: the poster file's name in its folder (default kapak.jpg / kapak.png).
+ * `also`: further pages that play the same film, each with its own heading ({ place, title, summary? }).
  */
 const FILMS = [
   {
-    slug: "sayos-reklam-kisa",
+    // One promo film on two pages (owner 2026-12-10): the same files, its own heading on each page (`also`).
+    slug: "sayos-tanitim",
     kind: "promo",
     dir: "00-ornekler/reklam",
-    name: "SAYOS-reklam-kisa",
-    cover: "kapak-kisa",
-    title: "Sayos, 80 saniyede",
-    summary: "Ofisin dağınık işleri ve Sayos'taki karşılıkları: cari, kasa ve banka, teklif, personel, görevler, e-posta, raporlar ve Sayos AI.",
+    name: "SAYOS-tanitim",
+    title: "Sayos, 3 dakikada",
+    summary: "Güne başladığınız ana sayfadan cari, kasa ve banka, teklif ve ödeme planlarına; personelden görevlere, stoktan araçlara, e-postadan raporlara ve Sayos AI'a Sayos'un ekranları.",
     place: "/",
-    burnedIn: true,
-  },
-  {
-    slug: "sayos-reklam-uzun",
-    kind: "promo",
-    dir: "00-ornekler/reklam",
-    name: "SAYOS-reklam-uzun",
-    cover: "kapak-uzun",
-    title: "Sayos nedir?",
-    summary: "Güne başladığınız ana sayfadan cari, kasa ve banka, teklif ve ödeme planlarına, personelden görevlere, e-postadan raporlara Sayos'un ekranları.",
-    place: "/features",
+    also: [{ place: "/features", title: "Sayos nedir?" }],
     burnedIn: true,
   },
   {
@@ -268,7 +259,7 @@ for (const f of FILMS) {
     const what = missing.map((p) => p.replace(d + "/", "")).join(", ");
     const kept = oldFilms.get(f.slug);
     if (kept && live([`media/film/${f.slug}.mp4`, `media/film/${f.slug}.webp`])) {
-      films.push({ ...kept, v: kept.v ?? mediaVersion(...["mp4", "webp", "vtt"].map((x) => pub("media/film", `${f.slug}.${x}`))), kind: f.kind, title: f.title, summary: f.summary, place: f.place, addon: f.addon });
+      films.push({ ...kept, v: kept.v ?? mediaVersion(...["mp4", "webp", "vtt"].map((x) => pub("media/film", `${f.slug}.${x}`))), kind: f.kind, title: f.title, summary: f.summary, place: f.place, also: f.also, addon: f.addon });
       console.warn(`! film ${f.slug}: source incomplete (${what}) — the published film stays as it is`);
     } else console.warn(`! film ${f.slug}: not published, missing ${what}`);
     continue;
@@ -287,6 +278,7 @@ for (const f of FILMS) {
     slug: f.slug,
     kind: f.kind,
     place: f.place,
+    also: f.also,
     v: mediaVersion(...["mp4", "webp", "vtt"].map((x) => pub("media/film", `${f.slug}.${x}`))),
     title: f.title,
     summary: f.summary,
