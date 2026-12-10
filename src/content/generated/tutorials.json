@@ -530,12 +530,13 @@
         "title": "Personel eklemek",
         "steps": [
           "Personel listesi: ekip, işe giriş ve bakiyeler",
-          "Yeni Personel’e tıklayın",
+          "Personel ekle’ye tıklayın",
           "Adını ve telefonunu yazın",
           "İşe giriş tarihi ve günlük ücret",
           "Çalışma bilgileri: departman ve görev",
           "Ekle: avans, maaş ve izinleri buradan yürür"
-        ]
+        ],
+        "t": 10
       },
       {
         "title": "Departman, devam ve izinler",
@@ -543,7 +544,8 @@
           "Departmanlar ve kaç kişi çalıştığı",
           "Devam takibi: çalışılan, gelinmeyen ve izinli günler",
           "İzinler: kim, ne zaman, kaç gün"
-        ]
+        ],
+        "t": 50
       },
       {
         "title": "İzin talebi (telefondan)",
@@ -553,7 +555,8 @@
           "Tarihleri seçer; gün sayısı otomatik hesaplanır",
           "Kısa bir not yazar",
           "Gönder: talep yöneticisine gider"
-        ]
+        ],
+        "t": 73
       },
       {
         "title": "İzni onaylamak",
@@ -562,14 +565,15 @@
           "Onayla’ya tıklayın",
           "İsterseniz bir not ekleyin",
           "Onayla: çalışana bildirim gider, izin takvime işlenir"
-        ]
+        ],
+        "t": 105
       }
     ],
-    "video": false,
-    "file": "",
-    "seconds": 0,
-    "captions": false,
-    "published": ""
+    "video": true,
+    "file": "10-personel",
+    "seconds": 130,
+    "captions": true,
+    "published": "2026-12-10"
   },
   {
     "no": "11",
@@ -580,12 +584,13 @@
         "title": "Talep açmak",
         "steps": [
           "Talepler: avans, masraf, satın alma, belge…",
-          "Yeni Talep’e tıklayın",
+          "Talep gönder’e tıklayın",
           "Talep tipini seçin: Avans talebi",
           "Tutarı ve açıklamayı yazın",
           "Onay akışı: talebin kime gideceği önceden görünür",
           "Gönder: onay zinciri otomatik başlar"
-        ]
+        ],
+        "t": 10
       },
       {
         "title": "Talebi onaylamak",
@@ -594,7 +599,8 @@
           "Talebi açın",
           "Onay adımları: kim onayladı, sırada kim var",
           "Onayla ya da gerekçesiyle reddedin"
-        ]
+        ],
+        "t": 47
       },
       {
         "title": "Vekâlet vermek",
@@ -603,23 +609,25 @@
           "Vekili seçin",
           "Tarih aralığını seçin",
           "Gerekçe yazın",
-          "Kaydet: o tarihlerde talepler vekile gider"
-        ]
+          "Ekle: o tarihlerde talepler vekile gider"
+        ],
+        "t": 73
       },
       {
         "title": "Talep tipleri",
         "steps": [
           "Talep tipleri: formlar ve onay zinciri sizin",
           "Bir tipi açıp alanlarını ve onaylayıcılarını görün",
-          "Yeni Tip ile kendi formunuzu kurun"
-        ]
+          "Talep tipi ekle ile kendi formunuzu kurun"
+        ],
+        "t": 106
       }
     ],
-    "video": false,
-    "file": "",
-    "seconds": 0,
-    "captions": false,
-    "published": ""
+    "video": true,
+    "file": "11-talepler",
+    "seconds": 135,
+    "captions": true,
+    "published": "2026-12-10"
   },
   {
     "no": "12",
@@ -632,7 +640,8 @@
           "Alacaklar ve Borçlar: kimden ne alacaksınız, kime ne borçlusunuz",
           "Yaşlandırma: alacaklar kaç gündür bekliyor",
           "Excel ya da PDF olarak indirin"
-        ]
+        ],
+        "t": 10
       },
       {
         "title": "Gelir, gider ve nakit",
@@ -640,37 +649,41 @@
           "Gelir / Gider: ay ay kâr tablonuz",
           "Tahsilat / Ödeme: nakit gerçekte ne zaman girdi, çıktı",
           "Aylık kategori raporu: hangi gider kalemi büyüyor"
-        ]
+        ],
+        "t": 33
       },
       {
         "title": "Cari ekstre raporu",
         "steps": [
           "Cari ekstre: bir cari seçin, dönemin dökümü hazır",
           "Yürüyen bakiye ile her hareketin etkisi görünür"
-        ]
+        ],
+        "t": 56
       },
       {
         "title": "Mali müşavir paketi",
         "steps": [
-          "Mali müşavir paketi: ayın tüm kayıtları tek dosyada",
+          "Mali Müşavir Paketi: ayın tüm kayıtları tek dosyada",
           "Paketi hazırla’ya tıklayın",
           "İndirip mali müşavirinize gönderin"
-        ]
+        ],
+        "t": 77
       },
       {
         "title": "Excel’e aktarmak",
         "steps": [
           "Her listeyi filtreleyip Excel’e aktarabilirsiniz",
-          "Filtre ekleyin: örneğin etikete göre",
-          "Excel’e Aktar: gördüğünüz liste dosya olur"
-        ]
+          "Listeyi süzün: örneğin bir arama yazın",
+          "İşlemler → Excel’e aktar: gördüğünüz liste dosya olur"
+        ],
+        "t": 99
       }
     ],
-    "video": false,
-    "file": "",
-    "seconds": 0,
-    "captions": false,
-    "published": ""
+    "video": true,
+    "file": "12-raporlar",
+    "seconds": 129,
+    "captions": true,
+    "published": "2026-12-10"
   },
   {
     "no": "13",
@@ -678,13 +691,15 @@
     "title": "Ayarlar ve araçlar",
     "lessons": [
       {
-        "title": "Otomasyonlar",
+        "title": "Hatırlatmalar",
         "steps": [
-          "Otomasyonlar: hatırlatmaları Sayos yapar",
-          "Vadeden kaç gün önce hatırlatılsın: 1, 3 ya da 7 gün",
-          "Görev ve sözleşme bitiş tarihleri de hatırlatılır",
-          "Haftalık özet, temas kopan müşteri, tekrarlayan görevler"
-        ]
+          "Hatırlatmalar: vadeyi müşterinize Sayos hatırlatır",
+          "Her durum tek satırda: ne zaman, hangi kanaldan",
+          "Vade günü ve vade geçince de gider",
+          "Müşteri “Ödedim” der ya da ödeme tarihi bildirir",
+          "Ekip içi: ekibinize giden hatırlatmalar"
+        ],
+        "t": 10
       },
       {
         "title": "Etiketler",
@@ -694,7 +709,8 @@
           "Bir renk seçin",
           "Nerede kullanılacağını seçin",
           "Ekle"
-        ]
+        ],
+        "t": 46
       },
       {
         "title": "Özel alanlar",
@@ -704,7 +720,8 @@
           "Hangi kayıtta görünsün: Müşteri",
           "Alan tipini seçin",
           "Ekle: alan müşteri formunda çıkar"
-        ]
+        ],
+        "t": 74
       },
       {
         "title": "Excel’den içe aktarma",
@@ -713,7 +730,8 @@
           "Önce şablonu indirin, doldurun",
           "Müşteri, tedarikçi, personel, açılış bakiyesi, hareket",
           "Yüklemeden önce önizleme ve hata kontrolü yapılır"
-        ]
+        ],
+        "t": 101
       },
       {
         "title": "Silinenleri geri almak",
@@ -722,13 +740,14 @@
           "Aradığınız kaydı bulun",
           "Geri yükle’ye tıklayın",
           "Kayıt eski yerine döner"
-        ]
+        ],
+        "t": 126
       }
     ],
-    "video": false,
-    "file": "",
-    "seconds": 0,
-    "captions": false,
-    "published": ""
+    "video": true,
+    "file": "13-ayarlar",
+    "seconds": 153,
+    "captions": true,
+    "published": "2026-12-10"
   }
 ]
