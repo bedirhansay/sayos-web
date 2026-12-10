@@ -6,7 +6,7 @@ import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
-import { filmMedia, filmPath, films } from "@/content/films";
+import { filmMedia, filmPath, moduleFilms as films } from "@/content/films";
 import {
   clock,
   tutorialMedia,

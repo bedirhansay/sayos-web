@@ -17,10 +17,13 @@ import Link from "next/link";
 
 import { CasePanel, type CaseTone } from "@/components/CaseRow";
 import { CtaBand } from "@/components/CtaBand";
+import { FilmSection } from "@/components/FilmSection";
+import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { SectionJumps } from "@/components/SectionJumps";
 import { addonBySlug, type Addon } from "@/content/addons";
 import { features } from "@/content/features";
+import { filmForPlace, filmLd } from "@/content/films";
 import { extras } from "@/content/solutions";
 import { pageMetadata } from "@/lib/seo";
 
@@ -32,9 +35,13 @@ export const metadata: Metadata = pageMetadata({
 });
 
 /** Add-ons that are not already a feature above (E-posta and Sayos AI are; Ticari paket is Stok + Teklif). */
-const addonCards = (["education", "quotes", "customer-portal", "inventory", "fleet"] as const)
+const addonCards = (
+  ["education", "quotes", "customer-portal", "inventory", "fleet"] as const
+)
   .map((slug) => addonBySlug(slug))
-  .filter((a): a is Addon & { screen: NonNullable<Addon["screen"]> } => Boolean(a?.screen))
+  .filter((a): a is Addon & { screen: NonNullable<Addon["screen"]> } =>
+    Boolean(a?.screen),
+  )
   .map((a) => ({ ...a, extra: extras.find((e) => e.name === a.name) }));
 
 const toolIcons: Record<string, LucideIcon> = {
@@ -98,8 +105,11 @@ const size = (src: string) =>
     : [2000, 1250];
 
 export default function FeaturesPage() {
+  // "Sayos nedir?" (owner 2026-12-10): the long film, right under the hero, before the module list.
+  const film = filmForPlace("/features");
   return (
     <>
+      {film && <JsonLd data={filmLd(film)} />}
       <PageHero
         crumbs={[{ name: "Özellikler", path: "/features" }]}
         title="Bir ofisin ihtiyaç duyduğu her şey, aynı yerde"
@@ -113,6 +123,7 @@ export default function FeaturesPage() {
           ]}
         />
       </PageHero>
+      {film && <FilmSection film={film} />}
       <section aria-label="Tüm özellikler" className="bg-surface">
         <ul className="wrap grid gap-x-10 gap-y-10 py-12 md:grid-cols-2 md:py-16">
           {features.map((f, i) => {
@@ -150,9 +161,15 @@ export default function FeaturesPage() {
                   tone={tones[(features.length + i) % tones.length]}
                   screen={a.screen}
                 />
-                <h2 className="mt-5 text-2xl font-bold tracking-[-0.02em] group-hover:text-brand">{a.name}</h2>
-                <p className="mt-2 max-w-lg leading-relaxed text-muted">{a.extra?.body ?? a.lead}</p>
-                {a.extra?.plan ? <p className="mt-2 text-sm text-muted">{a.extra.plan}</p> : null}
+                <h2 className="mt-5 text-2xl font-bold tracking-[-0.02em] group-hover:text-brand">
+                  {a.name}
+                </h2>
+                <p className="mt-2 max-w-lg leading-relaxed text-muted">
+                  {a.extra?.body ?? a.lead}
+                </p>
+                {a.extra?.plan ? (
+                  <p className="mt-2 text-sm text-muted">{a.extra.plan}</p>
+                ) : null}
               </Link>
             </li>
           ))}

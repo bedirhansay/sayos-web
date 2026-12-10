@@ -1,6 +1,288 @@
 [
   {
+    "slug": "sayos-reklam-kisa",
+    "kind": "promo",
+    "place": "/",
+    "v": "9111dbfc",
+    "title": "Sayos, 80 saniyede",
+    "summary": "Ofisin dağınık işleri ve Sayos'taki karşılıkları: cari, kasa ve banka, teklif, personel, görevler, e-posta, raporlar ve Sayos AI.",
+    "captions": false,
+    "seconds": 80,
+    "published": "2026-12-10",
+    "chapters": [],
+    "transcript": [
+      {
+        "t": 0,
+        "text": "Müşteriler bir dosyada, para bir defterde, ekip mesajlarda."
+      },
+      {
+        "t": 5,
+        "text": "Tanışın: Sayos. Ofisinizin bütün işi, tek uygulamada."
+      },
+      {
+        "t": 10,
+        "text": "Kim ne kadar borçlu?"
+      },
+      {
+        "t": 12,
+        "text": "Cari hesaplarınız bakiyeleriyle tek listede; her hareket müşterinin kartında."
+      },
+      {
+        "t": 18,
+        "text": "Bu ay kasada, bankada ne var?"
+      },
+      {
+        "t": 20,
+        "text": "Kasa, banka ve kredi kartlarınız, bakiyeleriyle aynı yerde."
+      },
+      {
+        "t": 25,
+        "text": "Teklif nerede kaldı, hangi taksit yaklaşıyor?"
+      },
+      {
+        "t": 29,
+        "text": "Teklifleriniz ve ödeme planlarınız, vadeleriyle burada."
+      },
+      {
+        "t": 33,
+        "text": "Kim izinde, onay kimde bekliyor?"
+      },
+      {
+        "t": 36,
+        "text": "Personel, izin ve talepler tek ekranda; onay tek tıkla."
+      },
+      {
+        "t": 41,
+        "text": "Hangi iş gecikti?"
+      },
+      {
+        "t": 43,
+        "text": "Görevler, projeler ve takvim; ekibiniz aynı sayfada."
+      },
+      {
+        "t": 48,
+        "text": "Müşterinin e-postası nerede kaldı?"
+      },
+      {
+        "t": 51,
+        "text": "Firmanızın gelen kutusu da Sayos'un içinde."
+      },
+      {
+        "t": 55,
+        "text": "Ay sonu rapor mu lazım?"
+      },
+      {
+        "t": 57,
+        "text": "Gelir gider, alacak ve kasa raporları hazır."
+      },
+      {
+        "t": 61,
+        "text": "Bilgisayarda da, telefonda da; ofisiniz cebinizde."
+      },
+      {
+        "t": 66,
+        "text": "Bir şey mi merak ettiniz?"
+      },
+      {
+        "t": 68,
+        "text": "Sayos AI'a sorun; yanıt kendi kayıtlarınızdan gelsin."
+      },
+      {
+        "t": 74,
+        "text": "Sayos. Ofisinizin bütün parçaları, bir arada."
+      }
+    ]
+  },
+  {
+    "slug": "sayos-reklam-uzun",
+    "kind": "promo",
+    "place": "/features",
+    "v": "d70509b2",
+    "title": "Sayos nedir?",
+    "summary": "Güne başladığınız ana sayfadan cari, kasa ve banka, teklif ve ödeme planlarına, personelden görevlere, e-postadan raporlara Sayos'un ekranları.",
+    "captions": false,
+    "seconds": 182,
+    "published": "2026-12-10",
+    "chapters": [],
+    "transcript": [
+      {
+        "t": 0,
+        "text": "Müşteriler bir dosyada, para bir defterde, ekip mesajlarda."
+      },
+      {
+        "t": 6,
+        "text": "Tanışın: Sayos. Ofisinizin bütün işi, tek uygulamada."
+      },
+      {
+        "t": 11,
+        "text": "Güne nereden başlamalı?"
+      },
+      {
+        "t": 13,
+        "text": "Ana sayfa günün özetini verir: gelir, gider ve bekleyen işler tek bakışta."
+      },
+      {
+        "t": 19,
+        "text": "Geciken ödemeler ve onay bekleyen işler, Odak listesinde sıralanır."
+      },
+      {
+        "t": 25,
+        "text": "Kim ne kadar borçlu?"
+      },
+      {
+        "t": 27,
+        "text": "Cari hesaplarınız bakiyeleriyle tek listede; her hareket müşterinin kartında."
+      },
+      {
+        "t": 32,
+        "text": "Müşteri kartında satışlar, tahsilatlar, planlar ve görüşmeler bir arada."
+      },
+      {
+        "t": 37,
+        "text": "Ekstreyi tek tıkla müşterinize gönderin."
+      },
+      {
+        "t": 41,
+        "text": "Bu ay kasada, bankada ne var?"
+      },
+      {
+        "t": 44,
+        "text": "Kasa, banka ve kredi kartlarınız, bakiyeleriyle aynı yerde."
+      },
+      {
+        "t": 48,
+        "text": "Hesaplar arasında virman yapın; her hareket kendi hesabında görünür."
+      },
+      {
+        "t": 54,
+        "text": "Teklif nerede kaldı, hangi taksit yaklaşıyor?"
+      },
+      {
+        "t": 57,
+        "text": "Teklifleriniz ve ödeme planlarınız, vadeleriyle burada."
+      },
+      {
+        "t": 62,
+        "text": "Teklifi gönderin; açıldığını, kabul edildiğini görün, satışa çevirin."
+      },
+      {
+        "t": 67,
+        "text": "Taksitli satışlarda geciken ve yaklaşan ödemeler önünüze gelir."
+      },
+      {
+        "t": 72,
+        "text": "Kim izinde, onay kimde bekliyor?"
+      },
+      {
+        "t": 75,
+        "text": "Personel, izin ve talepler tek ekranda; onay tek tıkla."
+      },
+      {
+        "t": 80,
+        "text": "Departmanlar, personel kartları ve aylık devam takibi aynı modülde."
+      },
+      {
+        "t": 85,
+        "text": "Talepler sırayla onaya düşer; kimde beklediği hep bellidir."
+      },
+      {
+        "t": 90,
+        "text": "Aylık puantajı tek tıkla Excel'e aktarın."
+      },
+      {
+        "t": 93,
+        "text": "Hangi iş gecikti?"
+      },
+      {
+        "t": 95,
+        "text": "Görevler, projeler ve takvim; ekibiniz aynı sayfada."
+      },
+      {
+        "t": 100,
+        "text": "Görevleri panoda takip edin; projelerin bütçesi ve ilerlemesi tek satırda."
+      },
+      {
+        "t": 105,
+        "text": "Toplantılar, görevler ve izinler aynı takvimde."
+      },
+      {
+        "t": 110,
+        "text": "Sözleşmenin süresi ne zaman doluyor?"
+      },
+      {
+        "t": 113,
+        "text": "Sözleşmeleriniz ve belgeleriniz, kalan süreleriyle arşivinizde."
+      },
+      {
+        "t": 117,
+        "text": "Araçlarınızın muayene ve sigorta tarihleri de takipte."
+      },
+      {
+        "t": 122,
+        "text": "Süresi dolan belge, ana sayfanıza düşer."
+      },
+      {
+        "t": 125,
+        "text": "Müşterinin e-postası nerede kaldı?"
+      },
+      {
+        "t": 128,
+        "text": "Firmanızın gelen kutusu da Sayos'un içinde."
+      },
+      {
+        "t": 132,
+        "text": "Her e-posta, ilgili müşterinin adıyla görünür."
+      },
+      {
+        "t": 136,
+        "text": "Ay sonu rapor mu lazım?"
+      },
+      {
+        "t": 138,
+        "text": "Gelir gider, alacak ve kasa raporları hazır."
+      },
+      {
+        "t": 143,
+        "text": "Mali müşavirinize ayın paketini tek seferde hazırlayın."
+      },
+      {
+        "t": 147,
+        "text": "Kim neyi görsün?"
+      },
+      {
+        "t": 149,
+        "text": "Ekibinizi davet edin; her kullanıcıya rolünü ve yetkisini verin."
+      },
+      {
+        "t": 154,
+        "text": "Bilgisayarda da, telefonda da; ofisiniz cebinizde."
+      },
+      {
+        "t": 158,
+        "text": "Sahada müşteri kartına bakın, telefondan izin isteyin."
+      },
+      {
+        "t": 163,
+        "text": "Bir şey mi merak ettiniz?"
+      },
+      {
+        "t": 165,
+        "text": "Sayos AI'a sorun; yanıt kendi kayıtlarınızdan gelsin."
+      },
+      {
+        "t": 170,
+        "text": "Günün özetini çıkarır, yanıtın dayandığı kayıtları da gösterir."
+      },
+      {
+        "t": 175,
+        "text": "Sayos. Ofisinizin bütün parçaları, bir arada."
+      }
+    ]
+  },
+  {
     "slug": "egitim-modulu",
+    "kind": "module",
+    "place": "/solutions/education",
     "v": "da7dafcb",
     "title": "Eğitim",
     "summary": "Öğrenci ve veli kaydından ödeme planına, yoklamadan veli portalına Eğitim modülü baştan sona.",

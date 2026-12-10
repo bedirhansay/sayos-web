@@ -30,15 +30,43 @@ if (!existsSync(promo())) {
   process.exit(1);
 }
 
-/** Films: each placed on one page of the site. Add a row when a new film is commissioned. */
+/**
+ * Films: each placed on one page of the site (`place`, at its #film section). Add a row when a new film is
+ * commissioned. `kind`: "module" (an add-on's film: needs bolumler.txt, numbered on the training hub) or "promo" (the
+ * advertisement: no chapters). `cover`: the poster file's name in its folder (default kapak.jpg / kapak.png).
+ */
 const FILMS = [
   {
+    slug: "sayos-reklam-kisa",
+    kind: "promo",
+    dir: "00-ornekler/reklam",
+    name: "SAYOS-reklam-kisa",
+    cover: "kapak-kisa",
+    title: "Sayos, 80 saniyede",
+    summary: "Ofisin dağınık işleri ve Sayos'taki karşılıkları: cari, kasa ve banka, teklif, personel, görevler, e-posta, raporlar ve Sayos AI.",
+    place: "/",
+    burnedIn: true,
+  },
+  {
+    slug: "sayos-reklam-uzun",
+    kind: "promo",
+    dir: "00-ornekler/reklam",
+    name: "SAYOS-reklam-uzun",
+    cover: "kapak-uzun",
+    title: "Sayos nedir?",
+    summary: "Güne başladığınız ana sayfadan cari, kasa ve banka, teklif ve ödeme planlarına, personelden görevlere, e-postadan raporlara Sayos'un ekranları.",
+    place: "/features",
+    burnedIn: true,
+  },
+  {
     slug: "egitim-modulu",
+    kind: "module",
     dir: "sayos-egitim-filmi",
     name: "Sayos-Egitim-Filmi",
     title: "Eğitim",
     summary: "Öğrenci ve veli kaydından ödeme planına, yoklamadan veli portalına Eğitim modülü baştan sona.",
     addon: "education",
+    place: "/solutions/education",
     // The site gets the clean render (subtitles as a track); -altyazili.mp4 next to it is for social media.
     burnedIn: false,
   },
@@ -237,17 +265,17 @@ for (const f of FILMS) {
   const mp4 = join(d, `${f.name}.mp4`);
   const srt = join(d, `${f.name}.srt`);
   const chaptersFile = join(d, "bolumler.txt");
-  const missing = [mp4, srt, chaptersFile].filter((p) => !existsSync(p));
+  const missing = [mp4, srt, ...(f.kind === "module" ? [chaptersFile] : [])].filter((p) => !existsSync(p));
   if (missing.length) {
     const what = missing.map((p) => p.replace(d + "/", "")).join(", ");
     const kept = oldFilms.get(f.slug);
     if (kept && live([`media/film/${f.slug}.mp4`, `media/film/${f.slug}.webp`])) {
-      films.push({ ...kept, v: kept.v ?? mediaVersion(...["mp4", "webp", "vtt"].map((x) => pub("media/film", `${f.slug}.${x}`))), title: f.title, summary: f.summary, addon: f.addon });
+      films.push({ ...kept, v: kept.v ?? mediaVersion(...["mp4", "webp", "vtt"].map((x) => pub("media/film", `${f.slug}.${x}`))), kind: f.kind, title: f.title, summary: f.summary, place: f.place, addon: f.addon });
       console.warn(`! film ${f.slug}: source incomplete (${what}) — the published film stays as it is`);
     } else console.warn(`! film ${f.slug}: not published, missing ${what}`);
     continue;
   }
-  const chapters = readFileSync(chaptersFile, "utf8")
+  const chapters = (f.kind === "module" ? readFileSync(chaptersFile, "utf8") : "")
     .split("\n")
     .map((l) => l.trim().match(/^(\d+):(\d\d)\s+(.+)$/))
     .filter(Boolean)
@@ -255,10 +283,12 @@ for (const f of FILMS) {
   ffmpeg(mp4, h264(25, ["-c:a", "aac", "-b:a", "128k"]), pub("media/film", `${f.slug}.mp4`));
   if (!f.burnedIn) vtt(srt, pub("media/film", `${f.slug}.vtt`));
   const seconds = probe(mp4);
-  const cover = ["kapak.jpg", "kapak.png"].map((c) => join(d, c)).find(existsSync);
+  const cover = [".jpg", ".png"].map((x) => join(d, `${f.cover ?? "kapak"}${x}`)).find(existsSync);
   await poster(mp4, pub("media/film", `${f.slug}.webp`), { cover, at: OPENING_CARD_AT });
   films.push({
     slug: f.slug,
+    kind: f.kind,
+    place: f.place,
     v: mediaVersion(...["mp4", "webp", "vtt"].map((x) => pub("media/film", `${f.slug}.${x}`))),
     title: f.title,
     summary: f.summary,

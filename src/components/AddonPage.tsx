@@ -9,8 +9,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { SolutionHero } from "@/components/SolutionHero";
 import { StepPoints } from "@/components/StepPoints";
 import type { Addon } from "@/content/addons";
-import { filmForAddon, filmMedia } from "@/content/films";
-import { faqLd, videoLd } from "@/lib/seo";
+import { filmForAddon, filmLd } from "@/content/films";
+import { faqLd } from "@/lib/seo";
 
 const quote = (what: string) =>
   `/contact?konu=fiyat&cozum=${encodeURIComponent(what)}`;
@@ -26,21 +26,7 @@ export function AddonPage({ a }: { a: Addon }) {
   return (
     <>
       <JsonLd data={faqLd(a.faq)} />
-      {film && (
-        <JsonLd
-          data={videoLd({
-            name: `Sayos ${film.title}`,
-            description: film.summary,
-            seconds: film.seconds,
-            contentUrl: filmMedia(film).src,
-            thumbnailUrl: filmMedia(film).poster,
-            pagePath: `/solutions/${a.slug}`,
-            uploadDate: film.published,
-            transcript: film.transcript.map((l) => l.text).join(" "),
-            chapters: film.chapters,
-          })}
-        />
-      )}
+      {film && <JsonLd data={filmLd(film)} />}
       <SolutionHero
         name={a.name}
         slug={a.slug}
