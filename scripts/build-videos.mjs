@@ -6,7 +6,7 @@
 //   Training video NN: out/sayos-ogrenim/NN-*.mp4 + its "### NN · Title" section (lessons + numbered steps) in
 //     out/sayos-ogrenim/BENIOKU.md + a row in its table; NN-*.srt adds captions.
 //   Film: out/<dir>/<name>.mp4 + <name>.srt (transcript; captions unless `burnedIn`) + bolumler.txt ("M:SS Chapter");
-//     kapak.jpg is the poster when present, else the busiest frame.
+//     kapak.jpg is the poster when present, else the opening title card.
 // Lesson text never disappears with a video: a tutorial without a Sayos render keeps its steps (the text already in
 // tutorials.json) for the feature pages, with `video: false`, so no training page or link points to it.
 // What is live stays live: a published video or film whose source is not on this disk keeps its last entry while its
@@ -143,18 +143,6 @@ function vtt(srt, target) {
   writeFileSync(target, "WEBVTT\n\n" + body.trim() + "\n");
 }
 
-// Screen recordings cut to title cards between lessons; the sampled frame with the most detail is the app itself.
-function busiest(video, duration) {
-  const detail = (at) =>
-    Number(
-      execFileSync("ffmpeg", ["-v", "error", "-ss", String(at), "-i", video, "-frames:v", "1", "-vf", "entropy,metadata=print:key=lavfi.entropy.entropy.normal.Y:file=-", "-f", "null", "-"])
-        .toString()
-        .match(/entropy\.normal\.Y=([\d.]+)/)?.[1] ?? 0,
-    );
-  const at = [0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6].map((r) => Math.round(duration * r));
-  return at.map((a) => [a, detail(a)]).reduce((best, cur) => (cur[1] > best[1] ? cur : best))[0];
-}
-
 async function poster(video, target, { cover, at, width = 1280 }) {
   const source = cover ?? video;
   if (!stale(target, source)) return;
@@ -167,6 +155,9 @@ async function poster(video, target, { cover, at, width = 1280 }) {
   await sharp(input).resize({ width, withoutEnlargement: true }).webp({ quality: 78 }).toFile(target);
   if (!cover) execFileSync("rm", [input]);
 }
+
+/** Every render opens on its title card; by 2.5 s its text has settled. */
+const OPENING_CARD_AT = 2.5;
 
 // ── Training videos ─────────────────────────────────────────────────────────────────────────────────────────────
 const NEW = promo("sayos-ogrenim");
@@ -187,7 +178,8 @@ for (const no of [...new Set([...old.keys(), ...fresh.keys()])].sort()) {
     const input = join(NEW, `${render}.mp4`);
     ffmpeg(input, ["-r", "15", ...h264(30, ["-tune", "stillimage", "-c:a", "aac", "-b:a", "64k", "-ac", "1"])], pub("media/egitim", `${render}.mp4`));
     const seconds = probe(input);
-    await poster(input, pub("media/egitim", `${render}.webp`), { at: busiest(input, seconds) });
+    // Cover = the opening card (chapter title + its lessons), the same on every video (owner 2026-12-10).
+    await poster(input, pub("media/egitim", `${render}.webp`), { at: OPENING_CARD_AT });
     const srt = join(NEW, `${render}.srt`);
     if (existsSync(srt)) {
       vtt(srt, pub("media/egitim", `${render}.vtt`));
@@ -244,7 +236,7 @@ for (const f of FILMS) {
   if (!f.burnedIn) vtt(srt, pub("media/film", `${f.slug}.vtt`));
   const seconds = probe(mp4);
   const cover = ["kapak.jpg", "kapak.png"].map((c) => join(d, c)).find(existsSync);
-  await poster(mp4, pub("media/film", `${f.slug}.webp`), { cover, at: busiest(mp4, seconds) });
+  await poster(mp4, pub("media/film", `${f.slug}.webp`), { cover, at: OPENING_CARD_AT });
   films.push({
     slug: f.slug,
     title: f.title,
