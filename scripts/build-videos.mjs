@@ -88,7 +88,6 @@ const TRAINING_SLUGS = {
 // the row on the stated signal; the next `pnpm videos` takes the render.
 const HELD = {
   "12": "yeni ders (ekip raporları) ekleniyor; video ekibinin '12 hazır' notuna kadar yayındaki kalır (2026-12-10)",
-  "14": "kapanışı yeniden üretiliyor; video ekibinin '14 hazır' notuna kadar yayındaki kalır (2026-12-10)",
   "15": "Kasa ve banka: sahip satışa açana kadar gizli (2026-12-10)",
 };
 
