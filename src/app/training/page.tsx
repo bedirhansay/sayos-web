@@ -27,6 +27,8 @@ export const metadata: Metadata = pageMetadata({
 export default function TutorialsPage() {
   if (!trainingVisible) notFound();
   const total = tutorials.reduce((s, t) => s + t.seconds, 0);
+  // Films follow the last chapter number (a chapter held back, e.g. an unreleased module, leaves a gap, not a clash).
+  const lastNo = Math.max(0, ...tutorials.map((t) => Number(t.no)));
   return (
     <>
       <JsonLd
@@ -102,7 +104,7 @@ export default function TutorialsPage() {
                     </span>
                   </div>
                   <p className="mt-4 text-sm font-bold text-brass-700 tabular-nums">
-                    Bölüm {String(tutorials.length + i + 1).padStart(2, "0")}
+                    Bölüm {String(lastNo + i + 1).padStart(2, "0")}
                   </p>
                   <h2 className="mt-1 text-xl font-semibold group-hover:text-brand">
                     {f.title}
