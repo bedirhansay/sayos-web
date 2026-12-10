@@ -1056,7 +1056,8 @@
           "Ad ve telefon",
           "Şifre ve son giriş",
           "Firmadaki yeriniz: rol, şube, yönetici ve takım"
-        ]
+        ],
+        "t": 7
       },
       {
         "title": "Görünüm",
@@ -1065,7 +1066,8 @@
           "Listeler: görünüm biçimi ve yoğunluk",
           "Kenar menüsü: genişlik ve yerleşim",
           "Varsayılana dön ile hepsi ilk haline döner"
-        ]
+        ],
+        "t": 33
       },
       {
         "title": "Ekran kilidi ve takvim",
@@ -1073,7 +1075,8 @@
           "Ekran kilidi: boşta kalınca ekran kilitlenir",
           "Ayrılırken: profil menüsünden Ekranı kilitle",
           "Takvim aboneliği: işlerinizi telefon takviminizde görün"
-        ]
+        ],
+        "t": 58
       },
       {
         "title": "Ön tanımlar",
@@ -1082,7 +1085,8 @@
           "Para birimi ve döviz kuru",
           "Stok: eksi stoğa izin verme",
           "Kasa ve banka: hesap seçimi zorunlu olsun mu"
-        ]
+        ],
+        "t": 83
       },
       {
         "title": "KVKK ve veri",
@@ -1090,7 +1094,8 @@
           "Veri dışa aktarma: firmanızın verisinin kopyası",
           "Silme talepleri: verisinin silinmesini isteyen kişiler için",
           "Kabul ettiğiniz politikalar"
-        ]
+        ],
+        "t": 112
       },
       {
         "title": "Destek",
@@ -1100,14 +1105,15 @@
           "Mesajı yazın",
           "Gönder: yanıt bu sayfada ve bildirimlerde görünür",
           "Talebiniz listede; yanıt geldiğinde burada görünür"
-        ]
+        ],
+        "t": 135
       }
     ],
-    "video": false,
-    "file": "",
-    "v": "",
-    "seconds": 0,
-    "captions": false,
-    "published": ""
+    "video": true,
+    "file": "17-ayarlar-destek",
+    "v": "29d08cbd",
+    "seconds": 171,
+    "captions": true,
+    "published": "2026-12-10"
   }
 ]

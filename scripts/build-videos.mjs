@@ -55,11 +55,13 @@ const TRAINING_SLUGS = {
   "ayarlar-ve-destek": "settings-and-support",
 };
 
-// Training videos the owner holds back although their render is here (a module not on sale yet): the lesson text is
-// kept, the video is not published. Remove the row when the owner opens it; the next `pnpm videos` publishes it.
+// Renders not to take yet although they are here: a module not on sale, or a re-render the video team has not signed
+// off ("siteye hazır"). A held video already on the site stays as it is; one never published stays text only. Remove
+// the row on the stated signal; the next `pnpm videos` takes the render.
 const HELD = {
+  "14": "yeni kapanışla yeniden render ediliyor; video ekibinin '14/16 hazır' notuna kadar yayındaki kalır (2026-12-10)",
   "15": "Kasa ve banka: sahip satışa açana kadar gizli (2026-12-10)",
-  "17": "video ekibinin 'siteye hazır' notu bekleniyor (2026-12-10)",
+  "16": "yeni kapanışla yeniden render ediliyor; video ekibinin '14/16 hazır' notuna kadar yayındaki kalır (2026-12-10)",
 };
 
 // Deliverables may still say Kâhya in places; the site says Sayos.
@@ -215,7 +217,7 @@ for (const no of [...new Set([...old.keys(), ...fresh.keys()])].sort()) {
   } else if (old.get(no)?.video && live([`media/egitim/${old.get(no).file}.mp4`, `media/egitim/${old.get(no).file}.webp`])) {
     const o = old.get(no);
     Object.assign(entry, { video: true, file: o.file, v: o.v ?? mediaVersion(...["mp4", "webp", "vtt"].map((x) => pub("media/egitim", `${o.file}.${x}`))), seconds: o.seconds, captions: o.captions, published: o.published, lessons: o.lessons });
-    console.warn(`! ${no} · ${t.title}: source render not here — the published video stays as it is`);
+    if (!HELD[no]) console.warn(`! ${no} · ${t.title}: source render not here — the published video stays as it is`);
   } else if (n && !HELD[no]) {
     console.warn(`! ${no} · ${n.title}: BENIOKU section without its mp4 — text only, no video page yet`);
   }
