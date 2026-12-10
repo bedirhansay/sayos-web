@@ -95,6 +95,8 @@ export default async function TutorialPage({
               duration={clock(t.seconds)}
               captions={tutorialMedia(t).captions}
               priority
+              // Owner 2026-12-10: lessons open at 1.25x (narration only, nothing timed to music); the menu changes it.
+              rate={1.25}
             />
           </div>
         </section>
