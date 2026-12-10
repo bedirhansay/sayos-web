@@ -341,7 +341,7 @@
           "Vade: 30 gün; parası hemen alındıysa anahtarı açın",
           "Ekle: bakiye anında artar"
         ],
-        "t": 99
+        "t": 100
       },
       {
         "title": "Tahsilat",
@@ -352,7 +352,7 @@
           "Ekle: borç anında azalır",
           "Hareket listede, yürüyen bakiyesiyle"
         ],
-        "t": 157
+        "t": 139
       },
       {
         "title": "Tahsilat takibi",
@@ -364,7 +364,7 @@
           "Kaydet: söz tarihi gelince hatırlatılırsınız",
           "Sonraki adım: Planla ile bir sonraki işi koyun"
         ],
-        "t": 184
+        "t": 166
       },
       {
         "title": "İade ve düzeltme",
@@ -376,7 +376,7 @@
           "Borç mu alacak mı, tutar ve neden",
           "Ekle: düzeltme ayrı bir satır olarak görünür"
         ],
-        "t": 241
+        "t": 223
       },
       {
         "title": "Hareketi düzeltmek",
@@ -385,7 +385,7 @@
           "Düzenle, Tekrarla, Linki kopyala ya da Sil",
           "Düzenle: tutarı ya da tarihi değiştirin, bakiye yeniden hesaplanır"
         ],
-        "t": 317
+        "t": 300
       },
       {
         "title": "Ekstre paylaşmak",
@@ -397,7 +397,7 @@
           "Ekstreyi gör: dönem hareketleri ve yürüyen bakiye",
           "Müşteri linkten ekstreyi kendisi görür, giriş gerekmez"
         ],
-        "t": 342
+        "t": 325
       },
       {
         "title": "Tedarikçi: alış ve ödeme",
@@ -407,7 +407,7 @@
           "Gelen faturayı Alış olarak girin",
           "Ödediğinizde Ödeme yap ile kaydedin"
         ],
-        "t": 384
+        "t": 369
       },
       {
         "title": "Görüşme ve notlar",
@@ -418,13 +418,13 @@
           "Konu ve özet yazın",
           "Ekle: kim, ne zaman konuştu herkes görür"
         ],
-        "t": 426
+        "t": 410
       }
     ],
     "video": true,
     "file": "06-cari",
-    "v": "e40e3b87",
-    "seconds": 463,
+    "v": "40406f57",
+    "seconds": 445,
     "captions": true,
     "published": "2026-12-10"
   },
@@ -842,6 +842,52 @@
     "file": "13-ayarlar",
     "v": "dbd148e1",
     "seconds": 153,
+    "captions": true,
+    "published": "2026-12-10"
+  },
+  {
+    "no": "14",
+    "slug": "sayos-ai",
+    "title": "Sayos AI",
+    "lessons": [
+      {
+        "title": "Günün özeti",
+        "steps": [
+          "İlk kullanımda koşulları okuyup kabul edin",
+          "Sayos AI: menüden açın; hazır kartlar en sık işleri başlatır",
+          "Günün özeti: kartı seçin ya da kendi sorunuzu yazın",
+          "Bugün: vadesi gelen ödemeler, geciken işler, toplantılar",
+          "Toplu kart: seçtikleriniz için tek tıkla takip görevi",
+          "Yanıtın dayandığı kayıtlar Kaynaklar’da"
+        ],
+        "t": 8
+      },
+      {
+        "title": "Fişten alış kaydı",
+        "steps": [
+          "Belgeden kayıt: fiş ya da fatura fotoğrafını ekleyin",
+          "Ne istediğinizi yazın",
+          "Sayos AI fişi okur: tedarikçi, tutar, tarih ve açıklama",
+          "Kontrol edin; hiçbir şey onayınız olmadan kaydedilmez",
+          "Onayla: alış, tedarikçinin hesabına işlenir"
+        ],
+        "t": 45
+      },
+      {
+        "title": "Her sayfadan Sayos AI paneli",
+        "steps": [
+          "Her sayfadan Alt+K ile Sayos AI panelini açın",
+          "Bağlam: açık olan kayıt soruya otomatik eklenir",
+          "Sorunuzu yazın",
+          "Yanıt, bulunduğunuz sayfayı bırakmadan gelir"
+        ],
+        "t": 74
+      }
+    ],
+    "video": true,
+    "file": "14-sayos-ai",
+    "v": "f2fc0be8",
+    "seconds": 103,
     "captions": true,
     "published": "2026-12-10"
   }
