@@ -265,13 +265,14 @@
         "title": "Proje oluşturmak",
         "steps": [
           "Projeler: her işin ilerlemesi ve bütçesi",
-          "Yeni Proje’ye tıklayın",
+          "Proje ekle’ye tıklayın",
           "Proje adını yazın",
           "Müşteriyi seçin: proje cari kartında da görünür",
           "Sorumluyu ve ekibi seçin",
           "Teslim tarihi ve bütçe",
           "Ekle"
-        ]
+        ],
+        "t": 8
       },
       {
         "title": "Proje detayı",
@@ -280,15 +281,16 @@
           "İlerleme ve proje sağlığı en üstte",
           "Görevler: projenin tüm işleri ve sorumluları",
           "Toplantılar, bağlantılar ve dosyalar ayrı sekmelerde",
-          "Geçmiş: projede kim, ne zaman, ne yaptı"
-        ]
+          "Etkinlik: projede kim, ne zaman, ne yaptı"
+        ],
+        "t": 60
       }
     ],
-    "video": false,
-    "file": "",
-    "seconds": 0,
-    "captions": false,
-    "published": ""
+    "video": true,
+    "file": "05-projeler",
+    "seconds": 103,
+    "captions": true,
+    "published": "2026-12-10"
   },
   {
     "no": "06",
@@ -299,34 +301,37 @@
         "title": "Yeni müşteri ve açılış bakiyesi",
         "steps": [
           "Müşteriler: bakiyesi ve iletişimiyle tüm müşterileriniz",
-          "Yeni Müşteri’ye tıklayın",
+          "Müşteri ekle’ye tıklayın",
           "Müşteri adını yazın; zorunlu olan yalnız bu",
           "Telefon ve e-posta ekleyin",
           "Sorumlu kişiyi seçin",
           "Önceden kalan bir borç varsa açılış bakiyesi girin",
           "Ekle: müşteri kartı hazır"
-        ]
+        ],
+        "t": 8
       },
       {
         "title": "Satış kaydı",
         "steps": [
-          "Cari kartı: bakiye ve tüm hareketler bir arada",
-          "Yaptığınız işi Yeni satış ile borç olarak yazın",
+          "Cari kartı: solda bakiye, sağda tüm hareketler",
+          "Yaptığınız işi Satış ekle ile borç olarak yazın",
           "Tutarı girin",
           "Açıklama yazın",
           "KDV oranını seçin",
-          "Kaydet: bakiye anında artar"
-        ]
+          "Ekle: bakiye anında artar"
+        ],
+        "t": 55
       },
       {
         "title": "Tahsilat",
         "steps": [
-          "Para geldiğinde Tahsilat’a tıklayın",
+          "Para geldiğinde Tahsilat al’a tıklayın",
           "Gelen tutarı yazın",
           "Nasıl geldiğini açıklamaya yazın",
-          "Kaydet: borç anında azalır",
+          "Ekle: borç anında azalır",
           "Hareket listede, yürüyen bakiyesiyle"
-        ]
+        ],
+        "t": 87
       },
       {
         "title": "Ekstre paylaşmak",
@@ -334,10 +339,11 @@
           "Ekstre gönder’e tıklayın",
           "WhatsApp, e-posta, link, PDF ya da Excel",
           "Linki kopyala: müşteriye gönderebileceğiniz bağlantı",
-          "WhatsApp ile paylaşın ya da QR kodu okutun",
+          "WhatsApp ile paylaşın ya da yeni sekmede açın",
           "Ekstreyi gör: dönem hareketleri ve yürüyen bakiye",
           "Müşteri linkten ekstreyi kendisi görür, giriş gerekmez"
-        ]
+        ],
+        "t": 114
       },
       {
         "title": "Tedarikçi: alış ve ödeme",
@@ -345,24 +351,27 @@
           "Tedarikçiler: kime ne kadar borçlusunuz",
           "Tedarikçiyi açın",
           "Gelen faturayı Alış olarak girin",
-          "Ödediğinizde Ödeme yapın"
-        ]
+          "Ödediğinizde Ödeme yap ile kaydedin"
+        ],
+        "t": 158
       },
       {
         "title": "Görüşme ve notlar",
         "steps": [
-          "Notlar sekmesi: görüşmeler, notlar ve yorumlar",
-          "Görüşme Ekle ile bir görüşmeyi kaydedin",
+          "Kartta Notlar ve Görüşmeler: son kayıtlar bir bakışta",
+          "Görüşmeler bölümünü açın",
+          "Ekle ile yeni bir görüşme kaydedin",
           "Konu ve özet yazın",
-          "Kaydet: kim, ne zaman konuştu herkes görür"
-        ]
+          "Ekle: kim, ne zaman konuştu herkes görür"
+        ],
+        "t": 198
       }
     ],
-    "video": false,
-    "file": "",
-    "seconds": 0,
-    "captions": false,
-    "published": ""
+    "video": true,
+    "file": "06-cari",
+    "seconds": 234,
+    "captions": true,
+    "published": "2026-12-10"
   },
   {
     "no": "07",
