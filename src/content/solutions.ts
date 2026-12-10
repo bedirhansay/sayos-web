@@ -202,7 +202,7 @@ export const extras: Extra[] = [
   },
   {
     name: "Teklif",
-    body: "Kendi antetinizle teklif hazırlarsınız. Müşteri linkten açıp kabul eder, kabul edilen teklif satışa döner.",
+    body: "Kendi antetinizle, istenirse taksit planı ve indirimle teklif hazırlarsınız. Müşteri linkten açıp kabul eder, kabul edilen teklif satışa döner.",
     plan: "Kurumsal’da dahil; diğer ücretli paketlerde ek hizmet.",
     href: "/solutions/quotes",
   },
