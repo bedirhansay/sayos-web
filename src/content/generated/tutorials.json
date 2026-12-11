@@ -1125,5 +1125,98 @@
     "seconds": 171,
     "captions": true,
     "published": "2026-12-10"
+  },
+  {
+    "no": "18",
+    "slug": "appointments",
+    "title": "Randevu",
+    "lessons": [
+      {
+        "title": "Hizmetler ve saatler",
+        "steps": [
+          "Ayarlar › Randevu ayarları: önce hizmetlerinizi ekleyin",
+          "Hizmet ekle",
+          "Hizmetin adını yazın",
+          "Süresini seçin",
+          "Fiyat isteğe bağlı; yalnız bilgi içindir",
+          "Kim veriyor: personel kartı olan herkes seçilebilir",
+          "Ekle",
+          "Çalışma saatleri: boş saatler bu aralıklardan çıkar",
+          "Kişilerin saatleri: yarı zamanlı çalışanın saatini ayrıca girin"
+        ],
+        "t": 9
+      },
+      {
+        "title": "Randevu sayfası",
+        "steps": [
+          "Randevu sayfası: Aç",
+          "Müşteriler kendisi randevu alsın",
+          "Sayfa adresi: firmanızın adı hazır gelir",
+          "Başlığı yazın",
+          "İsterseniz sayfadan gelen randevuyu önce siz onaylayın",
+          "En erken, en geç ve müşterinin iptal ya da taşıma süresi",
+          "Kaydet",
+          "Hatırlatma: randevudan önce giden mesaj Hatırlatmalar’da açılır"
+        ],
+        "t": 57
+      },
+      {
+        "title": "Müşteri randevu alır",
+        "steps": [
+          "Müşteri adresi açar: hizmeti seçer",
+          "Gün ve saat: yalnız boş saatler görünür",
+          "Adını ve telefonunu yazar",
+          "Talebi gönderir",
+          "Alındı: bağlantıyı saklar; taşıma ve iptal oradan",
+          "Randevumu görüntüle"
+        ],
+        "t": 102
+      },
+      {
+        "title": "Onaylamak",
+        "steps": [
+          "Sayfadan gelen randevu “Onay bekliyor” olarak düşer",
+          "Satırın menüsünden Onayla; reddederseniz nedenini yazabilirsiniz",
+          "Randevu kesinleşir: Planlandı",
+          "Randevu sayfası menüsü: sayfayı açın ya da adresi kopyalayıp paylaşın"
+        ],
+        "t": 129
+      },
+      {
+        "title": "Taşıma ve iptal",
+        "steps": [
+          "Müşteri bağlantısını açar: randevusu ve durumu",
+          "Başka saate taşı: yeni gün ve saati seçer",
+          "Taşır; firma yeni saati görür",
+          "İptal ederse nedenini yazabilir; süre geçtiyse firmayı arar"
+        ],
+        "t": 152
+      },
+      {
+        "title": "Randevu listesi",
+        "steps": [
+          "Müşteri geldiğinde: Geldi",
+          "Yanlış işaretlediyseniz satırdan düzeltin",
+          "Satıra tıklayın: randevunun ayrıntısı, taşı ve iptal",
+          "Birkaçını seçin: toplu işlemler alttaki çubukta"
+        ],
+        "t": 175
+      },
+      {
+        "title": "Takvim ve hatırlatma",
+        "steps": [
+          "Randevular takvimde de görünür",
+          "Ayarlar › Hatırlatmalar: Randevu satırı",
+          "Ne zaman gitsin: 1 ile 48 saat önce; e-posta ya da SMS ile"
+        ],
+        "t": 199
+      }
+    ],
+    "video": true,
+    "file": "18-randevu",
+    "v": "da2592dd",
+    "seconds": 221,
+    "captions": true,
+    "published": "2026-12-11"
   }
 ]

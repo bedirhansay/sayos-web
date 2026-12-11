@@ -71,7 +71,7 @@ const TRAINING_SLUGS = {
   "dokumanlar-sozlesmeler-ve-demirbas": "documents-contracts-and-assets", "personel-ve-izinler": "staff-and-leave",
   "talepler-ve-onaylar": "requests-and-approvals", "raporlar": "reports", "ayarlar-ve-araclar": "settings-and-tools",
   "sayos-ai": "sayos-ai", "egitim": "education", "kasa-banka-ve-hareketler": "cash-and-bank", "stok": "stock",
-  "ayarlar-ve-destek": "settings-and-support",
+  "ayarlar-ve-destek": "settings-and-support", "randevu": "appointments",
 };
 
 // Renders not to take yet although they are here: a module not on sale, or a re-render the video team has not signed
