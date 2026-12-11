@@ -44,7 +44,7 @@ const FILMS = [
     dir: "00-ornekler/reklam",
     name: "SAYOS-tanitim",
     title: "Sayos, 3 dakikada",
-    summary: "Güne başladığınız ana sayfadan cari, kasa ve banka, teklif ve ödeme planlarına; personelden görevlere, stoktan araçlara, e-postadan raporlara ve Sayos AI'a Sayos'un ekranları.",
+    summary: "Ofisinizi, müşterilerinizi, cari ve kasanızı ya da eğitim kurumunuzu yönetin: güne başladığınız ana sayfadan cari, kasa ve banka, teklif ve ödeme planlarına; personelden görevlere, stoktan araçlara, e-postadan randevuya, raporlardan Sayos AI'a Sayos'un ekranları.",
     place: "/",
     also: [{ place: "/features", title: "Sayos nedir?" }],
     burnedIn: true,
