@@ -1,269 +1,269 @@
 WEBVTT
 
 1
-00:00:00.500 --> 00:00:07.200
+00:00:00.500 --> 00:00:06.900
 Cari: müşteri ve tedarikçi kartı açın, satışı ve tahsilatı girin, ekstreyi tek tıkla paylaşın.
 
 2
-00:00:08.367 --> 00:00:10.433
+00:00:08.067 --> 00:00:09.333
 Yeni müşteri ve açılış bakiyesi
 
 3
-00:00:11.767 --> 00:00:16.900
+00:00:10.667 --> 00:00:15.567
 Müşteriler listesinde bütün müşterileriniz bakiyesi ve iletişim bilgisiyle durur.
 
 4
-00:00:17.567 --> 00:00:20.433
+00:00:15.967 --> 00:00:18.833
 Yeni bir müşteri için Müşteri ekle'ye basın.
 
 5
-00:00:21.500 --> 00:00:25.400
+00:00:19.900 --> 00:00:23.500
 Müşterinin adını yazın; zorunlu olan yalnızca bu alan.
 
 6
-00:00:26.067 --> 00:00:28.767
+00:00:24.233 --> 00:00:26.800
 Telefonunu ve e-posta adresini ekleyin.
 
 7
-00:00:33.333 --> 00:00:36.300
+00:00:28.200 --> 00:00:30.900
 Müşteriyle ilgilenecek sorumlu kişiyi seçin.
 
 8
-00:00:40.667 --> 00:00:44.933
+00:00:32.300 --> 00:00:36.300
 Önceden kalan bir borcu varsa açılış bakiyesi olarak girin.
 
 9
-00:00:49.733 --> 00:00:52.500
+00:00:37.700 --> 00:00:40.233
 Ekle'ye basınca müşteri kartı hazırdır.
 
 10
-00:00:55.933 --> 00:00:58.000
+00:00:41.733 --> 00:00:43.000
 Cari kartını okumak
 
 11
-00:00:59.333 --> 00:01:07.600
-Bakiye kartın en üstündedir. Borçlu yazıyorsa müşteri size borçludur; Alacaklı yazıyorsa siz ona borçlusunuz.
+00:00:44.333 --> 00:00:52.433
+Müşterinin bakiyesi kartın en üstündedir. Borçlu yazıyorsa müşteri size borçludur; Alacaklı yazıyorsa siz ona borçlusunuz.
 
 12
-00:01:08.233 --> 00:01:11.800
+00:00:52.833 --> 00:00:56.733
 Hemen altında sıradaki vade ve son tahsilat görünür.
 
 13
-00:01:12.467 --> 00:01:19.467
+00:00:57.133 --> 00:01:03.400
 Bilgiler bölümünde vergi numarası ve iletişim bilgileri durur; yetkili kişileri Ekle ile kaydedersiniz.
 
 14
-00:01:20.133 --> 00:01:25.100
+00:01:03.800 --> 00:01:08.467
 Sağdaki işlem geçmişi her hareketi ve hareketten sonraki bakiyeyi gösterir.
 
 15
-00:01:25.733 --> 00:01:30.200
+00:01:08.867 --> 00:01:12.767
 Arama kutusuyla hareketleri bulun ya da işlem tipine göre süzün.
 
 16
-00:01:32.433 --> 00:01:37.533
+00:01:14.167 --> 00:01:19.100
 Özet, toplam borcu, alacağı ve hareket sayısını tek bakışta verir.
 
 17
-00:01:40.333 --> 00:01:42.400
+00:01:20.600 --> 00:01:21.867
 Satış kaydı
 
 18
-00:01:43.733 --> 00:01:48.400
+00:01:23.200 --> 00:01:27.400
 Cari kartında solda bakiyeyi, sağda bütün hareketleri görürsünüz.
 
 19
-00:01:49.067 --> 00:01:52.633
+00:01:27.800 --> 00:01:31.167
 Yaptığınız işi Satış ekle ile müşterinin borcuna yazın.
 
 20
-00:01:53.267 --> 00:01:54.433
+00:01:31.567 --> 00:01:32.633
 Tutarı girin.
 
 21
-00:01:56.300 --> 00:01:57.767
+00:01:34.033 --> 00:01:35.433
 Bir açıklama yazın.
 
 22
-00:02:01.167 --> 00:02:03.033
+00:01:36.833 --> 00:01:38.633
 KDV oranını seçin.
 
 23
-00:02:05.300 --> 00:02:12.033
+00:01:40.033 --> 00:01:46.733
 Vadeyi seçin; örneğin otuz gün. Parasını hemen aldıysanız, Parası da tahsil edildi anahtarını açın.
 
 24
-00:02:12.667 --> 00:02:16.300
+00:01:47.133 --> 00:01:50.533
 Ekle'ye basınca müşterinin bakiyesi hemen güncellenir.
 
 25
-00:02:19.433 --> 00:02:21.500
+00:01:52.033 --> 00:01:53.300
 Tahsilat
 
 26
-00:02:22.833 --> 00:02:26.033
+00:01:54.633 --> 00:01:57.833
 Müşteriden para geldiğinde Tahsilat al'a basın.
 
 27
-00:02:26.700 --> 00:02:28.200
+00:01:58.300 --> 00:01:59.700
 Gelen tutarı yazın.
 
 28
-00:02:29.967 --> 00:02:32.633
+00:02:01.100 --> 00:02:03.533
 Paranın nasıl geldiğini açıklamaya yazın.
 
 29
-00:02:34.233 --> 00:02:37.367
+00:02:04.933 --> 00:02:08.133
 Ekle'ye basınca müşterinin borcu hemen azalır.
 
 30
-00:02:38.300 --> 00:02:42.133
+00:02:09.000 --> 00:02:12.633
 Hareket, yürüyen bakiyesiyle birlikte listede görünür.
 
 31
-00:02:46.100 --> 00:02:48.167
+00:02:14.133 --> 00:02:15.400
 Tahsilat takibi
 
 32
-00:02:49.500 --> 00:02:55.867
+00:02:16.733 --> 00:02:22.533
 Müşteriyi ödeme için aradıysanız, Diğer işlemler menüsünden Tahsilat sonucu yaz seçeneğini açın.
 
 33
-00:02:56.533 --> 00:03:00.000
+00:02:22.933 --> 00:02:26.233
 Görüşmenin sonucunu seçin; örneğin Söz verdi.
 
 34
-00:03:00.667 --> 00:03:03.100
+00:02:26.633 --> 00:02:28.933
 Söz verilen tarihi ve tutarı girin.
 
 35
-00:03:07.433 --> 00:03:08.933
+00:02:30.333 --> 00:02:31.733
 Kısa bir not yazın.
 
 36
-00:03:12.600 --> 00:03:16.467
+00:02:33.133 --> 00:02:37.033
 Kaydedin; söz tarihi geldiğinde Sayos size hatırlatır.
 
 37
-00:03:31.767 --> 00:03:36.700
+00:02:38.433 --> 00:02:43.167
 Sonraki adım bölümünde Planla'ya basarak bir sonraki işi ve tarihini belirleyin.
 
 38
-00:03:43.867 --> 00:03:45.933
+00:02:44.667 --> 00:02:45.933
 İade ve düzeltme
 
 39
-00:03:47.267 --> 00:03:52.767
+00:02:47.267 --> 00:02:52.700
 Müşteriye para geri ödediyseniz Diğer işlemler menüsünden İade yap seçeneğini açın.
 
 40
-00:03:53.433 --> 00:03:55.500
+00:02:53.100 --> 00:02:54.900
 Tutarı ve açıklamayı yazın.
 
 41
-00:03:59.533 --> 00:04:02.367
+00:02:56.300 --> 00:02:58.900
 Ekle'ye basınca iade bakiyeye işlenir.
 
 42
-00:04:18.733 --> 00:04:23.067
+00:03:00.300 --> 00:03:04.300
 Mutabakatta çıkan küçük farklar için Düzeltme seçeneğini kullanın.
 
 43
-00:04:24.433 --> 00:04:28.567
+00:03:05.700 --> 00:03:09.367
 Borç mu alacak mı olduğunu seçin, tutarı ve nedenini yazın.
 
 44
-00:04:32.500 --> 00:04:36.467
+00:03:10.767 --> 00:03:14.667
 Düzeltme, işlem geçmişinde ayrı bir satır olarak görünür.
 
 45
-00:05:00.900 --> 00:05:02.967
+00:03:16.167 --> 00:03:17.433
 Hareketi düzeltmek
 
 46
-00:05:04.300 --> 00:05:08.500
+00:03:18.767 --> 00:03:22.733
 Yanlış girdiğiniz bir hareketi düzeltmek için satırdaki menüyü açın.
 
 47
-00:05:09.133 --> 00:05:15.867
+00:03:23.133 --> 00:03:29.500
 Buradan düzenleyebilir, aynısını tekrarlayabilir, bağlantısını kopyalayabilir ya da silebilirsiniz.
 
 48
-00:05:16.500 --> 00:05:22.067
-Düzenle ile tutarı ya da tarihi değiştirin; bakiye kendiliğinden yeniden hesaplanır.
+00:03:29.900 --> 00:03:35.700
+Düzenle ile tutarı ya da tarihi değiştirin; müşterinin bakiyesi kendiliğinden yeniden hesaplanır.
 
 49
-00:05:25.800 --> 00:05:27.867
+00:03:37.200 --> 00:03:38.467
 Ekstre paylaşmak
 
 50
-00:05:29.200 --> 00:05:33.300
+00:03:39.800 --> 00:03:43.767
 Müşterinize hesap dökümü göndermek için Ekstre gönder'e basın.
 
 51
-00:05:33.967 --> 00:05:39.700
+00:03:44.167 --> 00:03:50.167
 Ekstreyi WhatsApp, e-posta, bağlantı, PDF ya da Excel olarak paylaşabilirsiniz.
 
 52
-00:05:40.333 --> 00:05:43.900
+00:03:50.567 --> 00:03:53.767
 Bağlantıyı kopyalayıp müşterinize gönderebilirsiniz.
 
 53
-00:05:45.500 --> 00:05:49.567
+00:03:55.167 --> 00:03:58.833
 İsterseniz WhatsApp ile paylaşın ya da yeni sekmede açın.
 
 54
-00:05:51.800 --> 00:05:55.467
-Ekstrede dönemin hareketleri ve yürüyen bakiye yer alır.
+00:04:00.233 --> 00:04:04.833
+Ekstrede dönemin hareketleri, her satırdan sonraki bakiyesiyle yer alır.
 
 55
-00:05:58.633 --> 00:06:03.767
+00:04:06.233 --> 00:04:10.667
 Müşteriniz ekstreyi bağlantıdan kendisi açar; giriş yapması gerekmez.
 
 56
-00:06:09.033 --> 00:06:11.100
+00:04:12.167 --> 00:04:13.433
 Tedarikçi: alış ve ödeme
 
 57
-00:06:12.433 --> 00:06:16.800
+00:04:14.767 --> 00:04:18.733
 Tedarikçiler listesinde kime ne kadar borçlu olduğunuzu görürsünüz.
 
 58
-00:06:17.467 --> 00:06:19.200
+00:04:19.133 --> 00:04:20.867
 Bir tedarikçiyi açın.
 
 59
-00:06:21.867 --> 00:06:24.133
+00:04:22.267 --> 00:04:24.467
 Gelen faturayı alış olarak girin.
 
 60
-00:06:34.567 --> 00:06:38.067
+00:04:25.867 --> 00:04:29.267
 Ödediğinizde ödemeyi kaydedin; borcunuz düşer.
 
 61
-00:06:50.067 --> 00:06:52.133
+00:04:30.767 --> 00:04:32.033
 Görüşme ve notlar
 
 62
-00:06:53.467 --> 00:06:57.233
+00:04:33.367 --> 00:04:36.867
 Cari kartında notlar ve görüşmeler bir bakışta görünür.
 
 63
-00:06:57.900 --> 00:06:59.800
+00:04:37.267 --> 00:04:39.067
 Görüşmeler bölümünü açın.
 
 64
-00:07:01.367 --> 00:07:04.900
+00:04:40.467 --> 00:04:43.833
 Yeni bir görüşmeyi kaydetmek için ekle düğmesine basın.
 
 65
-00:07:05.567 --> 00:07:08.133
+00:04:44.233 --> 00:04:46.567
 Görüşmenin konusunu ve özetini yazın.
 
 66
-00:07:14.667 --> 00:07:19.300
+00:04:47.967 --> 00:04:52.267
 Ekle'ye basınca kimin, ne zaman, ne konuştuğunu bütün ekip görür.
 
 67
-00:07:20.967 --> 00:07:24.367
+00:04:53.900 --> 00:04:57.067
 Sıradaki bölüm: Ödeme planları ve vadeler.

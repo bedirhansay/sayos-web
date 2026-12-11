@@ -27,7 +27,7 @@
           "Çalışacağı şubeyi seçin",
           "Davet gönder: kişiye e-postayla bağlantı gider"
         ],
-        "t": 53
+        "t": 37
       },
       {
         "title": "Roller ve yetkiler",
@@ -37,7 +37,7 @@
           "Her bölümde görüntüle, oluştur, güncelle, sil ve dışa aktar ayrı ayrı",
           "Kendi rolünüzü Rol ekle ile oluşturabilirsiniz"
         ],
-        "t": 93
+        "t": 71
       },
       {
         "title": "Modüller ve kullanım",
@@ -46,7 +46,7 @@
           "Kapalı modüller menüden kalkar, ekran sadeleşir",
           "Değişikliği Kaydet ile uygulayın"
         ],
-        "t": 125
+        "t": 97
       },
       {
         "title": "Şube eklemek",
@@ -58,15 +58,15 @@
           "Ekle ile kaydedin",
           "Ekibi şubeye Kullanıcılar sayfasından atarsınız"
         ],
-        "t": 146
+        "t": 113
       }
     ],
     "video": true,
     "file": "01-baslarken",
-    "v": "7d86c28d",
-    "seconds": 185,
+    "v": "0d187cbe",
+    "seconds": 145,
     "captions": true,
-    "published": "2026-12-09"
+    "published": "2026-12-11"
   },
   {
     "no": "02",
@@ -93,7 +93,7 @@
           "Varsayılana dön ile ilk hâline getirin",
           "Kapat"
         ],
-        "t": 44
+        "t": 37
       },
       {
         "title": "Hızlı ara ve hızlı oluştur",
@@ -103,7 +103,7 @@
           "Sonuca tıklayın, doğrudan kaydı açar",
           "Aynı kutu işi de başlatır: açık kayıt için Tahsilat al"
         ],
-        "t": 74
+        "t": 62
       },
       {
         "title": "Favoriler",
@@ -112,7 +112,7 @@
           "Yıldıza tıklayıp favorilere ekleyin",
           "Favoriler menüde, tek tık uzağınızda"
         ],
-        "t": 101
+        "t": 84
       },
       {
         "title": "Bildirimler ve bekleyenler",
@@ -121,15 +121,15 @@
           "Bekleyenler: onayınızı bekleyen izinler ve geciken işler",
           "Profil menüsünden tema, profil ve kullanıcı ayarları"
         ],
-        "t": 123
+        "t": 99
       }
     ],
     "video": true,
     "file": "02-ana-sayfa",
-    "v": "3f7cd2ae",
-    "seconds": 148,
+    "v": "3d65e25e",
+    "seconds": 121,
     "captions": true,
-    "published": "2026-12-09"
+    "published": "2026-12-11"
   },
   {
     "no": "03",
@@ -145,7 +145,7 @@
           "Ekler ve gönderenin cari kaydı yanında",
           "Yanıtla; ilet ve göreve çevir ⋯ menüsünde"
         ],
-        "t": 8
+        "t": 9
       },
       {
         "title": "E-postayı göreve çevirmek",
@@ -160,7 +160,7 @@
           "Bitiş tarihini seçin",
           "Kaydet: e-posta ile görev birbirine bağlı kalır"
         ],
-        "t": 41
+        "t": 35
       },
       {
         "title": "Yanıtlamak",
@@ -170,15 +170,15 @@
           "Yanıtınızı yazın",
           "Gönder: yanıt aynı yazışmada görünür"
         ],
-        "t": 87
+        "t": 72
       }
     ],
     "video": true,
     "file": "03-e-posta",
-    "v": "1a4b489d",
-    "seconds": 118,
+    "v": "a291443f",
+    "seconds": 94,
     "captions": true,
-    "published": "2026-12-10"
+    "published": "2026-12-11"
   },
   {
     "no": "04",
@@ -208,7 +208,7 @@
           "Görev takımın iş havuzuna düşer",
           "Ekle"
         ],
-        "t": 53
+        "t": 41
       },
       {
         "title": "Takımdan görevi almak",
@@ -218,7 +218,7 @@
           "Üstlen: görevi alırsınız, ekip görür",
           "Durumu ilerletin: Devam ediyor → Tamamlandı"
         ],
-        "t": 86
+        "t": 61
       },
       {
         "title": "Takımlar",
@@ -229,7 +229,7 @@
           "Üyeler: kim takımda, kim lider",
           "Görevler: takımın iş havuzu"
         ],
-        "t": 109
+        "t": 80
       },
       {
         "title": "Toplantı planlamak",
@@ -242,7 +242,7 @@
           "Katılımcıları davet edin; bildirim alırlar",
           "Planla"
         ],
-        "t": 140
+        "t": 102
       },
       {
         "title": "Duyuru yayınlamak",
@@ -253,15 +253,15 @@
           "Kim görsün: tüm firma ya da seçili kişiler",
           "Yayınla: duyuru ekibinize ulaşır"
         ],
-        "t": 195
+        "t": 134
       }
     ],
     "video": true,
     "file": "04-gorevler-takimlar",
-    "v": "6a79b7ce",
-    "seconds": 234,
+    "v": "1b46138c",
+    "seconds": 160,
     "captions": true,
-    "published": "2026-12-09"
+    "published": "2026-12-11"
   },
   {
     "no": "05",
@@ -290,15 +290,15 @@
           "Toplantılar, bağlantılar ve dosyalar ayrı sekmelerde",
           "Etkinlik: projede kim, ne zaman, ne yaptı"
         ],
-        "t": 60
+        "t": 38
       }
     ],
     "video": true,
     "file": "05-projeler",
-    "v": "694412c8",
-    "seconds": 103,
+    "v": "0e77f74e",
+    "seconds": 67,
     "captions": true,
-    "published": "2026-12-10"
+    "published": "2026-12-11"
   },
   {
     "no": "06",
@@ -328,7 +328,7 @@
           "Hareketleri arayın ya da tipe göre süzün",
           "Özet: toplam borç, alacak ve hareket sayısı"
         ],
-        "t": 55
+        "t": 41
       },
       {
         "title": "Satış kaydı",
@@ -341,7 +341,7 @@
           "Vade: 30 gün; parası hemen alındıysa anahtarı açın",
           "Ekle: bakiye anında artar"
         ],
-        "t": 100
+        "t": 80
       },
       {
         "title": "Tahsilat",
@@ -352,7 +352,7 @@
           "Ekle: borç anında azalır",
           "Hareket listede, yürüyen bakiyesiyle"
         ],
-        "t": 139
+        "t": 112
       },
       {
         "title": "Tahsilat takibi",
@@ -364,7 +364,7 @@
           "Kaydet: söz tarihi gelince hatırlatılırsınız",
           "Sonraki adım: Planla ile bir sonraki işi koyun"
         ],
-        "t": 166
+        "t": 134
       },
       {
         "title": "İade ve düzeltme",
@@ -376,7 +376,7 @@
           "Borç mu alacak mı, tutar ve neden",
           "Ekle: düzeltme ayrı bir satır olarak görünür"
         ],
-        "t": 223
+        "t": 164
       },
       {
         "title": "Hareketi düzeltmek",
@@ -385,7 +385,7 @@
           "Düzenle, Tekrarla, Linki kopyala ya da Sil",
           "Düzenle: tutarı ya da tarihi değiştirin, bakiye yeniden hesaplanır"
         ],
-        "t": 300
+        "t": 196
       },
       {
         "title": "Ekstre paylaşmak",
@@ -397,7 +397,7 @@
           "Ekstreyi gör: dönem hareketleri ve yürüyen bakiye",
           "Müşteri linkten ekstreyi kendisi görür, giriş gerekmez"
         ],
-        "t": 325
+        "t": 217
       },
       {
         "title": "Tedarikçi: alış ve ödeme",
@@ -407,7 +407,7 @@
           "Gelen faturayı Alış olarak girin",
           "Ödediğinizde Ödeme yap ile kaydedin"
         ],
-        "t": 369
+        "t": 252
       },
       {
         "title": "Görüşme ve notlar",
@@ -418,15 +418,15 @@
           "Konu ve özet yazın",
           "Ekle: kim, ne zaman konuştu herkes görür"
         ],
-        "t": 410
+        "t": 270
       }
     ],
     "video": true,
     "file": "06-cari",
-    "v": "40406f57",
-    "seconds": 445,
+    "v": "88f9d1b0",
+    "seconds": 298,
     "captions": true,
-    "published": "2026-12-10"
+    "published": "2026-12-11"
   },
   {
     "no": "07",
@@ -445,7 +445,7 @@
           "İlk vadeyi seçin; taksitler aydan aya sıralanır",
           "Ekle: vadeler takvime ve Ana Sayfa’ya düşer"
         ],
-        "t": 9
+        "t": 8
       },
       {
         "title": "Satışı taksitlendirmek",
@@ -456,7 +456,7 @@
           "Plan adı ve taksit sayısı; taksitler aşağıda listelenir",
           "Ekle: satış ve taksitler birlikte kaydedilir"
         ],
-        "t": 52
+        "t": 44
       },
       {
         "title": "Cari kartında planlar",
@@ -465,7 +465,7 @@
           "Sıradaki taksit ve kalan tutar satırda",
           "Plan listesinde Tahsilat al ile taksidi doğrudan kapatın"
         ],
-        "t": 87
+        "t": 71
       },
       {
         "title": "Vadesi gelenler",
@@ -475,7 +475,7 @@
           "Tarihi kontrol edin; taksit cariye tahsilat olarak işlenir",
           "Tahsilatı kaydet"
         ],
-        "t": 108
+        "t": 88
       },
       {
         "title": "Düzenli tahsilat",
@@ -487,7 +487,7 @@
           "Kimden alınacağını seçin, plana ad verin",
           "Ekle: vadeler Vadesi gelenler listesine düşer"
         ],
-        "t": 132
+        "t": 107
       },
       {
         "title": "Tedarikçiye ödeme planı",
@@ -500,15 +500,15 @@
           "Ekle: ödeme günleri takvime düşer",
           "Ödeme planları sekmesi: tedarikçilere ödeyecekleriniz"
         ],
-        "t": 171
+        "t": 135
       }
     ],
     "video": true,
     "file": "07-odeme-planlari",
-    "v": "162a8452",
-    "seconds": 229,
+    "v": "101f46a4",
+    "seconds": 182,
     "captions": true,
-    "published": "2026-12-10"
+    "published": "2026-12-11"
   },
   {
     "no": "08",
@@ -536,7 +536,7 @@
           "Tipi seçin: Gider",
           "Ekle"
         ],
-        "t": 42
+        "t": 32
       },
       {
         "title": "Masraf dağılımı",
@@ -544,15 +544,15 @@
           "Masraf dağılımı: para nereye gidiyor?",
           "Bir kategoriye tıklayıp hareketlerini görün"
         ],
-        "t": 71
+        "t": 52
       }
     ],
     "video": true,
     "file": "08-masraflar",
-    "v": "f5ca3b18",
-    "seconds": 98,
+    "v": "7252eeaa",
+    "seconds": 70,
     "captions": true,
-    "published": "2026-12-10"
+    "published": "2026-12-11"
   },
   {
     "no": "09",
@@ -581,7 +581,7 @@
           "Bitişten kaç gün önce hatırlatılsın",
           "Bedeli girin ve ekleyin"
         ],
-        "t": 53
+        "t": 37
       },
       {
         "title": "Demirbaş ve zimmet",
@@ -594,7 +594,7 @@
           "Zimmet ver: cihazı alan kişiyi seçin",
           "Kaydet: kimde, ne zamandan beri olduğu kayda geçer"
         ],
-        "t": 95
+        "t": 63
       },
       {
         "title": "Paylaşılan linkler",
@@ -602,15 +602,15 @@
           "Paylaşılan linkler: dışarıya açtığınız her ekstre ve belge",
           "Kaç kez açıldığını görün, istediğinizde kapatın"
         ],
-        "t": 139
+        "t": 94
       }
     ],
     "video": true,
     "file": "09-dokumanlar",
-    "v": "e06349e2",
-    "seconds": 161,
+    "v": "6bd06cbf",
+    "seconds": 112,
     "captions": true,
-    "published": "2026-12-10"
+    "published": "2026-12-11"
   },
   {
     "no": "10",
@@ -636,7 +636,7 @@
           "Devam takibi: çalışılan, gelinmeyen ve izinli günler",
           "İzinler: kim, ne zaman, kaç gün"
         ],
-        "t": 50
+        "t": 39
       },
       {
         "title": "İzin talebi (telefondan)",
@@ -647,7 +647,7 @@
           "Kısa bir not yazar",
           "Gönder: talep yöneticisine gider"
         ],
-        "t": 73
+        "t": 58
       },
       {
         "title": "İzni onaylamak",
@@ -657,15 +657,15 @@
           "İsterseniz bir not ekleyin",
           "Onayla: çalışana bildirim gider, izin takvime işlenir"
         ],
-        "t": 105
+        "t": 81
       }
     ],
     "video": true,
     "file": "10-personel",
-    "v": "48ff749c",
-    "seconds": 130,
+    "v": "427ef118",
+    "seconds": 104,
     "captions": true,
-    "published": "2026-12-10"
+    "published": "2026-12-11"
   },
   {
     "no": "11",
@@ -682,7 +682,7 @@
           "Onay akışı: talebin kime gideceği önceden görünür",
           "Gönder: onay zinciri otomatik başlar"
         ],
-        "t": 10
+        "t": 9
       },
       {
         "title": "Talebi onaylamak",
@@ -692,7 +692,7 @@
           "Onay adımları: kim onayladı, sırada kim var",
           "Onayla ya da gerekçesiyle reddedin"
         ],
-        "t": 47
+        "t": 39
       },
       {
         "title": "Vekâlet vermek",
@@ -703,7 +703,7 @@
           "Gerekçe yazın",
           "Ekle: o tarihlerde talepler vekile gider"
         ],
-        "t": 73
+        "t": 57
       },
       {
         "title": "Talep tipleri",
@@ -712,15 +712,15 @@
           "Bir tipi açıp alanlarını ve onaylayıcılarını görün",
           "Talep tipi ekle ile kendi formunuzu kurun"
         ],
-        "t": 106
+        "t": 79
       }
     ],
     "video": true,
     "file": "11-talepler",
-    "v": "f14bf6de",
-    "seconds": 135,
+    "v": "13b2200c",
+    "seconds": 99,
     "captions": true,
-    "published": "2026-12-10"
+    "published": "2026-12-11"
   },
   {
     "no": "12",
@@ -734,7 +734,7 @@
           "Yaşlandırma: alacaklar kaç gündür bekliyor",
           "Excel ya da PDF olarak indirin"
         ],
-        "t": 11
+        "t": 13
       },
       {
         "title": "Gelir, gider ve nakit",
@@ -743,7 +743,7 @@
           "Tahsilat / Ödeme: nakit gerçekte ne zaman girdi, çıktı",
           "Aylık kategori raporu: hangi gider kalemi büyüyor"
         ],
-        "t": 34
+        "t": 30
       },
       {
         "title": "Cari ekstre raporu",
@@ -751,7 +751,7 @@
           "Cari ekstre: bir cari seçin, dönemin dökümü hazır",
           "Yürüyen bakiye ile her hareketin etkisi görünür"
         ],
-        "t": 57
+        "t": 47
       },
       {
         "title": "Personel, görev ve onay",
@@ -761,7 +761,7 @@
           "Görev özeti: kişi başına açık ve geciken görevler",
           "Onay süreleri: talepler ne kadar sürede karara bağlanıyor"
         ],
-        "t": 78
+        "t": 62
       },
       {
         "title": "Mali müşavir paketi",
@@ -770,7 +770,17 @@
           "Paketi hazırla’ya tıklayın",
           "İndirip mali müşavirinize gönderin"
         ],
-        "t": 108
+        "t": 88
+      },
+      {
+        "title": "Modül raporları",
+        "steps": [
+          "Hesaplar raporu: kasa, banka ve kartların dönem başı, girişi, çıkışı ve dönem sonu",
+          "Stok raporları: eldeki stok kaç gün yeter",
+          "Atıl stok: uzun süredir satılmayan ürünler ve bağlı kalan tutar",
+          "Araç / sefer kârlılığı: her aracın geliri, gideri ve kârı"
+        ],
+        "t": 103
       },
       {
         "title": "Excel’e aktarmak",
@@ -779,15 +789,15 @@
           "Listeyi süzün: örneğin bir arama yazın",
           "İşlemler → Excel’e aktar: gördüğünüz liste dosya olur"
         ],
-        "t": 130
+        "t": 131
       }
     ],
     "video": true,
     "file": "12-raporlar",
-    "v": "1f9c4aea",
-    "seconds": 160,
+    "v": "e12d15ad",
+    "seconds": 152,
     "captions": true,
-    "published": "2026-12-10"
+    "published": "2026-12-11"
   },
   {
     "no": "13",
@@ -803,7 +813,7 @@
           "Müşteri “Ödedim” der ya da ödeme tarihi bildirir",
           "Ekip içi: ekibinize giden hatırlatmalar"
         ],
-        "t": 10
+        "t": 9
       },
       {
         "title": "Etiketler",
@@ -814,7 +824,7 @@
           "Nerede kullanılacağını seçin",
           "Ekle"
         ],
-        "t": 46
+        "t": 37
       },
       {
         "title": "Özel alanlar",
@@ -825,7 +835,7 @@
           "Alan tipini seçin",
           "Ekle: alan müşteri formunda çıkar"
         ],
-        "t": 74
+        "t": 56
       },
       {
         "title": "Excel’den içe aktarma",
@@ -835,7 +845,7 @@
           "Müşteri, tedarikçi, personel, açılış bakiyesi, hareket",
           "Yüklemeden önce önizleme ve hata kontrolü yapılır"
         ],
-        "t": 101
+        "t": 77
       },
       {
         "title": "Silinenleri geri almak",
@@ -845,15 +855,15 @@
           "Geri yükle’ye tıklayın",
           "Kayıt eski yerine döner"
         ],
-        "t": 126
+        "t": 99
       }
     ],
     "video": true,
     "file": "13-ayarlar",
-    "v": "dbd148e1",
-    "seconds": 153,
+    "v": "23d740d3",
+    "seconds": 118,
     "captions": true,
-    "published": "2026-12-10"
+    "published": "2026-12-11"
   },
   {
     "no": "14",
@@ -881,7 +891,7 @@
           "Kontrol edin; hiçbir şey onayınız olmadan kaydedilmez",
           "Onayla: alış, tedarikçinin hesabına işlenir"
         ],
-        "t": 45
+        "t": 43
       },
       {
         "title": "Her sayfadan Sayos AI paneli",
@@ -891,15 +901,15 @@
           "Sorunuzu yazın",
           "Yanıt, bulunduğunuz sayfayı bırakmadan gelir"
         ],
-        "t": 74
+        "t": 66
       }
     ],
     "video": true,
     "file": "14-sayos-ai",
-    "v": "1cb12fb0",
-    "seconds": 103,
+    "v": "0f6c9e77",
+    "seconds": 88,
     "captions": true,
-    "published": "2026-12-10"
+    "published": "2026-12-11"
   },
   {
     "no": "15",
@@ -1011,7 +1021,7 @@
           "Kaydet: stok artar, hareket geçmişe yazılır",
           "Çıkış da aynı yoldan; fire ya da iç kullanım için"
         ],
-        "t": 45
+        "t": 39
       },
       {
         "title": "Satışta ürün",
@@ -1023,7 +1033,7 @@
           "Ekle: satış cariye, ürün stoktan düşer",
           "Ürün kartında stok 10 adet azaldı"
         ],
-        "t": 76
+        "t": 63
       },
       {
         "title": "Sayım",
@@ -1035,7 +1045,7 @@
           "Fark önizleme: sistemdeki ile sayılan arasındaki fark",
           "Onayla: stok sayılan miktara düzelir"
         ],
-        "t": 114
+        "t": 90
       },
       {
         "title": "Depolar ve stok raporları",
@@ -1044,15 +1054,15 @@
           "Birden çok depoda malı depolar arasında aktarabilirsiniz",
           "Stok raporları: stok kaç gün yeter, atıl stok"
         ],
-        "t": 152
+        "t": 119
       }
     ],
     "video": true,
     "file": "16-stok",
-    "v": "d27339fd",
-    "seconds": 183,
+    "v": "12a849d5",
+    "seconds": 141,
     "captions": true,
-    "published": "2026-12-10"
+    "published": "2026-12-11"
   },
   {
     "no": "17",
@@ -1077,7 +1087,7 @@
           "Kenar menüsü: genişlik ve yerleşim",
           "Varsayılana dön ile hepsi ilk haline döner"
         ],
-        "t": 33
+        "t": 28
       },
       {
         "title": "Ekran kilidi ve takvim",
@@ -1086,7 +1096,7 @@
           "Ayrılırken: profil menüsünden Ekranı kilitle",
           "Takvim aboneliği: işlerinizi telefon takviminizde görün"
         ],
-        "t": 58
+        "t": 48
       },
       {
         "title": "Ön tanımlar",
@@ -1096,7 +1106,7 @@
           "Stok: eksi stoğa izin verme",
           "Kasa ve banka: hesap seçimi zorunlu olsun mu"
         ],
-        "t": 83
+        "t": 70
       },
       {
         "title": "KVKK ve veri",
@@ -1105,7 +1115,7 @@
           "Silme talepleri: verisinin silinmesini isteyen kişiler için",
           "Kabul ettiğiniz politikalar"
         ],
-        "t": 112
+        "t": 91
       },
       {
         "title": "Destek",
@@ -1116,15 +1126,15 @@
           "Gönder: yanıt bu sayfada ve bildirimlerde görünür",
           "Talebiniz listede; yanıt geldiğinde burada görünür"
         ],
-        "t": 135
+        "t": 110
       }
     ],
     "video": true,
     "file": "17-ayarlar-destek",
-    "v": "29d08cbd",
-    "seconds": 171,
+    "v": "f7d434b4",
+    "seconds": 139,
     "captions": true,
-    "published": "2026-12-10"
+    "published": "2026-12-11"
   },
   {
     "no": "18",
@@ -1214,8 +1224,8 @@
     ],
     "video": true,
     "file": "18-randevu",
-    "v": "da2592dd",
-    "seconds": 221,
+    "v": "d801e60b",
+    "seconds": 222,
     "captions": true,
     "published": "2026-12-11"
   }
