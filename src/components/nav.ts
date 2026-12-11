@@ -201,7 +201,7 @@ const featureIcons: Record<string, LucideIcon> = {
  * is /solutions/<slug>, the hint is a menu-length line.
  */
 /** The add-ons listed among the features (their hint and icon come from the add-on content). */
-const addonFeatures = new Set<string>(["quotes", "inventory", "fleet", "education", "customer-portal"]);
+const addonFeatures = new Set<string>(["quotes", "inventory", "fleet", "education", "customer-portal", "appointments"]);
 
 const featureGroups: { title: string; slugs: string[] }[] = [
   {
@@ -214,7 +214,7 @@ const featureGroups: { title: string; slugs: string[] }[] = [
   },
   {
     title: "Müşteri ve iletişim",
-    slugs: ["education", "customer-portal", "email", "documents-and-contracts", "sayos-ai"],
+    slugs: ["education", "customer-portal", "appointments", "email", "documents-and-contracts", "sayos-ai"],
   },
 ];
 

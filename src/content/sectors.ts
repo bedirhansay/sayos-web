@@ -58,7 +58,7 @@ export const sectors: Sector[] = [
         points: [{ term: "Taksit ve tahsilat", text: "ödeme planıyla vadeler takipte, tahsilat bakiyeye hemen yansır." }],
       },
     ],
-    addons: ["E-posta"],
+    addons: ["E-posta", "Randevu"],
     mock: "meetings",
     notDone: ["Fatura ve e-Fatura", "Zaman çizelgesi ve saatlik faturalama", "Satış hunisi ve fırsat yönetimi"],
     faq: [
@@ -529,7 +529,7 @@ export const sectors: Sector[] = [
         points: [{ term: "Ücret taksitleri", text: "ödeme planıyla takipte, geciken Ana Sayfa’da." }],
       },
     ],
-    addons: ["E-posta"],
+    addons: ["E-posta", "Randevu"],
     mock: "contracts",
     notDone: ["Dava ve duruşma takibi", "UYAP bağlantısı", "Fatura ve e-Fatura"],
     faq: [

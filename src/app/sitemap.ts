@@ -10,7 +10,7 @@ import { absoluteUrl } from "@/lib/seo";
 
 // The last meaningful content change (bump it with the next one); a fixed date keeps the build static.
 // Guides carry their own date.
-const updated = new Date("2026-11-12");
+const updated = new Date("2026-12-11");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const page = (

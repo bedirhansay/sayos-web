@@ -1,4 +1,4 @@
-import { AtSign, Boxes, Car, DoorOpen, FileSignature, GraduationCap, Sparkles, type LucideIcon } from "lucide-react";
+import { AtSign, Boxes, CalendarCheck, Car, DoorOpen, FileSignature, GraduationCap, Sparkles, type LucideIcon } from "lucide-react";
 
 import type { Addon } from "@/content/addons";
 
@@ -11,4 +11,5 @@ export const addonIcons: Record<Addon["slug"], LucideIcon> = {
   fleet: Car,
   "customer-portal": DoorOpen,
   education: GraduationCap,
+  appointments: CalendarCheck,
 };

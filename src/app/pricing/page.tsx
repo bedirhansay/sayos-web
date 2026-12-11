@@ -73,8 +73,9 @@ export default function PricingPage() {
               de talep edebilirsiniz.
             </p>
             <p>
-              Tabloda olmayan ek hizmet: <span className="font-semibold text-ink">Sayos AI</span> (her firmada ayda 100
-              soru ücretsiz, daha fazlası ek hizmetle). Teklif ile Kasa ve banka ücretli paketlerde dahildir; firmada kapalı
+              Tabloda olmayan ek hizmetler: <span className="font-semibold text-ink">Sayos AI</span> (her firmada ayda 100
+              soru ücretsiz, daha fazlası ek hizmetle) ve <span className="font-semibold text-ink">Randevu</span>{" "}
+              (Ayarlar › Modüller’den talep edilir). Teklif ile Kasa ve banka ücretli paketlerde dahildir; firmada kapalı
               gelir, Ayarlar › Modüller’den açılır. Ek hizmetlerin ne yaptığı{" "}
               <Link href="/solutions#ek-hizmetler" className="link">
                 Çözümler

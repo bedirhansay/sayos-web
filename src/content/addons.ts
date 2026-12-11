@@ -4,7 +4,7 @@
  * Package facts (which plan carries what) live only on /pricing, so each page links there.
  */
 export type Addon = {
-  slug: "email" | "inventory" | "quotes" | "sayos-ai" | "fleet" | "customer-portal" | "education";
+  slug: "email" | "inventory" | "quotes" | "sayos-ai" | "fleet" | "customer-portal" | "education" | "appointments";
   name: string;
   /** One line for menus and the add-on tiles: what it does, in the customer's words. */
   short: string;
@@ -387,6 +387,85 @@ export const addons: Addon[] = [
     ],
     more: { href: "/sectors/education-and-courses", label: "Kurslar ve eğitim kurumları için Sayos" },
     cta: { title: "Kurumunuzu Sayos’a taşıyalım", body: "Öğrenci listenizi gönderin, sınıfları ve velileri birlikte açalım." },
+  },
+  {
+    slug: "appointments",
+    name: "Randevu",
+    short: "Randevu boş saatten verilir; kim, ne zaman geliyor tek listede.",
+    seo: {
+      title: "Randevu ek hizmeti: online randevu sayfası ve hatırlatma",
+      description:
+        "Telefonla, yüz yüze ya da randevu sayfanızdan gelen randevuyu boş saatlerden verin. Kim, ne zaman, hangi hizmet için geliyor tek listede; hatırlatma e-postayla ya da SMS ile gider.",
+    },
+    title: "Randevu boş saatten verilir, kim geliyor tek listede",
+    lead: "Telefonla, yüz yüze ya da firmanızın randevu sayfasından gelen randevuyu boş saatlerden verirsiniz; kim, ne zaman, hangi hizmet için geliyor tek listede durur. Saati geçen randevuyu Geldi ya da Gelmedi diye işaretlersiniz.",
+    screen: {
+      src: "/media/randevu/randevu.webp",
+      alt: "Sayos’ta randevular: saat, müşteri, hizmet, kişi ve durum; biri onay bekliyor. Örnek veri.",
+      width: 2400,
+      height: 1500,
+    },
+    phone: { src: "/media/randevu/randevu-tel.webp", alt: "Firmanın randevu sayfası telefonda: kiminle, gün ve boş saatler. Örnek veri.", time: "09.41" },
+    when: [
+      "Randevuları defterde ya da telefonun takviminde tutuyorsunuz.",
+      "Müşteri boş saat sormak için arıyor, siz takvime bakıp geri dönüyorsunuz.",
+      "Randevusunu unutan müşteri gelmiyor, o saat boşa gidiyor.",
+    ],
+    has: [
+      {
+        term: "Boş saatler",
+        text: "Hizmetin süresinden ve kimin verdiğinden hesaplanır; molalar, resmî tatiller, firma tatil günleri, onaylı izinler ve dolu randevular düşülür.",
+      },
+      {
+        term: "Randevu sayfası",
+        text: "Müşteri hizmeti, kişiyi ve boş saati seçer, adını ve telefonunu yazar. En erken ve en geç ne zamana randevu alınacağını siz belirlersiniz.",
+      },
+      {
+        term: "Onay, iptal, taşıma",
+        text: "İsterseniz sayfadan gelen randevu önce onayınıza düşer. Müşteri, seçtiğiniz süreye kadar onaydaki bağlantıdan iptal eder ya da taşır.",
+      },
+      { term: "Hatırlatma", text: "Randevudan 1–48 saat önce e-posta, SMS hesabınız bağlıysa SMS gider; mesajda iptal ve taşıma bağlantısı olur." },
+      {
+        term: "Cari ve takvim",
+        text: "Telefon kayıtlı bir cariye aitse randevu ona bağlanır, değilse kişi aday cari olur. Randevu takvimde de görünür; taşıyınca ya da iptal edince takvim güncellenir.",
+      },
+      {
+        term: "Durumlar",
+        text: "Onay bekliyor, Planlandı, Geldi, Gelmedi, İptal. Seçtiğiniz randevuları toplu Geldi, Gelmedi, Onayla, Reddet ya da İptal et yaparsınız.",
+      },
+    ],
+    open: [
+      request,
+      "Ayarlar › Randevu ayarları’ndan hizmetlerinizi (süre, fiyat, kimin verdiği) ve çalışma saatlerinizi girin.",
+      "Müşteriler kendisi randevu alsın’ı açın; oluşan sayfa adresini sitenize, Instagram’a ya da WhatsApp’a koyun.",
+    ],
+    faq: [
+      {
+        q: "Telefonla gelen randevu müşterinin kaydına bağlanır mı?",
+        a: "Evet. Telefon kayıtlı bir cariye aitse randevu ona bağlanır; değilse kişi aday cari olarak eklenir. Cari sayfasındaki Randevular bölümü son randevuları gösterir.",
+      },
+      {
+        q: "Sayfadan gelen randevuyu önce ben onaylayabilir miyim?",
+        a: "Evet. “Sayfadan gelen randevuyu önce onaylayalım” açıksa randevu Onay bekliyor olarak düşer; yönetebilenlere bildirim gider, Benden bekleyenler’de görünür. Onaylayınca Planlandı olur, reddedince saat başkasına açılır.",
+      },
+      {
+        q: "Müşteri randevusunu kendisi iptal edebilir mi?",
+        a: "“Müşteri iptal ya da taşıyabilir” açıksa, seçtiğiniz süreye kadar onaydaki bağlantıdan iptal eder ya da taşır. Süre geçince sayfa firmanızı aramasını söyler.",
+      },
+      {
+        q: "Çalışanların saatleri farklıysa?",
+        a: "Firmanın haftalık saatlerini girersiniz; iki aralık arası mola sayılır. Yarı zamanlı ya da farklı saatte çalışana kişiye özel hafta, tek bir güne de kapalı ya da farklı saat tanımlarsınız.",
+      },
+      {
+        q: "Mola ya da saat dışına randevu verilebilir mi?",
+        a: "Yalnız randevu ayarlarını yönetebilenler onay vererek yazar. İzinli ya da tatil gününe ve dolu saate randevu verilmez.",
+      },
+      {
+        q: "Hizmet fiyatını herkes görür mü?",
+        a: "Hayır. Hizmet fiyatı yalnız tahsilat planlarını ya da hareketleri görebilenlere görünür.",
+      },
+    ],
+    cta: { title: "Randevu sayfanızı birlikte kuralım", body: "Hangi hizmeti kimin verdiğini yazın, saatlerinizi birlikte girelim." },
   },
 ];
 

@@ -31,12 +31,12 @@ export const metadata: Metadata = pageMetadata({
   path: "/features",
   title: "Özellikler: cari, görev, e-posta, personel, onay",
   description:
-    "Sayos’un modülleri: cari, ödeme planı, teklif, stok, görev, proje, personel, onay, filo, eğitim, müşteri portalı, e-posta, doküman, rapor ve Sayos AI.",
+    "Sayos’un modülleri: cari, ödeme planı, teklif, stok, görev, proje, personel, onay, filo, eğitim, müşteri portalı, randevu, e-posta, doküman, rapor ve Sayos AI.",
 });
 
 /** Add-on pages that are not already a feature above (E-posta and Sayos AI are); Teklif is in every paid package. */
 const addonCards = (
-  ["education", "quotes", "customer-portal", "inventory", "fleet"] as const
+  ["education", "quotes", "customer-portal", "appointments", "inventory", "fleet"] as const
 )
   .map((slug) => addonBySlug(slug))
   .filter((a): a is Addon & { screen: NonNullable<Addon["screen"]> } =>
@@ -152,7 +152,7 @@ export default function FeaturesPage() {
               </li>
             );
           })}
-          {/* Owner 2026-12-10: Eğitim, Teklif, Portal, Stok and Filo are features like the others, not a separate block. */}
+          {/* Owner 2026-12-10: Eğitim, Teklif, Portal, Randevu, Stok and Filo are features like the others, not a separate block. */}
           {addonCards.map((a, i) => (
             <li key={a.slug} id={a.slug} className="scroll-mt-28">
               <Link href={`/solutions/${a.slug}`} className="group block">

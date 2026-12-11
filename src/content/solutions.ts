@@ -220,6 +220,12 @@ export const extras: Extra[] = [
     href: "/solutions/customer-portal",
   },
   {
+    name: "Randevu",
+    body: "Telefonla, yüz yüze ya da randevu sayfanızdan gelen randevu boş saatlerden verilir; kim, ne zaman, hangi hizmet için geliyor tek listede. Hatırlatma e-postayla ya da SMS ile gider.",
+    plan: "Ek hizmettir; Ayarlar › Modüller’den talep edilir.",
+    href: "/solutions/appointments",
+  },
+  {
     name: "Eğitim",
     body: "Kurslar ve eğitim kurumları için: öğrenci ve sınıflar, ders programı, telefondan yoklama, sınav, ödev ve karne. Veli portaldan çocuğunun programını, notlarını ve taksitlerini görür.",
     plan: "Ücretli her pakete ek hizmet olarak eklenir.",
