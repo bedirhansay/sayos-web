@@ -62,7 +62,12 @@ export function VideoPlayer({
   useEffect(() => {
     if (!menu) return;
     const close = (e: Event) => {
-      if (e instanceof KeyboardEvent ? e.key === "Escape" : !menuRef.current?.contains(e.target as Node)) setMenu(false);
+      if (
+        e instanceof KeyboardEvent
+          ? e.key === "Escape"
+          : !menuRef.current?.contains(e.target as Node)
+      )
+        setMenu(false);
     };
     document.addEventListener("pointerdown", close);
     document.addEventListener("keydown", close);
@@ -115,10 +120,16 @@ export function VideoPlayer({
           // Safari's own speed menu stays: the label follows whatever set the speed.
           onRateChange={(e) => setSpeed(e.currentTarget.playbackRate)}
         >
-          {captions && <track kind="captions" src={captions} srcLang="tr" label="Türkçe" />}
+          {captions && (
+            <track kind="captions" src={captions} srcLang="tr" label="Türkçe" />
+          )}
         </video>
       ) : (
-        <button type="button" onClick={() => setPlaying(true)} className="group absolute inset-0 size-full text-left">
+        <button
+          type="button"
+          onClick={() => setPlaying(true)}
+          className="group absolute inset-0 size-full text-left"
+        >
           <Img
             src={poster}
             alt=""
@@ -128,13 +139,24 @@ export function VideoPlayer({
             className="object-cover"
           />
           <span className="absolute inset-0 bg-gradient-to-t from-paper/70 via-transparent to-transparent" />
-          <span className="absolute bottom-4 left-4 flex items-center gap-3 sm:bottom-6 sm:left-6">
-            <span className="grid size-14 place-items-center rounded-full bg-brass text-paper transition-transform duration-200 group-hover:scale-105 sm:size-16">
-              <Play size={24} fill="currentColor" className="translate-x-0.5" />
+          {/* On a phone the poster is ~190 px tall: a smaller button and title keep to the bottom strip, off the
+              screens the cover shows (owner 2026-12-11, new film cover). */}
+          <span className="absolute bottom-3 left-3 flex items-center gap-2.5 sm:bottom-6 sm:left-6 sm:gap-3">
+            <span className="grid size-10 place-items-center rounded-full bg-brass text-paper transition-transform duration-200 group-hover:scale-105 sm:size-16">
+              <Play
+                fill="currentColor"
+                className="size-[18px] translate-x-0.5 sm:size-6"
+              />
             </span>
             <span className="text-ink">
-              <span className="block font-bold">{title}</span>
-              {duration && <span className="block text-sm text-muted">{duration}</span>}
+              <span className="block text-sm leading-tight font-bold sm:text-base">
+                {title}
+              </span>
+              {duration && (
+                <span className="block text-xs text-muted sm:text-sm">
+                  {duration}
+                </span>
+              )}
               {/* The button is named by what it shows, plus what it does. */}
               <span className="sr-only"> oynat</span>
             </span>
@@ -142,7 +164,10 @@ export function VideoPlayer({
         </button>
       )}
       {playing && (
-        <div ref={menuRef} className="absolute right-3 top-3 z-10 text-sm text-white">
+        <div
+          ref={menuRef}
+          className="absolute right-3 top-3 z-10 text-sm text-white"
+        >
           <button
             type="button"
             aria-haspopup="menu"
@@ -173,7 +198,13 @@ export function VideoPlayer({
                   }}
                   className="flex h-8 w-full items-center gap-1.5 px-2.5 text-left sm:h-9 sm:gap-2 sm:px-3 tabular-nums hover:bg-white/15 aria-checked:font-bold"
                 >
-                  <span aria-hidden className={cn("size-1.5 rounded-full", r === speed ? "bg-white" : "bg-transparent")} />
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "size-1.5 rounded-full",
+                      r === speed ? "bg-white" : "bg-transparent",
+                    )}
+                  />
                   {r === 1 ? "Normal" : rateLabel(r)}
                 </button>
               ))}
