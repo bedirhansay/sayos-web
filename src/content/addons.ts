@@ -405,7 +405,7 @@ export const addons: Addon[] = [
       width: 2400,
       height: 1500,
     },
-    phone: { src: "/media/randevu/randevu-tel.webp", alt: "Firmanın randevu sayfası telefonda: kiminle, gün ve boş saatler. Örnek veri.", time: "09.41" },
+    phone: { src: "/media/randevu/randevu-tel.webp", alt: "Firmanın randevu sayfası telefonda: hizmet, kiminle, gün ve boş saatler. Örnek veri.", time: "09.41" },
     when: [
       "Randevuları defterde ya da telefonun takviminde tutuyorsunuz.",
       "Müşteri boş saat sormak için arıyor, siz takvime bakıp geri dönüyorsunuz.",
