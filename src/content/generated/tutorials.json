@@ -906,10 +906,10 @@
     ],
     "video": true,
     "file": "14-sayos-ai",
-    "v": "0f6c9e77",
+    "v": "6f565e2e",
     "seconds": 88,
     "captions": true,
-    "published": "2026-12-11"
+    "published": "2026-12-12"
   },
   {
     "no": "15",
@@ -1224,9 +1224,82 @@
     ],
     "video": true,
     "file": "18-randevu",
-    "v": "d801e60b",
-    "seconds": 222,
+    "v": "2153bfef",
+    "seconds": 221,
     "captions": true,
-    "published": "2026-12-11"
+    "published": "2026-12-12"
+  },
+  {
+    "no": "19",
+    "slug": "fleet",
+    "title": "Filo",
+    "lessons": [
+      {
+        "title": "Araç eklemek",
+        "steps": [
+          "Filo › Araçlar: muayene ve sigortaya kaç gün kaldığı listede",
+          "Araç ekle",
+          "Plakayı yazın; zorunlu olan yalnız plaka",
+          "Araca bir ad verin",
+          "Sigorta ve muayene bitişini girin; bitişe yakın hatırlatılır",
+          "Ekle"
+        ],
+        "t": 9
+      },
+      {
+        "title": "Aracın kartı",
+        "steps": [
+          "Araca tıklayın: aracın kartı açılır",
+          "Yılın özeti: kâr, gelir, gider ve sefer sayısı",
+          "Muayene ve sigorta bitişi, kalan günle",
+          "Aracın seferleri",
+          "Gelir ve giderler sekmesi: aracın bütün kayıtları"
+        ],
+        "t": 39
+      },
+      {
+        "title": "Sefer eklemek",
+        "steps": [
+          "Seferler: her sefer bir araca bağlı",
+          "Sefer ekle",
+          "Sefer numarasını yazın",
+          "Aracı seçin",
+          "Başlangıç bugün gelir; bitişi seçin",
+          "Kısa bir açıklama",
+          "Ekle"
+        ],
+        "t": 63
+      },
+      {
+        "title": "Gider ve gelir",
+        "steps": [
+          "Sefere tıklayın: gelirleri, giderleri ve kârı",
+          "Gider ekle",
+          "Tutarı yazın",
+          "Kategoriyi seçin: yakıt, otoyol, bakım, lastik…",
+          "Filo kaydı aracın kendi defteridir; kasaya ve cariye yazılmaz",
+          "Açıklama",
+          "Ekle: seferin kârı yeniden hesaplanır",
+          "Navlun gibi gelirler de Gelir ekle ile"
+        ],
+        "t": 92
+      },
+      {
+        "title": "Araç / sefer kârlılığı",
+        "steps": [
+          "Araç / sefer kârlılığı: toplam gelir, gider ve kâr",
+          "Her aracın geliri, gideri, kârı ve marjı",
+          "Kapsamı Seferler yapın: sefer sefer kâr",
+          "İndir: raporu Excel ya da PDF olarak alın"
+        ],
+        "t": 127
+      }
+    ],
+    "video": true,
+    "file": "19-filo",
+    "v": "1aeeb499",
+    "seconds": 156,
+    "captions": true,
+    "published": "2026-12-12"
   }
 ]
