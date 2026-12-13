@@ -63,7 +63,7 @@
     ],
     "video": true,
     "file": "01-baslarken",
-    "v": "81e1e468",
+    "v": "a732401d",
     "seconds": 144,
     "captions": true,
     "published": "2026-12-13"
@@ -126,7 +126,7 @@
     ],
     "video": true,
     "file": "02-ana-sayfa",
-    "v": "968446c5",
+    "v": "e95d84e6",
     "seconds": 123,
     "captions": true,
     "published": "2026-12-13"
@@ -175,7 +175,7 @@
     ],
     "video": true,
     "file": "03-e-posta",
-    "v": "f3a5d86d",
+    "v": "9ab80209",
     "seconds": 96,
     "captions": true,
     "published": "2026-12-13"
@@ -258,7 +258,7 @@
     ],
     "video": true,
     "file": "04-gorevler-takimlar",
-    "v": "a6e130c3",
+    "v": "1aaf61f5",
     "seconds": 160,
     "captions": true,
     "published": "2026-12-13"
@@ -295,7 +295,7 @@
     ],
     "video": true,
     "file": "05-projeler",
-    "v": "6a9ea6ee",
+    "v": "74c8f2f7",
     "seconds": 67,
     "captions": true,
     "published": "2026-12-13"
@@ -410,6 +410,21 @@
         "t": 251
       },
       {
+        "title": "Aynı carileri birleştirmek",
+        "steps": [
+          "Cariler › İşlemler › Aynı olabilecek cariler",
+          "Aynı telefon, vergi no ya da benzer ad yakalanır",
+          "Karşılaştır’ı açın",
+          "Hangisi kalsın? Gerekirse Yer değiştir",
+          "Farklı bilgilerde kalacak değeri seçin",
+          "Taşınacak kayıtlar ve birleşik bakiye önceden görünür",
+          "Onay için kalacak carinin adını yazıp Birleştir",
+          "Eski ad Diğer adları’nda saklanır",
+          "Aramada eski adla da bulunur"
+        ],
+        "t": 269
+      },
+      {
         "title": "Görüşme ve notlar",
         "steps": [
           "Kartta Notlar ve Görüşmeler: son kayıtlar bir bakışta",
@@ -418,13 +433,13 @@
           "Konu ve özet yazın",
           "Ekle: kim, ne zaman konuştu herkes görür"
         ],
-        "t": 269
+        "t": 326
       }
     ],
     "video": true,
     "file": "06-cari",
-    "v": "7a11105e",
-    "seconds": 297,
+    "v": "c114bec0",
+    "seconds": 354,
     "captions": true,
     "published": "2026-12-13"
   },
@@ -505,7 +520,7 @@
     ],
     "video": true,
     "file": "07-odeme-planlari",
-    "v": "f31a4f5d",
+    "v": "6426707c",
     "seconds": 182,
     "captions": true,
     "published": "2026-12-13"
@@ -549,7 +564,7 @@
     ],
     "video": true,
     "file": "08-masraflar",
-    "v": "8f01af9b",
+    "v": "40a4b0ce",
     "seconds": 70,
     "captions": true,
     "published": "2026-12-13"
@@ -607,7 +622,7 @@
     ],
     "video": true,
     "file": "09-dokumanlar",
-    "v": "ac7aba72",
+    "v": "ec5c1197",
     "seconds": 112,
     "captions": true,
     "published": "2026-12-13"
@@ -662,7 +677,7 @@
     ],
     "video": true,
     "file": "10-personel",
-    "v": "f18f249a",
+    "v": "01d24b7b",
     "seconds": 104,
     "captions": true,
     "published": "2026-12-13"
@@ -717,7 +732,7 @@
     ],
     "video": true,
     "file": "11-talepler",
-    "v": "01c53178",
+    "v": "8fcfc6d1",
     "seconds": 99,
     "captions": true,
     "published": "2026-12-13"
@@ -794,7 +809,7 @@
     ],
     "video": true,
     "file": "12-raporlar",
-    "v": "306d7871",
+    "v": "343749a5",
     "seconds": 153,
     "captions": true,
     "published": "2026-12-13"
@@ -860,7 +875,7 @@
     ],
     "video": true,
     "file": "13-ayarlar",
-    "v": "c8c43532",
+    "v": "d350f4fd",
     "seconds": 118,
     "captions": true,
     "published": "2026-12-13"
@@ -906,7 +921,7 @@
     ],
     "video": true,
     "file": "14-sayos-ai",
-    "v": "08e0afe2",
+    "v": "19ad4432",
     "seconds": 88,
     "captions": true,
     "published": "2026-12-13"
@@ -1059,7 +1074,7 @@
     ],
     "video": true,
     "file": "16-stok",
-    "v": "c0509ea6",
+    "v": "6d3a28c3",
     "seconds": 141,
     "captions": true,
     "published": "2026-12-13"
@@ -1134,7 +1149,7 @@
     ],
     "video": true,
     "file": "17-ayarlar-destek",
-    "v": "7cc690ef",
+    "v": "15ae93e2",
     "seconds": 157,
     "captions": true,
     "published": "2026-12-13"
@@ -1227,7 +1242,7 @@
     ],
     "video": true,
     "file": "18-randevu",
-    "v": "e1d7d58f",
+    "v": "a7b9a356",
     "seconds": 224,
     "captions": true,
     "published": "2026-12-13"
@@ -1300,8 +1315,94 @@
     ],
     "video": true,
     "file": "19-filo",
-    "v": "97d5ebb0",
-    "seconds": 158,
+    "v": "e4e406f0",
+    "seconds": 157,
+    "captions": true,
+    "published": "2026-12-13"
+  },
+  {
+    "no": "20",
+    "slug": "sales-opportunities",
+    "title": "Satış fırsatları",
+    "lessons": [
+      {
+        "title": "Fırsat eklemek",
+        "steps": [
+          "Pano: her iş fırsatı bir kart, aşamalar sütun",
+          "Fırsat ekle",
+          "Başlık: ne satıyorsunuz",
+          "Kiminle: mevcut cari ya da Yeni kişi (aday)",
+          "Adayın adı, firması ve telefonu",
+          "Tutar ve beklenen kapanış",
+          "Takip tarihi ve ne yapılacağı",
+          "Ekle: fırsat ilk aşamaya düşer"
+        ],
+        "t": 10
+      },
+      {
+        "title": "Pano ve aşamalar",
+        "steps": [
+          "Her sütunda adet, toplam tutar ve ağırlıklı tutar",
+          "Kartı sürükleyip sonraki aşamaya bırakın",
+          "25.000 × %60 = 15.000: ağırlıklı tutar anında güncellenir",
+          "Kartın menüsü: Kazanıldı, Kaybedildi, Teklif hazırla"
+        ],
+        "t": 52
+      },
+      {
+        "title": "Fırsattan teklife",
+        "steps": [
+          "Fırsatın kartı: aşama şeridi, tutar ve ağırlıklı tutar",
+          "Diğer işlemler › Teklif hazırla",
+          "Teklif adayın bilgileriyle dolu açılır",
+          "Cari kartında da Fırsatlar sekmesi var",
+          "Fırsatı olmayan teklifte: Diğer işlemler › Fırsat oluştur"
+        ],
+        "t": 84
+      },
+      {
+        "title": "Kazanıldı ya da kaybedildi",
+        "steps": [
+          "Kazanıldı: tutarı onaylayın",
+          "Kaydedin; fırsat Kazanıldı sütununa geçer",
+          "Aday kazanıldıysa Cari yap",
+          "Aynı telefonlu cari varsa önerilir: Bu cariye bağla",
+          "Kaybedilen fırsatta neden seçin",
+          "Kaybedildi: neden raporda görünür"
+        ],
+        "t": 115
+      },
+      {
+        "title": "Web formu",
+        "steps": [
+          "Ayarlar › Satış fırsatları › Web formu ekle",
+          "Formun adı ve bağlantı adresi",
+          "Hangi alanlar sorulsun: firma, telefon, konu, mesaj",
+          "Ekle: bağlantı hazır",
+          "Bağlantıyı kopyalayın ya da kodu sitenize koyun",
+          "Ziyaretçi adını ve telefonunu yazar",
+          "Konuyu seçer, mesajını yazar ve onaylar",
+          "Gönder: ziyaretçi teşekkür mesajını görür",
+          "Başvuru panoya yeni fırsat olarak düşer"
+        ],
+        "t": 149
+      },
+      {
+        "title": "Raporlar ve ayarlar",
+        "steps": [
+          "Raporlar: huni, aşama aşama adet ve tutar",
+          "Kazanma oranı: kapananların kaçı kazanıldı",
+          "Kayıp nedenleri ve tahmin",
+          "Ayarlar: aşamalar ve olasılıklar",
+          "Hareketsiz gün: bu kadar gün dokunulmayan fırsat işaretlenir"
+        ],
+        "t": 198
+      }
+    ],
+    "video": true,
+    "file": "20-satis-firsatlari",
+    "v": "ac88d787",
+    "seconds": 236,
     "captions": true,
     "published": "2026-12-13"
   }
