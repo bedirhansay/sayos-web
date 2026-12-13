@@ -203,13 +203,13 @@
     "slug": "egitim-modulu",
     "kind": "module",
     "place": "/solutions/education",
-    "v": "da7dafcb",
+    "v": "c73da4af",
     "title": "Eğitim",
     "summary": "Öğrenci ve veli kaydından ödeme planına, yoklamadan veli portalına Eğitim modülü baştan sona.",
     "addon": "education",
     "captions": true,
     "seconds": 363,
-    "published": "2026-12-09",
+    "published": "2026-12-13",
     "chapters": [
       {
         "t": 0,

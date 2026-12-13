@@ -17,117 +17,117 @@ Stok: ürünlerinizi tanımlayın, satışta stoğun kendiliğinden düştüğü
 Ürün ekle’ye basın; türü Ürün seçin. Hizmetlerde stok tutulmaz.
 
 5
-00:00:20.067 --> 00:00:22.367
+00:00:19.833 --> 00:00:22.133
 Ürünün adını ve stok kodunu yazın.
 
 6
-00:00:23.767 --> 00:00:28.633
+00:00:23.533 --> 00:00:28.400
 Satış ve alış fiyatını girin; satış fiyatı satış formuna öneri olarak gelir.
 
 7
-00:00:29.067 --> 00:00:33.400
+00:00:28.800 --> 00:00:33.133
 Stok takibini açın; kritik seviyeyi ve açılış miktarını yazın.
 
 8
-00:00:34.133 --> 00:00:38.000
+00:00:33.833 --> 00:00:37.700
 Ekle’ye basın. Stok satışla düşer, alışla artar.
 
 9
-00:00:39.500 --> 00:00:40.767
+00:00:39.200 --> 00:00:40.467
 Stok girişi ve çıkışı
 
 10
-00:00:42.100 --> 00:00:46.067
+00:00:41.800 --> 00:00:45.767
 Ürün kartında stok miktarını ve hareket geçmişini görürsünüz.
 
 11
-00:00:46.467 --> 00:00:48.433
+00:00:46.167 --> 00:00:48.133
 Mal geldiğinde Giriş’e basın.
 
 12
-00:00:49.833 --> 00:00:51.900
+00:00:49.533 --> 00:00:51.600
 Miktarı ve kısa bir not yazın.
 
 13
-00:00:53.300 --> 00:00:57.467
+00:00:53.000 --> 00:00:57.167
 Kaydet’e basın; stok artar, hareket geçmişe yazılır.
 
 14
-00:00:57.867 --> 00:01:01.500
+00:00:57.567 --> 00:01:01.200
 Fire ya da iç kullanım için Çıkış da aynı yoldan yapılır.
 
 15
-00:01:03.000 --> 00:01:04.267
+00:01:02.700 --> 00:01:03.967
 Satışta ürün
 
 16
-00:01:05.600 --> 00:01:07.967
+00:01:05.300 --> 00:01:07.667
 Carinin kartında Satış ekle’ye basın.
 
 17
-00:01:09.233 --> 00:01:11.933
+00:01:08.833 --> 00:01:11.533
 Ürün ya da hizmet ekle’ye basın ve ürünü seçin.
 
 18
-00:01:13.333 --> 00:01:16.500
+00:01:12.933 --> 00:01:16.100
 Miktarı yazın; birim fiyat ürün kartından gelir.
 
 19
-00:01:17.233 --> 00:01:19.200
+00:01:16.700 --> 00:01:18.667
 Açıklamayı ve vadeyi girin.
 
 20
-00:01:20.600 --> 00:01:25.000
+00:01:20.067 --> 00:01:24.467
 Ekle’ye basın; tutar carinin bakiyesine, ürün stoktan düşer.
 
 21
-00:01:25.400 --> 00:01:28.633
+00:01:24.867 --> 00:01:28.100
 Ürün kartına dönün: stok on adet azalmış.
 
 22
-00:01:30.133 --> 00:01:31.400
+00:01:29.600 --> 00:01:30.867
 Sayım
 
 23
-00:01:32.733 --> 00:01:37.433
+00:01:32.200 --> 00:01:36.900
 Sayım ile bir depoyu topluca sayar, farkları tek onayla düzeltirsiniz.
 
 24
-00:01:37.833 --> 00:01:41.767
+00:01:37.300 --> 00:01:41.233
 Sayım başlat’a basın; depoyu seçin ve bir not yazın.
 
 25
-00:01:43.167 --> 00:01:44.467
+00:01:42.633 --> 00:01:43.933
 Başlat’a basın.
 
 26
-00:01:45.867 --> 00:01:47.967
+00:01:45.333 --> 00:01:47.433
 Rafta saydığınız miktarı yazın.
 
 27
-00:01:49.367 --> 00:01:53.800
+00:01:48.833 --> 00:01:53.267
 Fark önizlemede sistemdeki miktarla saydığınız arasındaki farkı görün.
 
 28
-00:01:54.200 --> 00:01:57.533
+00:01:53.667 --> 00:01:57.000
 Onayla’ya basın; stok saydığınız miktara düzelir.
 
 29
-00:01:59.033 --> 00:02:00.300
+00:01:58.500 --> 00:01:59.767
 Depolar ve stok raporları
 
 30
-00:02:01.633 --> 00:02:06.267
+00:02:01.100 --> 00:02:05.733
 Depolar sayfasında her deponun ürün çeşidi, miktarı ve değeri görünür.
 
 31
-00:02:06.667 --> 00:02:10.833
+00:02:06.133 --> 00:02:10.300
 Birden çok deponuz varsa malı depolar arasında aktarabilirsiniz.
 
 32
-00:02:11.233 --> 00:02:16.100
+00:02:10.700 --> 00:02:15.567
 Stok raporları: stoğun kaç gün yeteceğini ve hareketsiz kalan ürünleri görün.
 
 33
-00:02:17.733 --> 00:02:20.467
+00:02:17.200 --> 00:02:19.933
 Sıradaki bölüm: Ayarlar ve destek.

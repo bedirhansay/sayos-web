@@ -13,113 +13,125 @@ Profilim
 Sol alttaki adınıza tıklayın; açılan menüden Profilim’i seçin.
 
 4
-00:00:14.300 --> 00:00:19.100
+00:00:15.300 --> 00:00:20.100
 Kullanıcı ayarları her kişinin kendine aittir; profil menüsünden açılır.
 
 5
-00:00:19.500 --> 00:00:22.700
+00:00:20.500 --> 00:00:23.700
 Profilim’de adınızı ve telefonunuzu güncellersiniz.
 
 6
-00:00:23.100 --> 00:00:26.767
+00:00:24.100 --> 00:00:27.767
 Şifrenizi buradan değiştirir, son girişinizi görürsünüz.
 
 7
-00:00:28.267 --> 00:00:29.533
-Görünüm
+00:00:28.167 --> 00:00:35.333
+Firmadaki yeriniz: rolünüz, şubeniz, yöneticiniz ve takımlarınız. Bunları yöneticiniz değiştirir.
 
 8
-00:00:30.867 --> 00:00:33.367
-Aynı menüden Kullanıcı ayarları’na girin.
+00:00:35.900 --> 00:00:37.167
+Görünüm
 
 9
-00:00:34.700 --> 00:00:38.033
-Görünüm’de açık ya da koyu temayı ve yazı boyutunu seçin.
+00:00:38.467 --> 00:00:40.967
+Aynı menüden Kullanıcı ayarları’na girin.
 
 10
-00:00:38.433 --> 00:00:42.900
-Listelerin tablo ya da kart olarak açılmasını ve satır aralığını ayarlayın.
+00:00:42.400 --> 00:00:45.733
+Görünüm’de açık ya da koyu temayı ve yazı boyutunu seçin.
 
 11
-00:00:43.300 --> 00:00:47.133
-Kenar menüsünü geniş, yalnız ikonlu ya da gizli kullanın.
+00:00:46.133 --> 00:00:50.600
+Listelerin tablo ya da kart olarak açılmasını ve satır aralığını ayarlayın.
 
 12
-00:00:48.633 --> 00:00:49.900
-Ekran kilidi ve takvim
+00:00:51.000 --> 00:00:54.833
+Kenar menüsünü geniş, yalnız ikonlu ya da gizli kullanın.
 
 13
-00:00:51.233 --> 00:00:56.200
-Belirlediğiniz süre boyunca işlem olmazsa uygulama kilitlenir; şifrenizle açılır.
+00:00:55.233 --> 00:00:58.233
+Varsayılana dön ile hepsi ilk haline döner.
 
 14
-00:00:56.600 --> 00:01:01.633
-Masadan kalkarken profil menüsündeki Ekranı kilitle ile hemen kilitleyin.
+00:00:59.733 --> 00:01:01.000
+Ekran kilidi ve takvim
 
 15
-00:01:02.033 --> 00:01:10.200
-Takvim aboneliğiyle görevlerinizin son tarihleri, toplantılarınız ve izinleriniz kendi takviminizde görünür; yalnızca başlıklar paylaşılır.
+00:01:02.333 --> 00:01:07.300
+Belirlediğiniz süre boyunca işlem olmazsa uygulama kilitlenir; şifrenizle açılır.
 
 16
-00:01:10.700 --> 00:01:11.967
-Ön tanımlar
+00:01:07.700 --> 00:01:12.733
+Masadan kalkarken profil menüsündeki Ekranı kilitle ile hemen kilitleyin.
 
 17
-00:01:13.300 --> 00:01:15.333
-Firma ayarları da aynı menüde.
+00:01:13.133 --> 00:01:21.300
+Takvim aboneliğiyle görevlerinizin son tarihleri, toplantılarınız ve izinleriniz kendi takviminizde görünür; yalnızca başlıklar paylaşılır.
 
 18
-00:01:16.133 --> 00:01:20.400
-Firma ayarlarında Ön tanımlar, bütün firma için geçerli kurallardır.
+00:01:21.800 --> 00:01:23.067
+Ön tanımlar
 
 19
-00:01:20.800 --> 00:01:25.200
-Görüntüleme para birimini ve dövizli işlemlerde kullanılan kuru seçin.
+00:01:24.400 --> 00:01:26.433
+Firma ayarları da aynı menüde.
 
 20
-00:01:25.600 --> 00:01:30.433
-Stok: miktar yetmese de satış yapılsın mı, ya da engellensin mi.
+00:01:27.833 --> 00:01:32.100
+Firma ayarlarında Ön tanımlar, bütün firma için geçerli kurallardır.
 
 21
-00:01:31.933 --> 00:01:33.200
-KVKK ve veri
+00:01:32.500 --> 00:01:36.900
+Görüntüleme para birimini ve dövizli işlemlerde kullanılan kuru seçin.
 
 22
-00:01:34.533 --> 00:01:40.100
-KVKK ve veri: firmanızın verilerinin kopyasını dışa aktarma talebiyle alırsınız.
+00:01:37.300 --> 00:01:42.133
+Stok: miktar yetmese de satış yapılsın mı, ya da engellensin mi.
 
 23
-00:01:40.500 --> 00:01:44.800
-Verisinin silinmesini isteyen kişiler için silme talebi oluşturursunuz.
+00:01:42.533 --> 00:01:48.867
+İzin: firmanın çalışma günlerini ve bekleyen izin onayının kaç iş günü sonra hatırlatılacağını seçin.
 
 24
-00:01:45.200 --> 00:01:48.800
-Kabul ettiğiniz politikaları ve sürümlerini burada görürsünüz.
+00:01:50.367 --> 00:01:51.633
+KVKK ve veri
 
 25
-00:01:50.300 --> 00:01:51.567
-Destek
+00:01:52.967 --> 00:01:58.533
+KVKK ve veri: firmanızın verilerinin kopyasını dışa aktarma talebiyle alırsınız.
 
 26
-00:01:52.900 --> 00:01:56.633
-Destek: sorununuzu ya da sorunuzu buradan bize yazın.
+00:01:58.933 --> 00:02:03.233
+Verisinin silinmesini isteyen kişiler için silme talebi oluşturursunuz.
 
 27
-00:01:57.033 --> 00:01:58.400
-Kısa bir konu yazın.
+00:02:03.633 --> 00:02:07.233
+Kabul ettiğiniz politikaları ve sürümlerini burada görürsünüz.
 
 28
-00:01:59.800 --> 00:02:03.567
-Mesajınızı yazın; ne yaptığınızı ve ne beklediğinizi anlatın.
+00:02:08.733 --> 00:02:10.000
+Destek
 
 29
-00:02:04.967 --> 00:02:09.167
-Gönder’e basın; yanıt bu sayfada ve bildirimlerde görünür.
+00:02:11.333 --> 00:02:15.067
+Destek: sorununuzu ya da sorunuzu buradan bize yazın.
 
 30
-00:02:09.567 --> 00:02:13.433
-Talebiniz listede durur; yanıt geldiğinde buradan okursunuz.
+00:02:15.467 --> 00:02:16.833
+Kısa bir konu yazın.
 
 31
-00:02:15.067 --> 00:02:17.200
+00:02:18.233 --> 00:02:22.000
+Mesajınızı yazın; ne yaptığınızı ve ne beklediğinizi anlatın.
+
+32
+00:02:23.400 --> 00:02:27.600
+Gönder’e basın; yanıt bu sayfada ve bildirimlerde görünür.
+
+33
+00:02:28.000 --> 00:02:31.867
+Talebiniz listede durur; yanıt geldiğinde buradan okursunuz.
+
+34
+00:02:33.500 --> 00:02:35.633
 Sıradaki bölüm: Randevu.
