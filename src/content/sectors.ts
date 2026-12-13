@@ -60,7 +60,7 @@ export const sectors: Sector[] = [
     ],
     addons: ["E-posta", "Randevu"],
     mock: "meetings",
-    notDone: ["Fatura ve e-Fatura", "Zaman çizelgesi ve saatlik faturalama", "Satış hunisi ve fırsat yönetimi"],
+    notDone: ["Fatura ve e-Fatura", "Zaman çizelgesi ve saatlik faturalama"],
     faq: [
       {
         q: "Her müşteri için ayrı proje açabilir miyim?",

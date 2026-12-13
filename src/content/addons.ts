@@ -4,7 +4,17 @@
  * Package facts (which plan carries what) live only on /pricing, so each page links there.
  */
 export type Addon = {
-  slug: "email" | "inventory" | "quotes" | "sayos-ai" | "fleet" | "customer-portal" | "education" | "appointments";
+  slug:
+    | "email"
+    | "inventory"
+    | "purchasing"
+    | "document-inbox"
+    | "quotes"
+    | "sayos-ai"
+    | "fleet"
+    | "customer-portal"
+    | "education"
+    | "appointments";
   name: string;
   /** One line for menus and the add-on tiles: what it does, in the customer's words. */
   short: string;
@@ -132,6 +142,115 @@ export const addons: Addon[] = [
       },
     ],
     cta: { title: "Ürün listenizle başlayalım", body: "Excel’deki ürün listenizi gönderin, içe aktarmayı birlikte yapalım." },
+  },
+  {
+    slug: "purchasing",
+    name: "Satın alma",
+    short: "Tedarikçi siparişi, mal kabul ve faturası tek zincirde.",
+    seo: {
+      title: "Satın alma ek hizmeti: tedarikçi siparişi ve mal kabul",
+      description:
+        "Tedarikçiye siparişi yazın, onaya gönderin, e-postayla iletin. Mal gelince mal kabulle stoğa alın, reddedileni nedeniyle girin; fatura geldiğinde mal kabule bağlayın, fark varsa görün.",
+    },
+    title: "Siparişten faturaya, tedarikçiyle her adım kayıtta",
+    lead: "Tedarikçiye verdiğiniz siparişi yazar, gerekiyorsa onaya gönderir ve tedarikçiye iletirsiniz. Mal gelince mal kabulle stoğa alır, faturayı geldiğinde mal kabule bağlarsınız; fark varsa gösterilir.",
+    screen: {
+      src: "/media/cozumler/satin-alma.webp",
+      alt: "Sayos’ta satın alma siparişleri: tedarikçi, durum, beklenen tarih ve tutar; biri gecikmiş. Örnek veri.",
+      width: 2400,
+      height: 1500,
+    },
+    phone: { src: "/media/cozumler/satin-alma-tel.webp", alt: "Sayos telefonda: kısmen teslim alınan sipariş; her kalemde sipariş, gelen ve kalan miktar. Örnek veri.", time: "11.05" },
+    when: [
+      "Siparişi telefonla veriyorsunuz, neyin geleceği kimsenin kaydında yok.",
+      "Gelen mal eksik ya da kusurlu çıkıyor, kalanın peşine düşen olmuyor.",
+      "Fatura geldiğinde siparişle aynı mı, kimse karşılaştırmıyor.",
+    ],
+    has: [
+      { term: "Sipariş", text: "Taslak → Onay bekliyor → Onaylı → Gönderildi → Kısmen ya da tamamen teslim alındı." },
+      {
+        term: "Onay",
+        text: "Ayarlar › Onay kurallarında satın alma için kural varsa “Onaya gönder” talep açar; onaylanınca sipariş Onaylı olur. Kural yoksa sipariş doğrudan onaylanır.",
+      },
+      { term: "Tedarikçiye gönder", text: "Sipariş PDF olarak e-postayla gider ya da “Elle gönderdim” diye işaretlersiniz." },
+      {
+        term: "Mal kabul",
+        text: "Gelen kadarını kabule yazarsınız, kusurlu olanı nedeniyle reddedersiniz. Kabul edilen stoğa girer; kalan siparişte açık kalır.",
+      },
+      { term: "Gecikenler", text: "Beklenen teslim günü geçmiş kalemler üstte ve kırmızıdır; “Teslim al” mal kabulü açar." },
+      {
+        term: "Fatura eşleştirme",
+        text: "Alış hareketinde “Mal kabulden ekle” satırları getirir, stok ikinci kez girmez. Miktar ya da fiyat farklıysa satır kırmızı görünür ve siparişi verene bildirim gider.",
+      },
+    ],
+    open: [request, "Ayarlar › Modüller’den Satın alma’yı açın; Stok da açık olmalı.", "İsterseniz Ayarlar › Onay kurallarında satın alma için onay sırası tanımlayın."],
+    faq: [
+      {
+        q: "Sipariş verince stok artar mı?",
+        a: "Hayır. Stok yalnız mal kabulle girer. Sipariş neyin ne kadar beklendiğini tutar; Bekleyen teslimler gelmeyen kalemleri gösterir.",
+      },
+      {
+        q: "Malın bir kısmı gelirse?",
+        a: "Gelen kadarını kabule yazarsınız; kalan miktar siparişte açık kalır. Gelmeyecekse siparişte “Kalanı kapat”ı kullanırsınız.",
+      },
+      {
+        q: "Onaylanan siparişi değiştirebilir miyim?",
+        a: "Onaylı siparişte yalnız miktar, beklenen tarih ve not değişir; fiyat ve satırlar sabit kalır.",
+      },
+    ],
+    more: { href: "/solutions/inventory", label: "Stok" },
+    cta: { title: "Tedarikçi siparişlerinizle başlayalım", body: "Düzenli sipariş verdiğiniz tedarikçileri ve ürünleri birlikte kuralım." },
+  },
+  {
+    slug: "document-inbox",
+    name: "Belge kutusu",
+    short: "Fiş ve faturayı yükleyin, Sayos AI okusun, tek tıkla kaydedin.",
+    seo: {
+      title: "Belge kutusu ek hizmeti: fiş ve fatura okuma",
+      description:
+        "Fiş, fatura, dekont ve ekstreleri toplu yükleyin; Sayos AI satıcıyı, vergi numarasını, tarihi, tutarı ve KDV’yi okusun. Kontrol edip gider, gelir ya da masraf olarak kaydedin.",
+    },
+    title: "Fişi yükleyin, Sayos AI okusun, siz kontrol edip kaydedin",
+    lead: "Fiş, fatura, dekont ve ekstreleri toplu yüklersiniz; Sayos AI arka planda okur. Okunan her belgeyi kontrol edip gider, gelir, masraf talebi ya da ekstre olarak kaydedersiniz; belge kaydın dosyası olur.",
+    screen: {
+      src: "/media/cozumler/belge-kutusu.webp",
+      alt: "Sayos’ta belgeyi gözden geçirme: solda fatura, sağda okunan satıcı, vergi no, tarih, toplam ve KDV. Örnek veri.",
+      width: 2400,
+      height: 1500,
+    },
+    phone: { src: "/media/cozumler/belge-kutusu-tel.webp", alt: "Sayos telefonda: belge kutusu, okunan fiş ve faturalar. Örnek veri.", time: "09.15" },
+    when: [
+      "Fişler bir zarfta birikiyor, ay sonunda tek tek yazılıyor.",
+      "Faturadaki tutarı ve KDV’yi elle yazarken hata oluyor.",
+      "Kaydedilen giderin belgesi ayrı bir klasörde kayboluyor.",
+    ],
+    has: [
+      { term: "Toplu yükleme", text: "Fotoğraf ya da PDF; birden çok dosyayı sürükleyip bırakırsınız." },
+      { term: "Okunan bilgiler", text: "Satıcı, vergi no, tarih, toplam, KDV, belge no ve kalemler; okunamayan zorunlu bilgi kırmızı yazar." },
+      {
+        term: "Kontrol edip kaydet",
+        text: "Belge solda, okunanlar sağda durur. Seçtiğiniz kaydın formu belgedeki bilgilerle dolu açılır; vergi numarası bir cariyle eşleşirse cari seçili gelir.",
+      },
+      { term: "Seçilenleri kaydet", text: "Bilgisi tam gider ve gelir belgelerini işaretleyip tek seferde kaydedersiniz; eksik olanlar atlanır." },
+      { term: "Mükerrer uyarısı", text: "Aynı dosya ya da aynı vergi no ve belge no daha önce kaydedildiyse uyarı çıkar." },
+      { term: "Aylık okuma hakkı", text: "Okunan her sayfa ayın hakkından düşer; hak dolarsa bekleyen belgeler ay başında kendiliğinden okunur." },
+    ],
+    open: [request, "Ayarlar › Modüller’den Belge kutusu’nu açın.", "Menüdeki Belge kutusu’na fiş ve faturalarınızı yükleyin."],
+    faq: [
+      {
+        q: "Okunan bilgi doğrudan kaydedilir mi?",
+        a: "Hayır. Seçtiğiniz kaydın her zamanki formu belgedeki bilgilerle dolu açılır; kontrol edip siz kaydedersiniz. Formu kapatırsanız belge kutuda kalır.",
+      },
+      {
+        q: "İşe yaramayan belgeyi ne yaparım?",
+        a: "Yok sayarsınız; 30 gün içinde geri alabilirsiniz, sonra dosyası silinir.",
+      },
+      {
+        q: "Aynı faturayı iki kez yüklersem?",
+        a: "Aynı dosya ya da aynı vergi no ve belge no daha önce kaydedildiyse belgede uyarı çıkar; isterseniz yine de kaydeder ya da var olan kayda bağlarsınız.",
+      },
+    ],
+    cta: { title: "Biriken fişlerle başlayalım", body: "Bir aylık fiş ve faturanızı yükleyin, okunanları birlikte kontrol edelim." },
   },
   {
     slug: "quotes",

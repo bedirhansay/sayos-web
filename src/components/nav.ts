@@ -201,7 +201,16 @@ const featureIcons: Record<string, LucideIcon> = {
  * is /solutions/<slug>, the hint is a menu-length line.
  */
 /** The add-ons listed among the features (their hint and icon come from the add-on content). */
-const addonFeatures = new Set<string>(["quotes", "inventory", "fleet", "education", "customer-portal", "appointments"]);
+const addonFeatures = new Set<string>([
+  "quotes",
+  "inventory",
+  "purchasing",
+  "document-inbox",
+  "fleet",
+  "education",
+  "customer-portal",
+  "appointments",
+]);
 
 // The same grouping as the app's sidebar (owner 2026-12-14: "sitede de aynı olsun"): daily work and the office,
 // money / accounts / staff, then the modules in the app's order — Eğitim · Satış (teklif, randevu, portal) · Stok · Filo.
@@ -216,7 +225,7 @@ const featureGroups: { title: string; slugs: string[] }[] = [
   },
   {
     title: "Modüller",
-    slugs: ["education", "quotes", "appointments", "customer-portal", "inventory", "fleet"],
+    slugs: ["education", "quotes", "appointments", "customer-portal", "inventory", "purchasing", "document-inbox", "fleet"],
   },
 ];
 
