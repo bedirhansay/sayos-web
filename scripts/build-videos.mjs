@@ -73,6 +73,7 @@ const TRAINING_SLUGS = {
   "sayos-ai": "sayos-ai", "egitim": "education", "kasa-banka-ve-hareketler": "cash-and-bank", "stok": "stock",
   "ayarlar-ve-destek": "settings-and-support", "randevu": "appointments", "filo": "fleet",
   "satis-firsatlari": "sales-opportunities",
+  "satin-alma": "purchasing",
 };
 
 // Renders not to take yet although they are here: a module not on sale, or a re-render the video team has not signed

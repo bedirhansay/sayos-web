@@ -1401,9 +1401,93 @@
     ],
     "video": true,
     "file": "20-satis-firsatlari",
-    "v": "8aa53765",
+    "v": "236f2770",
     "seconds": 237,
     "captions": true,
-    "published": "2026-12-13"
+    "published": "2026-12-14"
+  },
+  {
+    "no": "21",
+    "slug": "purchasing",
+    "title": "Satın alma",
+    "lessons": [
+      {
+        "title": "Satın almayı açmak",
+        "steps": [
+          "Ayarlar › Modüller › Ek modüller",
+          "Satın almayı açın (Stok açık olmalı)",
+          "Kenar çubuğunda Stok ve satın alma › Siparişler"
+        ],
+        "t": 9
+      },
+      {
+        "title": "Sipariş oluşturmak",
+        "steps": [
+          "Siparişler › Sipariş oluştur",
+          "Tedarikçi ve teslim deposu",
+          "Beklenen teslim günü ve KDV oranı",
+          "Kalemler: ürün, miktar ve birim fiyat",
+          "Ara toplam, KDV ve genel toplam",
+          "Taslak kaydet",
+          "Onaya gönder: sipariş onaylayıcıya gider"
+        ],
+        "t": 28
+      },
+      {
+        "title": "Siparişi onaylamak",
+        "steps": [
+          "Onaylayıcı: Talepler › Onayımı bekleyenler",
+          "Siparişi açın: tedarikçi, tutar, teslim günü",
+          "Onayla: isterseniz kısa bir not"
+        ],
+        "t": 65
+      },
+      {
+        "title": "Tedarikçiye göndermek",
+        "steps": [
+          "Onaylı sipariş: Tedarikçiye gönder",
+          "E-postayla: sipariş PDF olarak eklenir",
+          "PDF’i önizleyin",
+          "Başka yolla gönderdiyseniz: Elle gönderdim"
+        ],
+        "t": 84
+      },
+      {
+        "title": "Bekleyen teslimler",
+        "steps": [
+          "Bekleyen teslimler: gelmeyen kalemler",
+          "Gecikenler üstte"
+        ],
+        "t": 107
+      },
+      {
+        "title": "Mal kabul",
+        "steps": [
+          "Mal gelince: Teslim al",
+          "İrsaliye numarası",
+          "Gelen miktarları yazın; telefonda barkodla",
+          "Reddedilen kalem ve nedeni",
+          "Kaydet: kabul edilen stoğa girer",
+          "Siparişte Mal kabuller: satıra tıklayınca kalemler açılır"
+        ],
+        "t": 120
+      },
+      {
+        "title": "Alış faturası",
+        "steps": [
+          "Fatura gelince: tedarikçide Alış ekle",
+          "Mal kabulden ekle: faturasız kalemler",
+          "Hepsini ekle: ürün, miktar ve fiyat mal kabulden gelir",
+          "Stok ikinci kez girmez; kontrol edip kaydedin"
+        ],
+        "t": 153
+      }
+    ],
+    "video": true,
+    "file": "21-satin-alma",
+    "v": "d3b783d9",
+    "seconds": 181,
+    "captions": true,
+    "published": "2026-12-14"
   }
 ]
