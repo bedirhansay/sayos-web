@@ -1485,8 +1485,79 @@
     ],
     "video": true,
     "file": "21-satin-alma",
-    "v": "d3b783d9",
+    "v": "92174163",
     "seconds": 181,
+    "captions": true,
+    "published": "2026-12-14"
+  },
+  {
+    "no": "22",
+    "slug": "document-inbox",
+    "title": "Belge kutusu",
+    "lessons": [
+      {
+        "title": "Belge yüklemek",
+        "steps": [
+          "Belge kutusu: ilk kullanımda koşulları onaylayın",
+          "Belge yükle: fiş, fatura, dekont; birden çok dosya",
+          "Her belge sırayla okunur"
+        ],
+        "t": 9
+      },
+      {
+        "title": "Okunan bilgiler",
+        "steps": [
+          "Okunan belge: öneri ve durum",
+          "Aylık sayfa kotası",
+          "Satıra tıklayın: Belgeyi gözden geçir",
+          "Solda belgenin kendisi",
+          "Sağda okunan bilgiler: satıcı, tarih, toplam, KDV",
+          "Önerilen kayıt türü tek düğmede"
+        ],
+        "t": 29
+      },
+      {
+        "title": "Gider hareketi olarak kaydet",
+        "steps": [
+          "Gider hareketi olarak kaydet",
+          "Form belgedeki bilgilerle dolu açılır",
+          "Cariyi seçin",
+          "Ekle: belge kaydın dosyalarına eklenir"
+        ],
+        "t": 58
+      },
+      {
+        "title": "Tahsilat olarak kaydet",
+        "steps": [
+          "Dekontu açın",
+          "Gönderen ve tutar okunur; Gelir hareketi (tahsilat) önerilir",
+          "Tahsilat olarak kaydedin"
+        ],
+        "t": 78
+      },
+      {
+        "title": "Masraf talebi olarak kaydet",
+        "steps": [
+          "Taksi fişi: Diğer seçenekler",
+          "Masraf talebi, kasa-banka ekstresi ya da yok say",
+          "Masraf talebi olarak kaydet: onaya gider"
+        ],
+        "t": 93
+      },
+      {
+        "title": "Yok say ve kalıcı sil",
+        "steps": [
+          "Yanlış yüklenen belgeyi seçin",
+          "Kalıcı sil: önce ne olacağını okuyun",
+          "Vazgeçip Yok say: dosya 30 gün sonra silinir"
+        ],
+        "t": 110
+      }
+    ],
+    "video": true,
+    "file": "22-belge-kutusu",
+    "v": "f4e6fdde",
+    "seconds": 135,
     "captions": true,
     "published": "2026-12-14"
   }
