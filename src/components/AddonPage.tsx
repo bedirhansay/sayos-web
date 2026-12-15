@@ -58,8 +58,8 @@ export function AddonPage({ a }: { a: Addon }) {
               <a href={quote(a.name)} className="btn btn-brass">
                 {a.name} için talep edin
               </a>
-              <Link href="/pricing#ek-hizmetler" className="btn btn-line">
-                Hangi pakette olduğu
+              <Link href={a.slug === "education" ? "/pricing#egitim" : "/pricing#paketler"} className="btn btn-line">
+                {a.slug === "education" ? "Eğitim fiyatları" : "Hangi pakette olduğu"}
               </Link>
             </>
           )

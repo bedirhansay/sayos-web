@@ -168,7 +168,7 @@ export default function SolutionsPage() {
             <p className="lead text-muted">
               Hangi çözümü kullanırsanız kullanın, bunları da açtırabilirsiniz.
               Fiyatı{" "}
-              <Link href="/pricing#ek-hizmetler" className="link">
+              <Link href="/pricing#paketler" className="link">
                 Paketler ve fiyatlar
               </Link>{" "}
               sayfasında.
