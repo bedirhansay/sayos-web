@@ -176,7 +176,7 @@ export function HomeHero({ slides }: { slides: HeroSlide[] }) {
             </div>
             <div aria-hidden className="home-laptop-base" />
           </div>
-          <PhoneFrame time="9:41" className="home-phone-front mx-auto max-w-[300px] lg:max-w-none">
+          <PhoneFrame time="09.41" className="home-phone-front mx-auto max-w-[300px] lg:max-w-none">
             <div className="grid">
               {slides.map((x, n) => (
                 <Image

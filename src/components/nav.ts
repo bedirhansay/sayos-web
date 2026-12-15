@@ -285,7 +285,7 @@ export const mainNav: NavGroup[] = [
               tone: "mist",
               phone: {
                 src: "/media/egitim-modul/lila/veli-ana.webp",
-                time: "08:15",
+                time: "08.15",
               },
             },
           ],
@@ -320,7 +320,7 @@ export const mainNav: NavGroup[] = [
         cta: "Sektöre bakın",
         phone: {
           src: "/media/egitim-modul/lila/veli-ana.webp",
-          time: "08:15",
+          time: "08.15",
         },
       },
       foot: "Her sektör sayfasında Sayos’un orada ne yaptığı açıkça yazar.",
