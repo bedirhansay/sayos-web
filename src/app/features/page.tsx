@@ -24,6 +24,7 @@ import { SectionJumps } from "@/components/SectionJumps";
 import { addonBySlug, type Addon } from "@/content/addons";
 import { features } from "@/content/features";
 import { filmForPlace, filmLd } from "@/content/films";
+import { educationTiers, lira } from "@/content/plans";
 import { extras } from "@/content/solutions";
 import { pageMetadata } from "@/lib/seo";
 
@@ -42,7 +43,17 @@ const addonCards = (
   .filter((a): a is Addon & { screen: NonNullable<Addon["screen"]> } =>
     Boolean(a?.screen),
   )
-  .map((a) => ({ ...a, extra: extras.find((e) => e.name === a.name) }));
+  .map((a) => ({
+    ...a,
+    // Eğitim is its own product, priced by students (owner 2026-12-16), not an add-on: its card says so itself.
+    extra:
+      a.slug === "education"
+        ? {
+            body: "Kurslar ve eğitim kurumları için: öğrenci ve sınıflar, ders programı, telefondan yoklama, sınav, ödev ve karne. Veli portaldan çocuğunun programını, notlarını ve taksitlerini görür.",
+            plan: `Öğrenci sayısına göre yıllık; ${educationTiers[0].students} öğrenciye kadar ${lira(educationTiers[0].price)} + KDV. Veli portalı ve randevu dahil.`,
+          }
+        : extras.find((e) => e.name === a.name),
+  }));
 
 const toolIcons: Record<string, LucideIcon> = {
   "Hızlı ara ve hızlı oluştur": Search,
