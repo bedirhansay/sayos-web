@@ -6,6 +6,7 @@ import { Suspense } from "react";
 
 import { ContactForm, ContactFormFromQuery } from "@/components/ContactForm";
 import { PageHero } from "@/components/PageHero";
+import { PlainEmail } from "@/components/PlainEmail";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -50,6 +51,7 @@ const ways: Way[] = [
 
 function WayLink({ href, children }: { href: string; children: string }) {
   const cls = "link inline-flex min-h-11 items-center text-[1.02rem]";
+  if (href.startsWith("mailto:")) return <PlainEmail link className={cls}>{children}</PlainEmail>;
   return href.startsWith("/") ? (
     <Link href={href} className={cls}>
       {children}
@@ -92,7 +94,9 @@ export default function ContactPage() {
                     </span>
                     <div className="min-w-0">
                       <h3 className="text-[1.02rem] font-semibold">{title}</h3>
-                      <p className="mt-0.5 break-words text-[1.02rem] leading-relaxed text-muted">{body}</p>
+                      <p className="mt-0.5 break-words text-[1.02rem] leading-relaxed text-muted">
+                        {body === site.email ? <PlainEmail /> : body}
+                      </p>
                       {href && cta && <WayLink href={href}>{cta}</WayLink>}
                     </div>
                   </li>

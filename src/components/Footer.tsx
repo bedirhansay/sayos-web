@@ -8,6 +8,7 @@ import { site } from "@/lib/site";
 
 import { ConsentLink } from "./Consent";
 import { Logo } from "./Logo";
+import { PlainEmail } from "./PlainEmail";
 
 const columns = [
   {
@@ -68,7 +69,9 @@ export function Footer() {
           >
             İletişim, bize yazın
           </Link>
-          <p className="mt-3 text-sm">{site.email}</p>
+          <p className="mt-3 text-sm">
+            <PlainEmail />
+          </p>
         </div>
         {columns.map((col, n) => (
           <div key={col.title}>
