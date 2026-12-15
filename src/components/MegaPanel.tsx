@@ -34,11 +34,13 @@ export function MegaPanel({ menu, id }: { menu: MegaMenu; id: string }) {
   );
 }
 
-function Phone({ phone, className, sizes }: { phone: NavPhone; className?: string; sizes: string }) {
+function Phone({ phone, className }: { phone: NavPhone; className?: string }) {
   return (
     <PhoneFrame time={phone.time} className={cn("mega-phone", className)}>
-      {/* decorative here: the link's own words name it, so the screen is not read out a second time */}
-      <Image src={phone.src} alt="" width={1170} height={2532} sizes={sizes} className="block h-auto w-full" />
+      {/* decorative here: the link's own words name it, so the screen is not read out a second time. The screen is
+          ~136 px wide, so a fixed width gives a two-entry srcSet (1x, 2x) instead of every device size: this panel
+          is in every page's HTML. */}
+      <Image src={phone.src} alt="" width={136} height={294} className="block h-auto w-full" />
     </PhoneFrame>
   );
 }
@@ -56,7 +58,7 @@ function Tiles({ items }: { items: NavLink[] }) {
               className="group/t flex h-full flex-col overflow-hidden rounded-[16px] bg-surface ring-1 ring-line transition-shadow duration-200 hover:ring-brand focus-visible:ring-brand"
             >
               <div className={cn("mega-stage", `case-panel-${item.tone ?? "mist"}`)}>
-                {item.phone && <Phone phone={item.phone} sizes="128px" />}
+                {item.phone && <Phone phone={item.phone} />}
               </div>
               <div className="flex items-start gap-3 p-4">
                 {Icon && (
@@ -65,13 +67,8 @@ function Tiles({ items }: { items: NavLink[] }) {
                   </span>
                 )}
                 <span className="min-w-0">
-                  <span className="flex items-center gap-1.5 font-display text-[1.08rem] font-bold leading-tight tracking-[-0.01em] group-hover/t:text-brand">
+                  <span className="mega-go flex items-center gap-1.5 font-display text-[1.08rem] font-bold leading-tight tracking-[-0.01em] group-hover/t:text-brand">
                     {item.label}
-                    <ChevronRight
-                      size={15}
-                      aria-hidden
-                      className="-translate-x-1 opacity-0 transition duration-200 group-hover/t:translate-x-0 group-hover/t:opacity-100 motion-reduce:transition-none"
-                    />
                   </span>
                   {item.hint && <span className="mt-1 block text-[0.86rem] leading-snug text-muted">{item.hint}</span>}
                 </span>
@@ -110,27 +107,14 @@ function Groups({ menu }: { menu: MegaMenu }) {
   );
 }
 
+/** One icon-chip row. Its look lives in globals.css (.mega-row): ~30 of these sit in every page's HTML and RSC
+ *  payload, so one class and a CSS arrow replace a long utility list and an inline SVG chevron per row. */
 function ChipRow({ item, tint }: { item: NavLink; tint: string }) {
   const Icon = item.icon;
   return (
-    <Link
-      href={item.href}
-      className="group/r -mx-2 flex min-h-[3.25rem] items-center gap-3 rounded-[12px] px-2 py-1.5 transition-colors hover:bg-mist focus-visible:bg-mist"
-    >
-      <span
-        className={cn(
-          "grid size-10 shrink-0 place-items-center rounded-[11px] text-brand transition-colors group-hover/r:bg-brand group-hover/r:text-paper",
-          tint,
-        )}
-      >
-        {Icon && <Icon size={18} aria-hidden strokeWidth={1.9} />}
-      </span>
-      <span className="min-w-0 flex-1 text-[0.98rem] font-semibold leading-tight">{item.label}</span>
-      <ChevronRight
-        size={15}
-        aria-hidden
-        className="shrink-0 -translate-x-1 text-brand opacity-0 transition duration-200 group-hover/r:translate-x-0 group-hover/r:opacity-100 motion-reduce:transition-none"
-      />
+    <Link href={item.href} className="mega-row mega-go">
+      <span className={cn("mega-chip", tint)}>{Icon && <Icon size={18} aria-hidden strokeWidth={1.9} />}</span>
+      <span className="mega-label">{item.label}</span>
     </Link>
   );
 }
@@ -141,7 +125,7 @@ function Feature({ feature }: { feature: NonNullable<MegaMenu["feature"]> }) {
     <Link href={feature.href} className="group/f band-dark flex flex-col overflow-hidden rounded-[16px] ring-1 ring-line">
       <div className="mega-stage mega-stage-tall pine-tex">
         {feature.phone ? (
-          <Phone phone={feature.phone} sizes="128px" className="mega-phone-lg" />
+          <Phone phone={feature.phone} className="mega-phone-lg" />
         ) : (
           <div className="flex flex-col items-center gap-3">
             {Icon && (
