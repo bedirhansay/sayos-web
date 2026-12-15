@@ -7,6 +7,7 @@ import { FaqHead } from "@/components/FaqHead";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { SectionJumps } from "@/components/SectionJumps";
+import { EducationPlans } from "@/components/EducationPlans";
 import { PlanCards } from "@/components/PlanCards";
 import { PlanTable } from "@/components/PlanTable";
 import { pricingFaq } from "@/content/faq";
@@ -17,12 +18,15 @@ export const metadata: Metadata = pageMetadata({
   path: "/pricing",
   title: "Paketler ve fiyatlar",
   description:
-    "Sayos paketleri yan yana: Ücretsiz, Başlangıç, Ekip, Büyüyen, Kurumsal. Kullanıcı, dosya alanı, modüller ve ek hizmetler; fiyat talep üzerine.",
+    "Ofis için Sayos paketleri kullanıcı sayısına göre: Ücretsiz, Başlangıç, Ekip, Büyüyen, Kurumsal. Eğitim kurumları için öğrenci sayısına göre yıllık fiyat; veli portalı, randevu ve tahsilat dahil.",
 });
 
 const quote = (what: string) => `/contact?konu=fiyat&cozum=${encodeURIComponent(what)}`;
 
-/** The one place for package facts: the table (add-ons per package in it), the promises with what Sayos does not do, and the buying questions. */
+/**
+ * The one place for package facts, in two parts (owner 2026-12-16): Ofis by users (quoted on request) and Eğitim by
+ * students (prices shown). Then the promises with what Sayos does not do, and the buying questions.
+ */
 export default function PricingPage() {
   return (
     <>
@@ -30,19 +34,20 @@ export default function PricingPage() {
       <PageHero
         crumbs={[{ name: "Fiyatlar", path: "/pricing" }]}
         title="Paketler ve fiyatlar"
-        lead="Paketler kullanıcı sayısına ve dosya alanına göre ayrılır; fiyatı ekibinize ve ek hizmetlere göre veririz. Kayıt olan her firma 30 gün Kurumsal paketi dener."
+        lead="Ofis paketleri kullanıcı sayısına göre ayrılır, fiyatını ekibinize göre veririz. Eğitim kurumları öğrenci sayısına göre yıllık öder; veli portalı, randevu ve tahsilat dahildir. İkisi de 30 gün denenir."
       >
         <div className="mt-8 flex flex-wrap gap-3">
           <a href={quote("Paket")} className="btn btn-petrol">
             Fiyat talep edin
           </a>
-          <Link href="#paketler" className="btn btn-line">
-            Paketleri karşılaştırın
+          <Link href="#egitim" className="btn btn-line">
+            Eğitim fiyatları
           </Link>
         </div>
         <SectionJumps
           items={[
-            { href: "#paketler", label: "Paketler" },
+            { href: "#paketler", label: "Ofis" },
+            { href: "#egitim", label: "Eğitim" },
             { href: "#soz", label: "Size söz verdiklerimiz" },
             { href: "#ne-yapmaz", label: "Ne yapar, ne yapmaz" },
             { href: "#sorular", label: "Satın alma soruları" },
@@ -52,9 +57,13 @@ export default function PricingPage() {
 
       <section aria-labelledby="paketler" className="bg-paper">
         <div className="wrap py-12 md:py-16">
-          <h2 id="paketler" className="sr-only">
-            Paketler
+          <h2 id="paketler" className="title">
+            Ofis: kullanıcı sayısına göre
           </h2>
+          <p className="mb-8 mt-3 max-w-2xl leading-relaxed text-muted">
+            Ofis yönetimi, CRM ile Finans ve cari her ücretli pakette açılır. Fiyatı kullanıcı sayınıza göre veririz; bize
+            yazın, size uyan paketi iletelim.
+          </p>
           <PlanCards quoteHref={quote} />
           <details className="group mt-10">
             <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 font-semibold text-brand marker:hidden">
@@ -69,8 +78,11 @@ export default function PricingPage() {
           </details>
           <div className="mt-5 grid gap-2 text-sm leading-relaxed text-muted md:grid-cols-2 md:gap-10">
             <p>
-              Ücretli paketlerin hepsinde Ofis yönetimi, CRM ile Finans ve cari açılır; Eğitim ek hizmet olarak eklenir. Hesabınızı açtıktan sonra uygulamada Ayarlar › Paket’ten
-              de talep edebilirsiniz.
+              Ücretli paketlerin hepsinde Ofis yönetimi, CRM ile Finans ve cari açılır. Eğitim kurumlarının fiyatı{" "}
+              <Link href="#egitim" className="link">
+                aşağıda
+              </Link>
+              . Hesabınızı açtıktan sonra uygulamada Ayarlar › Paket’ten de talep edebilirsiniz.
             </p>
             <p>
               Tabloda olmayan ek hizmetler: <span className="font-semibold text-ink">Sayos AI</span> (her firmada ayda 100
@@ -83,6 +95,19 @@ export default function PricingPage() {
               sayfasında.
             </p>
           </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="egitim" className="bg-mist">
+        <div className="wrap py-12 md:py-16">
+          <h2 id="egitim" className="title">
+            Eğitim kurumları: öğrenci sayısına göre
+          </h2>
+          <p className="mb-8 mt-3 max-w-2xl leading-relaxed text-muted">
+            Kurs, etüt merkezi ve okullar için yıllık fiyat. Veli portalı, randevu ve tahsilat fiyata dahildir; öğretmen ve
+            personel sayısı sınırsızdır. Kayıt olan kurum 30 gün boyunca Eğitim paketinin tamamını dener.
+          </p>
+          <EducationPlans quoteHref={quote} />
         </div>
       </section>
 
@@ -147,8 +172,8 @@ export default function PricingPage() {
 
       <CtaBand
         tex
-        title="Ekibinize göre fiyat alın"
-        body="Kaç kişi kullanacağınızı ve hangi ek hizmetleri istediğinizi yazın, biz dönelim. Beklemeden denemek için ücretsiz başlayın."
+        title="Size uyan paketi birlikte seçelim"
+        body="Ofisseniz kaç kişi kullanacağınızı, eğitim kurumuysanız öğrenci sayınızı yazın, biz dönelim. Beklemeden denemek için ücretsiz başlayın."
       />
     </>
   );

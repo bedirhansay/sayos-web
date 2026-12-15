@@ -3,6 +3,8 @@
  * (web src/components/help/help-topics.ts) or from the feature pages; nothing here is promised ahead.
  * Package facts (which plan carries what) live only on /pricing, so each page links there.
  */
+import { educationExtra, educationTiers, lira } from "./plans";
+
 export type Addon = {
   slug:
     | "email"
@@ -68,6 +70,8 @@ export type Addon = {
 
 /** Eğitim screens shot in the live test firm (Lila Bahçe Okulları, read only), 2026-12-17. */
 const L = "/media/egitim-modul/lila/";
+/** "50 öğrenciye kadar 14.990 ₺, …" from the one price list in plans.ts. */
+const educationTiersText = `${educationTiers.map((t) => `${t.students} öğrenciye kadar ${lira(t.price)}`).join(", ")}; fiyatlar KDV hariç. ${educationTiers[educationTiers.length - 1].students} öğrenciden fazlası için her ek ${educationExtra.students} öğrenci ${lira(educationExtra.price)}`;
 
 const request =
   "Uygulamada Ayarlar › Modüller’den talep edin ya da bize yazın. Ödeme gelince ek hizmet firmanızda açılır.";
@@ -437,6 +441,7 @@ export const addons: Addon[] = [
       { term: "Belgeler ve teklifler", text: "Yalnız Portalda olarak işaretlediğiniz belgeler görünür; gönderdiğiniz teklifleri açıp yanıtlar." },
       { term: "Duyurular", text: "Müşterilerinize duyuru yayınlarsınız; önemli olanı üste sabitler, kimin okuduğunu görürsünüz." },
       { term: "Firmanızın görünümü", text: "Portal firmanızın adı, logosu ve renginde açılır; telefonda uygulama gibi kullanılır." },
+      { term: "Eğitim kurumlarında", text: "Eğitim kullanan kurumlarda veli portalı fiyata dahildir; veli çocuğunun programını, yoklamasını ve notlarını da görür." },
     ],
     open: [
       request,
@@ -501,18 +506,18 @@ export const addons: Addon[] = [
       { term: "Öğretmen rolü", text: "Öğretmen yalnız atandığı sınıfların öğrencilerini görür; velinin bakiyesini, ekstresini ve taksitlerini görmez." },
     ],
     open: [
-      request,
+      "Kayıt olun: kurumunuz 30 gün Eğitim paketinin tamamını dener. Devam etmek için öğrenci sayınıza uyan paketi uygulamada Ayarlar › Paket’ten talep edin ya da bize yazın.",
       "Dönemi, sınıflarınızı ve öğretmenlerinizi ekleyin; haftalık ders programını girin.",
       "Öğrencileri Excel’den içe aktarın; velileri Portala davet edin.",
     ],
     faq: [
       {
         q: "Deneme süresinde açık mı?",
-        a: "Evet. Kayıt olan her kurum 30 gün boyunca Eğitim ve veli portalını açık olarak dener. Süre bitince ek hizmet kapanır, veriler yerinde kalır; devam etmek için Ayarlar › Modüller’den talep edersiniz.",
+        a: "Evet. Kayıt olan her kurum 30 gün boyunca Eğitim paketinin tamamını dener: veli portalı ve randevu dahil. Süre bitince Eğitim kapanır, veriler yerinde kalır; devam etmek için paketinizi talep edersiniz.",
       },
       {
-        q: "Velinin görmesi için Müşteri portalı gerekir mi?",
-        a: "Evet. Eğitim tek başına da çalışır; velinin program, yoklama, not ve taksitleri görmesi için Müşteri portalı açık olmalıdır.",
+        q: "Veli portalı ayrıca mı alınır?",
+        a: "Hayır. Veli portalı Eğitim’e dahildir; velileri davet ettiğiniz an program, yoklama, not, duyuru ve taksitleri görürler. Randevu da dahildir: deneme dersi ve veli görüşmesi için kullanırsınız.",
       },
       {
         q: "Öğretmen velinin borcunu görür mü?",
@@ -540,7 +545,7 @@ export const addons: Addon[] = [
       },
       {
         q: "Kurs yönetim programının ücreti ne kadar?",
-        a: "Eğitim, Sayos paketlerinin üzerine ek hizmet olarak açılır. Paketler ve ücretleri Fiyatlar sayfasında; 30 günlük denemede Eğitim ve veli portalı açıktır.",
+        a: `Öğrenci sayınıza göre yıllık: ${educationTiersText}. Veli portalı, randevu ve tahsilat dahildir; öğretmen ve personel sayısı sınırsızdır. E-posta, Sayos AI, SMS ve ek dosya alanını isterseniz ayrıca alırsınız.`,
       },
     ],
     theme: "egitim",
@@ -742,6 +747,10 @@ export const addons: Addon[] = [
       {
         q: "Mola ya da saat dışına randevu verilebilir mi?",
         a: "Yalnız randevu ayarlarını yönetebilenler onay vererek yazar. İzinli ya da tatil gününe ve dolu saate randevu verilmez.",
+      },
+      {
+        q: "Eğitim kurumuyuz; Randevu ayrıca mı alınır?",
+        a: "Hayır. Eğitim kullanan kurumlarda Randevu dahildir: deneme dersi ve veli görüşmesi randevu sayfanızdan alınır.",
       },
       {
         q: "Hizmet fiyatını herkes görür mü?",

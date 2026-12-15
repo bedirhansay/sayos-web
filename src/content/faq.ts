@@ -1,3 +1,5 @@
+import { educationExtra, educationTiers, lira } from "./plans";
+
 /** H14 §1 (owner decision 2026-11-11): support hours and response times; also in llms.txt. */
 export const supportAnswer =
   "Sorununuzu uygulamada Destek › Yeni talep ile yazarsınız; her talebin bir numarası olur ve yanıtımız aynı yerde görünür. Hafta içi 09.00–18.00 (İstanbul) arasında çalışırız, resmî tatillerde çalışmayız. İlk yanıtı en geç 1 iş günü içinde veririz, sorunu 3 iş günü içinde çözmeyi hedefleriz; daha uzun sürecekse talebe yazarız. Giriş yapamıyorsanız ya da verileriniz kaybolduysa info@sayos.com.tr adresine firma adınızla yazın: acil durumlara 1 iş saati içinde döneriz, 1 iş günü içinde çözmeyi hedefleriz. Yeni özellik önerilerine 3 iş günü içinde yanıt veririz. Destek her pakette aynıdır.";
@@ -45,18 +47,22 @@ export const generalFaq = [
   },
 ];
 
+/** "50 öğrenciye kadar 14.990 ₺, …" from the one price list. */
+const tiersText = `${educationTiers.map((t) => `${t.students} öğrenciye kadar ${lira(t.price)}`).join(", ")}, yıllık ve KDV hariç`;
+const extraText = `${educationTiers[educationTiers.length - 1].students} öğrenciden fazlası için her ek ${educationExtra.students} öğrenci yıllık ${lira(educationExtra.price)}, KDV hariç.`;
+
 export const pricingFaq = [
   {
-    q: "Fiyatlar neden sitede yazmıyor?",
-    a: "Fiyat kullanıcı sayısına (paket) ve ek hizmetlere göre verilir. Paketler: Ücretsiz, Başlangıç, Ekip, Büyüyen ve Kurumsal. Bize yazın, ihtiyacınıza uyan paketi ve fiyatını iletelim.",
+    q: "Fiyat neye göre belirlenir?",
+    a: `Ofis için kullanıcı sayısına göre: Ücretsiz, Başlangıç, Ekip, Büyüyen ve Kurumsal; bize yazın, ihtiyacınıza uyan paketi ve fiyatını iletelim. Eğitim kurumları için öğrenci sayısına göre ve fiyat açık: ${tiersText}. ${extraText} Veli portalı, randevu ve tahsilat dahildir; öğretmen ve personel sayısı sınırsızdır.`,
   },
   {
     q: "Deneme süresi var mı?",
-    a: "Evet. Kayıt olan her firma 30 gün boyunca Kurumsal paketi dener. Eğitim ve Müşteri portalı bu sürede açıktır; E-posta, Filo ve Sayos AI ek hizmetleri kapalıdır, talep ile açılır. Süre bitince firma Ücretsiz pakete geçer, verileri yerinde kalır.",
+    a: "Evet, 30 gün. Ofisler bu sürede Kurumsal paketi dener; E-posta, Filo ve Sayos AI ek hizmetleri kapalıdır, talep ile açılır. Eğitim kurumları Eğitim paketinin tamamını dener. Süre bitince firma Ücretsiz pakete geçer, verileri yerinde kalır.",
   },
   {
     q: "Nasıl satın alırım?",
-    a: "Paketi uygulamada Ayarlar › Paket’ten, ek hizmeti Ayarlar › Modüller’den talep edersiniz ya da bize e-posta gönderirsiniz. Ödeme bilgilerini size iletiriz. Ödeme gelince çözümünüz açılır ve faturanız kesilir.",
+    a: "Paketi (Eğitim dahil) uygulamada Ayarlar › Paket’ten, ek hizmeti Ayarlar › Modüller’den talep edersiniz ya da bize e-posta gönderirsiniz. Ödeme bilgilerini size iletiriz. Ödeme gelince çözümünüz açılır ve faturanız kesilir.",
   },
   {
     q: "Sayos kartımdan otomatik ödeme alır mı?",

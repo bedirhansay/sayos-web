@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type {
   BreadcrumbList,
   FAQPage,
+  Offer,
   Organization,
   VideoObject,
   WebApplication,
@@ -10,6 +11,7 @@ import type {
 } from "schema-dts";
 
 import { features } from "@/content/features";
+import { educationTiers } from "@/content/plans";
 import { site } from "@/lib/site";
 
 export const SITE_URL = site.url.replace(/\/$/, "");
@@ -120,14 +122,33 @@ export function softwareLd(): WithContext<WebApplication> {
       absoluteUrl(`/screens/${n}.webp`),
     ),
     featureList: features.map((f) => f.name),
-    // The Ücretsiz package is a real offer; paid packages are quoted, so they carry no list price.
-    offers: {
-      "@type": "Offer",
-      name: "Ücretsiz paket",
-      price: "0",
-      priceCurrency: "TRY",
-      url: absoluteUrl("/pricing"),
-    },
+    // The Ücretsiz package and the Eğitim tiers carry a list price; the paid office packages are quoted, so they carry none.
+    offers: [
+      {
+        "@type": "Offer",
+        name: "Ücretsiz paket",
+        price: "0",
+        priceCurrency: "TRY",
+        url: absoluteUrl("/pricing"),
+      },
+      ...educationTiers.map(
+        (t): Offer => ({
+          "@type": "Offer",
+          name: `Sayos Eğitim, ${t.students} öğrenciye kadar`,
+          price: String(t.price),
+          priceCurrency: "TRY",
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            price: String(t.price),
+            priceCurrency: "TRY",
+            unitText: "yıl",
+            referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "ANN" },
+            valueAddedTaxIncluded: false,
+          },
+          url: absoluteUrl("/pricing#egitim"),
+        }),
+      ),
+    ],
     publisher: { "@id": orgId },
   };
 }

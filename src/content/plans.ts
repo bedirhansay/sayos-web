@@ -1,5 +1,5 @@
 /**
- * The packages side by side, without prices (prices are quoted on request). From the live plan catalogue
+ * The office packages side by side, without prices (office prices are quoted on request). From the live plan catalogue
  * (plans + plan_features + addons, 2026-11-20, via kahya-backend); change it only when the catalogue changes.
  */
 export const planNames = ["Ücretsiz", "Başlangıç", "Ekip", "Büyüyen", "Kurumsal"] as const;
@@ -38,12 +38,38 @@ export const planRows: { label: string; hint?: string; href?: string; cells: [Pl
   { label: "Stok", cells: [false, "ek", true, true, true] },
   { label: "Filo", cells: [false, "ek", "ek", "ek", "ek"] },
   { label: "E-posta", hint: "Kendi e-posta kutunuz", cells: [false, "ek", "ek", "ek", "ek"] },
-  { label: "Müşteri portalı", hint: "Müşteriniz kendi hesabını görür", cells: [false, "ek", "ek", "ek", "ek"] },
-  {
-    label: "Eğitim",
-    hint: "Öğrenci, ders programı, yoklama",
-    href: "/sectors/education-and-courses",
-    cells: [false, "ek", "ek", "ek", "ek"],
-  },
+  { label: "Müşteri portalı", hint: "Müşteriniz kendi hesabını görür; Eğitim paketinde dahil", cells: [false, "ek", "ek", "ek", "ek"] },
   { label: "Öncelikli destek", cells: [false, false, false, false, true] },
 ];
+
+/**
+ * Eğitim: its own product, priced by the number of students, yearly, VAT not included (owner 2026-12-16). Every
+ * number on the site (cards, FAQ, llms.txt, structured data) is read from here; never type a price anywhere else.
+ */
+export const educationTiers = [
+  { students: 50, price: 14990 },
+  { students: 100, price: 24990 },
+  { students: 200, price: 44990 },
+  { students: 350, price: 69990 },
+] as const;
+
+/** Above the largest tier: every further 50 students, yearly, VAT not included. */
+export const educationExtra = { students: 50, price: 8990 } as const;
+
+/** What every Eğitim tier carries (owner 2026-12-16): the school's whole work, the office modules of Büyüyen, unlimited staff. */
+export const educationIncludes = [
+  "Öğrenci, sınıf, ders programı ve yoklama",
+  "Sınav, ödev, karne, etkinlik ve duyuru",
+  "Veli portalı ve mesajlar",
+  "Randevu: deneme dersi ve veli görüşmesi",
+  "Taksit, tahsilat, kasa ve banka",
+  "Teklif ve stok",
+  "Görev, izin, puantaj ve raporlar",
+  "Sınırsız öğretmen ve personel kullanıcısı",
+] as const;
+
+/** Taken on top of an Eğitim tier, on request. Filo is deliberately absent from the school's texts. */
+export const educationSeparate = ["E-posta", "Sayos AI", "SMS", "Ek dosya alanı"] as const;
+
+/** Formats 14990 as "14.990 ₺" (whole liras; the tiers carry no kuruş). */
+export const lira = (n: number) => `${n.toLocaleString("tr-TR")} ₺`;

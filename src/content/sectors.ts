@@ -478,7 +478,7 @@ export const sectors: Sector[] = [
         points: [{ term: "İzin ve duyurular", text: "eğitmen izni telefondan, duyuru tüm ekibe tek yerden." }],
       },
     ],
-    addons: ["Eğitim", "Müşteri portalı", "E-posta"],
+    addons: ["E-posta"],
     mock: "education",
     notDone: ["Kartla online ödeme", "e-Okul"],
     faq: [
@@ -488,11 +488,11 @@ export const sectors: Sector[] = [
       },
       {
         q: "Ders programı ve yoklama var mı?",
-        a: "Evet, Eğitim ek hizmetiyle. Öğrencileri sınıflara ayırır, sınıfın ders programını girersiniz; program her öğrenciye düşer, öğretmen ya da derslik çakışırsa uyarılır. Öğretmen yoklamayı telefondan alır; sınav, ödev ve karne de aynı yerde.",
+        a: "Evet, Sayos Eğitim’le. Öğrencileri sınıflara ayırır, sınıfın ders programını girersiniz; program her öğrenciye düşer, öğretmen ya da derslik çakışırsa uyarılır. Öğretmen yoklamayı telefondan alır; sınav, ödev ve karne de aynı yerde.",
       },
       {
         q: "Veliler kendi bilgilerini görebilir mi?",
-        a: "Evet, Müşteri portalıyla. Veli e-postasına gelen kodla girer, şifre gerekmez; çocuğunun programını, yoklamasını, notlarını, taksitlerini ve duyurularınızı görür; öğretmene oradan yazar. İki çocuğu olan veli tek hesapla ikisini de görür.",
+        a: "Evet, veli portalıyla; Eğitim’e dahildir. Veli e-postasına gelen kodla girer, şifre gerekmez; çocuğunun programını, yoklamasını, notlarını, taksitlerini ve duyurularınızı görür; öğretmene oradan yazar. İki çocuğu olan veli tek hesapla ikisini de görür.",
       },
     ],
   },

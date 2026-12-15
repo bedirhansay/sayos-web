@@ -1,7 +1,7 @@
 import { supportAnswer } from "@/content/faq";
 import { features } from "@/content/features";
 import { guides } from "@/content/guides";
-import { planNames, planRows } from "@/content/plans";
+import { educationExtra, educationIncludes, educationSeparate, educationTiers, lira, planNames, planRows } from "@/content/plans";
 import { tutorials, trainingVisible } from "@/content/tutorials";
 import { absoluteUrl } from "@/lib/seo";
 import { sectors } from "@/content/sectors";
@@ -42,10 +42,13 @@ export function GET() {
     "## Sayos’ta olmayanlar",
     ...notIncluded.map((x) => `- ${x}`),
     "",
-    `Rakamlar sitede yayınlanmaz. Fiyat kullanıcı sayısına (paket: Ücretsiz, Başlangıç, Ekip, Büyüyen ve Kurumsal) ve ek hizmetlere göre verilir: ${site.email}. Kayıt olan firma 30 gün Kurumsal paketi dener, sonra Ücretsiz pakete geçer. Ayrıntılar: ${absoluteUrl("/pricing")}`,
+    `Ofis için fiyat kullanıcı sayısına (paket: Ücretsiz, Başlangıç, Ekip, Büyüyen ve Kurumsal) ve ek hizmetlere göre verilir, rakamlar sitede yayınlanmaz: ${site.email}. Kayıt olan ofis 30 gün Kurumsal paketi dener, sonra Ücretsiz pakete geçer. Ayrıntılar: ${absoluteUrl("/pricing")}`,
+    "",
+    "## Eğitim fiyatları",
+    `Eğitim kurumları öğrenci sayısına göre yıllık öder, KDV hariç: ${educationTiers.map((t) => `${t.students} öğrenciye kadar ${lira(t.price)}`).join(", ")}. ${educationTiers[educationTiers.length - 1].students} öğrenciden fazlası için her ek ${educationExtra.students} öğrenci ${lira(educationExtra.price)}. Her pakette: ${educationIncludes.join("; ")}. Ayrıca alınabilir: ${educationSeparate.join(", ")}. Kayıt olan kurum 30 gün Eğitim paketinin tamamını dener. Ayrıntılar: ${absoluteUrl("/pricing#egitim")}`,
     "",
     "## Paketler",
-    `Paketler: ${planNames.join(", ")}. Kullanıcı: ${planRows[0].cells.join(" / ")}. Dosya alanı: ${planRows[1].cells.join(" / ")}. Ücretsiz pakette 1 şube, 50 cari (müşteri ve tedarikçi) ve 3 personel; ücretli paketlerde sınırsız. Stok Ekip ve üstünde dahil, Başlangıç'ta ek hizmet. Teklif ile Kasa ve banka bütün ücretli paketlerde dahildir, Ücretsiz'de yoktur; firmada kapalı gelir, Ayarlar › Modüller'den açılır. Filo, E-posta, Müşteri portalı ve Eğitim her ücretli pakette ek hizmettir. Açık olmayan ek hizmet menüde görünmez. Karşılaştırma: ${absoluteUrl("/pricing")}`,
+    `Paketler: ${planNames.join(", ")}. Kullanıcı: ${planRows[0].cells.join(" / ")}. Dosya alanı: ${planRows[1].cells.join(" / ")}. Ücretsiz pakette 1 şube, 50 cari (müşteri ve tedarikçi) ve 3 personel; ücretli paketlerde sınırsız. Stok Ekip ve üstünde dahil, Başlangıç'ta ek hizmet. Teklif ile Kasa ve banka bütün ücretli paketlerde dahildir, Ücretsiz'de yoktur; firmada kapalı gelir, Ayarlar › Modüller'den açılır. Filo, E-posta ve Müşteri portalı her ücretli pakette ek hizmettir; Eğitim öğrenci sayısına göre ayrı fiyatlanır ve veli portalı ile randevuyu içerir. Açık olmayan ek hizmet menüde görünmez. Karşılaştırma: ${absoluteUrl("/pricing")}`,
     "",
     "## Rehberler",
     ...guides.map((g) => `- [${g.title}](${absoluteUrl(`/guides/${g.slug}`)}): ${g.answer}`),
