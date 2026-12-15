@@ -1,45 +1,16 @@
-"use client";
-
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-
 import type { Point } from "@/content/solutions";
 import { cn } from "@/lib/cn";
 
-const noSubscribe = () => () => {};
-
 /**
- * Owner 2026-12-09 ("çözümlerde numaralar versek, sırayla alt alta eklenerek gelse"): a row's points as a numbered
- * list joined by a thin line; when the list first scrolls into view the items come in one after another. The server
- * sends them visible, so without JavaScript or with reduced motion nothing waits (the CSS only arms the entrance once
- * the page is live, under `prefers-reduced-motion: no-preference`).
+ * Owner 2026-12-09 ("çözümlerde numaralar versek"): a row's points as a numbered list joined by a thin line. The
+ * staggered scroll entrance of that request is gone: the 2026-11-11 rule (no decorative scroll motion) holds.
  */
 export function StepPoints({ items, className }: { items: Point[]; className?: string }) {
-  const live = useSyncExternalStore(noSubscribe, () => true, () => false);
-  const ref = useRef<HTMLOListElement>(null);
-  const [shown, setShown] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e?.isIntersecting) {
-          setShown(true);
-          io.disconnect();
-        }
-      },
-      { rootMargin: "0px 0px -15% 0px" },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
   return (
-    <ol ref={ref} data-steps={live ? (shown ? "in" : "armed") : undefined} className={cn("grid", className)}>
+    <ol className={cn("grid", className)}>
       {items.map((p, i) => (
         <li
           key={p.term || p.text}
-          style={{ "--i": i } as React.CSSProperties}
           className="step-item relative grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-4 pb-5 last:pb-0"
         >
           <span

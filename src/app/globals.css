@@ -895,7 +895,8 @@ main :is(a.group, li > a[class*='rounded'], article[class*='rounded']):hover::af
   color: transparent;
 }
 
-/* StepPoints: the line that joins the numbers, and the one-time staggered entrance (owner 2026-12-09). */
+/* StepPoints: the line that joins the numbers. No entrance: the 2026-11-11 rule (no decorative scroll motion) wins
+   over the 2026-12-09 staggered reveal, which left the steps blank in fast scrolls and full-page captures. */
 .step-item:not(:last-child)::before {
   content: "";
   position: absolute;
@@ -904,18 +905,6 @@ main :is(a.group, li > a[class*='rounded'], article[class*='rounded']):hover::af
   bottom: 0.25rem;
   width: 1px;
   background: var(--color-line);
-}
-@media (prefers-reduced-motion: no-preference) {
-  [data-steps] > .step-item {
-    transition:
-      opacity 0.45s ease-out,
-      translate 0.45s ease-out;
-    transition-delay: calc(var(--i) * 140ms);
-  }
-  [data-steps="armed"] > .step-item {
-    opacity: 0;
-    translate: 0 12px;
-  }
 }
 
 /* Video captions, off until the visitor turns them on (owner 2026-12-09, films are voiced), in the site's type on a soft pine plate instead of the browser's black box (owner 2026-12-09). The
