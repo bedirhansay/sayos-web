@@ -13,7 +13,7 @@
 // files are still in public/ (only a new render replaces it; taking one down is a deliberate edit of the json).
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
@@ -145,10 +145,26 @@ function stale(target, source) {
   return force || !existsSync(target) || statSync(target).mtimeMs < statSync(source).mtimeMs;
 }
 
+const seconds = (file) =>
+  Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file]).toString());
+
+/**
+ * A video encode must be as long as its source: on 2026-12-13 the Eğitim film's encode stopped at 4:51 of 6:03 and the
+ * cut file went live with chapters and captions past its end. A gap over a second deletes the output and stops the run.
+ */
+function assertSameLength(input, target) {
+  const want = seconds(input), got = seconds(target);
+  if (Math.abs(want - got) > 1) {
+    rmSync(target, { force: true });
+    throw new Error(`${target.replace(root + "/", "")}: ${got.toFixed(1)} s, source ${want.toFixed(1)} s — encode incomplete, file removed`);
+  }
+}
+
 function ffmpeg(input, args, target) {
   if (!stale(target, input)) return;
   console.log("→", target.replace(root + "/", ""));
   execFileSync("ffmpeg", ["-v", "error", "-y", "-i", input, ...args, target], { stdio: "inherit" });
+  if (target.endsWith(".mp4")) assertSameLength(input, target);
 }
 
 const h264 = (crf, extra = []) => [
