@@ -453,7 +453,7 @@ export const addons: Addon[] = [
     title: "Yoklama telefondan, not ve taksit velinin cebinde",
     lead: "Öğrencilerinizi, sınıflarınızı ve ders programınızı Sayos’ta tutarsınız. Öğretmen yoklamayı telefondan alır, sınav ve ödevi girer; veli çocuğunun programını, yoklamasını, notlarını ve taksitlerini portaldan görür.",
     screen: { src: "/media/egitim-modul/ogrenci.webp", alt: "Sayos Eğitim: öğrenci kartı; veli, devam, ödeme, haftalık program ve kardeşler. Örnek veri.", width: 2400, height: 1500 },
-    phone: { src: "/media/egitim-modul/veli-ana-tel.webp", alt: "Veli portalı telefonda: çocuklar, devam, gecikmiş ödeme ve bölümler. Örnek veri.", time: "09.41" },
+    phone: { src: "/media/egitim-modul/veli-teslim-tel.webp", alt: "Veli portalı telefonda: iki çocuk, çıkış saati, Geliyorum ve Geldim, Başkası alacak; altında bugünkü ders ve ödev. Örnek veri.", time: "09.41" },
     when: [
       "Yoklama kâğıtta, devamsızlığı ay sonunda sayıyorsunuz.",
       "Sınav sonucunu velilere tek tek mesajla yazıyorsunuz.",
@@ -541,7 +541,7 @@ export const addons: Addon[] = [
       width: 2400,
       height: 1500,
     },
-    phone: { src: "/media/randevu/randevu-tel.webp", alt: "Firmanın randevu sayfası telefonda, firmanın renginde: hizmet, gün kartları ve sabah / öğleden sonra boş saatler. Örnek veri.", time: "09.41" },
+    phone: { src: "/media/randevu/randevu-sayfa-tel.webp", alt: "Kurumun randevu sayfası telefonda, kurumun renginde: hizmet, kiminle, gün kartları, öğleden sonra boş saatler ve seçilen saatle Devam. Örnek veri.", time: "09.41" },
     when: [
       "Randevuları defterde ya da telefonun takviminde tutuyorsunuz.",
       "Müşteri boş saat sormak için arıyor, siz takvime bakıp geri dönüyorsunuz.",
