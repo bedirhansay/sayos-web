@@ -111,6 +111,7 @@ export default function SolutionsPage() {
                 key={s.slug}
                 id={s.slug}
                 flip={i % 2 === 1}
+                className={s.slug === education.slug ? "tema-egitim" : undefined}
                 panel={
                   <CasePanel
                     className="aspect-[16/9]"

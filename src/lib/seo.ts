@@ -59,6 +59,9 @@ export function pageMetadata({
   };
 }
 
+/** Eğitim's share card (src/app/paylasim/egitim), for every page that wears its aubergine. */
+export const egitimOg = { url: "/paylasim/egitim", width: 1200, height: 630, alt: "Sayos Eğitim" };
+
 const orgId = `${SITE_URL}/#organization`;
 
 export function organizationLd(): WithContext<Organization> {

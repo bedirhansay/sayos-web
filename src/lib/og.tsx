@@ -5,8 +5,9 @@ import { ImageResponse } from "next/og";
 
 export const ogSize = { width: 1200, height: 630 };
 
-/** Branded share card: pine field, the Sayos lockup, one headline. */
-export async function ogImage({ title, kicker }: { title: string; kicker: string }) {
+/** Branded share card: pine field (aubergine for Eğitim, owner 2026-12-17), the Sayos lockup, one headline. */
+export async function ogImage({ title, kicker, theme }: { title: string; kicker: string; theme?: "egitim" }) {
+  const egitim = theme === "egitim";
   const [bold, semi, mark] = await Promise.all([
     readFile(join(process.cwd(), "src/assets/PJS-800.ttf")),
     readFile(join(process.cwd(), "src/assets/PJS-600.ttf")),
@@ -22,7 +23,9 @@ export async function ogImage({ title, kicker }: { title: string; kicker: string
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 80px",
-          background: "radial-gradient(90% 90% at 80% 110%, #14625b 0%, #0a2b28 45%, #061b19 100%)",
+          background: egitim
+            ? "radial-gradient(90% 90% at 80% 110%, #6e2a71 0%, #2c0b2d 45%, #1c061d 100%)"
+            : "radial-gradient(90% 90% at 80% 110%, #14625b 0%, #0a2b28 45%, #061b19 100%)",
           color: "#f8f6ef",
           fontFamily: "Jakarta",
         }}
@@ -32,7 +35,7 @@ export async function ogImage({ title, kicker }: { title: string; kicker: string
           <img src={`data:image/svg+xml;base64,${mark}`} height={60} width={226} alt="Sayos" />
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
-          <div style={{ fontSize: 28, fontWeight: 600, color: "#e3b261" }}>{kicker}</div>
+          <div style={{ fontSize: 28, fontWeight: 600, color: egitim ? "#e6c0e6" : "#e3b261" }}>{kicker}</div>
           <div style={{ fontSize: title.length > 48 ? 60 : 72, fontWeight: 800, lineHeight: 1.05, letterSpacing: -2.5, maxWidth: 1000 }}>
             {title}
           </div>

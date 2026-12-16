@@ -81,7 +81,7 @@ const problems: Problem[] = [
  */
 function Row({ p: { icon: Icon, said, answer, href, link }, first }: { p: Problem; first?: boolean }) {
   return (
-    <li>
+    <li className={href === "/sectors/education-and-courses" ? "tema-egitim" : undefined}>
       <Link
         href={href}
         data-first-more={first || undefined}

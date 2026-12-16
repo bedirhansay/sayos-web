@@ -230,9 +230,9 @@ const faces: {
     text: "Sınıflar, ders programı, yoklama, sınav ve ödev. Veli çocuğunu portaldan izler, öğretmene oradan yazar.",
     cta: "Eğitim’i inceleyin",
     phone: {
-      src: "/media/egitim-modul/veli-ana-tel.webp",
-      alt: "Veli portalı telefonda: çocuklar, devam ve ödeme. Örnek veri.",
-      time: "09.41",
+      src: "/media/egitim-modul/lila/veli-ana.webp",
+      alt: "Veli portalı telefonda: iki çocuk, günün dersleri, devam, ödev, son sınav ve mesajlar. Örnek veri.",
+      time: "08.15",
     },
   },
 ];
@@ -305,7 +305,8 @@ export default function HomePage() {
           </ul>
           <ul className="mt-4 grid gap-4 md:grid-cols-2">
             {faces.map((f) => (
-              <li key={f.href}>
+              // Eğitim's card wears its aubergine like every Eğitim page (owner 2026-12-17).
+              <li key={f.href} className={f.href === "/solutions/education" ? "tema-egitim" : undefined}>
                 <Link
                   href={f.href}
                   className="group grid h-full gap-5 rounded-2xl border border-line bg-surface p-7 transition-colors hover:border-brand/50 sm:grid-cols-[minmax(0,1fr)_8.5rem] sm:items-center"

@@ -961,7 +961,8 @@ video::cue {
   --color-brand-100: rgb(110 42 113 / 0.12);
 }
 :is(.tema-egitim, main:has(> [data-tema="egitim"])) :is(.on-dark, .band-dark),
-.tema-egitim:is(.on-dark, .band-dark) {
+.tema-egitim:is(.on-dark, .band-dark),
+:is(.on-dark, .band-dark) .tema-egitim {
   --color-paper: #1c061d;
   --color-surface: #220a24;
   --color-mist: #2c0b2d;

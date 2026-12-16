@@ -284,8 +284,8 @@ export const mainNav: NavGroup[] = [
               icon: GraduationCap,
               tone: "mist",
               phone: {
-                src: "/media/egitim-modul/veli-ana-tel.webp",
-                time: "09:41",
+                src: "/media/egitim-modul/lila/veli-ana.webp",
+                time: "08:15",
               },
             },
           ],
@@ -319,8 +319,8 @@ export const mainNav: NavGroup[] = [
         href: "/sectors/education-and-courses",
         cta: "Sektöre bakın",
         phone: {
-          src: "/media/egitim-modul/veli-ana-tel.webp",
-          time: "09:41",
+          src: "/media/egitim-modul/lila/veli-ana.webp",
+          time: "08:15",
         },
       },
       foot: "Her sektör sayfasında Sayos’un orada ne yaptığı açıkça yazar.",

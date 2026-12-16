@@ -12,13 +12,13 @@ import { JsonLd } from "@/components/JsonLd";
 import { SectionJumps } from "@/components/SectionJumps";
 import { addons } from "@/content/addons";
 import { sectorBySlug, sectors } from "@/content/sectors";
-import { faqLd, pageMetadata } from "@/lib/seo";
+import { egitimOg, faqLd, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 const tones: CaseTone[] = ["sage", "cream", "pine", "mist"];
 
 /** Each sector opens on the real demo-office screen of the work it does most (no drawn mock-ups). */
-const shots: Record<string, { src: string; alt: string; label: string; phone?: string; width?: number; height?: number }> = {
+const shots: Record<string, { src: string; alt: string; label: string; phone?: string; phoneAlt?: string; width?: number; height?: number }> = {
   task: { src: "/media/home/s2-gorev.webp", alt: "Sayos’ta görev listesi. Örnek veri.", label: "görevler", phone: "/media/home/s2-gorev-tel.webp" },
   meetings: { src: "/media/home/s3-gorusme.webp", alt: "Sayos’ta müşteri görüşmeleri. Örnek veri.", label: "görüşmeler", phone: "/media/home/s3-gorusme-tel.webp" },
   plan: { src: "/media/cozumler/finans-planlar.webp", alt: "Sayos’ta tahsilat planları: sıradaki taksit, tahsil edilen ve kalan. Örnek veri.", label: "tahsilat planları" },
@@ -30,6 +30,8 @@ const shots: Record<string, { src: string; alt: string; label: string; phone?: s
   approvals: { src: "/media/home/s5-puantaj.webp", alt: "Sayos’ta devam takibi: personelin çalıştığı günler. Örnek veri.", label: "devam takibi", phone: "/media/home/s5-puantaj-tel.webp" },
   fleet: { src: "/media/cozumler/filo.webp", alt: "Sayos’ta araç ve sefer kârlılığı. Örnek veri.", label: "filo" },
   project: { src: "/screens/project.webp", alt: "Sayos proje detayı: ilerleme, bütçe, ekip ve görevler. Örnek veri.", label: "proje", width: 2000, height: 1250 },
+  // Shot in the live test firm (Lila Bahçe Okulları), aubergine like every Eğitim page.
+  education: { src: "/media/egitim-modul/lila/yonetici-ogrenci.webp", alt: "Sayos Eğitim: öğrenci kartı; sınıf, veli ve portal durumu, devam, son sınav, ödevler, ödeme ve bu haftanın programı. Örnek veri.", label: "öğrenci kartı", phone: "/media/egitim-modul/lila/veli-ana.webp", phoneAlt: "Veli portalı telefonda: iki çocuk, günün dersleri, devam, ödev, son sınav ve mesajlar. Örnek veri.", width: 2400, height: 1500 },
   contracts: { src: "/screens/contracts.webp", alt: "Sayos sözleşmeler listesi: bitiş tarihi ve kalan süre. Örnek veri.", label: "sözleşmeler", width: 2000, height: 1250 },
 };
 
@@ -45,6 +47,7 @@ export async function generateMetadata({ params }: PageProps<"/sectors/[slug]">)
     path: `/sectors/${s.slug}`,
     title: s.seo.title,
     description: s.seo.description,
+    ...(s.slug === "education-and-courses" ? { image: egitimOg } : {}),
   });
 }
 
@@ -68,6 +71,8 @@ export default async function SectorPage({ params }: PageProps<"/sectors/[slug]"
 
   return (
     <>
+      {/* Eğitim's sector page wears the module's aubergine (owner 2026-12-17; `.tema-egitim` in globals.css). */}
+      {s.slug === "education-and-courses" && <span hidden data-tema="egitim" />}
       <JsonLd data={faqLd(faq)} />
       <section className="hero-tint pb-14 pt-[104px] md:pb-20 md:pt-[120px]">
         <div className="wrap grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
@@ -99,7 +104,7 @@ export default async function SectorPage({ params }: PageProps<"/sectors/[slug]"
             tone={tone}
             priority
             screen={{ src: m.src, alt: m.alt, width: m.width ?? 2400, height: m.height ?? 1520 }}
-            phone={m.phone ? { src: m.phone, alt: `Aynı ekran telefonda: ${m.label}.`, time: "10:30" } : undefined}
+            phone={m.phone ? { src: m.phone, alt: m.phoneAlt ?? `Aynı ekran telefonda: ${m.label}.`, time: "10:30" } : undefined}
           />
         </div>
       </section>

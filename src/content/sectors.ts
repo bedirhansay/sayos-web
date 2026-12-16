@@ -16,7 +16,7 @@ export type Sector = {
   uses: { solution: Solution["slug"]; points: Point[] }[];
   /** Add-ons that matter for this sector. */
   addons?: string[];
-  mock: "task" | "meetings" | "plan" | "stock" | "cari" | "cariList" | "package" | "offer" | "approvals" | "fleet" | "project" | "contracts";
+  mock: "task" | "meetings" | "plan" | "education" | "stock" | "cari" | "cariList" | "package" | "offer" | "approvals" | "fleet" | "project" | "contracts";
   /** What Sayos does not do for this sector, said plainly on the page. */
   /** Work a sector keeps doing in the program it already uses; said as "yan yana çalışır", never "yok" (owner 2026-12-09). */
   notDone: string[];
@@ -479,7 +479,7 @@ export const sectors: Sector[] = [
       },
     ],
     addons: ["Eğitim", "Müşteri portalı", "E-posta"],
-    mock: "plan",
+    mock: "education",
     notDone: ["Kartla online ödeme", "e-Okul"],
     faq: [
       {

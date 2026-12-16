@@ -17,7 +17,7 @@ import { addonBySlug, addons } from "@/content/addons";
 import { featureBySlug } from "@/content/features";
 import { sectors } from "@/content/sectors";
 import { solutionBySlug, solutions, type Solution } from "@/content/solutions";
-import { faqLd, pageMetadata } from "@/lib/seo";
+import { egitimOg, faqLd, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 type Phone = { src: string; alt: string; time: string };
@@ -62,7 +62,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/solutions/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const a = addonBySlug(slug);
-  if (a) return pageMetadata({ path: `/solutions/${a.slug}`, title: a.seo.title, description: a.seo.description });
+  if (a)
+    return pageMetadata({
+      path: `/solutions/${a.slug}`,
+      title: a.seo.title,
+      description: a.seo.description,
+      ...(a.theme === "egitim" ? { image: egitimOg } : {}),
+    });
   const s = solutionBySlug(slug);
   if (!s) return {};
   return pageMetadata({
