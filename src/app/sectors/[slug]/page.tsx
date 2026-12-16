@@ -68,11 +68,12 @@ export default async function SectorPage({ params }: PageProps<"/sectors/[slug]"
 
   const m = shots[s.mock];
   const tone = tones[sectors.indexOf(s) % tones.length];
+  const egitim = s.slug === "education-and-courses";
 
   return (
     <>
       {/* Eğitim's sector page wears the module's aubergine (owner 2026-12-17; `.tema-egitim` in globals.css). */}
-      {s.slug === "education-and-courses" && <span hidden data-tema="egitim" />}
+      {egitim && <span hidden data-tema="egitim" />}
       <JsonLd data={faqLd(faq)} />
       <section className="hero-tint pb-14 pt-[104px] md:pb-20 md:pt-[120px]">
         <div className="wrap grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
@@ -175,7 +176,11 @@ export default async function SectorPage({ params }: PageProps<"/sectors/[slug]"
       {/* Owner 2026-12-09: the other sectors get their own band and cards, apart from the questions. */}
       <section aria-labelledby="diger-sektorler" className="bg-paper">
         <div className="wrap py-14 md:py-20">
-          <div data-wm="Sektörler" className="wm grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
+          {/* No large faint word behind the heading on Eğitim's page: there it read as a clash (owner 2026-12-17). */}
+          <div
+            data-wm={egitim ? undefined : "Sektörler"}
+            className={`${egitim ? "" : "wm "}grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end`}
+          >
             <h2 id="diger-sektorler" className="title">
               Diğer sektörler
             </h2>
