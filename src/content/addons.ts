@@ -452,7 +452,7 @@ export const addons: Addon[] = [
     },
     title: "Yoklama telefondan, not ve taksit velinin cebinde",
     lead: "Öğrencilerinizi, sınıflarınızı ve ders programınızı Sayos’ta tutarsınız. Öğretmen yoklamayı telefondan alır, sınav ve ödevi girer; veli çocuğunun programını, yoklamasını, notlarını ve taksitlerini portaldan görür.",
-    screen: { src: "/media/egitim-modul/ogrenci.webp", alt: "Sayos Eğitim: öğrenci kartı; veli, devam, ödeme, haftalık program ve kardeşler. Örnek veri.", width: 2400, height: 1500 },
+    screen: { src: "/media/egitim-modul/ogrenci.webp", alt: "Sayos Eğitim: öğrenci kartı; veli ve portal durumu, devam, son sınav, ödevler, ödeme ve haftalık program. Örnek veri.", width: 2400, height: 1500 },
     phone: { src: "/media/egitim-modul/veli-teslim-tel.webp", alt: "Veli portalı telefonda: iki çocuk, çıkış saati, Geliyorum ve Geldim, Başkası alacak; altında bugünkü ders ve ödev. Örnek veri.", time: "09.41" },
     when: [
       "Yoklama kâğıtta, devamsızlığı ay sonunda sayıyorsunuz.",
@@ -537,7 +537,7 @@ export const addons: Addon[] = [
     lead: "Telefonla, yüz yüze ya da firmanızın randevu sayfasından gelen randevuyu boş saatlerden verirsiniz; kim, ne zaman, hangi hizmet için geliyor tek listede durur. Saati geçen randevuyu Geldi ya da Gelmedi diye işaretlersiniz.",
     screen: {
       src: "/media/randevu/randevu.webp",
-      alt: "Sayos’ta randevular: saat, müşteri, hizmet, kişi ve durum; biri onay bekliyor. Örnek veri.",
+      alt: "Sayos’ta randevular gün gün: haftanın günleri ve randevu sayıları, bugünün randevuları, hafta özeti ve onay bekleyen talep. Örnek veri.",
       width: 2400,
       height: 1500,
     },
