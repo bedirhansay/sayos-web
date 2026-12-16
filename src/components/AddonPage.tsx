@@ -65,8 +65,9 @@ export function AddonPage({ a }: { a: Addon }) {
           )
         }
         jumps={[
-          ...(film ? [{ href: "#film", label: "Tanıtım filmi" }] : []),
+          // A page with "Kim ne yapar" shows the visitor their own part first, the film after it (owner 2026-12-17).
           ...(a.personas ? [{ href: "#kim-ne-yapar", label: "Kim ne yapar" }] : []),
+          ...(film ? [{ href: "#film", label: "Tanıtım filmi" }] : []),
           { href: "#ne-zaman", label: "Ne zaman gerekir" },
           ...(a.personas ? [] : [{ href: "#neler-var", label: "Neler var" }]),
           { href: "#nasil-acilir", label: "Nasıl açılır" },
@@ -74,13 +75,17 @@ export function AddonPage({ a }: { a: Addon }) {
         ]}
       />
 
-      {film && <FilmSection film={film} />}
-
       {a.personas && <Personas a={a} />}
+
+      {film && <FilmSection film={film} />}
 
       <section aria-labelledby="ne-zaman" className="bg-surface">
         <div className="wrap py-14 md:py-20">
-          <div data-wm="Ne zaman" className="wm max-w-2xl">
+          {/* The large faint word behind the heading is dropped where "Kim ne yapar" precedes it: there it read as a clash. */}
+          <div
+            data-wm={a.personas ? undefined : "Ne zaman"}
+            className={a.personas ? "max-w-2xl" : "wm max-w-2xl"}
+          >
             <h2 id="ne-zaman" className="title">
               Ne zaman gerekir
             </h2>
