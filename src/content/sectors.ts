@@ -458,6 +458,7 @@ export const sectors: Sector[] = [
       { pain: "Ders programı Excel’de hazırlanıp velilere tek tek gönderiliyor.", term: "Ders programı", text: "sınıfa girilen program her öğrencinin programına düşer; öğretmen ya da derslik çakışırsa satırda uyarılır.", href: "/solutions/education" },
       { pain: "Yoklama kâğıtta tutuluyor, devamsızlık ay sonunda sayılıyor.", term: "Yoklama", text: "öğretmen telefondan alır; herkes Geldi gelir, yalnız gelmeyene dokunulur. Veli portaldan görür.", href: "/solutions/education" },
       { pain: "Sınav sonucu ve ödev velilere tek tek mesajla yazılıyor.", term: "Sınav, ödev, karne", text: "sonuçlar girilir, yayınladığınız an veli portalda görür.", href: "/solutions/education" },
+      { pain: "Çıkışta çocuğu kimin aldığı telefonla, sözlü konuşuluyor.", term: "Öğrenci teslim", text: "veli portaldan Geliyorum der, personel listede görür ve teslim eder; başkası alacaksa o güne özel kod. Her teslim kayıtta, veliler bildirim alır.", href: "/solutions/education" },
       { pain: "Veliler borcunu, programı ve duyuruyu öğrenmek için kurumu arıyor.", term: "Veli portalı", text: "veli e-postasına gelen kodla girer; programı, yoklamayı, notları, taksitleri ve duyuruları kendisi görür.", href: "/solutions/customer-portal" },
     ],
     uses: [

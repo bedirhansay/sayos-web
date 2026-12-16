@@ -411,9 +411,10 @@ export const addons: Addon[] = [
       { term: "Şifresiz giriş", text: "Müşteri e-postasına gelen kodla ya da sizin gönderdiğiniz bağlantıyla girer; cihazı hatırlanır." },
       { term: "Hesabım", text: "Bakiye, sıradaki ödeme ve kaç gün kaldığı, taksitler ve canlı hesap ekstresi." },
       { term: "Ödedim bildirimi", text: "Müşteri ödediğini ya da ödeyeceği tarihi bildirir; bildirim size düşer, siz onaylarsınız." },
+      { term: "Bilgilerim", text: "Müşteri adını, telefonunu, adresini ve fatura bilgisini kendisi günceller; her değişiklik cari kartının geçmişinde görünür." },
       { term: "Belgeler ve teklifler", text: "Yalnız Portalda olarak işaretlediğiniz belgeler görünür; gönderdiğiniz teklifleri açıp yanıtlar." },
       { term: "Duyurular", text: "Müşterilerinize duyuru yayınlarsınız; önemli olanı üste sabitler, kimin okuduğunu görürsünüz." },
-      { term: "Firmanızın görünümü", text: "Portal firmanızın adı ve logosuyla açılır; telefonda uygulama gibi kullanılır." },
+      { term: "Firmanızın görünümü", text: "Portal firmanızın adı, logosu ve renginde açılır; telefonda uygulama gibi kullanılır." },
     ],
     open: [
       request,
@@ -463,9 +464,17 @@ export const addons: Addon[] = [
       { term: "Sınıflar ve program", text: "Sınıflar, öğretmenleri ve haftalık ders programı; çakışan ders satırda uyarılır." },
       { term: "Yoklama", text: "Öğretmen bugünkü dersini açar, herkes Geldi gelir; gelmeyene dokunur, kaydeder." },
       { term: "Sınav, ödev, karne", text: "Sonuçlar ve ödevler girilir; veli yalnız sizin yayınladığınızı görür." },
+      {
+        term: "Öğrenci teslim",
+        text: "Çıkışta veli portaldan Geliyorum, kapıya varınca Geldim der; görevli telefonundaki bekleyenler listesinde görür, Teslim et der. Kim, ne zaman, kime teslim etti kayıtta kalır; bütün velilere bildirim gider.",
+      },
+      {
+        term: "Başkası alacaksa",
+        text: "Veli o güne özel, tek kullanımlık 6 haneli kod üretir; personel kodu girer, kimlikteki adı kontrol eder. Dede ya da servis gibi sürekli alan kişiyi veli bir kez yetkili ekler, kod istenmez.",
+      },
       { term: "Etkinlikler", text: "Gezi ya da gösteriyi sınıfa veya öğrenciye açarsınız; veli portaldan Geliyor ya da Gelmiyor der; ücretliyse Borç yaz ile gelenlerin carisine borç işlenir." },
       { term: "Duyurular", text: "Duyuruyu bütün velilere ya da seçtiğiniz sınıflara yayınlarsınız; kimin okuduğunu görürsünüz." },
-      { term: "Mesajlar", text: "Veli öğretmene portaldan yazar; yazışma öğrenciye bağlı kalır, öğrenci kartından açılır." },
+      { term: "Mesajlar", text: "Veli portalda Mesajlar’daki + düğmesiyle çocuğunun öğretmenine yazar; yazışma öğrenciye bağlı kalır, öğrenci kartından açılır." },
       { term: "Taksitler", text: "Kayıt ücreti öğrenciye bağlı ödeme planıdır; tahsilat cari bakiyesine işlenir." },
       { term: "Öğretmen rolü", text: "Öğretmen yalnız atandığı sınıfların öğrencilerini görür; velinin bakiyesini, ekstresini ve taksitlerini görmez." },
     ],
@@ -486,6 +495,14 @@ export const addons: Addon[] = [
       {
         q: "Öğretmen velinin borcunu görür mü?",
         a: "Hayır. Öğretmen yalnız atandığı sınıfların yoklamasını, ödevini ve sınavını görür; velinin bakiyesi, ekstresi ve taksitleri görünmez.",
+      },
+      {
+        q: "Çocuğu okuldan kimin aldığı nasıl kayda geçer?",
+        a: "Veli portalda Geliyorum ya da Geldim der; sınıf öğretmenine ve görevliye bildirim gider, bekleyen veli personelin listesine düşer. Personel çocuğu verince Teslim et der; kayıt kimin, kaçta, kime teslim ettiğini tutar ve bütün velilere “teslim edildi” bildirimi gider. Portalı olmayan veli için personel elle teslim yapar.",
+      },
+      {
+        q: "Kod tutmazsa ya da çocuğu almaması gereken biri gelirse?",
+        a: "Kod tutmazsa ekran veliyi aramanızı söyler ve velinin telefonunu gösterir; beş yanlış denemede kod kilitlenir. Kurum bir veliyi o öğrenci için Teslim alamaz olarak işaretleyebilir; o veli portaldan talep açamaz, elle teslimde personele kırmızı uyarı çıkar. Son karar her zaman personeldedir.",
       },
       {
         q: "Sayos AI öğrenci bilgilerini okur mu?",
@@ -524,7 +541,7 @@ export const addons: Addon[] = [
       width: 2400,
       height: 1500,
     },
-    phone: { src: "/media/randevu/randevu-tel.webp", alt: "Firmanın randevu sayfası telefonda: hizmet, kiminle, gün ve boş saatler. Örnek veri.", time: "09.41" },
+    phone: { src: "/media/randevu/randevu-tel.webp", alt: "Firmanın randevu sayfası telefonda, firmanın renginde: hizmet, gün kartları ve sabah / öğleden sonra boş saatler. Örnek veri.", time: "09.41" },
     when: [
       "Randevuları defterde ya da telefonun takviminde tutuyorsunuz.",
       "Müşteri boş saat sormak için arıyor, siz takvime bakıp geri dönüyorsunuz.",
@@ -537,7 +554,7 @@ export const addons: Addon[] = [
       },
       {
         term: "Randevu sayfası",
-        text: "Müşteri hizmeti, kişiyi ve boş saati seçer, adını ve telefonunu yazar. En erken ve en geç ne zamana randevu alınacağını siz belirlersiniz.",
+        text: "Müşteri üç adımda alır: hizmeti seçer, gün kartlarından günü, sabah ve öğleden sonra diye ayrılmış boş saatlerden birini; sonra adını ve telefonunu yazar. Sayfa firmanızın renginde açılır; en erken ve en geç ne zamana randevu alınacağını siz belirlersiniz.",
       },
       {
         term: "Onay, iptal, taşıma",
