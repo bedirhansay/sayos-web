@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
 import Link from "next/link";
 
 import { CasePanel } from "@/components/CaseRow";
@@ -8,6 +8,7 @@ import { Faq } from "@/components/Faq";
 import { FaqHead } from "@/components/FaqHead";
 import { FilmSection } from "@/components/FilmSection";
 import { JsonLd } from "@/components/JsonLd";
+import { OpenOnWide } from "@/components/OpenOnWide";
 import { SolutionHero } from "@/components/SolutionHero";
 import { StepPoints } from "@/components/StepPoints";
 import type { Addon } from "@/content/addons";
@@ -67,7 +68,7 @@ export function AddonPage({ a }: { a: Addon }) {
           ...(film ? [{ href: "#film", label: "Tanıtım filmi" }] : []),
           ...(a.personas ? [{ href: "#kim-ne-yapar", label: "Kim ne yapar" }] : []),
           { href: "#ne-zaman", label: "Ne zaman gerekir" },
-          { href: "#neler-var", label: "Neler var" },
+          ...(a.personas ? [] : [{ href: "#neler-var", label: "Neler var" }]),
           { href: "#nasil-acilir", label: "Nasıl açılır" },
           { href: "#sorular", label: "Sorular" },
         ]}
@@ -108,6 +109,7 @@ export function AddonPage({ a }: { a: Addon }) {
         </div>
       </section>
 
+      {!a.personas && (
       <section aria-labelledby="neler-var" className="bg-mist">
         <div className="wrap py-14 md:py-20">
           <h2 id="neler-var" className="title">
@@ -133,6 +135,7 @@ export function AddonPage({ a }: { a: Addon }) {
           </ul>
         </div>
       </section>
+      )}
 
       <section aria-labelledby="nasil-acilir" className="bg-surface">
         <div className="wrap grid gap-8 py-14 md:py-20 lg:grid-cols-[minmax(0,0.34fr)_minmax(0,0.66fr)] lg:gap-16">
@@ -171,13 +174,15 @@ export function AddonPage({ a }: { a: Addon }) {
 }
 
 /**
- * "Kim ne yapar": one row per person (Eğitim: Yönetici, Veli, Kurum personeli), their own screen beside what they do.
- * Rows without a screen on the site yet (Kurum personeli) give the whole width to the list; no motion.
+ * "Kim ne yapar": one block per person (Eğitim: Yönetici, Veli, Kurum personeli), split into 3–4 work headings, each
+ * beside its own screen (owner 2026-12-17: "çok detaylı"). Phones fold the headings (first one open), wide screens
+ * open them all (OpenOnWide). No motion.
  */
 function Personas({ a }: { a: Addon }) {
   const personas = a.personas ?? [];
   return (
-    <section aria-labelledby="kim-ne-yapar" className="bg-surface">
+    <section id="kim" aria-labelledby="kim-ne-yapar" className="bg-surface">
+      <OpenOnWide scope="kim" />
       <div className="wrap py-14 md:py-20">
         <div className="max-w-2xl">
           <h2 id="kim-ne-yapar" className="title">
@@ -198,63 +203,66 @@ function Personas({ a }: { a: Addon }) {
             </a>
           ))}
         </nav>
-        <div className="mt-10">
-          {personas.map((p, i) => {
-            const panel = p.screen ? (
-              <CasePanel tone="pine" screen={p.screen} phone={p.phone} className="aspect-[16/11]" />
-            ) : p.phone ? (
-              <div className="case-panel case-panel-cream grid aspect-[4/3] place-items-center lg:aspect-[16/11]">
-                <PhoneFrame time={p.phone.time} className="!static w-[46%] translate-y-[16%] lg:w-[38%]">
-                  <Image
-                    src={p.phone.src}
-                    alt={p.phone.alt}
-                    width={1170}
-                    height={2532}
-                    sizes="240px"
-                    className="block h-auto w-full"
-                  />
-                </PhoneFrame>
-              </div>
-            ) : null;
-            const words = (
-              <div className="min-w-0">
-                <p className="text-[0.8rem] font-semibold uppercase tracking-[0.08em] text-brass">
-                  {String(i + 1).padStart(2, "0")}
-                </p>
-                <h3 className="mt-2 font-display text-[1.6rem] font-bold leading-tight tracking-[-0.01em]">
-                  {p.name}
-                </h3>
-                <p className="mt-3 max-w-xl text-muted">{p.lead}</p>
-                <ul
-                  className={`mt-6 grid gap-x-8 gap-y-4 ${panel ? "" : "md:grid-cols-2 lg:grid-cols-3"}`}
+        {personas.map((p, i) => (
+          <article key={p.key} id={`kim-${p.key}`} className="scroll-mt-24 border-t border-line pt-10 mt-12 md:pt-14 md:mt-16">
+            <p className="text-[0.8rem] font-semibold uppercase tracking-[0.08em] text-brass">
+              {String(i + 1).padStart(2, "0")}
+            </p>
+            <h3 className="mt-2 font-display text-[1.9rem] font-bold leading-tight tracking-[-0.01em]">{p.name}</h3>
+            <p className="mt-3 max-w-2xl text-muted">{p.lead}</p>
+            <div className="mt-6 lg:mt-10">
+              {p.groups.map((g, j) => (
+                <details
+                  key={g.title}
+                  open={j === 0}
+                  className="group border-t border-line first:border-t-0 lg:border-t-0 lg:py-8"
                 >
-                  {p.items.map((it) => (
-                    <li key={it.term} className="flex gap-3">
-                      <Check aria-hidden size={18} className="mt-[3px] shrink-0 text-brand" />
-                      <span className="min-w-0">
-                        <span className="font-semibold">{it.term}</span>
-                        <span className="block text-[0.95rem] leading-relaxed text-muted">{it.text}</span>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-            return (
-              <article
-                key={p.key}
-                id={`kim-${p.key}`}
-                className={`grid items-start gap-8 border-t border-line py-10 first:border-t-0 first:pt-0 md:py-14 ${
-                  panel ? "lg:grid-cols-2 lg:gap-16" : ""
-                }`}
-              >
-                {panel && <div className={`min-w-0 lg:sticky lg:top-28 ${i % 2 ? "lg:order-2" : ""}`}>{panel}</div>}
-                {words}
-              </article>
-            );
-          })}
-        </div>
+                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 lg:hidden [&::-webkit-details-marker]:hidden">
+                    <span className="font-display text-[1.15rem] font-bold">{g.title}</span>
+                    <ChevronDown aria-hidden size={20} className="shrink-0 text-brand group-open:rotate-180" />
+                  </summary>
+                  <div className="grid items-center gap-6 pb-8 lg:grid-cols-2 lg:gap-16 lg:pb-0">
+                    <div className={`min-w-0 ${j % 2 ? "lg:order-2" : ""}`}>
+                      <Shot shot={g.shot} />
+                    </div>
+                    <div className="min-w-0">
+                      <h4 className="hidden font-display text-[1.4rem] font-bold leading-tight lg:block">{g.title}</h4>
+                      <ul className="grid gap-4 lg:mt-5">
+                        {g.items.map((it) => (
+                          <li key={it.term} className="flex gap-3">
+                            <Check aria-hidden size={18} className="mt-[3px] shrink-0 text-brand" />
+                            <span className="min-w-0">
+                              <span className="font-semibold">{it.term}</span>
+                              <span className="block text-[0.95rem] leading-relaxed text-muted">{it.text}</span>
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </details>
+              ))}
+            </div>
+          </article>
+        ))}
       </div>
     </section>
+  );
+}
+
+type GroupShot = NonNullable<Addon["personas"]>[number]["groups"][number]["shot"];
+
+/** A heading's screen: the desktop app in the case panel, a portal in a phone on a cream panel. */
+function Shot({ shot }: { shot: GroupShot }) {
+  if (shot.kind === "screen")
+    return (
+      <CasePanel tone="pine" screen={{ src: shot.src, alt: shot.alt, width: 2400, height: 1500 }} className="aspect-[16/11]" />
+    );
+  return (
+    <div className="case-panel case-panel-cream grid aspect-[4/3] grid-cols-1 place-items-center overflow-hidden lg:aspect-[16/11]">
+      <PhoneFrame time={shot.time} className="!static !w-[46%] translate-y-[16%] lg:!w-[38%]">
+        <Image src={shot.src} alt={shot.alt} width={1170} height={2532} sizes="240px" className="block h-auto w-full" />
+      </PhoneFrame>
+    </div>
   );
 }

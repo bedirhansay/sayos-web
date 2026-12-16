@@ -1029,3 +1029,11 @@ video::cue {
   -webkit-background-clip: text;
   background-clip: text;
 }
+
+/* The header's (and phone menu's) "Ücretsiz başlayın" on an Eğitim page: aubergine like the page's own buttons, so a
+   green and a purple main button never stand side by side (owner 2026-12-17). The logo keeps its green. */
+body:has(main > [data-tema="egitim"]) :is(header, #mobil-menu) .btn-brass {
+  --color-cta: #6e2a71;
+  --color-cta-hover: #4a154b;
+  --color-cta-ink: #ffffff;
+}

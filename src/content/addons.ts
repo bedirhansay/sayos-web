@@ -53,13 +53,21 @@ export type Addon = {
     key: string;
     name: string;
     lead: string;
-    screen?: { src: string; alt: string; width: number; height: number };
-    phone?: { src: string; alt: string; time: string };
-    items: { term: string; text: string }[];
+    /** 3–4 work headings, each beside its own screen (owner 2026-12-17: "çok detaylı"). */
+    groups: {
+      title: string;
+      shot:
+        | { kind: "screen"; src: string; alt: string }
+        | { kind: "phone"; src: string; alt: string; time: string };
+      items: { term: string; text: string }[];
+    }[];
   }[];
   /** The page wears the add-on's own colour (Eğitim: aubergine, `.tema-egitim` in globals.css). */
   theme?: "egitim";
 };
+
+/** Eğitim screens shot in the live test firm (Lila Bahçe Okulları, read only), 2026-12-17. */
+const L = "/media/egitim-modul/lila/";
 
 const request =
   "Uygulamada Ayarlar › Modüller’den talep edin ya da bize yazın. Ödeme gelince ek hizmet firmanızda açılır.";
@@ -466,8 +474,8 @@ export const addons: Addon[] = [
     },
     title: "Yoklama telefondan, not ve taksit velinin cebinde",
     lead: "Öğrencilerinizi, sınıflarınızı ve ders programınızı Sayos’ta tutarsınız. Öğretmen yoklamayı telefondan alır, sınav ve ödevi girer; veli çocuğunun programını, yoklamasını, notlarını ve taksitlerini portaldan görür.",
-    screen: { src: "/media/egitim-modul/ogrenci.webp", alt: "Sayos Eğitim: öğrenci kartı; veli ve portal durumu, devam, son sınav, ödevler, ödeme ve haftalık program. Örnek veri.", width: 2400, height: 1500 },
-    phone: { src: "/media/egitim-modul/veli-teslim-tel.webp", alt: "Veli portalı telefonda: iki çocuk, çıkış saati, Geliyorum ve Geldim, Başkası alacak; altında bugünkü ders ve ödev. Örnek veri.", time: "09.41" },
+    screen: { src: L + "yonetici-ogrenci.webp", alt: "Sayos Eğitim: öğrenci kartı; sınıf, veli ve portal durumu, devam, son sınav, ödevler, ödeme ve bu haftanın programı. Örnek veri.", width: 2400, height: 1500 },
+    phone: { src: L + "veli-etkinlik.webp", alt: "Veli portalı telefonda: Yılbaşı Gösterisi daveti; saat, yer ve Katılacak, Katılmayacak. Örnek veri.", time: "08.15" },
     when: [
       "Yoklama kâğıtta, devamsızlığı ay sonunda sayıyorsunuz.",
       "Sınav sonucunu velilere tek tek mesajla yazıyorsunuz.",
@@ -540,50 +548,123 @@ export const addons: Addon[] = [
       {
         key: "yonetici",
         name: "Yönetici",
-        lead: "Kurumun bütününü bilgisayardan yönetir: kaydı açar, programı kurar, tahsilatı ve öğretmen hakedişini izler.",
-        screen: { src: "/media/egitim-modul/ogrenci.webp", alt: "Sayos Eğitim: öğrenci kartı; veli ve portal durumu, devam, son sınav, ödevler, ödeme ve haftalık program. Örnek veri.", width: 2400, height: 1500 },
-        items: [
-          { term: "Kayıt ve deneme dersi", text: "Adayı deneme dersine yazar, kesin kaydı açar; öğrenci velisinin carisine bağlanır." },
-          { term: "Ders programı", text: "Sınıfları, öğretmenleri ve haftalık programı kurar; çakışan ders satırda uyarılır." },
-          { term: "Yoklama", text: "Bütün sınıfların yoklamasını ve öğrencinin devamını öğrenci kartında görür." },
-          { term: "Ödeme planı ve tahsilat", text: "Kayıt ücretini öğrenciye bağlı taksitlere böler; tahsilat cari bakiyesine işlenir." },
-          { term: "Öğretmen hakedişi", text: "Öğretmenin ders ücretini girer; çalıştığı günlerden hakedişi çıkar." },
-          { term: "Sınav ve karne", text: "Sınav sonuçlarını ve karneleri girer; veli yalnız yayınlananı görür." },
-          { term: "Duyuru", text: "Bütün velilere ya da seçtiği sınıflara duyuru yayınlar, kimin okuduğunu görür." },
-          { term: "Sınıf anıları", text: "Paylaşım onayını, indirmeyi ve saklama süresini ayarlardan belirler; okulun geneline kendisi paylaşır." },
-          { term: "Teslim", text: "Çıkışta hangi çocuğu kimin, kaçta aldığı kayıtta kalır." },
+        lead: "Kurumun bütününü bilgisayardan yönetir: kaydı açar, programı kurar, tahsilatı ve öğretmen ücretini izler, velilere yazar.",
+        groups: [
+          {
+            title: "Kayıt ve sınıflar",
+            shot: { kind: "screen", src: L + "yonetici-sinif.webp", alt: "Sayos Eğitim: 3-A sınıfı; öğrenciler, velileri, ödeme durumu ve sınıf öğretmeni. Örnek veri." },
+            items: [
+              { term: "Kayıt ve deneme dersi", text: "Adayı deneme dersine yazar, kesin kaydı açar; öğrenci velisinin carisine bağlanır, kardeşler aynı veli kaydında durur." },
+              { term: "Sınıflar", text: "Sınıfı, sınıf öğretmenini ve dersine giren öğretmenleri belirler; öğrencileri Excel’den içe aktarır." },
+              { term: "Ders programı", text: "Haftalık programı kurar; aynı saate düşen ders satırda uyarılır." },
+            ],
+          },
+          {
+            title: "Her günkü işler",
+            shot: { kind: "screen", src: L + "yonetici-yoklama.webp", alt: "Sayos Eğitim: bugünün yoklaması; ders saatleri, sınıf, öğretmen, öğrenci sayısı ve Yoklama al. Örnek veri." },
+            items: [
+              { term: "Yoklama", text: "Bütün sınıfların bugünkü yoklamasını tek ekranda görür; öğrencinin devamı kartında birikir." },
+              { term: "Öğrenci teslim", text: "Çıkışta hangi çocuğu kimin, kaçta, hangi personelin verdiği kayıtta kalır; bütün velilere bildirim gider." },
+              { term: "Teslim alamaz", text: "Bir veliyi o öğrenci için Teslim alamaz diye işaretler; o veli portaldan talep açamaz, elle teslimde personele kırmızı uyarı çıkar." },
+              { term: "Etkinlikler", text: "Gezi ya da gösteriyi sınıfa veya öğrenciye açar; veli portaldan katılıp katılmayacağını bildirir." },
+            ],
+          },
+          {
+            title: "Para",
+            shot: { kind: "screen", src: L + "yonetici-ucret.webp", alt: "Sayos ayarlarında personel ücret türleri: ders saati, etüt saati, kulüp saati ve özel ders saati ücretleri. Örnek veri." },
+            items: [
+              { term: "Ödeme planı ve tahsilat", text: "Kayıt ücretini öğrenciye bağlı taksitlere böler; tahsilat cari bakiyesine işlenir, geciken taksit sınıf ve öğrenci kartında görünür." },
+              { term: "Etkinlik ücreti", text: "Ücretli etkinlikte Borç yaz ile katılanların carisine borç işlenir." },
+              { term: "Öğretmen ücreti", text: "Ders saati, etüt ya da özel ders ücretini tanımlar; öğretmenin hakedişi çalıştığı derslerden çıkar." },
+            ],
+          },
+          {
+            title: "Karne ve velilerle iletişim",
+            shot: { kind: "screen", src: L + "yonetici-karne.webp", alt: "Sayos Eğitim: karneler; öğrenci, sınıf, doluluk ve Taslak, Onayda, Yayında durumları. Örnek veri." },
+            items: [
+              { term: "Sınav ve karne", text: "Sınav sonuçlarını ve karneleri girer, onaylar; veli yalnız yayınlananı görür." },
+              { term: "Duyuru", text: "Bütün velilere ya da seçtiği sınıflara duyuru yayınlar, kimin okuduğunu görür." },
+              { term: "Mesajlar", text: "Veliyle yazışma öğrenciye bağlı kalır, öğrenci kartından açılır." },
+              { term: "Sınıf anıları", text: "Paylaşım onayını, indirmeyi ve saklama süresini ayarlardan belirler; okulun geneline kendisi paylaşır." },
+            ],
+          },
         ],
       },
       {
         key: "veli",
         name: "Veli",
-        lead: "Telefonundan portala girer; çocuğunun okulda ne yaptığını, ödevini, karnesini ve borcunu tek yerde görür.",
-        phone: { src: "/media/egitim-modul/veli-ana-tel.webp", alt: "Veli portalı telefonda: ana sayfa; çocuğun bugünkü dersleri, ödevi ve duyurular. Örnek veri.", time: "08.15" },
-        items: [
-          { term: "Ana sayfa", text: "Çocuğunun bugünkü dersi, ödevi ve kurumun duyuruları açılışta görünür; kardeşler aynı hesapta." },
-          { term: "Ödev", text: "Öğretmenin verdiği ödevi ve teslim gününü görür." },
-          { term: "Karne", text: "Kurum yayınladığında karne ve sınav sonuçları portala düşer." },
-          { term: "Mesajlar", text: "Çocuğunun öğretmenine yazar; yazışma öğrenciye bağlı kalır." },
-          { term: "Anılar", text: "Sınıftan paylaşılan fotoğrafları görür; hikâyeler 24 saat durur, beğeni ve yorum yoktur." },
-          { term: "Geliyorum / Geldim", text: "Çıkışta yola çıktığını ve kapıya vardığını bildirir; görevli çocuğu hazırlar." },
-          { term: "Teslim kişileri", text: "Dede ya da servis gibi sürekli alan kişiyi bir kez yetkili ekler; o güne özel başkası alacaksa tek kullanımlık kod üretir." },
-          { term: "Belgeler", text: "Kurumun paylaştığı belgeleri portalda görür ve indirir." },
+        lead: "Telefonundan portala girer; çocuğunun okulda ne yaptığını, ödevini, karnesini ve borcunu tek yerde görür. Kardeşler aynı hesapta.",
+        groups: [
+          {
+            title: "Her gün",
+            shot: { kind: "phone", src: L + "veli-ana.webp", alt: "Veli portalı telefonda: iki çocuk, sıradaki ders, günün dersleri, devam, ödev, son sınav ve mesajlar. Örnek veri.", time: "08.15" },
+            items: [
+              { term: "Ana sayfa", text: "Çocuğunun bugünkü dersleri, devamı, ödevi, son sınavı ve okunmamış mesajı açılışta görünür." },
+              { term: "Duyurular ve etkinlikler", text: "Kurumun duyurularını okur; gezi ya da gösteriye katılıp katılmayacağını portaldan bildirir." },
+              { term: "Belgeler", text: "Kurumun paylaştığı belgeleri portalda görür ve indirir." },
+            ],
+          },
+          {
+            title: "Ödev, karne ve anılar",
+            shot: { kind: "phone", src: L + "veli-odev.webp", alt: "Veli portalı telefonda: yapılacak ödevler; ders, açıklama ve son gün. Örnek veri.", time: "08.15" },
+            items: [
+              { term: "Ödev", text: "Öğretmenin verdiği ödevi, açıklamasını ve kaç gün kaldığını görür." },
+              { term: "Sınav ve karne", text: "Kurum yayınladığında sınav sonucu ve karne portala düşer; bildirim gelir." },
+              { term: "Anılar", text: "Sınıftan paylaşılan fotoğrafları görür; hikâyeler 24 saat durur, beğeni ve yorum yoktur." },
+            ],
+          },
+          {
+            title: "Öğretmenle iletişim ve çıkış",
+            shot: { kind: "phone", src: L + "veli-mesaj.webp", alt: "Veli portalı telefonda: çocuğun öğretmenleri ve öğretmenden gelen okunmamış mesaj. Örnek veri.", time: "08.15" },
+            items: [
+              { term: "Mesajlar", text: "Çocuğunun öğretmenlerinden birine dokunup yazar; yazışma öğrenciye bağlı kalır." },
+              { term: "Geliyorum / Geldim", text: "Çıkışta yola çıktığını ve kapıya vardığını bildirir; sınıf öğretmeni ve görevli çocuğu hazırlar." },
+              { term: "Teslim kişileri", text: "Dede ya da servis gibi sürekli alan kişiyi bir kez yetkili ekler, kod istenmez." },
+              { term: "Başkası alacaksa", text: "O güne özel, tek kullanımlık 6 haneli kod üretir; personel kodu girer, kimlikteki adı kontrol eder." },
+            ],
+          },
         ],
       },
       {
         key: "personel",
         name: "Kurum personeli",
-        lead: "Öğretmen kendi portalında yalnız kendi sınıflarını görür; muhasebe ve kayıt görevlisi rolünün izin verdiği kadarını.",
-        items: [
-          { term: "Dersler", text: "Öğretmen bugünkü derslerini ve haftalık programını kendi portalında görür." },
-          { term: "Yoklama", text: "Dersi açar, herkes Geldi gelir; gelmeyene dokunup kaydeder." },
-          { term: "Ödev", text: "Sınıfına ödev verir, teslim gününü belirler." },
-          { term: "Anılar", text: "Sınıftan fotoğrafı telefondan paylaşır; fotoğraf izni olmayan çocuk seçilemez." },
-          { term: "Görevlerim ve taleplerim", text: "Kendisine verilen işleri görür; talebini buradan iletir ve sonucunu izler." },
-          { term: "Öğrenci teslim", text: "Çıkışta bekleyen velileri listede görür, çocuğu verince Teslim et der." },
-          { term: "Sayfam", text: "Öğretmen ücretini, çalıştığı günleri ve izin hakkını görür; izni buradan ister." },
-          { term: "Muhasebe", text: "Rolü izin verirse tahsilatı, taksitleri ve öğretmen hakedişini yönetir." },
-          { term: "Kayıt görevlisi", text: "Rolü izin verirse adayı deneme dersine yazar, kesin kaydı açar ve veliyi portala davet eder." },
+        lead: "Öğretmen kendi portalında yalnız kendi sınıflarını görür; velinin bakiyesini, ekstresini ve taksitlerini görmez. Muhasebe ve kayıt görevlisi rolünün izin verdiği kadarını görür.",
+        groups: [
+          {
+            title: "Günün dersleri ve yoklama",
+            shot: { kind: "phone", src: L + "ogretmen-ana.webp", alt: "Öğretmen portalı telefonda: sıradaki ders ve Yoklama al, bugünkü dersler ve bekleyen işler. Örnek veri.", time: "08.20" },
+            items: [
+              { term: "Dersler", text: "Bugünkü derslerini ve haftalık programını kendi portalında görür." },
+              { term: "Yoklama", text: "Dersi açar, herkes Geldi gelir; gelmeyene dokunup kaydeder." },
+            ],
+          },
+          {
+            title: "Ödev, karne ve anılar",
+            shot: { kind: "phone", src: L + "ogretmen-odev.webp", alt: "Öğretmen portalı telefonda: devam eden ve günü geçen ödevler, kaç öğrencinin işaretlendiği. Örnek veri.", time: "08.20" },
+            items: [
+              { term: "Ödev", text: "Sınıfına ödev verir, teslim gününü belirler; kimin yaptığını işaretler." },
+              { term: "Karne", text: "Kendi sınıfının karnesini doldurur, onaya gönderir." },
+              { term: "Anılar", text: "Sınıftan fotoğrafı telefondan paylaşır; fotoğraf izni olmayan çocuk seçilemez." },
+            ],
+          },
+          {
+            title: "Veliler ve teslim",
+            shot: { kind: "phone", src: L + "ogretmen-mesaj.webp", alt: "Öğretmen portalı telefonda: velilerle yazışmalar; öğrenci, sınıf ve konu. Örnek veri.", time: "08.20" },
+            items: [
+              { term: "Mesajlar", text: "Sınıfındaki öğrencilerin velileriyle yazışır; portalı olmayan veli işaretli görünür." },
+              { term: "Öğrenci teslim", text: "Çıkışta bekleyen velileri listede görür; kod gerekiyorsa girer, çocuğu verince Teslim et der." },
+            ],
+          },
+          {
+            title: "Sayfam ve öteki roller",
+            shot: { kind: "phone", src: L + "ogretmen-sayfam.webp", alt: "Öğretmen portalında Sayfam: alacağı tutar, ayın hakedişi ve çalıştığı günler ders ders. Örnek veri.", time: "08.20" },
+            items: [
+              { term: "Sayfam", text: "Ücretini, ayın hakedişini, çalıştığı günleri ve izin hakkını görür; izni buradan ister." },
+              { term: "Görevlerim ve taleplerim", text: "Kendisine verilen işleri görür; talebini buradan iletir ve sonucunu izler." },
+              { term: "Muhasebe", text: "Rolü izin verirse tahsilatı, taksitleri ve öğretmen hakedişini yönetir." },
+              { term: "Kayıt görevlisi", text: "Rolü izin verirse adayı deneme dersine yazar, kesin kaydı açar ve veliyi portala davet eder." },
+            ],
+          },
         ],
       },
     ],
