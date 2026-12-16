@@ -927,3 +927,105 @@ video::cue {
   color: var(--color-ink);
   background-color: color-mix(in oklab, var(--color-paper) 80%, transparent);
 }
+
+/*
+ * Sayos Eğitim in aubergine (owner 2026-12-17: "Eğitim serisi sitede patlıcan moru olarak görülsün"). Every place that
+ * belongs to Eğitim (its page, sector page, the home block, its cards) sits in `.tema-egitim` — a page marks its
+ * <main> with a hidden `[data-tema="egitim"]` child, so the sections stay main's own children; the rest of the site stays
+ * petrol. Only the palette changes — the same components, the same tokens. Ramp = the app's `purple` brand palette
+ * (app src/lib/utils/brand-theme-util.ts: 950 #1c061d … 600 #6e2a71, 700 #4a154b … 25 #fdf8fd). Text pairs ≥ 4.5:1:
+ * brand #6e2a71 on white 9.4, accent #8e3f91 on white 6.4 / on mist 5.5, muted #5e4b60 on paper 7.5; in the dark
+ * bands brand #e6c0e6 / accent #d197d2 / muted #c9b3ca on #1c061d all ≥ 7.5.
+ */
+:is(.tema-egitim, main:has(> [data-tema="egitim"])) {
+  --color-pine-950: #1c061d;
+  --color-pine-900: #2c0b2d;
+  --color-pine-800: #3b103c;
+  --color-petrol: #4a154b;
+  --color-petrol-600: #6e2a71;
+  --color-sage: #b56ab7;
+  --color-mint: #e6c0e6;
+  --color-brass: #8e3f91;
+  --color-brass-300: #6e2a71;
+  --color-cta: #6e2a71;
+  --color-cta-hover: #4a154b;
+  --color-cta-ink: #ffffff;
+  --color-paper: #f9f6f9;
+  --color-surface: #ffffff;
+  --color-mist: #f3eaf3;
+  --color-ink: #1f0f20;
+  --color-muted: #5e4b60;
+  --color-line: rgb(110 42 113 / 0.16);
+  --color-brand: #6e2a71;
+  --color-brand-50: rgb(110 42 113 / 0.06);
+  --color-brand-100: rgb(110 42 113 / 0.12);
+}
+:is(.tema-egitim, main:has(> [data-tema="egitim"])) :is(.on-dark, .band-dark),
+.tema-egitim:is(.on-dark, .band-dark) {
+  --color-paper: #1c061d;
+  --color-surface: #220a24;
+  --color-mist: #2c0b2d;
+  --color-ink: #f6eef6;
+  --color-muted: #c9b3ca;
+  --color-line: rgb(230 192 230 / 0.13);
+  --color-brand: #e6c0e6;
+  --color-brand-50: rgb(230 192 230 / 0.09);
+  --color-brand-100: rgb(230 192 230 / 0.16);
+  --color-brass: #d197d2;
+  --color-brass-300: #f3dff3;
+  --color-cta: #d197d2;
+  --color-cta-hover: #e6c0e6;
+  --color-cta-ink: #2c0b2d;
+}
+:is(.tema-egitim, main:has(> [data-tema="egitim"])) :is(.ui, .frame) {
+  --color-paper: #1d0b1f;
+  --color-surface: #26102a;
+  --color-mist: #2f1532;
+  --color-ink: #f6eef6;
+  --color-muted: #c9b3ca;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-brand: #d197d2;
+  --color-brand-50: rgb(209 151 210 / 0.1);
+  --color-brand-100: rgb(209 151 210 / 0.18);
+  --color-brass: #d197d2;
+  --color-brass-300: #f3dff3;
+}
+:is(.tema-egitim, main:has(> [data-tema="egitim"])) .band-dark,
+.tema-egitim.band-dark {
+  background:
+    radial-gradient(50% 70% at 12% 100%, rgb(209 151 210 / 0.1), transparent 70%),
+    radial-gradient(45% 70% at 92% 0%, rgb(110 42 113 / 0.32), transparent 70%),
+    #150616;
+}
+:is(.tema-egitim, main:has(> [data-tema="egitim"])) .hero-tint,
+.tema-egitim.hero-tint {
+  background:
+    radial-gradient(900px 600px at 12% -8%, rgb(110 42 113 / 0.12), transparent 70%),
+    radial-gradient(700px 520px at 92% 18%, rgb(181 106 183 / 0.1), transparent 70%),
+    var(--color-paper);
+  background-repeat: no-repeat;
+}
+:is(.tema-egitim, main:has(> [data-tema="egitim"])) section.chapter::after {
+  background:
+    conic-gradient(from 180deg at 50% 0%, transparent 152deg, rgb(110 42 113 / 0.05) 172deg, rgb(110 42 113 / 0.08) 180deg, rgb(110 42 113 / 0.05) 188deg, transparent 208deg),
+    radial-gradient(40% 60% at 50% 0%, rgb(110 42 113 / 0.07), transparent 70%);
+}
+:is(.tema-egitim, main:has(> [data-tema="egitim"])) .card-dark {
+  background: linear-gradient(180deg, rgb(74 21 75 / 0.55), rgb(44 11 45 / 0.35));
+}
+:is(.tema-egitim, main:has(> [data-tema="egitim"])) :is(.pine-tex, .case-panel-pine) {
+  background: linear-gradient(160deg, #1f0b21, #0d040e 70%);
+}
+:is(.tema-egitim, main:has(> [data-tema="egitim"])) .pine-tex::before {
+  background: linear-gradient(135deg, rgb(181 106 183 / 0.38), rgb(181 106 183 / 0.16));
+}
+:is(.tema-egitim, main:has(> [data-tema="egitim"])) .pine-tex::after {
+  background:
+    linear-gradient(rgb(230 192 230 / 0.06) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgb(230 192 230 / 0.06) 1px, transparent 1px) 0 0 / 48px 48px;
+}
+:is(.tema-egitim, main:has(> [data-tema="egitim"])) .text-logo-grad {
+  background: linear-gradient(95deg, #e6c0e6, #d197d2 45%, #f3dff3);
+  -webkit-background-clip: text;
+  background-clip: text;
+}

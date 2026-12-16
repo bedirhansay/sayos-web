@@ -1,7 +1,9 @@
 import { Check } from "lucide-react";
 import Link from "next/link";
 
+import { CasePanel } from "@/components/CaseRow";
 import { CtaBand } from "@/components/CtaBand";
+import { PhoneFrame } from "@/components/PhoneFrame";
 import { Faq } from "@/components/Faq";
 import { FaqHead } from "@/components/FaqHead";
 import { FilmSection } from "@/components/FilmSection";
@@ -10,6 +12,7 @@ import { SolutionHero } from "@/components/SolutionHero";
 import { StepPoints } from "@/components/StepPoints";
 import type { Addon } from "@/content/addons";
 import { filmForAddon, filmLd } from "@/content/films";
+import Image from "next/image";
 import { faqLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -27,6 +30,8 @@ export function AddonPage({ a }: { a: Addon }) {
   const film = filmForAddon(a.slug);
   return (
     <>
+      {/* main:has(> [data-tema]) paints the whole page in the add-on's colour; the sections stay main's children. */}
+      {a.theme && <span hidden data-tema={a.theme} />}
       <JsonLd data={faqLd(a.faq)} />
       {film && <JsonLd data={filmLd(film)} />}
       <SolutionHero
@@ -60,6 +65,7 @@ export function AddonPage({ a }: { a: Addon }) {
         }
         jumps={[
           ...(film ? [{ href: "#film", label: "Tanıtım filmi" }] : []),
+          ...(a.personas ? [{ href: "#kim-ne-yapar", label: "Kim ne yapar" }] : []),
           { href: "#ne-zaman", label: "Ne zaman gerekir" },
           { href: "#neler-var", label: "Neler var" },
           { href: "#nasil-acilir", label: "Nasıl açılır" },
@@ -68,6 +74,8 @@ export function AddonPage({ a }: { a: Addon }) {
       />
 
       {film && <FilmSection film={film} />}
+
+      {a.personas && <Personas a={a} />}
 
       <section aria-labelledby="ne-zaman" className="bg-surface">
         <div className="wrap py-14 md:py-20">
@@ -159,5 +167,94 @@ export function AddonPage({ a }: { a: Addon }) {
         }
       />
     </>
+  );
+}
+
+/**
+ * "Kim ne yapar": one row per person (Eğitim: Yönetici, Veli, Kurum personeli), their own screen beside what they do.
+ * Rows without a screen on the site yet (Kurum personeli) give the whole width to the list; no motion.
+ */
+function Personas({ a }: { a: Addon }) {
+  const personas = a.personas ?? [];
+  return (
+    <section aria-labelledby="kim-ne-yapar" className="bg-surface">
+      <div className="wrap py-14 md:py-20">
+        <div className="max-w-2xl">
+          <h2 id="kim-ne-yapar" className="title">
+            Kim ne yapar
+          </h2>
+          <p className="lead mt-4 text-muted">
+            {a.name} aynı kayıtları {personas.length} kişiye, her birine kendi ekranıyla açar.
+          </p>
+        </div>
+        <nav aria-label="Kişiler" className="mt-8 flex flex-wrap gap-2">
+          {personas.map((p) => (
+            <a
+              key={p.key}
+              href={`#kim-${p.key}`}
+              className="inline-flex min-h-11 items-center rounded-md border border-line px-4 text-[0.95rem] font-semibold text-brand hover:bg-brand-50"
+            >
+              {p.name}
+            </a>
+          ))}
+        </nav>
+        <div className="mt-10">
+          {personas.map((p, i) => {
+            const panel = p.screen ? (
+              <CasePanel tone="pine" screen={p.screen} phone={p.phone} className="aspect-[16/11]" />
+            ) : p.phone ? (
+              <div className="case-panel case-panel-cream grid aspect-[4/3] place-items-center lg:aspect-[16/11]">
+                <PhoneFrame time={p.phone.time} className="!static w-[46%] translate-y-[16%] lg:w-[38%]">
+                  <Image
+                    src={p.phone.src}
+                    alt={p.phone.alt}
+                    width={1170}
+                    height={2532}
+                    sizes="240px"
+                    className="block h-auto w-full"
+                  />
+                </PhoneFrame>
+              </div>
+            ) : null;
+            const words = (
+              <div className="min-w-0">
+                <p className="text-[0.8rem] font-semibold uppercase tracking-[0.08em] text-brass">
+                  {String(i + 1).padStart(2, "0")}
+                </p>
+                <h3 className="mt-2 font-display text-[1.6rem] font-bold leading-tight tracking-[-0.01em]">
+                  {p.name}
+                </h3>
+                <p className="mt-3 max-w-xl text-muted">{p.lead}</p>
+                <ul
+                  className={`mt-6 grid gap-x-8 gap-y-4 ${panel ? "" : "md:grid-cols-2 lg:grid-cols-3"}`}
+                >
+                  {p.items.map((it) => (
+                    <li key={it.term} className="flex gap-3">
+                      <Check aria-hidden size={18} className="mt-[3px] shrink-0 text-brand" />
+                      <span className="min-w-0">
+                        <span className="font-semibold">{it.term}</span>
+                        <span className="block text-[0.95rem] leading-relaxed text-muted">{it.text}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+            return (
+              <article
+                key={p.key}
+                id={`kim-${p.key}`}
+                className={`grid items-start gap-8 border-t border-line py-10 first:border-t-0 first:pt-0 md:py-14 ${
+                  panel ? "lg:grid-cols-2 lg:gap-16" : ""
+                }`}
+              >
+                {panel && <div className={`min-w-0 lg:sticky lg:top-28 ${i % 2 ? "lg:order-2" : ""}`}>{panel}</div>}
+                {words}
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
   );
 }
