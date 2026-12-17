@@ -62,7 +62,7 @@ export const educationExtraStorage = { gb: 50, price: 1490 } as const;
 /** What every Eğitim tier carries (owner 2026-12-16): the school's whole work, the office modules of Büyüyen, unlimited staff. */
 export const educationIncludes = [
   "Öğrenci, sınıf, ders programı ve yoklama",
-  "Sınav, ödev, karne, etkinlik ve duyuru",
+  "Sınav, ödev, karne, günlük karne, etkinlik ve duyuru",
   "Veli portalı ve mesajlar",
   "Randevu: deneme dersi ve veli görüşmesi",
   "Taksit, tahsilat, kasa ve banka",
