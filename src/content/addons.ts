@@ -488,7 +488,7 @@ export const addons: Addon[] = [
       { term: "Sınav, ödev, karne", text: "Sonuçlar ve ödevler girilir; veli yalnız sizin yayınladığınızı görür." },
       {
         term: "Öğrenci teslim",
-        text: "Çıkışta veli portaldan Geliyorum, kapıya varınca Geldim der; görevli telefonundaki bekleyenler listesinde görür, Teslim et der. Kim, ne zaman, kime teslim etti kayıtta kalır; bütün velilere bildirim gider.",
+        text: "Çıkışta veli portaldan Geliyorum, kapıya varınca Geldim der; görevli telefonundaki bekleyenler listesinde görür, Teslim et der. Kim, ne zaman, kime teslim etti kayıtta kalır; çocuğun velilerine bildirim gider.",
       },
       {
         term: "Başkası alacaksa",
@@ -524,7 +524,7 @@ export const addons: Addon[] = [
       },
       {
         q: "Kod tutmazsa ya da çocuğu almaması gereken biri gelirse?",
-        a: "Kod tutmazsa ekran veliyi aramanızı söyler ve velinin telefonunu gösterir; beş yanlış denemede kod kilitlenir. Kurum bir veliyi o öğrenci için Teslim alamaz olarak işaretleyebilir; o veli portaldan talep açamaz, elle teslimde personele kırmızı uyarı çıkar. Son karar her zaman personeldedir.",
+        a: "Kod tutmazsa ekran veliyi aramanızı söyler ve velinin telefonunu gösterir; beş yanlış denemede kod kilitlenir. Kurum bir veliyi o öğrenci için Teslim alamaz olarak işaretleyebilir; o veli çocuğu portalda görmez, bildirimini almaz; elle teslimde personele kırmızı uyarı çıkar. Son karar her zaman personeldedir.",
       },
       {
         q: "Sayos AI öğrenci bilgilerini okur mu?",
@@ -564,8 +564,8 @@ export const addons: Addon[] = [
             shot: { kind: "screen", src: L + "yonetici-yoklama.webp", alt: "Sayos Eğitim: bugünün yoklaması; ders saatleri, sınıf, öğretmen, öğrenci sayısı ve Yoklama al. Örnek veri." },
             items: [
               { term: "Yoklama", text: "Bütün sınıfların bugünkü yoklamasını tek ekranda görür; öğrencinin devamı kartında birikir." },
-              { term: "Öğrenci teslim", text: "Çıkışta hangi çocuğu kimin, kaçta, hangi personelin verdiği kayıtta kalır; bütün velilere bildirim gider." },
-              { term: "Teslim alamaz", text: "Bir veliyi o öğrenci için Teslim alamaz diye işaretler; o veli portaldan talep açamaz, elle teslimde personele kırmızı uyarı çıkar." },
+              { term: "Öğrenci teslim", text: "Çıkışta hangi çocuğu kimin, kaçta, hangi personelin verdiği kayıtta kalır; çocuğun velilerine bildirim gider." },
+              { term: "Teslim alamaz", text: "Bir veliyi o öğrenci için Teslim alamaz diye işaretler; o veli çocuğu portalda görmez, bildirimini almaz; elle teslimde personele kırmızı uyarı çıkar." },
               { term: "Etkinlikler", text: "Gezi ya da gösteriyi sınıfa veya öğrenciye açar; veli portaldan katılıp katılmayacağını bildirir." },
             ],
           },
