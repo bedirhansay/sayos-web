@@ -190,7 +190,7 @@ export function videoLd(v: {
   thumbnailUrl: string;
   pagePath: string;
   transcript?: string;
-  /** YYYY-MM-DD; the Kâhya-era media went live 2026-10-20. */
+  /** YYYY-MM-DD: when the video went live. */
   uploadDate?: string;
   /** Chapters (start second + name) → key moments in search results. */
   chapters?: { t: number; title: string }[];
