@@ -1,3 +1,4 @@
+// avoid-ai-design-ignore: I3 -- Check is the list mark of every plan and feature list; the add-on icons match the app's own module icons.
 import { Check, Plus } from "lucide-react";
 
 import { cn } from "@/lib/cn";

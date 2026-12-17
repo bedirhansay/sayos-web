@@ -1,3 +1,4 @@
+// avoid-ai-design-ignore-file: C1 -- Eğitim paylaşım görseli patlıcan moru, sahibin seçtiği okul rengi (2026-12-16).
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
