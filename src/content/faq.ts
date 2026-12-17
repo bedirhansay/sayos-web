@@ -48,7 +48,7 @@ export const generalFaq = [
 ];
 
 /** "50 öğrenciye kadar 14.990 ₺, …" from the one price list. */
-const tiersText = `${educationTiers.map((t) => `${t.students} öğrenciye kadar ${lira(t.price)}`).join(", ")}, yıllık ve KDV hariç`;
+const tiersText = `${educationTiers.map((t) => `${t.students} öğrenciye kadar ${lira(t.price)} (${t.storageGb} GB dosya alanı)`).join(", ")}, yıllık ve KDV hariç`;
 const extraText = `${educationTiers[educationTiers.length - 1].students} öğrenciden fazlası için her ek ${educationExtra.students} öğrenci yıllık ${lira(educationExtra.price)}, KDV hariç.`;
 
 export const pricingFaq = [

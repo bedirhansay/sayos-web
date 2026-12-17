@@ -71,7 +71,7 @@ export type Addon = {
 /** Eğitim screens shot in the live test firm (Lila Bahçe Okulları, read only), 2026-12-17. */
 const L = "/media/egitim-modul/lila/";
 /** "50 öğrenciye kadar 14.990 ₺, …" from the one price list in plans.ts. */
-const educationTiersText = `${educationTiers.map((t) => `${t.students} öğrenciye kadar ${lira(t.price)}`).join(", ")}; fiyatlar KDV hariç. ${educationTiers[educationTiers.length - 1].students} öğrenciden fazlası için her ek ${educationExtra.students} öğrenci ${lira(educationExtra.price)}`;
+const educationTiersText = `${educationTiers.map((t) => `${t.students} öğrenciye kadar ${lira(t.price)} (${t.storageGb} GB dosya alanı)`).join(", ")}; fiyatlar KDV hariç. ${educationTiers[educationTiers.length - 1].students} öğrenciden fazlası için her ek ${educationExtra.students} öğrenci ${lira(educationExtra.price)}`;
 
 const request =
   "Uygulamada Ayarlar › Modüller’den talep edin ya da bize yazın. Ödeme gelince ek hizmet firmanızda açılır.";

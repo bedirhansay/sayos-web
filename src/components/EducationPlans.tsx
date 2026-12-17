@@ -24,6 +24,7 @@ export function EducationPlans({ quoteHref }: { quoteHref: (plan: string) => str
                 {lira(t.price)}
               </p>
               <p className="mt-2 text-sm text-muted">yıllık, KDV hariç</p>
+              <p className="mt-3 text-sm">{t.storageGb} GB dosya alanı</p>
               <a href={quoteHref(`Eğitim ${name}`)} className="btn btn-line mt-5 w-full">
                 Talep edin
               </a>
@@ -33,7 +34,7 @@ export function EducationPlans({ quoteHref }: { quoteHref: (plan: string) => str
       </ul>
       <p className="mt-4 text-sm text-muted">
         {last.students} öğrenciden fazlası için her ek {educationExtra.students} öğrenci yıllık {lira(educationExtra.price)},
-        KDV hariç.
+        KDV hariç. Videolar otomatik küçültülür, dosya alanından az yer kaplar.
       </p>
       <div className="mt-8 grid gap-8 md:grid-cols-[1.4fr_1fr] md:gap-10">
         <div>
