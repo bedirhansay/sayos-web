@@ -78,7 +78,7 @@ export default function SectorsPage() {
                   tone={g.tone}
                   priority={i === 0}
                   screen={{ src: g.screen.src, alt: g.screen.alt, width: g.screen.width ?? 2400, height: g.screen.height ?? 1520 }}
-                  phone={g.phone ? { ...g.phone, time: "09:30" } : undefined}
+                  phone={g.phone ? { ...g.phone, time: "09.30" } : undefined}
                 />
               }
             >

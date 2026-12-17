@@ -93,17 +93,17 @@ const solutionTiles: Record<string, { tone: CaseTone; hint: string; phone: NavPh
   "office-management": {
     tone: "pine",
     hint: "Görev, izin, onay ve takvim.",
-    phone: { src: "/media/home/s2-gorev-tel.webp", time: "11:30" },
+    phone: { src: "/media/home/s2-gorev-tel.webp", time: "11.30" },
   },
   crm: {
     tone: "sage",
     hint: "Müşteri kartı, görüşme ve takip günü.",
-    phone: { src: "/media/home/s3-gorusme-tel.webp", time: "14:00" },
+    phone: { src: "/media/home/s3-gorusme-tel.webp", time: "14.00" },
   },
   finance: {
     tone: "cream",
     hint: "Cari, tahsilat ve taksit planları.",
-    phone: { src: "/media/home/s1-cari-tel.webp", time: "17:45" },
+    phone: { src: "/media/home/s1-cari-tel.webp", time: "17.45" },
   },
 };
 

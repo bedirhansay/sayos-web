@@ -37,21 +37,21 @@ const media: Record<
     shot: "s2-gorev",
     phone: "s2-gorev",
     alt: "görev listesi",
-    time: "11:30",
+    time: "11.30",
   },
   crm: {
     tone: "sage",
     shot: "s3-gorusme",
     phone: "s3-gorusme",
     alt: "müşteri görüşmeleri",
-    time: "14:00",
+    time: "14.00",
   },
   "finance": {
     tone: "cream",
     shot: "s1-cari",
     phone: "s1-cari",
     alt: "cari kart",
-    time: "17:45",
+    time: "17.45",
   },
 };
 

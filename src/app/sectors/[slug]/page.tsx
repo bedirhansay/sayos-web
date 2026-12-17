@@ -105,7 +105,7 @@ export default async function SectorPage({ params }: PageProps<"/sectors/[slug]"
             tone={tone}
             priority
             screen={{ src: m.src, alt: m.alt, width: m.width ?? 2400, height: m.height ?? 1520 }}
-            phone={m.phone ? { src: m.phone, alt: m.phoneAlt ?? `Aynı ekran telefonda: ${m.label}.`, time: m.phoneTime ?? "10:30" } : undefined}
+            phone={m.phone ? { src: m.phone, alt: m.phoneAlt ?? `Aynı ekran telefonda: ${m.label}.`, time: m.phoneTime ?? "10.30" } : undefined}
           />
         </div>
       </section>
