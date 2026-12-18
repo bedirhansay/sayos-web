@@ -81,7 +81,7 @@ const FILMS = [
     dir: "ogretmen-portali-filmi",
     name: "ogretmen-portali",
     title: "Öğretmen portalı",
-    summary: "Öğretmenin telefonunda okul günü: giriş, bugünkü dersler, yoklama, günlük karne, ödev, anı paylaşımı ve işe geldim.",
+    summary: "Öğretmenin telefonunda okul günü: giriş, bugünkü dersler, yoklama, günlük karne, ödev, anı paylaşımı, veli mesajları, öğrenci teslimi ve işe geldim.",
     addon: "education",
     place: "/solutions/education",
     section: "ogretmen-portali",

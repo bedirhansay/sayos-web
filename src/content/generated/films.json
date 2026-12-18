@@ -568,13 +568,13 @@
     "slug": "ogretmen-portali",
     "kind": "module",
     "place": "/solutions/education",
-    "v": "c5e1cc8a",
+    "v": "3a6201d7",
     "title": "Öğretmen portalı",
-    "summary": "Öğretmenin telefonunda okul günü: giriş, bugünkü dersler, yoklama, günlük karne, ödev, anı paylaşımı ve işe geldim.",
+    "summary": "Öğretmenin telefonunda okul günü: giriş, bugünkü dersler, yoklama, günlük karne, ödev, anı paylaşımı, veli mesajları, öğrenci teslimi ve işe geldim.",
     "addon": "education",
     "section": "ogretmen-portali",
     "captions": true,
-    "seconds": 106,
+    "seconds": 142,
     "published": "2026-12-18",
     "chapters": [
       {
@@ -602,7 +602,15 @@
         "title": "Anı paylaş"
       },
       {
-        "t": 90,
+        "t": 91,
+        "title": "Mesajlar"
+      },
+      {
+        "t": 101,
+        "title": "Öğrenci teslim"
+      },
+      {
+        "t": 115,
         "title": "İşe geldim"
       }
     ],
@@ -676,7 +684,7 @@
         "text": "Kaydedin; ödev velilerin ekranına düşer."
       },
       {
-        "t": 77,
+        "t": 78,
         "text": "Sınıftan bir fotoğraf ekleyin."
       },
       {
@@ -689,15 +697,39 @@
       },
       {
         "t": 91,
+        "text": "Mesajlar'da velilerle yazışmalarınız durur; okunmamışların sayısı hemen görünür."
+      },
+      {
+        "t": 97,
+        "text": "Yazışmayı açın, yanıtınızı yazıp gönderin."
+      },
+      {
+        "t": 102,
+        "text": "Veli yola çıkınca Geliyorum der; öğrenci Öğrenci teslim'de öne çıkar."
+      },
+      {
+        "t": 107,
+        "text": "Veli kapıya gelince satırı belirir."
+      },
+      {
+        "t": 110,
+        "text": "Teslim et'e dokunun; veli teslimi kendi ekranında hemen görür."
+      },
+      {
+        "t": 116,
         "text": "Sabah okula geldiğinizde, üstteki anahtara dokunun."
       },
       {
-        "t": 94,
+        "t": 120,
         "text": "Girişiniz saatiyle kaydedilir; çıkışta yine aynı anahtar."
       },
       {
-        "t": 100,
-        "text": "Sayos öğretmen portalı. Okulunuz davet ettiğinde hemen kullanabilirsiniz."
+        "t": 125,
+        "text": "Ve dahası: ders programı, sınavlar, yemek menüsü, ilaç takibi ve Sayfam'da hakedişiniz. Hepsinin ayrıntısı derslerimizde."
+      },
+      {
+        "t": 135,
+        "text": "Sayos öğretmen portalı. Okulunuz hesabınızı açtığında hemen kullanabilirsiniz."
       }
     ]
   }
