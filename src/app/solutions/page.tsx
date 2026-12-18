@@ -17,7 +17,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/solutions",
   title: "Çözümler: ofis yönetimi, CRM, finans ve eğitim kurumları",
   description:
-    "Sayos dört çözümden oluşur: Ofis yönetimi, CRM, Finans ve cari ile Eğitim kurumları. Teklif ücretli paketlerde dahil; E-posta, Stok, Filo, Randevu ve Sayos AI gerektiğinde ek hizmet olarak açılır. Eğitim öğrenci sayısına göre yıllık fiyatlanır; veli portalı ve randevu dahildir.",
+    "Sayos dört çözümden oluşur: Ofis yönetimi, CRM, Finans ve cari ile Eğitim kurumları. Teklif ücretli paketlerde dahil; E-posta, Stok, Araçlar, Randevu ve Sayos AI gerektiğinde ek hizmet olarak açılır. Eğitim öğrenci sayısına göre yıllık fiyatlanır; veli portalı ve randevu dahildir.",
 });
 
 const quote = (what: string) =>

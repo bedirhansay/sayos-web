@@ -1,3 +1,4 @@
+import { FLEET_NAME } from "./module-names";
 /**
  * The office packages side by side, without prices (office prices are quoted on request). From the live plan catalogue
  * (plans + plan_features + addons, 2026-11-20, via kahya-backend); change it only when the catalogue changes.
@@ -36,7 +37,7 @@ export const planRows: { label: string; hint?: string; href?: string; cells: [Pl
   { label: "Gelişmiş raporlar", cells: [false, true, true, true, true] },
   { label: "Mali müşavir paketi", hint: "Ayın kayıtları tek dosyada", cells: [false, true, true, true, true] },
   { label: "Stok", cells: [false, "ek", true, true, true] },
-  { label: "Filo", cells: [false, "ek", "ek", "ek", "ek"] },
+  { label: FLEET_NAME, cells: [false, "ek", "ek", "ek", "ek"] },
   { label: "E-posta", hint: "Kendi e-posta kutunuz", cells: [false, "ek", "ek", "ek", "ek"] },
   { label: "Müşteri portalı", hint: "Müşteriniz kendi hesabını görür; Eğitim paketinde dahil", cells: [false, "ek", "ek", "ek", "ek"] },
   { label: "Öncelikli destek", cells: [false, false, false, false, true] },
@@ -74,6 +75,6 @@ export const educationIncludes = [
 /** Formats 14990 as "14.990 ₺" (whole liras; the tiers carry no kuruş). */
 export const lira = (n: number) => `${n.toLocaleString("tr-TR")} ₺`;
 
-/** Taken on top of an Eğitim tier, on request. Filo is deliberately absent from the school's texts. */
+/** Taken on top of an Eğitim tier, on request. The fleet module (Araçlar) is deliberately absent from the school's texts. */
 export const educationSeparate = ["E-posta", "Sayos AI", "SMS", `Ek dosya alanı: her ${educationExtraStorage.gb} GB yıllık ${lira(educationExtraStorage.price)}`] as const;
 

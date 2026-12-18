@@ -1,3 +1,4 @@
+import { FLEET_NAME } from "./module-names";
 /**
  * The three solutions Sayos is sold as, and the add-ons on top. Wording follows the campaign
  * deck (promo-video/out/13-sunum-pdf). Only what the app does today: no cash/bank accounts,
@@ -209,7 +210,7 @@ export const extras: Extra[] = [
     href: "/solutions/sayos-ai",
   },
   {
-    name: "Filo",
+    name: FLEET_NAME,
     body: "Araçlar, seferler ve araç bazında gelir gider takibi.",
     plan: "Ücretli her pakete ek hizmet olarak eklenir.",
     href: "/solutions/fleet",

@@ -2,6 +2,7 @@ import { ArrowUpRight, Boxes, CalendarClock, GraduationCap, CalendarDays, FileSp
 import Link from "next/link";
 
 import { ProblemsMore } from "./ProblemsMore";
+import { FLEET_NAME } from "@/content/module-names";
 
 type Problem = { icon: LucideIcon; said: string; answer: string; href: string; link: string };
 
@@ -50,7 +51,7 @@ const problems: Problem[] = [
     said: "Araç masrafları dağınık.",
     answer: "Araçlar, seferler ve her aracın geliri ile gideri tek yerde.",
     href: "/solutions/fleet",
-    link: "Filo",
+    link: FLEET_NAME,
   },
   {
     icon: Mail,

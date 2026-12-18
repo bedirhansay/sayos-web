@@ -1,4 +1,5 @@
 import type { Point, Solution } from "./solutions";
+import { FLEET_NAME } from "./module-names";
 
 /**
  * Sector landing pages. Each one is an example of how a kind of office uses Sayos,
@@ -178,7 +179,7 @@ export const sectors: Sector[] = [
       { pain: "Gelen servis işi telefonda kalıyor, kimin gideceği belli değil.", term: "Görevler ve takımlar", text: "iş takıma verilir, uygun olan Üstlen ile alır, ekip görür.", href: "/solutions/office-management" },
       { pain: "Depoda hangi parçanın bittiği iş başında anlaşılıyor.", term: "Stok", text: "satışta seçilen ürün stoktan düşer, kritik seviyeye inen ürün işaretlenir.", href: "/solutions/inventory" },
       { pain: "Müşterinin borcu ayrı bir defterde tutuluyor.", term: "Cari ve tahsilat", text: "servis bedeli müşterinin carisine işlenir, tahsilat bakiyeyi düşürür.", href: "/solutions/finance" },
-      { pain: "Servis aracının gideri ayrı bir yerde tutuluyor.", term: "Filo", text: "araçlar, seferler ve araç bazında gelir gider kayıtta.", href: "/solutions/fleet" },
+      { pain: "Servis aracının gideri ayrı bir yerde tutuluyor.", term: FLEET_NAME, text: "araçlar, seferler ve araç bazında gelir gider kayıtta.", href: "/solutions/fleet" },
     ],
     uses: [
       {
@@ -190,7 +191,7 @@ export const sectors: Sector[] = [
         points: [{ term: "Cari ve tahsilat", text: "servis bedeli müşterinin carisine işlenir, tahsilat bakiyeyi düşürür." }],
       },
     ],
-    addons: ["Stok", "Filo"],
+    addons: ["Stok", FLEET_NAME],
     mock: "stock",
     notDone: ["Servis formu ve müşteri imzası", "Araç konum (GPS) takibi", "Fatura ve e-Fatura"],
     faq: [
@@ -200,7 +201,7 @@ export const sectors: Sector[] = [
       },
       {
         q: "Servis araçlarını takip edebilir miyim?",
-        a: "Evet. Filo ek hizmettir; ücretli her pakete eklenir. Araçlar, seferler ve araç bazında gelir gider takip edilir.",
+        a: `Evet. ${FLEET_NAME} modülü ek hizmettir; ücretli her pakete eklenir. Araçlar, seferler ve araç bazında gelir gider takip edilir.`,
       },
     ],
   },
@@ -236,7 +237,7 @@ export const sectors: Sector[] = [
         points: [{ term: "Görüşmeler", text: "müşteriyle yapılan her görüşme kartında, takip günüyle." }],
       },
     ],
-    addons: ["Stok", "Filo", "E-posta"],
+    addons: ["Stok", FLEET_NAME, "E-posta"],
     mock: "cariList",
     notDone: ["Fatura ve e-Fatura", "Bayi sipariş portalı (B2B)", "Plasiyer ve araç içi satış", "Banka bağlantısı (otomatik ekstre çekme)"],
     faq: [
@@ -285,7 +286,7 @@ export const sectors: Sector[] = [
         ],
       },
     ],
-    addons: ["Filo", "Stok"],
+    addons: [FLEET_NAME, "Stok"],
     mock: "project",
     notDone: ["Metraj ve iş ilerlemesine göre ödeme hesabı", "Şantiye günlük raporu", "Fatura ve e-Fatura"],
     faq: [
@@ -307,11 +308,11 @@ export const sectors: Sector[] = [
       title: "Lojistik ve nakliye için ofis yönetim programı",
       h1: "Lojistik ve nakliye firmaları için Sayos",
       description:
-        "Araçlar, seferler, araç bazında gelir gider (Filo ek hizmeti), müşteri carileri ve şoförlerin izin talepleri tek yerde.",
+        `Araçlar, seferler, araç bazında gelir gider (${FLEET_NAME} ek hizmeti), müşteri carileri ve şoförlerin izin talepleri tek yerde.`,
     },
     lead: "Araçlar yolda, şoförler sahada, müşteriler vadeli. Sefer, masraf ve tahsilat aynı yerde.",
     rows: [
-      { pain: "Hangi aracın ne kazandırdığı ay sonunda hesaplanıyor.", term: "Filo", text: "araç ve sefer bazında gelir ve gider kayıtta.", href: "/solutions/fleet" },
+      { pain: "Hangi aracın ne kazandırdığı ay sonunda hesaplanıyor.", term: FLEET_NAME, text: "araç ve sefer bazında gelir ve gider kayıtta.", href: "/solutions/fleet" },
       { pain: "Şoförün yol masrafı ve avansı kâğıtla geliyor.", term: "Talepler", text: "şoför masraf ve avans talebini telefondan gönderir, siz onaylarsınız.", href: "/solutions/office-management" },
       { pain: "Müşterinin ödemediği sefer bedeli gözden kaçıyor.", term: "Müşteri carisi", text: "sefer bedeli müşterinin carisine işlenir, tahsilat bakiyeyi düşürür.", href: "/solutions/finance" },
       { pain: "Vadesi geçen müşteri ay sonunda fark ediliyor.", term: "Vadesi geçenler", text: "Ana Sayfa’da, gün sayısıyla.", href: "/solutions/finance" },
@@ -332,17 +333,17 @@ export const sectors: Sector[] = [
         ],
       },
     ],
-    addons: ["Filo"],
+    addons: [FLEET_NAME],
     mock: "fleet",
     notDone: ["Araç konum (GPS) ve rota takibi", "Yük ve irsaliye yönetimi", "Fatura ve e-Fatura"],
     faq: [
       {
         q: "Araçlarımı Sayos’ta takip edebilir miyim?",
-        a: "Evet. Filo ek hizmettir; ücretli her pakete eklenir. Araçları, seferleri ve araç bazında gelir ve gideri kaydedersiniz.",
+        a: `Evet. ${FLEET_NAME} modülü ek hizmettir; ücretli her pakete eklenir. Araçları, seferleri ve araç bazında gelir ve gideri kaydedersiniz.`,
       },
       {
         q: "Araçların konumunu görebilir miyim?",
-        a: "Hayır. Sayos’ta GPS ve rota takibi yoktur. Filo, araç ve sefer kayıtlarını ve gelir gideri tutar.",
+        a: `Hayır. Sayos’ta GPS ve rota takibi yoktur. ${FLEET_NAME} modülü, araç ve sefer kayıtlarını ve gelir gideri tutar.`,
       },
     ],
   },

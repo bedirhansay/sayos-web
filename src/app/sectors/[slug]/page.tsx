@@ -28,7 +28,7 @@ const shots: Record<string, { src: string; alt: string; label: string; phone?: s
   cari: { src: "/media/home/s1-cari.webp", alt: "Sayos’ta cari kart: bakiye, vade ve taksitler. Örnek veri.", label: "cari kart", phone: "/media/home/s1-cari-tel.webp" },
   stock: { src: "/media/cozumler/stok.webp", alt: "Sayos’ta ürünler ve stok miktarları. Örnek veri.", label: "stok" },
   approvals: { src: "/media/home/s5-puantaj.webp", alt: "Sayos’ta devam takibi: personelin çalıştığı günler. Örnek veri.", label: "devam takibi", phone: "/media/home/s5-puantaj-tel.webp" },
-  fleet: { src: "/media/cozumler/filo.webp", alt: "Sayos’ta araç ve sefer kârlılığı. Örnek veri.", label: "filo" },
+  fleet: { src: "/media/cozumler/filo.webp", alt: "Sayos’ta araç ve sefer kârlılığı. Örnek veri.", label: "araçlar" },
   project: { src: "/screens/project.webp", alt: "Sayos proje detayı: ilerleme, bütçe, ekip ve görevler. Örnek veri.", label: "proje", width: 2000, height: 1250 },
   // Shot in the live test firm (Lila Bahçe Okulları), aubergine like every Eğitim page.
   education: { src: "/media/egitim-modul/lila/yonetici-ogrenci.webp", alt: "Sayos Eğitim: öğrenci kartı; sınıf, veli ve portal durumu, devam, son sınav, ödevler, ödeme ve bu haftanın programı. Örnek veri.", label: "öğrenci kartı", phone: "/media/egitim-modul/lila/veli-ana.webp", phoneAlt: "Veli portalı telefonda: iki çocuk, günün dersleri, devam, ödev, son sınav ve mesajlar. Örnek veri.", phoneTime: "08.15", width: 2400, height: 1500 },

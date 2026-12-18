@@ -58,7 +58,7 @@ export const pricingFaq = [
   },
   {
     q: "Deneme süresi var mı?",
-    a: "Evet, 30 gün. Ofisler bu sürede Kurumsal paketi dener; E-posta, Filo ve Sayos AI ek hizmetleri kapalıdır, talep ile açılır. Eğitim kurumları Eğitim paketinin tamamını dener. Süre bitince firma Ücretsiz pakete geçer, verileri yerinde kalır.",
+    a: "Evet, 30 gün. Ofisler bu sürede Kurumsal paketi dener; E-posta, Araçlar ve Sayos AI ek hizmetleri kapalıdır, talep ile açılır. Eğitim kurumları Eğitim paketinin tamamını dener. Süre bitince firma Ücretsiz pakete geçer, verileri yerinde kalır.",
   },
   {
     q: "Nasıl satın alırım?",

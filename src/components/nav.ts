@@ -213,7 +213,7 @@ const addonFeatures = new Set<string>([
 ]);
 
 // The same grouping as the app's sidebar (owner 2026-12-14: "sitede de aynı olsun"): daily work and the office,
-// money / accounts / staff, then the modules in the app's order — Eğitim · Satış (teklif, randevu, portal) · Stok · Filo.
+// money / accounts / staff, then the modules in the app's order — Eğitim · Satış (teklif, randevu, portal) · Stok · Araçlar.
 const featureGroups: { title: string; slugs: string[] }[] = [
   {
     title: "İşler ve ofis",

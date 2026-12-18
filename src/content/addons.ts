@@ -4,6 +4,7 @@
  * Package facts (which plan carries what) live only on /pricing, so each page links there.
  */
 import { educationExtra, educationTiers, lira } from "./plans";
+import { FLEET_NAME } from "./module-names";
 
 export type Addon = {
   slug:
@@ -375,15 +376,15 @@ export const addons: Addon[] = [
   },
   {
     slug: "fleet",
-    name: "Filo",
+    name: FLEET_NAME,
     short: "Araç, yakıt, bakım ve muayene günleri.",
     seo: {
-      title: "Filo ek hizmeti: araçlar, seferler, araç bazında kâr",
+      title: `${FLEET_NAME} ek hizmeti: seferler ve araç bazında kâr`,
       description:
         "Araçlarınızı ve seferlerinizi Sayos’ta tutun. Her gelir ve gider araca ya da sefere yazılır; araç ve sefer kârlılığı raporda hazır.",
     },
     title: "Her aracın geliri, gideri ve kârı ayrı ayrı",
-    lead: "Filonuzdaki araçları ekler, sefer, gelir ve gider takibini araç bazında tutarsınız. Araç ve sefer kârlılığı raporu yıl yıl hazır gelir.",
+    lead: "Araçlarınızı ekler, sefer, gelir ve gider takibini araç bazında tutarsınız. Araç ve sefer kârlılığı raporu yıl yıl hazır gelir.",
     screen: { src: "/media/cozumler/filo.webp", alt: "Sayos’ta araç ve sefer kârlılığı: her aracın geliri, gideri, kârı ve marjı. Örnek veri.", width: 2400, height: 1520 },
     phone: { src: "/media/cozumler/filo-tel.webp", alt: "Sayos telefonda: araçlar, muayene ve sigorta günleriyle. Örnek veri.", time: "08.40" },
     when: [
@@ -398,22 +399,22 @@ export const addons: Addon[] = [
       { term: "Araç / sefer kârlılığı", text: "Raporlar’da yıl seçerek toplam gelir, gider ve kâr ya da zarar." },
       { term: "Hatırlatmalar", text: "Araç sigorta ve muayene bitiş tarihleri hatırlatmalara düşer." },
     ],
-    open: [request, "Ayarlar › Modüller’den Filo’yu açın.", "Araçlarınızı ekleyin; seferleri ve gelir giderleri araca bağlayarak girin."],
+    open: [request, `Ayarlar › Modüller’den ${FLEET_NAME} modülünü açın.`, "Araçlarınızı ekleyin; seferleri ve gelir giderleri araca bağlayarak girin."],
     faq: [
       {
-        q: "Filo hangi pakette?",
-        a: "Filo ek hizmettir; hangi paketlere eklendiği Paketler ve fiyatlar sayfasında yazar.",
+        q: `${FLEET_NAME} modülü hangi pakette?`,
+        a: `${FLEET_NAME} modülü ek hizmettir; hangi paketlere eklendiği Paketler ve fiyatlar sayfasında yazar.`,
       },
       {
         q: "Sefer girmeden kullanabilir miyim?",
         a: "Evet. Gelir ve gideri yalnız araca yazabilirsiniz; sefer seçmek isteğe bağlıdır.",
       },
       {
-        q: "Filo kapalıyken araç kayıtları ne olur?",
+        q: `${FLEET_NAME} modülü kapalıyken araç kayıtları ne olur?`,
         a: "Kapattığınız bölüm menüde görünmez; hiçbir veri silinmez. Yeniden açınca kayıtlarınız yerinde durur.",
       },
     ],
-    cta: { title: "Filonuzu Sayos’a taşıyalım", body: "Kaç aracınız olduğunu yazın, nasıl başlayacağınızı birlikte planlayalım." },
+    cta: { title: "Araçlarınızı Sayos’a taşıyalım", body: "Kaç aracınız olduğunu yazın, nasıl başlayacağınızı birlikte planlayalım." },
   },
   {
     slug: "customer-portal",
