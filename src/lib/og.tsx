@@ -32,7 +32,7 @@ export async function ogImage({ title, kicker, theme }: { title: string; kicker:
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- the OG image is drawn by next/og (Satori), which takes a plain <img>; next/image does not run there */}
           <img src={`data:image/svg+xml;base64,${mark}`} height={60} width={226} alt="Sayos" />
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>

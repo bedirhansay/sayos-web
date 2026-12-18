@@ -26,8 +26,7 @@ function loadAnalytics(id: string) {
   const w = window as unknown as { dataLayer: unknown[]; gtag: (...a: unknown[]) => void };
   w.dataLayer = w.dataLayer || [];
   w.gtag = function gtag() {
-    // gtag reads the arguments object itself.
-    // eslint-disable-next-line prefer-rest-params
+    // eslint-disable-next-line prefer-rest-params -- gtag reads the arguments object itself; a rest array is not what it expects
     w.dataLayer.push(arguments);
   };
   w.gtag("js", new Date());
@@ -47,8 +46,7 @@ export function Consent() {
     if (!GA_ID) return;
     const choice = read();
     if (choice === "granted") loadAnalytics(GA_ID);
-    // Shown after the first paint, so it never counts as the page's largest paint.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the choice lives in localStorage, which the server render cannot read; opening after the first paint also keeps the banner out of the page's largest paint
     else if (choice === null) setOpen(true);
     const ask = () => setOpen(true);
     window.addEventListener(CONSENT_EVENT, ask);
