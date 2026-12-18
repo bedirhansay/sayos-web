@@ -480,7 +480,7 @@ export const addons: Addon[] = [
     },
     title: "Yoklama telefondan, not ve taksit velinin cebinde",
     lead: "Öğrencilerinizi, sınıflarınızı ve ders programınızı Sayos’ta tutarsınız. Öğretmen yoklamayı telefondan alır, sınav ve ödevi girer; veli çocuğunun programını, yoklamasını, notlarını ve taksitlerini portaldan görür.",
-    screen: { src: L + "yonetici-ogrenci.webp", alt: "Sayos Eğitim: öğrenci kartı; sınıf, veli ve portal durumu, devam, son sınav, ödevler, ödeme ve bu haftanın programı. Örnek veri.", width: 2400, height: 1500 },
+    screen: { src: L + "yonetici-ogrenci-kit.webp", alt: "Sayos Eğitim: öğrenci kartı; sınıf, sağlık notu, veliler ve portal durumu, devam, son sınav, ödevler, ödeme ve bu haftanın programı. Örnek veri.", width: 2400, height: 1500 },
     phone: { src: L + "veli-etkinlik.webp", alt: "Veli portalı telefonda: Yılbaşı Gösterisi daveti; saat, yer ve Katılacak, Katılmayacak. Örnek veri.", time: "08.15" },
     when: [
       "Yoklama kâğıtta, devamsızlığı ay sonunda sayıyorsunuz.",
@@ -558,7 +558,7 @@ export const addons: Addon[] = [
         groups: [
           {
             title: "Kayıt ve sınıflar",
-            shot: { kind: "screen", src: L + "yonetici-sinif.webp", alt: "Sayos Eğitim: 3-A sınıfı; öğrenciler, velileri, ödeme durumu ve sınıf öğretmeni. Örnek veri." },
+            shot: { kind: "screen", src: L + "yonetici-sinif-kit.webp", alt: "Sayos Eğitim: 3-A sınıfı; öğrenciler, velileri, ödeme durumu ve sınıf öğretmeni. Örnek veri." },
             items: [
               { term: "Kayıt ve deneme dersi", text: "Adayı deneme dersine yazar, kesin kaydı açar; öğrenci velisinin carisine bağlanır, kardeşler aynı veli kaydında durur." },
               { term: "Sınıflar", text: "Sınıfı, sınıf öğretmenini ve dersine giren öğretmenleri belirler; öğrencileri Excel’den içe aktarır." },
@@ -567,7 +567,7 @@ export const addons: Addon[] = [
           },
           {
             title: "Her günkü işler",
-            shot: { kind: "screen", src: L + "yonetici-yoklama.webp", alt: "Sayos Eğitim: bugünün yoklaması; ders saatleri, sınıf, öğretmen, öğrenci sayısı ve Yoklama al. Örnek veri." },
+            shot: { kind: "screen", src: L + "yonetici-yoklama-kit.webp", alt: "Sayos Eğitim: bugünün yoklaması; ders saatleri, sınıf, öğretmen, öğrenci sayısı ve Yoklama al. Örnek veri." },
             items: [
               { term: "Yoklama", text: "Bütün sınıfların bugünkü yoklamasını tek ekranda görür; öğrencinin devamı kartında birikir." },
               { term: "Öğrenci teslim", text: "Çıkışta hangi çocuğu kimin, kaçta, hangi personelin verdiği kayıtta kalır; çocuğun velilerine bildirim gider." },
@@ -621,7 +621,7 @@ export const addons: Addon[] = [
           },
           {
             title: "Öğretmenle iletişim ve çıkış",
-            shot: { kind: "phone", src: L + "veli-mesaj.webp", alt: "Veli portalı telefonda: çocuğun öğretmenleri ve öğretmenden gelen okunmamış mesaj. Örnek veri.", time: "08.15" },
+            shot: { kind: "phone", src: L + "veli-mesaj-kit.webp", alt: "Veli portalı telefonda: çocuğun öğretmenleri ve öğretmenden gelen okunmamış mesaj. Örnek veri.", time: "22.20" },
             items: [
               { term: "Mesajlar", text: "Çocuğunun öğretmenlerinden birine dokunup yazar; yazışma öğrenciye bağlı kalır." },
               { term: "Geliyorum / Geldim", text: "Çıkışta yola çıktığını ve kapıya vardığını bildirir; sınıf öğretmeni ve görevli çocuğu hazırlar." },
@@ -638,7 +638,7 @@ export const addons: Addon[] = [
         groups: [
           {
             title: "Günün dersleri ve yoklama",
-            shot: { kind: "phone", src: L + "ogretmen-ana.webp", alt: "Öğretmen portalı telefonda: sıradaki ders ve Yoklama al, bugünkü dersler ve bekleyen işler. Örnek veri.", time: "08.20" },
+            shot: { kind: "phone", src: L + "ogretmen-ana-kit.webp", alt: "Öğretmen portalı telefonda: şu anki ders ve Yoklama al, bugünkü dersler ve bekleyen işler. Örnek veri.", time: "10.45" },
             items: [
               { term: "Dersler", text: "Bugünkü derslerini ve haftalık programını kendi portalında görür." },
               { term: "Yoklama", text: "Dersi açar, herkes Geldi gelir; gelmeyene dokunup kaydeder." },
