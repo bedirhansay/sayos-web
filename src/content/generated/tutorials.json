@@ -1712,5 +1712,267 @@
     "seconds": 19,
     "captions": true,
     "published": "2026-12-18"
+  },
+  {
+    "no": "29",
+    "slug": "teacher-first-login",
+    "title": "Öğretmenler için ilk giriş",
+    "lessons": [
+      {
+        "title": "Giriş",
+        "steps": [
+          "Okulun verdiği kullanıcı adı ya da e-posta ve şifreyle giriş yapın.",
+          "Giriş yap'a dokunun.",
+          "Öğretmen ekranı açılır: bugünkü dersleriniz ve sizi bekleyen işler."
+        ]
+      },
+      {
+        "title": "Ana ekrana ekleyin",
+        "steps": [
+          "Telefonunuza ekleyin kartında Ekle'ye dokunun.",
+          "Safari'de Paylaş, sonra Ana Ekrana Ekle. Artık okul, cebinizdeki bir uygulama gibi açılır."
+        ]
+      }
+    ],
+    "video": true,
+    "file": "29-ogretmen-ilk-giris",
+    "v": "05ef52bd",
+    "seconds": 34,
+    "captions": true,
+    "published": "2026-12-18"
+  },
+  {
+    "no": "30",
+    "slug": "teacher-today",
+    "title": "Öğretmenler için bugün",
+    "lessons": [
+      {
+        "title": "Bugün",
+        "steps": [
+          "Ana sayfanın en üstünde şu anki ders durur: saati, sınıfı, dersliği.",
+          "Bugünkü dersler listesinde yoklaması alınanlar Alındı diye işaretlenir.",
+          "Sizi bekleyenler, okunmamış yazışmaları ve eksik karneleri gösterir."
+        ]
+      }
+    ],
+    "video": true,
+    "file": "30-ogretmen-bugun",
+    "v": "3f8c39c8",
+    "seconds": 24,
+    "captions": true,
+    "published": "2026-12-18"
+  },
+  {
+    "no": "31",
+    "slug": "teacher-attendance",
+    "title": "Öğretmenler için yoklama",
+    "lessons": [
+      {
+        "title": "Yoklama al",
+        "steps": [
+          "Şu anki dersin kartında Yoklama al'a dokunun.",
+          "Herkes geldi diye açılır; gelmeyene Yok, geç kalana Geç deyin.",
+          "Kaydedin; gelmeyen öğrencinin velisine haber gider.",
+          "Ders listede Alındı olarak görünür."
+        ]
+      }
+    ],
+    "video": true,
+    "file": "31-ogretmen-yoklama",
+    "v": "bfd056c1",
+    "seconds": 24,
+    "captions": true,
+    "published": "2026-12-18"
+  },
+  {
+    "no": "32",
+    "slug": "teacher-homework",
+    "title": "Öğretmenler için ödev",
+    "lessons": [
+      {
+        "title": "Ödev ver",
+        "steps": [
+          "Ödevler'de Ödev ver'e dokunun.",
+          "Başlığı, son günü ve açıklamayı yazın; dilerseniz dosya ekleyin.",
+          "Ödev ver'e dokunun; veliler ödevi portalda hemen görür."
+        ]
+      },
+      {
+        "title": "İşaretlemek",
+        "steps": [
+          "Son gün gelince ödevi açın.",
+          "Hepsi yaptı deyin, farklı olanları Eksik ya da Yapmadı diye işaretleyin.",
+          "İşaretleri kaydedin."
+        ]
+      }
+    ],
+    "video": true,
+    "file": "32-ogretmen-odev",
+    "v": "ffdb836f",
+    "seconds": 36,
+    "captions": true,
+    "published": "2026-12-18"
+  },
+  {
+    "no": "33",
+    "slug": "teacher-sharing-memories",
+    "title": "Öğretmenler için anı paylaşma",
+    "lessons": [
+      {
+        "title": "Anı paylaşmak",
+        "steps": [
+          "Anılar'da fotoğraf ya da en çok bir buçuk dakikalık bir video ekleyin.",
+          "Gönderi Anılar'da kalır, Hikâye yirmi dört saat görünür; kısa bir not yazın.",
+          "Fotoğraf izni gelmemiş çocuğun altında Beklemede yazar; o çocuğu fotoğrafa almayın.",
+          "Paylaşınca anı, sınıfın velilerinin portalına düşer."
+        ]
+      }
+    ],
+    "video": true,
+    "file": "33-ogretmen-ani-paylasma",
+    "v": "11550cdc",
+    "seconds": 30,
+    "captions": true,
+    "published": "2026-12-18"
+  },
+  {
+    "no": "34",
+    "slug": "teacher-messages",
+    "title": "Öğretmenler için mesajlar",
+    "lessons": [
+      {
+        "title": "Yanıtlamak",
+        "steps": [
+          "Mesajlar'da velilerle yazışmalarınız durur; yazışmayı açın.",
+          "Yanıtınızı yazıp gönderin."
+        ]
+      },
+      {
+        "title": "Veliye yaz",
+        "steps": [
+          "Yeni bir veliye yazmak için Sınıflarım'dan sınıfı açın.",
+          "Öğrencinin yanındaki Veliye yaz'a dokunun."
+        ]
+      }
+    ],
+    "video": true,
+    "file": "34-ogretmen-mesajlar",
+    "v": "1467849c",
+    "seconds": 25,
+    "captions": true,
+    "published": "2026-12-18"
+  },
+  {
+    "no": "35",
+    "slug": "teacher-student-pickup",
+    "title": "Öğretmenler için öğrenci teslim",
+    "lessons": [
+      {
+        "title": "Teslim et",
+        "steps": [
+          "Öğrenci teslim, velisi Geldim diyen öğrencileri gösterir.",
+          "Teslim et'e dokunun; veli, teslimi kendi kartında hemen görür."
+        ]
+      }
+    ],
+    "video": true,
+    "file": "35-ogretmen-ogrenci-teslim",
+    "v": "27b12040",
+    "seconds": 18,
+    "captions": true,
+    "published": "2026-12-18"
+  },
+  {
+    "no": "36",
+    "slug": "teacher-report-cards",
+    "title": "Öğretmenler için karne",
+    "lessons": [
+      {
+        "title": "Karne doldurmak",
+        "steps": [
+          "Karneler'de sınıfınızın raporları durur; öğrenciyi açın.",
+          "Her satır için değerlendirmeyi seçin.",
+          "Öğretmen görüşünü yazın.",
+          "Raporun velide nasıl görüneceğine Önizleme ile bakın.",
+          "Onaya gönder'e dokunun; idare onaylayınca rapor veliye yayımlanır."
+        ]
+      }
+    ],
+    "video": true,
+    "file": "36-ogretmen-karne",
+    "v": "bf60c52a",
+    "seconds": 29,
+    "captions": true,
+    "published": "2026-12-18"
+  },
+  {
+    "no": "37",
+    "slug": "teacher-my-page",
+    "title": "Öğretmenler için Sayfam",
+    "lessons": [
+      {
+        "title": "Sayfam",
+        "steps": [
+          "Sayfam'da bu ayki hakedişiniz görünür.",
+          "Çalıştığınız her gün, girdiğiniz derslerle ve tutarıyla listelenir.",
+          "İzin istemek için İzin iste'ye dokunun; onay durumunu buradan izlersiniz."
+        ]
+      }
+    ],
+    "video": true,
+    "file": "37-ogretmen-sayfam",
+    "v": "6704c269",
+    "seconds": 22,
+    "captions": true,
+    "published": "2026-12-18"
+  },
+  {
+    "no": "38",
+    "slug": "teacher-tasks-and-requests",
+    "title": "Öğretmenler için görevler ve talepler",
+    "lessons": [
+      {
+        "title": "Görevlerim",
+        "steps": [
+          "Görevlerim'de okulun size verdiği işler durur; yenisi gelince bildirim alırsınız."
+        ]
+      },
+      {
+        "title": "Talep gönder",
+        "steps": [
+          "Taleplerim'de Talep gönder'e dokunun.",
+          "Masraf, avans, malzeme ya da belge; türü seçip açıklayın.",
+          "Gönderin; onaylanıp onaylanmadığını aynı sayfadan izlersiniz."
+        ]
+      }
+    ],
+    "video": true,
+    "file": "38-ogretmen-gorevler-ve-talepler",
+    "v": "edc6402a",
+    "seconds": 31,
+    "captions": true,
+    "published": "2026-12-18"
+  },
+  {
+    "no": "39",
+    "slug": "teacher-daily-reports",
+    "title": "Öğretmenler için günlük karne",
+    "lessons": [
+      {
+        "title": "Günlük karne",
+        "steps": [
+          "Günlük karne'de sınıfınızı açın.",
+          "Önce bütün sınıf için doldurun; her öğrenciye aynısı geçer.",
+          "Farklı olan öğrenciyi açıp değiştirin ya da not ekleyin. Gelmeyen öğrenciye karne yazılmaz.",
+          "Velilere gönder'e dokunun; her veliye bir bildirim gider."
+        ]
+      }
+    ],
+    "video": true,
+    "file": "39-ogretmen-gunluk-karne",
+    "v": "020badba",
+    "seconds": 29,
+    "captions": true,
+    "published": "2026-12-18"
   }
 ]

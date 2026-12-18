@@ -447,13 +447,13 @@
     "slug": "veli-portali",
     "kind": "module",
     "place": "/solutions/education",
-    "v": "6808ec8f",
+    "v": "8365a6b1",
     "title": "Veli portalı",
-    "summary": "Velinin telefonunda okul günü: bağlantıyla giriş, çocuğun bugünü, yoklama, gelmeyecek bildirimi, ödemeler, öğretmenle mesajlar ve anılar.",
+    "summary": "Velinin telefonunda okul günü: erişim koduyla giriş, çocukların bugünü, gelmeyecek bildirimi, okul çıkışı ve teslim, mesajlar, anılar, günlük karne, ödev ve karne, yemek menüsü ve ilaç, etkinlik ve öğretmen görüşmesi, ödemeler, duyuru ve belgeler.",
     "addon": "education",
     "section": "veli-portali",
     "captions": true,
-    "seconds": 95,
+    "seconds": 219,
     "published": "2026-12-18",
     "chapters": [
       {
@@ -461,28 +461,64 @@
         "title": "Giriş"
       },
       {
-        "t": 16,
-        "title": "Bugün"
+        "t": 19,
+        "title": "Ana sayfa"
       },
       {
-        "t": 29,
-        "title": "Yoklama"
-      },
-      {
-        "t": 41,
+        "t": 37,
         "title": "Gelmeyecek bildir"
       },
       {
-        "t": 55,
-        "title": "Ödemeler"
+        "t": 51,
+        "title": "Okul çıkışı"
       },
       {
-        "t": 65,
+        "t": 63,
+        "title": "Teslim"
+      },
+      {
+        "t": 74,
         "title": "Mesajlar"
       },
       {
-        "t": 78,
+        "t": 87,
         "title": "Anılar"
+      },
+      {
+        "t": 99,
+        "title": "Günlük karne"
+      },
+      {
+        "t": 110,
+        "title": "Ödev, sınav, karne"
+      },
+      {
+        "t": 123,
+        "title": "Yemek menüsü"
+      },
+      {
+        "t": 132,
+        "title": "İlaç"
+      },
+      {
+        "t": 150,
+        "title": "Etkinlikler"
+      },
+      {
+        "t": 159,
+        "title": "Öğretmen görüşmesi"
+      },
+      {
+        "t": 171,
+        "title": "Ödemeler"
+      },
+      {
+        "t": 184,
+        "title": "Duyuru ve belgeler"
+      },
+      {
+        "t": 193,
+        "title": "Ana ekrana ekle"
       }
     ],
     "transcript": [
@@ -492,74 +528,182 @@
       },
       {
         "t": 6,
-        "text": "Okul, giriş bağlantısını size e-postayla gönderir."
+        "text": "Okul size bir erişim kodu verir; ya da e-postanıza giriş bağlantısı gönderir."
       },
       {
-        "t": 10,
+        "t": 11,
+        "text": "Kodu yazın."
+      },
+      {
+        "t": 13,
         "text": "Giriş yap'a dokunun. Şifre yok, telefonunuz hatırlanır."
       },
       {
-        "t": 16,
-        "text": "Ana sayfada çocuğunuzun bugünü durur: Lina okulda."
-      },
-      {
         "t": 20,
-        "text": "Şu an hangi derste olduğunu, sıradaki dersi de görürsünüz."
+        "text": "Bütün çocuklarınız yukarıda durur."
       },
       {
-        "t": 24,
-        "text": "İki çocuğunuz varsa, üstten seçersiniz."
+        "t": 22,
+        "text": "Birini seçin: okulda mı, şu an hangi derste, hemen görürsünüz."
       },
       {
-        "t": 29,
-        "text": "Öğretmen yoklamayı aldığı an, devam bilgisi buraya gelir."
+        "t": 27,
+        "text": "Devam, ödevler ve son sınav notu, ana sayfada."
       },
       {
-        "t": 35,
-        "text": "Geldi, geç kaldı, gelmedi: her gün takvimde işaretli."
+        "t": 31,
+        "text": "Sizden beklenen bir yanıt varsa, burada sizi bekler."
       },
       {
-        "t": 41,
-        "text": "Çocuğunuz yarın gelmeyecekse, Bildir'e dokunun."
+        "t": 37,
+        "text": "Çocuğunuz gelmeyecekse ya da geç gelecekse, Bildir'e dokunun."
       },
       {
-        "t": 45,
-        "text": "Sebebi seçin; isterseniz öğretmene kısa bir not yazın."
+        "t": 42,
+        "text": "Sebebi seçin, isterseniz kısa bir not yazın."
       },
       {
-        "t": 50,
-        "text": "Bildir dediğiniz an, öğretmen haberdar olur."
+        "t": 46,
+        "text": "Bildirdiğiniz an, öğretmen haberdar olur."
+      },
+      {
+        "t": 51,
+        "text": "Okul çıkışında, çıkış saati ana sayfada."
       },
       {
         "t": 55,
-        "text": "Ödemeler'de sıradaki taksit ve tarihi en üstte durur."
+        "text": "Yola çıkınca Geliyorum'a dokunun; okul sizi bekler."
       },
       {
         "t": 59,
-        "text": "Her çocuğun planında ödenen ve kalan taksitler tek bakışta."
+        "text": "Kapıya varınca Geldim'e dokunun."
       },
       {
-        "t": 65,
+        "t": 64,
+        "text": "Öğretmen, kapıda bekleyen veliyi ekranında görür."
+      },
+      {
+        "t": 67,
+        "text": "Teslim edince haberiniz olur. Başkası alacaksa, onu da portaldan bildirirsiniz."
+      },
+      {
+        "t": 75,
         "text": "Öğretmenle mesajlar, alt çubukta."
       },
       {
-        "t": 69,
+        "t": 79,
         "text": "Yazışmayı açın; öğretmenin yazdıkları burada."
       },
       {
-        "t": 73,
-        "text": "Cevabınızı yazıp gönderin; okunduğunu da görürsünüz."
-      },
-      {
-        "t": 79,
-        "text": "Anılar'da sınıftan paylaşılan fotoğraflar sizi bekler."
-      },
-      {
         "t": 83,
-        "text": "Öğretmen paylaştıkça, çocuğunuzun gününü siz de yaşarsınız."
+        "text": "Cevabınızı yazıp gönderin."
       },
       {
-        "t": 89,
+        "t": 87,
+        "text": "Anılar'da sınıfın günü sizi bekler."
+      },
+      {
+        "t": 91,
+        "text": "Öğretmenin paylaştığı fotoğraflar, açıklamalarıyla."
+      },
+      {
+        "t": 95,
+        "text": "Beğendiğinizi telefonunuza indirin."
+      },
+      {
+        "t": 100,
+        "text": "Günlük karne her akşam gelir; önceki günler de altında."
+      },
+      {
+        "t": 104,
+        "text": "Ne yedi, etkinliğe katıldı mı, günü nasıl geçti: tek sayfada."
+      },
+      {
+        "t": 111,
+        "text": "Verilen her ödev, son günüyle birlikte burada."
+      },
+      {
+        "t": 114,
+        "text": "Sınav sonucu açıklanınca notunu burada görürsünüz."
+      },
+      {
+        "t": 119,
+        "text": "Dönem karnesi de aynı yerde durur."
+      },
+      {
+        "t": 124,
+        "text": "Haftanın yemek menüsü, öğün öğün."
+      },
+      {
+        "t": 127,
+        "text": "Çocuğunuzun alerjisi varsa, o yemek ayrıca işaretlenir."
+      },
+      {
+        "t": 133,
+        "text": "Okulda ilaç verilmesi gerekiyorsa, İlaç iste düğmesine dokunun."
+      },
+      {
+        "t": 138,
+        "text": "İlacı, dozu ve saatini yazın; onayınızı verin."
+      },
+      {
+        "t": 143,
+        "text": "Okul ilacı verince, saatiyle verildi kaydı düşer; size de bildirim gelir."
+      },
+      {
+        "t": 150,
+        "text": "Okul bir etkinlik duyurduğunda, yanıtınızı bekler."
+      },
+      {
+        "t": 154,
+        "text": "Katılacak ya da katılmayacak; okul hemen görür."
+      },
+      {
+        "t": 160,
+        "text": "Okul görüşme günü açınca, öğretmenin saatleri listelenir."
+      },
+      {
+        "t": 164,
+        "text": "Size uyan saati seçin."
+      },
+      {
+        "t": 167,
+        "text": "Onaylayın; randevunuz alındı."
+      },
+      {
+        "t": 172,
+        "text": "Ödemeler'de sıradaki taksit ve tarihi en başta durur."
+      },
+      {
+        "t": 175,
+        "text": "Her çocuğun planında ödenen ve kalan, tek bakışta."
+      },
+      {
+        "t": 179,
+        "text": "Ödeme planı ve makbuzlarınız da burada."
+      },
+      {
+        "t": 184,
+        "text": "Okuldan gelen duyurular bir arada."
+      },
+      {
+        "t": 188,
+        "text": "Sözleşme gibi belgeleriniz de; açıp okuyabilirsiniz."
+      },
+      {
+        "t": 194,
+        "text": "Portalı telefonunuzun ana ekranına ekleyin; uygulama gibi açılır."
+      },
+      {
+        "t": 199,
+        "text": "Bildirimleri açın; okuldan haber gelince telefonunuz çalar."
+      },
+      {
+        "t": 205,
+        "text": "Ve dahası: ders programı, devam takvimi, bilgileriniz ve okula talepleriniz. Hepsinin ayrıntısı derslerimizde."
+      },
+      {
+        "t": 213,
         "text": "Sayos veli portalı. Okulunuz açtığında hemen kullanabilirsiniz."
       }
     ]
@@ -568,7 +712,7 @@
     "slug": "ogretmen-portali",
     "kind": "module",
     "place": "/solutions/education",
-    "v": "16e3f98a",
+    "v": "627226e3",
     "title": "Öğretmen portalı",
     "summary": "Öğretmenin telefonunda okul günü: giriş, bugünkü dersler, yoklama, günlük karne, ödev, anı paylaşımı, veli mesajları, öğrenci teslimi ve işe geldim.",
     "addon": "education",
@@ -684,7 +828,7 @@
         "text": "Kaydedin; ödev velilerin ekranına düşer."
       },
       {
-        "t": 78,
+        "t": 77,
         "text": "Sınıftan bir fotoğraf ekleyin."
       },
       {
@@ -712,7 +856,7 @@
         "text": "Veli kapıya gelince satırı belirir."
       },
       {
-        "t": 110,
+        "t": 109,
         "text": "Teslim et'e dokunun; veli teslimi kendi ekranında hemen görür."
       },
       {
@@ -720,7 +864,7 @@
         "text": "Sabah okula geldiğinizde, üstteki anahtara dokunun."
       },
       {
-        "t": 120,
+        "t": 119,
         "text": "Girişiniz saatiyle kaydedilir; çıkışta yine aynı anahtar."
       },
       {

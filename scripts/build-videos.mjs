@@ -69,7 +69,7 @@ const FILMS = [
     dir: "veli-portali-filmi",
     name: "veli-portali",
     title: "Veli portalı",
-    summary: "Velinin telefonunda okul günü: bağlantıyla giriş, çocuğun bugünü, yoklama, gelmeyecek bildirimi, ödemeler, öğretmenle mesajlar ve anılar.",
+    summary: "Velinin telefonunda okul günü: erişim koduyla giriş, çocukların bugünü, gelmeyecek bildirimi, okul çıkışı ve teslim, mesajlar, anılar, günlük karne, ödev ve karne, yemek menüsü ve ilaç, etkinlik ve öğretmen görüşmesi, ödemeler, duyuru ve belgeler.",
     addon: "education",
     place: "/solutions/education",
     section: "veli-portali",
@@ -105,6 +105,12 @@ const TRAINING_SLUGS = {
   "veliler-icin-mesajlar": "parent-messages", "veliler-icin-anilar": "parent-memories",
   "veliler-icin-odev-ve-karne": "parent-homework-and-report-cards", "veliler-icin-etkinlikler": "parent-events",
   "veliler-icin-belgeler": "parent-documents", "veliler-icin-gunluk-karne": "parent-daily-reports",
+  "ogretmenler-icin-ilk-giris": "teacher-first-login", "ogretmenler-icin-bugun": "teacher-today",
+  "ogretmenler-icin-yoklama": "teacher-attendance", "ogretmenler-icin-odev": "teacher-homework",
+  "ogretmenler-icin-ani-paylasma": "teacher-sharing-memories", "ogretmenler-icin-mesajlar": "teacher-messages",
+  "ogretmenler-icin-ogrenci-teslim": "teacher-student-pickup", "ogretmenler-icin-karne": "teacher-report-cards",
+  "ogretmenler-icin-sayfam": "teacher-my-page", "ogretmenler-icin-gorevler-ve-talepler": "teacher-tasks-and-requests",
+  "ogretmenler-icin-gunluk-karne": "teacher-daily-reports",
 };
 
 // Renders not to take yet although they are here: a module not on sale, or a re-render the video team has not signed
