@@ -1566,6 +1566,75 @@
   },
   {
     "no": "23",
+    "slug": "parent-first-login",
+    "title": "Veliler için ilk giriş",
+    "lessons": [
+      {
+        "title": "Bağlantıyla giriş",
+        "steps": [
+          "Okul, portal bağlantısını size e-postayla gönderir. Bağlantıyı açın.",
+          "Giriş yap'a dokunun. Şifre yok; bu telefon bir yıl hatırlanır.",
+          "Ana sayfada çocuğunuzun günü sizi bekler: dersler, devam, ödevler ve mesajlar."
+        ]
+      },
+      {
+        "title": "Bağlantı eskidiyse",
+        "steps": [
+          "Bağlantının süresi dolduysa, okula verdiğiniz e-posta adresini yazın; altı haneli bir kod gelir.",
+          "Okul size bir erişim kodu verdiyse, ekranın altındaki erişim kodu satırına dokunun."
+        ]
+      },
+      {
+        "title": "Ana ekrana ekleyin",
+        "steps": [
+          "Son olarak, Telefonunuza ekleyin kartında Ekle'ye dokunun.",
+          "Safari'de Paylaş'a, sonra Ana Ekrana Ekle'ye dokunun. Portal, uygulama gibi açılır; bildirimler de buraya gelir."
+        ]
+      }
+    ],
+    "video": true,
+    "file": "23-veli-ilk-giris",
+    "v": "56a8f3e8",
+    "seconds": 53,
+    "captions": true,
+    "published": "2026-12-18"
+  },
+  {
+    "no": "24",
+    "slug": "parent-home",
+    "title": "Veliler için ana sayfa",
+    "lessons": [
+      {
+        "title": "Çocuğunuzun bugünü",
+        "steps": [
+          "Ana sayfanın en üstünde çocuğunuzun bugünü durur: okulda mı, şimdi hangi derste.",
+          "Günün dersleri sırayla listelenir; sıradaki ders hemen altta görünür."
+        ]
+      },
+      {
+        "title": "Kartlar ve haberler",
+        "steps": [
+          "Okul çıkışı kartı, çıkış saatini gösterir.",
+          "Devam, ödev ve mesaj kutucukları tek bakışta özet verir; dokununca ayrıntısı açılır.",
+          "Okuldan haberler, duyuruları en yeniden başlayarak sıralar."
+        ]
+      },
+      {
+        "title": "İki çocuk",
+        "steps": [
+          "Birden fazla çocuğunuz varsa, üstten çocuğu seçersiniz."
+        ]
+      }
+    ],
+    "video": true,
+    "file": "24-veli-ana-sayfa",
+    "v": "362b8b5c",
+    "seconds": 42,
+    "captions": true,
+    "published": "2026-12-18"
+  },
+  {
+    "no": "25",
     "slug": "parent-messages",
     "title": "Veliler için mesajlar",
     "lessons": [
@@ -1592,14 +1661,14 @@
       }
     ],
     "video": true,
-    "file": "23-veli-mesajlar",
-    "v": "9025d929",
+    "file": "25-veli-mesajlar",
+    "v": "171625ed",
     "seconds": 39,
     "captions": true,
     "published": "2026-12-18"
   },
   {
-    "no": "24",
+    "no": "26",
     "slug": "parent-memories",
     "title": "Veliler için anılar",
     "lessons": [
@@ -1617,17 +1686,25 @@
           "Gönderilerde bir buçuk dakikaya kadar video da olabilir; dokununca oynar.",
           "Fotoğrafa dokunup büyütün, beğendiğinizi İndir ile telefonunuza kaydedin."
         ]
+      },
+      {
+        "title": "Tepki ve yorum",
+        "steps": [
+          "Anının altından bir emojiyle tepki verin; aynısına yeniden dokunursanız kalkar.",
+          "Yorum yazın; öğretmen bildirimle görür ve size yanıt verebilir.",
+          "Kendi yorumunuzu düzeltebilir ya da silebilirsiniz."
+        ]
       }
     ],
     "video": true,
-    "file": "24-veli-anilar",
-    "v": "ab38358a",
-    "seconds": 38,
+    "file": "26-veli-anilar",
+    "v": "62f762ff",
+    "seconds": 54,
     "captions": true,
     "published": "2026-12-18"
   },
   {
-    "no": "25",
+    "no": "27",
     "slug": "parent-homework-and-report-cards",
     "title": "Veliler için ödev ve karne",
     "lessons": [
@@ -1635,7 +1712,7 @@
         "title": "Ödevler",
         "steps": [
           "Ödevler'de her ödevin son günü ve durumu görünür.",
-          "Bir ödeve dokununca öğretmenin açıklaması ve ekleri açılır."
+          "Birine dokununca öğretmenin açıklaması ve ekleri açılır."
         ]
       },
       {
@@ -1647,34 +1724,62 @@
       }
     ],
     "video": true,
-    "file": "25-veli-odev-karne",
-    "v": "39ab80db",
+    "file": "27-veli-odev-karne",
+    "v": "d2d15005",
     "seconds": 27,
     "captions": true,
     "published": "2026-12-18"
   },
   {
-    "no": "26",
+    "no": "28",
     "slug": "parent-events",
     "title": "Veliler için etkinlikler",
     "lessons": [
       {
-        "title": "Etkinliğe cevap",
+        "title": "Yanıtınızı bekliyor",
         "steps": [
-          "Etkinlikler'de okulun gezi ve toplantıları durur; yanıt bekleyenler en başta.",
+          "Etkinlikler'de okulun gezi ve toplantıları durur; yanıt bekleyenler listenin başında.",
           "Katılacak ya da Katılmayacak'a dokunun; cevabınız okula hemen gider."
         ]
       }
     ],
     "video": true,
-    "file": "26-veli-etkinlikler",
-    "v": "a62f6d60",
-    "seconds": 19,
+    "file": "28-veli-etkinlikler",
+    "v": "f79d9b7a",
+    "seconds": 20,
     "captions": true,
     "published": "2026-12-18"
   },
   {
-    "no": "27",
+    "no": "29",
+    "slug": "parent-school-pickup",
+    "title": "Veliler için okul çıkışı",
+    "lessons": [
+      {
+        "title": "Geliyorum, Geldim",
+        "steps": [
+          "Okul çıkışında yola çıkınca Geliyorum'a dokunun; okul, yolda olduğunuzu görür.",
+          "Kapıya varınca Geldim deyin; çocuğunuz kapıya hazırlanır."
+        ]
+      },
+      {
+        "title": "Başkası alacak",
+        "steps": [
+          "Çocuğunuzu başkası alacaksa, Başkası alacak'a dokunun.",
+          "Alacak kişinin adını kimliğindeki gibi yazın ve Kod oluştur deyin.",
+          "Kodu, alacak kişiye gönderin; görevli teslimde bu kodu sorar."
+        ]
+      }
+    ],
+    "video": true,
+    "file": "29-veli-okul-cikisi",
+    "v": "403f1ce4",
+    "seconds": 35,
+    "captions": true,
+    "published": "2026-12-18"
+  },
+  {
+    "no": "30",
     "slug": "parent-documents",
     "title": "Veliler için belgeler",
     "lessons": [
@@ -1687,14 +1792,36 @@
       }
     ],
     "video": true,
-    "file": "27-veli-belgeler",
-    "v": "1377b554",
+    "file": "30-veli-belgeler",
+    "v": "175a703f",
     "seconds": 17,
     "captions": true,
     "published": "2026-12-18"
   },
   {
-    "no": "28",
+    "no": "31",
+    "slug": "parent-notifications",
+    "title": "Veliler için bildirimler",
+    "lessons": [
+      {
+        "title": "Bildirimleri açmak",
+        "steps": [
+          "Telefon bildirimleri için önce portalı ana ekrana ekleyin, sonra menüyü açın.",
+          "Bildirimler'e dokunun.",
+          "Telefon bildirimleri'nin yanındaki Aç'a dokunup telefonun sorduğu izni onaylayın.",
+          "E-posta bildirimleri ayrıca açık kalabilir; giriş kodu her zaman e-postayla gelir."
+        ]
+      }
+    ],
+    "video": true,
+    "file": "31-veli-bildirimler",
+    "v": "96056758",
+    "seconds": 28,
+    "captions": true,
+    "published": "2026-12-18"
+  },
+  {
+    "no": "32",
     "slug": "parent-daily-reports",
     "title": "Veliler için günlük karne",
     "lessons": [
@@ -1707,14 +1834,14 @@
       }
     ],
     "video": true,
-    "file": "28-veli-gunluk-karne",
-    "v": "5ba58780",
+    "file": "32-veli-gunluk-karne",
+    "v": "588376cf",
     "seconds": 19,
     "captions": true,
     "published": "2026-12-18"
   },
   {
-    "no": "29",
+    "no": "33",
     "slug": "teacher-first-login",
     "title": "Öğretmenler için ilk giriş",
     "lessons": [
@@ -1735,14 +1862,14 @@
       }
     ],
     "video": true,
-    "file": "29-ogretmen-ilk-giris",
+    "file": "33-ogretmen-ilk-giris",
     "v": "de4b6668",
     "seconds": 34,
     "captions": true,
     "published": "2026-12-18"
   },
   {
-    "no": "30",
+    "no": "34",
     "slug": "teacher-today",
     "title": "Öğretmenler için bugün",
     "lessons": [
@@ -1756,14 +1883,14 @@
       }
     ],
     "video": true,
-    "file": "30-ogretmen-bugun",
+    "file": "34-ogretmen-bugun",
     "v": "3f8c39c8",
     "seconds": 24,
     "captions": true,
     "published": "2026-12-18"
   },
   {
-    "no": "31",
+    "no": "35",
     "slug": "teacher-attendance",
     "title": "Öğretmenler için yoklama",
     "lessons": [
@@ -1778,14 +1905,14 @@
       }
     ],
     "video": true,
-    "file": "31-ogretmen-yoklama",
+    "file": "35-ogretmen-yoklama",
     "v": "bfd056c1",
     "seconds": 24,
     "captions": true,
     "published": "2026-12-18"
   },
   {
-    "no": "32",
+    "no": "36",
     "slug": "teacher-homework",
     "title": "Öğretmenler için ödev",
     "lessons": [
@@ -1807,14 +1934,14 @@
       }
     ],
     "video": true,
-    "file": "32-ogretmen-odev",
+    "file": "36-ogretmen-odev",
     "v": "ffdb836f",
     "seconds": 36,
     "captions": true,
     "published": "2026-12-18"
   },
   {
-    "no": "33",
+    "no": "37",
     "slug": "teacher-sharing-memories",
     "title": "Öğretmenler için anı paylaşma",
     "lessons": [
@@ -1829,14 +1956,14 @@
       }
     ],
     "video": true,
-    "file": "33-ogretmen-ani-paylasma",
+    "file": "37-ogretmen-ani-paylasma",
     "v": "11550cdc",
     "seconds": 30,
     "captions": true,
     "published": "2026-12-18"
   },
   {
-    "no": "34",
+    "no": "38",
     "slug": "teacher-messages",
     "title": "Öğretmenler için mesajlar",
     "lessons": [
@@ -1856,14 +1983,14 @@
       }
     ],
     "video": true,
-    "file": "34-ogretmen-mesajlar",
+    "file": "38-ogretmen-mesajlar",
     "v": "1467849c",
     "seconds": 25,
     "captions": true,
     "published": "2026-12-18"
   },
   {
-    "no": "35",
+    "no": "39",
     "slug": "teacher-student-pickup",
     "title": "Öğretmenler için öğrenci teslim",
     "lessons": [
@@ -1876,14 +2003,14 @@
       }
     ],
     "video": true,
-    "file": "35-ogretmen-ogrenci-teslim",
+    "file": "39-ogretmen-ogrenci-teslim",
     "v": "27b12040",
     "seconds": 18,
     "captions": true,
     "published": "2026-12-18"
   },
   {
-    "no": "36",
+    "no": "40",
     "slug": "teacher-report-cards",
     "title": "Öğretmenler için karne",
     "lessons": [
@@ -1899,14 +2026,14 @@
       }
     ],
     "video": true,
-    "file": "36-ogretmen-karne",
+    "file": "40-ogretmen-karne",
     "v": "bf60c52a",
     "seconds": 29,
     "captions": true,
     "published": "2026-12-18"
   },
   {
-    "no": "37",
+    "no": "41",
     "slug": "teacher-my-page",
     "title": "Öğretmenler için Sayfam",
     "lessons": [
@@ -1920,14 +2047,14 @@
       }
     ],
     "video": true,
-    "file": "37-ogretmen-sayfam",
+    "file": "41-ogretmen-sayfam",
     "v": "6704c269",
     "seconds": 22,
     "captions": true,
     "published": "2026-12-18"
   },
   {
-    "no": "38",
+    "no": "42",
     "slug": "teacher-tasks-and-requests",
     "title": "Öğretmenler için görevler ve talepler",
     "lessons": [
@@ -1947,14 +2074,14 @@
       }
     ],
     "video": true,
-    "file": "38-ogretmen-gorevler-ve-talepler",
+    "file": "42-ogretmen-gorevler-ve-talepler",
     "v": "edc6402a",
     "seconds": 31,
     "captions": true,
     "published": "2026-12-18"
   },
   {
-    "no": "39",
+    "no": "43",
     "slug": "teacher-daily-reports",
     "title": "Öğretmenler için günlük karne",
     "lessons": [
@@ -1969,7 +2096,7 @@
       }
     ],
     "video": true,
-    "file": "39-ogretmen-gunluk-karne",
+    "file": "43-ogretmen-gunluk-karne",
     "v": "020badba",
     "seconds": 29,
     "captions": true,

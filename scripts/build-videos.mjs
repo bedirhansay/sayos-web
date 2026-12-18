@@ -102,6 +102,8 @@ const TRAINING_SLUGS = {
   "satin-alma": "purchasing",
   "belge-kutusu": "document-inbox",
   // Veli portalı lessons (2026-12-18).
+  "veliler-icin-ilk-giris": "parent-first-login", "veliler-icin-ana-sayfa": "parent-home",
+  "veliler-icin-okul-cikisi": "parent-school-pickup", "veliler-icin-bildirimler": "parent-notifications",
   "veliler-icin-mesajlar": "parent-messages", "veliler-icin-anilar": "parent-memories",
   "veliler-icin-odev-ve-karne": "parent-homework-and-report-cards", "veliler-icin-etkinlikler": "parent-events",
   "veliler-icin-belgeler": "parent-documents", "veliler-icin-gunluk-karne": "parent-daily-reports",
