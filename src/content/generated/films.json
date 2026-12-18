@@ -712,7 +712,7 @@
     "slug": "ogretmen-portali",
     "kind": "module",
     "place": "/solutions/education",
-    "v": "627226e3",
+    "v": "99d8d125",
     "title": "Öğretmen portalı",
     "summary": "Öğretmenin telefonunda okul günü: giriş, bugünkü dersler, yoklama, günlük karne, ödev, anı paylaşımı, veli mesajları, öğrenci teslimi ve işe geldim.",
     "addon": "education",
@@ -734,11 +734,11 @@
         "title": "Yoklama"
       },
       {
-        "t": 49,
+        "t": 50,
         "title": "Günlük karne"
       },
       {
-        "t": 63,
+        "t": 64,
         "title": "Ödev"
       },
       {
@@ -750,11 +750,11 @@
         "title": "Mesajlar"
       },
       {
-        "t": 101,
+        "t": 102,
         "title": "Öğrenci teslim"
       },
       {
-        "t": 115,
+        "t": 116,
         "title": "İşe geldim"
       }
     ],
@@ -769,18 +769,18 @@
       },
       {
         "t": 8,
-        "text": "Davetteki e-posta ve şifrenizi yazın."
+        "text": "Okulun verdiği kullanıcı adı ve şifreyi yazın."
       },
       {
-        "t": 12,
+        "t": 13,
         "text": "Giriş yap'a dokunun; telefonunuz hatırlanır."
       },
       {
-        "t": 17,
+        "t": 18,
         "text": "Açınca, şu an hangi derste olduğunuzu görürsünüz."
       },
       {
-        "t": 21,
+        "t": 22,
         "text": "Bugünkü dersleriniz sırayla; yoklaması alınanlar işaretli."
       },
       {
@@ -788,11 +788,11 @@
         "text": "Sizi bekleyen mesajlar ve işler, hemen altta."
       },
       {
-        "t": 31,
+        "t": 32,
         "text": "Ders başlayınca, Yoklama al'a dokunun."
       },
       {
-        "t": 35,
+        "t": 36,
         "text": "Herkes geldi sayılır; yalnız gelmeyeni ve geç kalanı işaretleyin."
       },
       {
@@ -808,7 +808,7 @@
         "text": "Günlük karne'de sınıfınızı açın."
       },
       {
-        "t": 53,
+        "t": 54,
         "text": "Yemek, etkinlik ve davranışı bütün sınıf için tek dokunuşla girin."
       },
       {
@@ -820,7 +820,7 @@
         "text": "Ödevler'de, Ödev ver'e dokunun."
       },
       {
-        "t": 67,
+        "t": 68,
         "text": "Başlığı, sınıfı ve kısa bir açıklamayı yazın."
       },
       {
@@ -828,11 +828,11 @@
         "text": "Kaydedin; ödev velilerin ekranına düşer."
       },
       {
-        "t": 77,
+        "t": 78,
         "text": "Sınıftan bir fotoğraf ekleyin."
       },
       {
-        "t": 80,
+        "t": 81,
         "text": "Kısa bir not yazın; kimin velisinin göreceğini seçin."
       },
       {
@@ -840,7 +840,7 @@
         "text": "Paylaş'a dokunun; anı, velilerin Anılar sayfasında."
       },
       {
-        "t": 91,
+        "t": 92,
         "text": "Mesajlar'da velilerle yazışmalarınız durur; okunmamışların sayısı hemen görünür."
       },
       {
@@ -856,7 +856,7 @@
         "text": "Veli kapıya gelince satırı belirir."
       },
       {
-        "t": 109,
+        "t": 110,
         "text": "Teslim et'e dokunun; veli teslimi kendi ekranında hemen görür."
       },
       {
@@ -864,11 +864,11 @@
         "text": "Sabah okula geldiğinizde, üstteki anahtara dokunun."
       },
       {
-        "t": 119,
+        "t": 120,
         "text": "Girişiniz saatiyle kaydedilir; çıkışta yine aynı anahtar."
       },
       {
-        "t": 125,
+        "t": 126,
         "text": "Ve dahası: ders programı, sınavlar, yemek menüsü, ilaç takibi ve Sayfam'da hakedişiniz. Hepsinin ayrıntısı derslerimizde."
       },
       {
