@@ -638,7 +638,7 @@ export const addons: Addon[] = [
         groups: [
           {
             title: "Günün dersleri ve yoklama",
-            shot: { kind: "phone", src: L + "ogretmen-ana-kit.webp", alt: "Öğretmen portalı telefonda: şu anki ders ve Yoklama al, bugünkü dersler ve bekleyen işler. Örnek veri.", time: "10.45" },
+            shot: { kind: "phone", src: L + "ogretmen-ana-kit2.webp", alt: "Öğretmen portalı telefonda: şu anki ders ve Yoklama al, bugünkü dersler ve bekleyen işler. Örnek veri.", time: "10.45" },
             items: [
               { term: "Dersler", text: "Bugünkü derslerini ve haftalık programını kendi portalında görür." },
               { term: "Yoklama", text: "Dersi açar, herkes Geldi gelir; gelmeyene dokunup kaydeder." },
