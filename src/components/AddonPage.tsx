@@ -13,7 +13,7 @@ import { OpenOnWide } from "@/components/OpenOnWide";
 import { SolutionHero } from "@/components/SolutionHero";
 import { StepPoints } from "@/components/StepPoints";
 import type { Addon } from "@/content/addons";
-import { filmForAddon, filmLd } from "@/content/films";
+import { filmForAddon, filmLd, filmsForAddon } from "@/content/films";
 import Image from "next/image";
 import { faqLd } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -30,12 +30,17 @@ const quote = (what: string) =>
 export function AddonPage({ a }: { a: Addon }) {
   // The add-on's film, once delivered (scripts/build-videos.mjs FILMS): right under the hero, chapters and text.
   const film = filmForAddon(a.slug);
+  // Further films of the add-on (Eğitim: the veli and öğretmen portals), each in the same section under the first.
+  const more = filmsForAddon(a.slug).filter((f) => f !== film);
   return (
     <>
       {/* main:has(> [data-tema]) paints the whole page in the add-on's colour; the sections stay main's children. */}
       {a.theme && <span hidden data-tema={a.theme} />}
       <JsonLd data={faqLd(a.faq)} />
       {film && <JsonLd data={filmLd(film)} />}
+      {more.map((f) => (
+        <JsonLd key={f.slug} data={filmLd(f)} />
+      ))}
       <SolutionHero
         name={a.name}
         slug={a.slug}
@@ -69,6 +74,7 @@ export function AddonPage({ a }: { a: Addon }) {
           // A page with "Kim ne yapar" shows the visitor their own part first, the film after it (owner 2026-12-17).
           ...(a.personas ? [{ href: "#kim-ne-yapar", label: "Kim ne yapar" }] : []),
           ...(film ? [{ href: "#film", label: "Tanıtım filmi" }] : []),
+          ...more.map((f) => ({ href: `#${f.section}`, label: f.title })),
           { href: "#ne-zaman", label: "Ne zaman gerekir" },
           ...(a.personas ? [] : [{ href: "#neler-var", label: "Neler var" }]),
           { href: "#nasil-acilir", label: "Nasıl açılır" },
@@ -79,6 +85,9 @@ export function AddonPage({ a }: { a: Addon }) {
       {a.personas && <Personas a={a} />}
 
       {film && <FilmSection film={film} />}
+      {more.map((f) => (
+        <FilmSection key={f.slug} film={f} id={f.section} />
+      ))}
 
       <section aria-labelledby="ne-zaman" className="bg-surface">
         <div className="wrap py-14 md:py-20">

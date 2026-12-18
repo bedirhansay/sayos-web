@@ -433,15 +433,15 @@
           "Konu ve özet yazın",
           "Ekle: kim, ne zaman konuştu herkes görür"
         ],
-        "t": 326
+        "t": 328
       }
     ],
     "video": true,
     "file": "06-cari",
     "v": "c114bec0",
-    "seconds": 354,
+    "seconds": 356,
     "captions": true,
-    "published": "2026-12-13"
+    "published": "2026-12-15"
   },
   {
     "no": "07",
@@ -822,9 +822,10 @@
       {
         "title": "Hatırlatmalar",
         "steps": [
-          "Hatırlatmalar: vadeyi müşterinize Sayos hatırlatır",
-          "Her durum tek satırda: ne zaman, hangi kanaldan",
-          "Vade günü ve vade geçince de gider",
+          "Hatırlatmalar: hangi durumda gitsin",
+          "Taksit vadesi yaklaşıyor: açın",
+          "Ne zaman ve hangi yoldan",
+          "Vade geçti: açın",
           "Müşteri “Ödedim” der ya da ödeme tarihi bildirir",
           "Ekip içi: ekibinize giden hatırlatmalar"
         ],
@@ -839,7 +840,7 @@
           "Nerede kullanılacağını seçin",
           "Ekle"
         ],
-        "t": 37
+        "t": 48
       },
       {
         "title": "Özel alanlar",
@@ -850,7 +851,7 @@
           "Alan tipini seçin",
           "Ekle: alan müşteri formunda çıkar"
         ],
-        "t": 56
+        "t": 67
       },
       {
         "title": "Excel’den içe aktarma",
@@ -860,7 +861,7 @@
           "Müşteri, tedarikçi, personel, açılış bakiyesi, hareket",
           "Yüklemeden önce önizleme ve hata kontrolü yapılır"
         ],
-        "t": 77
+        "t": 88
       },
       {
         "title": "Silinenleri geri almak",
@@ -870,15 +871,15 @@
           "Geri yükle’ye tıklayın",
           "Kayıt eski yerine döner"
         ],
-        "t": 99
+        "t": 109
       }
     ],
     "video": true,
     "file": "13-ayarlar",
     "v": "d350f4fd",
-    "seconds": 118,
+    "seconds": 129,
     "captions": true,
-    "published": "2026-12-13"
+    "published": "2026-12-16"
   },
   {
     "no": "14",
@@ -1152,7 +1153,7 @@
     "v": "15ae93e2",
     "seconds": 157,
     "captions": true,
-    "published": "2026-12-13"
+    "published": "2026-12-16"
   },
   {
     "no": "18",
@@ -1191,11 +1192,12 @@
       {
         "title": "Müşteri randevu alır",
         "steps": [
-          "Müşteri adresi açar: hizmeti seçer",
-          "Gün ve saat: yalnız boş saatler görünür",
+          "Müşteri adresi açar: önce hizmeti seçer",
+          "Gün kartından günü seçer",
+          "Saat: sabah ve öğleden sonra; yalnız boş saatler",
           "Adını ve telefonunu yazar",
-          "Talebi gönderir",
-          "Alındı: bağlantıyı saklar; taşıma ve iptal oradan",
+          "Seçtiği saat için talebi gönderir",
+          "Alındı: takvime ekler, bağlantıyı saklar",
           "Randevumu görüntüle"
         ],
         "t": 105
@@ -1203,12 +1205,12 @@
       {
         "title": "Onaylamak",
         "steps": [
-          "Sayfadan gelen randevu “Onay bekliyor” olarak düşer",
-          "Satırın menüsünden Onayla; reddederseniz nedenini yazabilirsiniz",
-          "Randevu kesinleşir: Planlandı",
-          "Randevu sayfası menüsü: sayfayı açın ya da adresi kopyalayıp paylaşın"
+          "Sayfadan gelen talep: Onay bekleyen talep kartı",
+          "Onayla; uymuyorsa Başka saat öner",
+          "Randevu kesinleşir: gün listesinde Planlandı",
+          "Randevu sayfanız: adresi kopyalayın ya da sayfayı görün"
         ],
-        "t": 133
+        "t": 140
       },
       {
         "title": "Taşıma ve iptal",
@@ -1218,34 +1220,35 @@
           "Taşır; firma yeni saati görür",
           "İptal ederse nedenini yazabilir; süre geçtiyse firmayı arar"
         ],
-        "t": 156
+        "t": 166
       },
       {
-        "title": "Randevu listesi",
+        "title": "Randevular gün gün",
         "steps": [
-          "Müşteri geldiğinde: Geldi",
-          "Yanlış işaretlediyseniz satırdan düzeltin",
-          "Satıra tıklayın: randevunun ayrıntısı, taşı ve iptal",
-          "Birkaçını seçin: toplu işlemler alttaki çubukta"
+          "Gün gün: haftanın günleri ve kaç randevu olduğu",
+          "Geldi mi? Geçen randevu tek dokunuşla işaretlenir",
+          "Hafta özeti: bu hafta, gelmedi, onay bekliyor",
+          "Randevuya tıklayın: ayrıntı, taşı ve iptal",
+          "Liste: birkaçını seçin, toplu işlemler alttaki çubukta"
         ],
-        "t": 178
+        "t": 189
       },
       {
         "title": "Takvim ve hatırlatma",
         "steps": [
           "Randevular takvimde de görünür",
-          "Ayarlar › Hatırlatmalar: Randevu satırı",
-          "Ne zaman gitsin: 1 ile 48 saat önce; e-posta ya da SMS ile"
+          "Ayarlar › Hatırlatmalar: Randevu’yu açın",
+          "Ne zaman: kaç saat önce; hangi yoldan"
         ],
-        "t": 202
+        "t": 220
       }
     ],
     "video": true,
     "file": "18-randevu",
     "v": "a7b9a356",
-    "seconds": 224,
+    "seconds": 241,
     "captions": true,
-    "published": "2026-12-13"
+    "published": "2026-12-16"
   },
   {
     "no": "19",
@@ -1404,7 +1407,7 @@
     "v": "236f2770",
     "seconds": 237,
     "captions": true,
-    "published": "2026-12-14"
+    "published": "2026-12-16"
   },
   {
     "no": "21",
@@ -1560,5 +1563,154 @@
     "seconds": 135,
     "captions": true,
     "published": "2026-12-14"
+  },
+  {
+    "no": "23",
+    "slug": "parent-messages",
+    "title": "Veliler için mesajlar",
+    "lessons": [
+      {
+        "title": "Mesaj yazmak",
+        "steps": [
+          "Mesajlar'da öğretmenlerle yazışmalarınız durur.",
+          "Bir yazışmayı açın, mesajınızı yazıp gönderin."
+        ]
+      },
+      {
+        "title": "Düzenle ve Sil",
+        "steps": [
+          "Yanlış yazdıysanız, mesajınıza dokunup Düzenle'yi seçin.",
+          "Göndermekten vazgeçtiyseniz Sil ile kaldırın; öğretmen silindiğini görür."
+        ]
+      },
+      {
+        "title": "Öğretmen değişince",
+        "steps": [
+          "Öğretmen değiştiyse, eski yazışma okunur ama yazılmaz.",
+          "Yeni yazışma ile çocuğunuzun yeni öğretmenine yazarsınız."
+        ]
+      }
+    ],
+    "video": true,
+    "file": "23-veli-mesajlar",
+    "v": "9025d929",
+    "seconds": 39,
+    "captions": true,
+    "published": "2026-12-18"
+  },
+  {
+    "no": "24",
+    "slug": "parent-memories",
+    "title": "Veliler için anılar",
+    "lessons": [
+      {
+        "title": "Fotoğraf izni",
+        "steps": [
+          "Anılar'ı ilk açtığınızda okul fotoğraf izni sorar.",
+          "İzin veriyorum derseniz çocuğunuz sınıf fotoğraflarında yer alabilir; izni sonra geri alabilirsiniz."
+        ]
+      },
+      {
+        "title": "Hikâyeler ve gönderiler",
+        "steps": [
+          "Üstteki halkalar hikâyelerdir; yirmi dört saat görünür, sonra kaybolur.",
+          "Gönderilerde bir buçuk dakikaya kadar video da olabilir; dokununca oynar.",
+          "Fotoğrafa dokunup büyütün, beğendiğinizi İndir ile telefonunuza kaydedin."
+        ]
+      }
+    ],
+    "video": true,
+    "file": "24-veli-anilar",
+    "v": "ab38358a",
+    "seconds": 38,
+    "captions": true,
+    "published": "2026-12-18"
+  },
+  {
+    "no": "25",
+    "slug": "parent-homework-and-report-cards",
+    "title": "Veliler için ödev ve karne",
+    "lessons": [
+      {
+        "title": "Ödevler",
+        "steps": [
+          "Ödevler'de her ödevin son günü ve durumu görünür.",
+          "Bir ödeve dokununca öğretmenin açıklaması ve ekleri açılır."
+        ]
+      },
+      {
+        "title": "Karne",
+        "steps": [
+          "Karneler'de dönem raporu yayımlanınca burada belirir.",
+          "Raporda dersler, değerlendirmeler ve öğretmen görüşü tek sayfada."
+        ]
+      }
+    ],
+    "video": true,
+    "file": "25-veli-odev-karne",
+    "v": "39ab80db",
+    "seconds": 27,
+    "captions": true,
+    "published": "2026-12-18"
+  },
+  {
+    "no": "26",
+    "slug": "parent-events",
+    "title": "Veliler için etkinlikler",
+    "lessons": [
+      {
+        "title": "Etkinliğe cevap",
+        "steps": [
+          "Etkinlikler'de okulun gezi ve toplantıları durur; yanıt bekleyenler en başta.",
+          "Katılacak ya da Katılmayacak'a dokunun; cevabınız okula hemen gider."
+        ]
+      }
+    ],
+    "video": true,
+    "file": "26-veli-etkinlikler",
+    "v": "a62f6d60",
+    "seconds": 19,
+    "captions": true,
+    "published": "2026-12-18"
+  },
+  {
+    "no": "27",
+    "slug": "parent-documents",
+    "title": "Veliler için belgeler",
+    "lessons": [
+      {
+        "title": "Belgeler",
+        "steps": [
+          "Belgeler'de okulun sizinle paylaştığı dosyalar durur.",
+          "Belgeye dokunup açın, gerekirse telefonunuza indirin."
+        ]
+      }
+    ],
+    "video": true,
+    "file": "27-veli-belgeler",
+    "v": "1377b554",
+    "seconds": 17,
+    "captions": true,
+    "published": "2026-12-18"
+  },
+  {
+    "no": "28",
+    "slug": "parent-daily-reports",
+    "title": "Veliler için günlük karne",
+    "lessons": [
+      {
+        "title": "Günlük karne",
+        "steps": [
+          "Öğretmen günün karnesini gönderince burada görünür, size bildirim gelir.",
+          "Önceki günler altta durur; bir güne dokunup o günün karnesini açarsınız."
+        ]
+      }
+    ],
+    "video": true,
+    "file": "28-veli-gunluk-karne",
+    "v": "5ba58780",
+    "seconds": 19,
+    "captions": true,
+    "published": "2026-12-18"
   }
 ]

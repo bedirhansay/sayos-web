@@ -18,6 +18,8 @@ export type Film = {
   place: string;
   /** A module film's add-on (/solutions/<addon>). */
   addon?: string;
+  /** Its section's id on the page when the page plays more than one film (default `film`). */
+  section?: string;
   /** A caption track; false when the subtitles are burned into the picture. */
   captions: boolean;
   seconds: number;
@@ -50,11 +52,14 @@ export const films: Film[] = (data as Raw[]).flatMap(({ also = [], ...f }) => {
 export const moduleFilms = films.filter((f) => f.kind === "module");
 export const filmForAddon = (addon: string) =>
   moduleFilms.find((f) => f.addon === addon);
+/** Every film of an add-on, its main film first (the portals' films follow the Eğitim film). */
+export const filmsForAddon = (addon: string) =>
+  moduleFilms.filter((f) => f.addon === addon);
 /** The film a page plays (home "/", "/features" …). */
 export const filmForPlace = (place: string) =>
   films.find((f) => f.place === place);
 /** Where a film plays: its page, at the film section. */
-export const filmPath = (f: Film) => `${f.place}#film`;
+export const filmPath = (f: Film) => `${f.place}#${f.section ?? "film"}`;
 export const filmMedia = (f: Film) => ({
   src: versioned(f.v, `/media/film/${f.slug}.mp4`),
   poster: versioned(f.v, `/media/film/${f.slug}.webp`),

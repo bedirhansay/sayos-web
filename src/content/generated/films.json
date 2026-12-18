@@ -203,7 +203,7 @@
     "slug": "egitim-modulu",
     "kind": "module",
     "place": "/solutions/education",
-    "v": "97d747d0",
+    "v": "369ed35f",
     "title": "Eğitim",
     "summary": "Öğrenci ve veli kaydından ödeme planına, yoklamadan veli portalına Eğitim modülü baştan sona.",
     "addon": "education",
@@ -440,6 +440,264 @@
       {
         "t": 350,
         "text": "Kurulum kontrolü tamamlandı; Sayos Eğitim ile veli sormadan bilir, kurs işiniz düzende kalır."
+      }
+    ]
+  },
+  {
+    "slug": "veli-portali",
+    "kind": "module",
+    "place": "/solutions/education",
+    "v": "6808ec8f",
+    "title": "Veli portalı",
+    "summary": "Velinin telefonunda okul günü: bağlantıyla giriş, çocuğun bugünü, yoklama, gelmeyecek bildirimi, ödemeler, öğretmenle mesajlar ve anılar.",
+    "addon": "education",
+    "section": "veli-portali",
+    "captions": true,
+    "seconds": 95,
+    "published": "2026-12-18",
+    "chapters": [
+      {
+        "t": 0,
+        "title": "Giriş"
+      },
+      {
+        "t": 16,
+        "title": "Bugün"
+      },
+      {
+        "t": 29,
+        "title": "Yoklama"
+      },
+      {
+        "t": 41,
+        "title": "Gelmeyecek bildir"
+      },
+      {
+        "t": 55,
+        "title": "Ödemeler"
+      },
+      {
+        "t": 65,
+        "title": "Mesajlar"
+      },
+      {
+        "t": 78,
+        "title": "Anılar"
+      }
+    ],
+    "transcript": [
+      {
+        "t": 0,
+        "text": "Sayos veli portalı: çocuğunuzun okul günü, telefonunuzda."
+      },
+      {
+        "t": 6,
+        "text": "Okul, giriş bağlantısını size e-postayla gönderir."
+      },
+      {
+        "t": 10,
+        "text": "Giriş yap'a dokunun. Şifre yok, telefonunuz hatırlanır."
+      },
+      {
+        "t": 16,
+        "text": "Ana sayfada çocuğunuzun bugünü durur: Lina okulda."
+      },
+      {
+        "t": 20,
+        "text": "Şu an hangi derste olduğunu, sıradaki dersi de görürsünüz."
+      },
+      {
+        "t": 24,
+        "text": "İki çocuğunuz varsa, üstten seçersiniz."
+      },
+      {
+        "t": 29,
+        "text": "Öğretmen yoklamayı aldığı an, devam bilgisi buraya gelir."
+      },
+      {
+        "t": 35,
+        "text": "Geldi, geç kaldı, gelmedi: her gün takvimde işaretli."
+      },
+      {
+        "t": 41,
+        "text": "Çocuğunuz yarın gelmeyecekse, Bildir'e dokunun."
+      },
+      {
+        "t": 45,
+        "text": "Sebebi seçin; isterseniz öğretmene kısa bir not yazın."
+      },
+      {
+        "t": 50,
+        "text": "Bildir dediğiniz an, öğretmen haberdar olur."
+      },
+      {
+        "t": 55,
+        "text": "Ödemeler'de sıradaki taksit ve tarihi en üstte durur."
+      },
+      {
+        "t": 59,
+        "text": "Her çocuğun planında ödenen ve kalan taksitler tek bakışta."
+      },
+      {
+        "t": 65,
+        "text": "Öğretmenle mesajlar, alt çubukta."
+      },
+      {
+        "t": 69,
+        "text": "Yazışmayı açın; öğretmenin yazdıkları burada."
+      },
+      {
+        "t": 73,
+        "text": "Cevabınızı yazıp gönderin; okunduğunu da görürsünüz."
+      },
+      {
+        "t": 79,
+        "text": "Anılar'da sınıftan paylaşılan fotoğraflar sizi bekler."
+      },
+      {
+        "t": 83,
+        "text": "Öğretmen paylaştıkça, çocuğunuzun gününü siz de yaşarsınız."
+      },
+      {
+        "t": 89,
+        "text": "Sayos veli portalı. Okulunuz açtığında hemen kullanabilirsiniz."
+      }
+    ]
+  },
+  {
+    "slug": "ogretmen-portali",
+    "kind": "module",
+    "place": "/solutions/education",
+    "v": "c5e1cc8a",
+    "title": "Öğretmen portalı",
+    "summary": "Öğretmenin telefonunda okul günü: giriş, bugünkü dersler, yoklama, günlük karne, ödev, anı paylaşımı ve işe geldim.",
+    "addon": "education",
+    "section": "ogretmen-portali",
+    "captions": true,
+    "seconds": 106,
+    "published": "2026-12-18",
+    "chapters": [
+      {
+        "t": 0,
+        "title": "Giriş"
+      },
+      {
+        "t": 17,
+        "title": "Bugün"
+      },
+      {
+        "t": 31,
+        "title": "Yoklama"
+      },
+      {
+        "t": 49,
+        "title": "Günlük karne"
+      },
+      {
+        "t": 63,
+        "title": "Ödev"
+      },
+      {
+        "t": 77,
+        "title": "Anı paylaş"
+      },
+      {
+        "t": 90,
+        "title": "İşe geldim"
+      }
+    ],
+    "transcript": [
+      {
+        "t": 0,
+        "text": "Sayos öğretmen portalı: okul gününüz, tek ekranda."
+      },
+      {
+        "t": 5,
+        "text": "Okulunuzun kendi öğretmen girişi var."
+      },
+      {
+        "t": 8,
+        "text": "Davetteki e-posta ve şifrenizi yazın."
+      },
+      {
+        "t": 12,
+        "text": "Giriş yap'a dokunun; telefonunuz hatırlanır."
+      },
+      {
+        "t": 17,
+        "text": "Açınca, şu an hangi derste olduğunuzu görürsünüz."
+      },
+      {
+        "t": 21,
+        "text": "Bugünkü dersleriniz sırayla; yoklaması alınanlar işaretli."
+      },
+      {
+        "t": 26,
+        "text": "Sizi bekleyen mesajlar ve işler, hemen altta."
+      },
+      {
+        "t": 31,
+        "text": "Ders başlayınca, Yoklama al'a dokunun."
+      },
+      {
+        "t": 35,
+        "text": "Herkes geldi sayılır; yalnız gelmeyeni ve geç kalanı işaretleyin."
+      },
+      {
+        "t": 40,
+        "text": "Kaydedin; veliler anında görür."
+      },
+      {
+        "t": 44,
+        "text": "Gelmeyen öğrencinin velisini, buradan tek dokunuşla arayın."
+      },
+      {
+        "t": 50,
+        "text": "Günlük karne'de sınıfınızı açın."
+      },
+      {
+        "t": 53,
+        "text": "Yemek, etkinlik ve davranışı bütün sınıf için tek dokunuşla girin."
+      },
+      {
+        "t": 59,
+        "text": "Gönderin; on iki velinin hepsine gider."
+      },
+      {
+        "t": 64,
+        "text": "Ödevler'de, Ödev ver'e dokunun."
+      },
+      {
+        "t": 67,
+        "text": "Başlığı, sınıfı ve kısa bir açıklamayı yazın."
+      },
+      {
+        "t": 72,
+        "text": "Kaydedin; ödev velilerin ekranına düşer."
+      },
+      {
+        "t": 77,
+        "text": "Sınıftan bir fotoğraf ekleyin."
+      },
+      {
+        "t": 80,
+        "text": "Kısa bir not yazın; kimin velisinin göreceğini seçin."
+      },
+      {
+        "t": 85,
+        "text": "Paylaş'a dokunun; anı, velilerin Anılar sayfasında."
+      },
+      {
+        "t": 91,
+        "text": "Sabah okula geldiğinizde, üstteki anahtara dokunun."
+      },
+      {
+        "t": 94,
+        "text": "Girişiniz saatiyle kaydedilir; çıkışta yine aynı anahtar."
+      },
+      {
+        "t": 100,
+        "text": "Sayos öğretmen portalı. Okulunuz davet ettiğinde hemen kullanabilirsiniz."
       }
     ]
   }

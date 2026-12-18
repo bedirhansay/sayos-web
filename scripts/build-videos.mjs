@@ -61,6 +61,32 @@ const FILMS = [
     // The site gets the clean render (subtitles as a track); -altyazili.mp4 next to it is for social media.
     burnedIn: false,
   },
+  // The portals' films (owner 2026-12-18: "portal videolarını canlıya hemen çıkarsın"): on the Eğitim page under its
+  // film, each at its own section (`section`), and on the training hub with the other module films.
+  {
+    slug: "veli-portali",
+    kind: "module",
+    dir: "veli-portali-filmi",
+    name: "veli-portali",
+    title: "Veli portalı",
+    summary: "Velinin telefonunda okul günü: bağlantıyla giriş, çocuğun bugünü, yoklama, gelmeyecek bildirimi, ödemeler, öğretmenle mesajlar ve anılar.",
+    addon: "education",
+    place: "/solutions/education",
+    section: "veli-portali",
+    burnedIn: false,
+  },
+  {
+    slug: "ogretmen-portali",
+    kind: "module",
+    dir: "ogretmen-portali-filmi",
+    name: "ogretmen-portali",
+    title: "Öğretmen portalı",
+    summary: "Öğretmenin telefonunda okul günü: giriş, bugünkü dersler, yoklama, günlük karne, ödev, anı paylaşımı ve işe geldim.",
+    addon: "education",
+    place: "/solutions/education",
+    section: "ogretmen-portali",
+    burnedIn: false,
+  },
 ];
 
 // The tutorials' folders are Turkish; the site's addresses are English. A new video needs its address here.
@@ -75,6 +101,10 @@ const TRAINING_SLUGS = {
   "satis-firsatlari": "sales-opportunities",
   "satin-alma": "purchasing",
   "belge-kutusu": "document-inbox",
+  // Veli portalı lessons (2026-12-18).
+  "veliler-icin-mesajlar": "parent-messages", "veliler-icin-anilar": "parent-memories",
+  "veliler-icin-odev-ve-karne": "parent-homework-and-report-cards", "veliler-icin-etkinlikler": "parent-events",
+  "veliler-icin-belgeler": "parent-documents", "veliler-icin-gunluk-karne": "parent-daily-reports",
 };
 
 // Renders not to take yet although they are here: a module not on sale, or a re-render the video team has not signed
@@ -278,7 +308,7 @@ for (const f of FILMS) {
     const what = missing.map((p) => p.replace(d + "/", "")).join(", ");
     const kept = oldFilms.get(f.slug);
     if (kept && live([`media/film/${f.slug}.mp4`, `media/film/${f.slug}.webp`])) {
-      films.push({ ...kept, v: kept.v ?? mediaVersion(...["mp4", "webp", "vtt"].map((x) => pub("media/film", `${f.slug}.${x}`))), kind: f.kind, title: f.title, summary: f.summary, place: f.place, also: f.also, addon: f.addon });
+      films.push({ ...kept, v: kept.v ?? mediaVersion(...["mp4", "webp", "vtt"].map((x) => pub("media/film", `${f.slug}.${x}`))), kind: f.kind, title: f.title, summary: f.summary, place: f.place, also: f.also, addon: f.addon, section: f.section });
       console.warn(`! film ${f.slug}: source incomplete (${what}) — the published film stays as it is`);
     } else console.warn(`! film ${f.slug}: not published, missing ${what}`);
     continue;
@@ -302,6 +332,7 @@ for (const f of FILMS) {
     title: f.title,
     summary: f.summary,
     addon: f.addon,
+    section: f.section,
     captions: !f.burnedIn,
     seconds,
     published: published(mp4),
