@@ -61,13 +61,13 @@ const PORTAL_SECTIONS: { slug: string; section: string; summary: string }[] = [
     slug: "parent-portal",
     section: "veli-portali",
     summary:
-      "Velinin telefonunda okul günü, ders ders: erişim koduyla giriş, çocukların bugünü, mesajlar, anılar, ödev ve karne, etkinlik, okul çıkışı, belgeler, bildirimler ve günlük karne.",
+      "Velinin telefonunda okul günü, ders ders: erişim koduyla giriş, çocukların bugünü, mesajlar, anılar, ödev ve karne, etkinlik, okul çıkışı, belgeler, bildirimler, günlük karne, yemek listesi ve alerji, ilaç.",
   },
   {
     slug: "teacher-portal",
     section: "ogretmen-portali",
     summary:
-      "Öğretmenin telefonunda okul günü, ders ders: giriş, bugünkü dersler, yoklama, ödev, anı paylaşma, veli mesajları, öğrenci teslimi ve günlük karne.",
+      "Öğretmenin telefonunda okul günü, ders ders: giriş, bugünkü dersler, yoklama, ödev, anı paylaşma, veli mesajları, öğrenci teslimi, karne, Sayfam, görevler ve talepler, günlük karne, ilaç.",
   },
 ];
 const asFilm = (t: Tutorial, p: (typeof PORTAL_SECTIONS)[number]): Film => ({
