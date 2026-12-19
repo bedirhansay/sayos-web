@@ -58,7 +58,7 @@ const FILMS = [
     summary: "Öğrenci ve veli kaydından ödeme planına, yoklamadan veli portalına Eğitim modülü baştan sona.",
     addon: "education",
     place: "/solutions/education",
-    // The site gets the clean render (subtitles as a track); -altyazili.mp4 next to it is for social media.
+    // The site gets the clean render; subtitles come from the .srt next to it as a track (one version, owner 2026-12-20).
     burnedIn: false,
   },
   // The portals' films (owner 2026-12-18: "portal videolarını canlıya hemen çıkarsın"): on the Eğitim page under its
