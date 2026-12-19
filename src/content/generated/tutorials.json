@@ -1567,7 +1567,7 @@
   {
     "no": "23",
     "slug": "parent-portal",
-    "title": "Veli portalı",
+    "title": "Veli portalı: tüm dersler",
     "lessons": [
       {
         "title": "Portala ilk giriş",
@@ -1712,7 +1712,7 @@
   {
     "no": "24",
     "slug": "teacher-portal",
-    "title": "Öğretmen portalı",
+    "title": "Öğretmen portalı: tüm dersler",
     "lessons": [
       {
         "title": "İlk giriş",

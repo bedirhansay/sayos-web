@@ -1,6 +1,7 @@
 import { videoLd } from "@/lib/seo";
 import data from "./generated/films.json";
 import { versioned } from "./media";
+import { chapters, type Tutorial, tutorialMedia, tutorials } from "./tutorials";
 
 /**
  * A film with voice-over, built by scripts/build-videos.mjs only when its video and text are in (a module film also
@@ -28,6 +29,8 @@ export type Film = {
   /** Empty for a promo. */
   chapters: { t: number; title: string }[];
   transcript: { t: number; text: string }[];
+  /** Files elsewhere than /media/film (a training video shown as a film section). */
+  media?: { src: string; poster: string; captions?: string };
 };
 
 type Raw = Omit<Film, "kind" | "place"> &
@@ -48,6 +51,47 @@ export const films: Film[] = (data as Raw[]).flatMap(({ also = [], ...f }) => {
   };
   return [film, ...also.map((a) => ({ ...film, ...a }))];
 });
+
+/**
+ * The portals' one video each is their training video "tüm dersler" (owner 2026-12-20): the Eğitim page plays it in
+ * the portal's own section; the training hub lists it once, as the training video.
+ */
+const PORTAL_SECTIONS: { slug: string; section: string; summary: string }[] = [
+  {
+    slug: "parent-portal",
+    section: "veli-portali",
+    summary:
+      "Velinin telefonunda okul günü, ders ders: erişim koduyla giriş, çocukların bugünü, mesajlar, anılar, ödev ve karne, etkinlik, okul çıkışı, belgeler, bildirimler ve günlük karne.",
+  },
+  {
+    slug: "teacher-portal",
+    section: "ogretmen-portali",
+    summary:
+      "Öğretmenin telefonunda okul günü, ders ders: giriş, bugünkü dersler, yoklama, ödev, anı paylaşma, veli mesajları, öğrenci teslimi ve günlük karne.",
+  },
+];
+const asFilm = (t: Tutorial, p: (typeof PORTAL_SECTIONS)[number]): Film => ({
+  slug: t.slug,
+  v: t.v,
+  kind: "module",
+  title: t.title,
+  summary: p.summary,
+  place: "/solutions/education",
+  addon: "education",
+  section: p.section,
+  captions: t.captions,
+  seconds: t.seconds,
+  published: t.published,
+  chapters: chapters(t),
+  transcript: [],
+  media: tutorialMedia(t),
+});
+films.push(
+  ...PORTAL_SECTIONS.flatMap((p) => {
+    const t = tutorials.find((x) => x.slug === p.slug);
+    return t ? [asFilm(t, p)] : [];
+  }),
+);
 /** The modules' films: the training hub numbers them after the training videos. */
 export const moduleFilms = films.filter((f) => f.kind === "module");
 /** Films listed on /training after the chapters (owner 2026-12-19: the portal films, a section of their page, are not). */
@@ -62,13 +106,14 @@ export const filmForPlace = (place: string) =>
   films.find((f) => f.place === place);
 /** Where a film plays: its page, at the film section. */
 export const filmPath = (f: Film) => `${f.place}#${f.section ?? "film"}`;
-export const filmMedia = (f: Film) => ({
+export const filmMedia = (f: Film): NonNullable<Film["media"]> =>
+  f.media ?? {
   src: versioned(f.v, `/media/film/${f.slug}.mp4`),
   poster: versioned(f.v, `/media/film/${f.slug}.webp`),
   captions: f.captions
     ? versioned(f.v, `/media/film/${f.slug}.vtt`)
     : undefined,
-});
+  };
 
 /** The film's VideoObject for search engines, on the page that plays it. */
 export const filmLd = (f: Film) =>

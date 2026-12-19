@@ -52,39 +52,13 @@ const FILMS = [
   {
     slug: "egitim-modulu",
     kind: "module",
-    dir: "egitim-videolari/eğitim-modülü",
-    name: "Sayos-Egitim-Filmi",
+    dir: "egitim-videolari/25-eğitim-modülü",
+    name: "25-eğitim-modülü",
     title: "Eğitim",
     summary: "Öğrenci ve veli kaydından ödeme planına, yoklamadan veli portalına Eğitim modülü baştan sona.",
     addon: "education",
     place: "/solutions/education",
     // The site gets the clean render; subtitles come from the .srt next to it as a track (one version, owner 2026-12-20).
-    burnedIn: false,
-  },
-  // The portals' films (owner 2026-12-18: "portal videolarını canlıya hemen çıkarsın"): on the Eğitim page under its
-  // film, each at its own section (`section`), and on the training hub with the other module films.
-  {
-    slug: "veli-portali",
-    kind: "module",
-    dir: "egitim-videolari/veli-portali",
-    name: "veli-portali",
-    title: "Veli portalı",
-    summary: "Velinin telefonunda okul günü: erişim koduyla giriş, çocukların bugünü, gelmeyecek bildirimi, okul çıkışı ve teslim, mesajlar, anılar, günlük karne, ödev ve karne, yemek menüsü ve ilaç, etkinlik ve öğretmen görüşmesi, ödemeler, duyuru ve belgeler.",
-    addon: "education",
-    place: "/solutions/education",
-    section: "veli-portali",
-    burnedIn: false,
-  },
-  {
-    slug: "ogretmen-portali",
-    kind: "module",
-    dir: "egitim-videolari/ogretmen-portali",
-    name: "ogretmen-portali",
-    title: "Öğretmen portalı",
-    summary: "Öğretmenin telefonunda okul günü: giriş, bugünkü dersler, yoklama, günlük karne, ödev, anı paylaşımı, veli mesajları, öğrenci teslimi ve işe geldim.",
-    addon: "education",
-    place: "/solutions/education",
-    section: "ogretmen-portali",
     burnedIn: false,
   },
 ];
@@ -241,17 +215,24 @@ const mediaVersion = (...files) => {
 /** Every render opens on its title card; by 2.5 s its text has settled. */
 const OPENING_CARD_AT = 2.5;
 
+// The portals' one video each is their "all lessons" cut (owner 2026-12-20); it keeps its address (parent-portal,
+// teacher-portal) and gets this name everywhere. The Eğitim page plays it in the portal's section (src/content/films.ts).
+const TITLE = { "23": "Veli portalı: tüm dersler", "24": "Öğretmen portalı: tüm dersler" };
+
 // ── Training videos ─────────────────────────────────────────────────────────────────────────────────────────────
 const NEW = promo("egitim-videolari");
 // The two portal episodes are the "all lessons" cuts kept with the parent / teacher lessons (owner 2026-12-20).
 const ELSEWHERE = {
-  "23-veli-portali": promo("egitim-videolari/veli-tum-dersler/00-tum-dersler"),
-  "24-ogretmen-portali": promo("egitim-videolari/ogretmen-tum-dersler/00-tum-dersler"),
+  "23-veli-portali": promo("egitim-videolari/23-veli-tum-dersler/23-veli-tum-dersler"),
+  "24-ogretmen-portali": promo("egitim-videolari/24-ogretmen-tum-dersler/24-ogretmen-tum-dersler"),
 };
 // Each lesson sits in its own folder (owner 2026-12-20): egitim-videolari/NN-ad/NN-ad.{mp4,srt}; BENIOKU.md at the root.
+// Numbered folders that are not office lessons by their own name: 23/24 are read through ELSEWHERE (their site
+// address stays 23-veli-portali / 24-ogretmen-portali), 25 is the Eğitim film (FILMS). Folder names may be NFD on disk.
+const NOT_LESSONS = new Set(["23-veli-tum-dersler", "24-ogretmen-tum-dersler", "25-eğitim-modülü"].map((d) => d.normalize("NFC")));
 const srcOf = (render) => ELSEWHERE[render] ?? join(NEW, render, render);
 const renders = [
-  ...(existsSync(NEW) ? readdirSync(NEW).filter((d) => /^\d\d-/.test(d) && existsSync(join(NEW, d, `${d}.mp4`))).map((d) => `${d}.mp4`) : []),
+  ...(existsSync(NEW) ? readdirSync(NEW).filter((d) => /^\d\d-/.test(d) && !NOT_LESSONS.has(d.normalize("NFC")) && existsSync(join(NEW, d, `${d}.mp4`))).map((d) => `${d}.mp4`) : []),
   ...Object.keys(ELSEWHERE).filter((r) => existsSync(`${ELSEWHERE[r]}.mp4`)).map((r) => `${r}.mp4`),
 ];
 const fresh = new Map(readme(join(NEW, "BENIOKU.md")).map((t) => [t.no, t]));
@@ -266,7 +247,7 @@ for (const no of [...new Set([...old.keys(), ...fresh.keys()])].sort()) {
   const n = fresh.get(no);
   const render = n?.file && renders.includes(`${n.file}.mp4`) && !HELD[no] ? n.file : null;
   if (HELD[no]) console.warn(`! ${no} · ${t.title}: held — ${HELD[no]}`);
-  const entry = { no, slug: trainingSlug(t.title), title: t.title, lessons: t.lessons.map((l) => ({ title: l.title, steps: l.steps })), video: false, file: "", v: "", seconds: 0, captions: false, published: "" };
+  const entry = { no, slug: trainingSlug(t.title), title: TITLE[no] ?? t.title, lessons: t.lessons.map((l) => ({ title: l.title, steps: l.steps })), video: false, file: "", v: "", seconds: 0, captions: false, published: "" };
   if (render) {
     const input = `${srcOf(render)}.mp4`;
     ffmpeg(input, ["-r", "15", ...h264(30, ["-tune", "stillimage", "-c:a", "aac", "-b:a", "64k", "-ac", "1"])], pub("media/egitim", `${render}.mp4`));

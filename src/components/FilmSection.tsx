@@ -51,7 +51,7 @@ export function FilmSection({
       duration={clock(film.seconds)}
     />
   );
-  const text = (
+  const text = film.transcript.length > 0 && (
     <details className={chaptered ? "group mt-10 max-w-3xl" : "group lg:mt-8"}>
       <summary className="cursor-pointer font-semibold text-brand">
         Filmin metni
