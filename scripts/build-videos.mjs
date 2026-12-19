@@ -248,9 +248,10 @@ const ELSEWHERE = {
   "23-veli-portali": promo("egitim-videolari/veli/00-tum-dersler"),
   "24-ogretmen-portali": promo("egitim-videolari/ogretmen/00-tum-dersler"),
 };
-const srcOf = (render) => ELSEWHERE[render] ?? join(NEW, render);
+// Each lesson sits in its own folder (owner 2026-12-20): ofis-ogrenim/NN-ad/NN-ad.{mp4,srt}; BENIOKU.md at the root.
+const srcOf = (render) => ELSEWHERE[render] ?? join(NEW, render, render);
 const renders = [
-  ...(existsSync(NEW) ? readdirSync(NEW).filter((f) => /^\d\d-.+\.mp4$/.test(f)) : []),
+  ...(existsSync(NEW) ? readdirSync(NEW).filter((d) => /^\d\d-/.test(d) && existsSync(join(NEW, d, `${d}.mp4`))).map((d) => `${d}.mp4`) : []),
   ...Object.keys(ELSEWHERE).filter((r) => existsSync(`${ELSEWHERE[r]}.mp4`)).map((r) => `${r}.mp4`),
 ];
 const fresh = new Map(readme(join(NEW, "BENIOKU.md")).map((t) => [t.no, t]));
