@@ -3,9 +3,9 @@
 //
 // One rule for every video (owner 2026-12-09: "yenilendikçe koyalım ama hepsi aynı detaylı şekilde"):
 // a video goes on the site only when its deliverable is complete. Nothing is listed by hand per release.
-//   Training video NN: out/egitim-videolari/NN-*.mp4 + its "### NN · Title" section (lessons + numbered steps) in
-//     out/egitim-videolari/BENIOKU.md + a row in its table; NN-*.srt adds captions.
-//   Film: out/<dir>/<name>.mp4 + <name>.srt (transcript; captions unless `burnedIn`) + bolumler.txt ("M:SS Chapter");
+//   Training video NN: medya/egitim-videolari/NN-ad/NN-ad.mp4 + its "### NN · Title" section (lessons + numbered steps) in
+//     medya/egitim-videolari/BENIOKU.md + a row in its table; NN-ad.srt next to it adds captions.
+//   Film: medya/<dir>/<name>.mp4 + <name>.srt (transcript; captions unless `burnedIn`) + bolumler.txt ("M:SS Chapter");
 //     kapak.jpg is the poster when present, else the opening title card.
 // Lesson text never disappears with a video: a tutorial without a Sayos render keeps its steps (the text already in
 // tutorials.json) for the feature pages, with `video: false`, so no training page or link points to it.
@@ -20,13 +20,16 @@ import sharp from "sharp";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const src = process.env.SAYOS_SRC ?? resolve(root, "..");
-const promo = (...p) => join(src, "promo-video/out", ...p);
+// The media root, sayos/medya (owner 2026-12-20: fixed layout, medya/BENIOKU.md). Read directly, not through the
+// promo-video/out shortcut. MEDYA_DIR overrides.
+const MEDYA = process.env.MEDYA_DIR ?? join(src, "medya");
+const promo = (...p) => join(MEDYA, ...p);
 const pub = (...p) => join(root, "public", ...p);
 const gen = (...p) => join(root, "src/content/generated", ...p);
 const force = process.argv.includes("--force");
 // A wrong SAYOS_SRC must stop the build, not unpublish every video (a worktree's parent is not the projects folder).
 if (!existsSync(promo())) {
-  console.error(`✗ ${promo()} not found: set SAYOS_SRC to the sayos projects folder`);
+  console.error(`✗ ${promo()} not found: set SAYOS_SRC to the sayos projects folder (or MEDYA_DIR to its medya)`);
   process.exit(1);
 }
 
@@ -192,14 +195,17 @@ function vtt(srt, target) {
   writeFileSync(target, "WEBVTT\n\n" + body.trim() + "\n");
 }
 
-async function poster(video, target, { cover, at, width = 1280 }) {
+async function poster(video, target, { cover, at, width = 1280, delogo = false }) {
   const source = cover ?? video;
   if (!stale(target, source)) return;
   console.log("→", target.replace(root + "/", ""));
   let input = cover;
   if (!cover) {
     input = target + ".png";
-    execFileSync("ffmpeg", ["-v", "error", "-y", "-ss", String(at), "-i", video, "-frames:v", "1", input]);
+    // A lesson's opening card has the Sayos logo bottom left, right under the player's play button (owner 2026-12-20:
+    // only "yos" showed): the poster drops it (delogo fills it from the card's gradient). The video keeps it.
+    const vf = delogo ? ["-vf", "delogo=x=150:y=915:w=230:h=80"] : [];
+    execFileSync("ffmpeg", ["-v", "error", "-y", "-ss", String(at), "-i", video, "-frames:v", "1", ...vf, input]);
   }
   await sharp(input).resize({ width, withoutEnlargement: true }).webp({ quality: 78 }).toFile(target);
   if (!cover) execFileSync("rm", [input]);
@@ -253,7 +259,7 @@ for (const no of [...new Set([...old.keys(), ...fresh.keys()])].sort()) {
     ffmpeg(input, ["-r", "15", ...h264(30, ["-tune", "stillimage", "-c:a", "aac", "-b:a", "64k", "-ac", "1"])], pub("media/egitim", `${render}.mp4`));
     const seconds = probe(input);
     // Cover = the opening card (chapter title + its lessons), the same on every video (owner 2026-12-10).
-    await poster(input, pub("media/egitim", `${render}.webp`), { at: OPENING_CARD_AT });
+    await poster(input, pub("media/egitim", `${render}.webp`), { at: OPENING_CARD_AT, delogo: true });
     const srt = `${srcOf(render)}.srt`;
     if (existsSync(srt)) {
       vtt(srt, pub("media/egitim", `${render}.vtt`));

@@ -4,6 +4,7 @@ import {
   VideoChapters,
 } from "@/components/VideoChapters";
 import { type Film, filmMedia } from "@/content/films";
+import { minutes } from "@/content/tutorials";
 
 const clock = (s: number) =>
   `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
@@ -37,7 +38,7 @@ export function FilmSection({
         {film.title}
       </h2>
       <p className="lead mt-4 text-muted">
-        {film.summary} {clock(film.seconds)} dakika, Türkçe altyazılı.
+        {film.summary} {minutes(film.seconds)} dakika, Türkçe altyazılı.
       </p>
     </div>
   );

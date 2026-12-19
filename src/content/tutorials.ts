@@ -33,12 +33,15 @@ export const chapters = (t: Tutorial) =>
       : [{ t: lessonStart(l)!, title: l.title }],
   );
 
+/** Whole minutes for running text ("6 dakika", owner 2026-12-20); `clock` stays for the player's 6:00 label. */
+export const minutes = (seconds: number) => Math.max(1, Math.round(seconds / 60));
+
 export const clock = (seconds: number) =>
   `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 
 /** The lessons that fit a search snippet (155 characters), in order. */
 export const tutorialDescription = (t: Tutorial) => {
-  const tail = `. Adım adım, ${clock(t.seconds)} dakika.`;
+  const tail = `. Adım adım, ${minutes(t.seconds)} dakika.`;
   let list = "";
   for (const l of t.lessons) {
     const next = `${list ? `${list}, ` : ""}${l.title.toLocaleLowerCase("tr")}`;
