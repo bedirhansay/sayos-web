@@ -41,7 +41,7 @@ const FILMS = [
     // One promo film on two pages (owner 2026-12-10): the same files, its own heading on each page (`also`).
     slug: "sayos-tanitim",
     kind: "promo",
-    dir: "ornekler/reklam",
+    dir: "tanitim-filmleri/sayos-tanitim",
     name: "SAYOS-tanitim",
     title: "Sayos, 3 dakikada",
     summary: "Ofisinizi, müşterilerinizi, cari ve kasanızı ya da eğitim kurumunuzu yönetin: güne başladığınız ana sayfadan cari, kasa ve banka, teklif ve ödeme planlarına; personelden görevlere, stoktan araçlara, e-postadan randevuya, raporlardan Sayos AI'a Sayos'un ekranları.",
