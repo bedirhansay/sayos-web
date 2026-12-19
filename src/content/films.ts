@@ -50,6 +50,8 @@ export const films: Film[] = (data as Raw[]).flatMap(({ also = [], ...f }) => {
 });
 /** The modules' films: the training hub numbers them after the training videos. */
 export const moduleFilms = films.filter((f) => f.kind === "module");
+/** Films listed on /training after the chapters (owner 2026-12-19: the portal films, a section of their page, are not). */
+export const trainingFilms = moduleFilms.filter((f) => !f.section);
 export const filmForAddon = (addon: string) =>
   moduleFilms.find((f) => f.addon === addon);
 /** Every film of an add-on, its main film first (the portals' films follow the Eğitim film). */

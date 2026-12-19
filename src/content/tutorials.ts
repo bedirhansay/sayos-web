@@ -12,6 +12,9 @@ export const tutorialSlugs = all.map((t) => t.slug);
  * on its own, as it is delivered; the hub, links and sitemap follow this list, never a hand-set switch.
  */
 export const tutorials: Tutorial[] = all.filter((t) => t.video);
+/** The number shown on the site: 1–n without gaps (a held chapter, e.g. an unreleased module, takes its place back
+ * when it is published). Addresses and file names keep the source number `no`. */
+export const shownNo = (t: Tutorial) => String(tutorials.indexOf(t) + 1).padStart(2, "0");
 export const tutorialBySlug = (slug: string) =>
   tutorials.find((t) => t.slug === slug);
 /** The training section exists once one video is published. */

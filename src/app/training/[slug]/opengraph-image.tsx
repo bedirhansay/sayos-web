@@ -1,4 +1,4 @@
-import { tutorialBySlug, tutorialSlugs } from "@/content/tutorials";
+import { shownNo, tutorialBySlug, tutorialSlugs } from "@/content/tutorials";
 import { ogImage, ogSize } from "@/lib/og";
 
 export const size = ogSize;
@@ -12,5 +12,5 @@ export function generateStaticParams() {
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const t = tutorialBySlug(slug);
-  return ogImage({ kicker: `Eğitim · Bölüm ${t?.no ?? ""}`, title: t?.title ?? "Sayos eğitim videoları" });
+  return ogImage({ kicker: `Eğitim · Bölüm ${t ? shownNo(t) : ""}`, title: t?.title ?? "Sayos eğitim videoları" });
 }

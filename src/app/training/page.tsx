@@ -6,18 +6,17 @@ import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
-import { filmMedia, filmPath, moduleFilms } from "@/content/films";
+import { filmMedia, filmPath, trainingFilms as films } from "@/content/films";
 import {
   clock,
+  shownNo,
   tutorialMedia,
   tutorials,
   trainingVisible,
 } from "@/content/tutorials";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
-// Owner 2026-12-19: the portal films (a page section of /solutions/education) stay off this list, so the parent and
-// teacher episodes are not listed twice; their episode pages link the film. The module film gets a list name of its own.
-const films = moduleFilms.filter((f) => !f.section);
+// Owner 2026-12-19: the module film gets a list name of its own (the portal films are not listed: trainingFilms).
 const LIST_TITLE: Record<string, string> = { "egitim-modulu": "Eğitim modülü: kurulum" };
 const listTitle = (f: (typeof films)[number]) => LIST_TITLE[f.slug] ?? f.title;
 
@@ -34,8 +33,6 @@ export default function TutorialsPage() {
   if (!trainingVisible) notFound();
   // The hero counts exactly the cards below: chapters and module films.
   const total = [...tutorials, ...films].reduce((s, t) => s + t.seconds, 0);
-  // Films follow the last chapter number (a chapter held back, e.g. an unreleased module, leaves a gap, not a clash).
-  const lastNo = Math.max(0, ...tutorials.map((t) => Number(t.no)));
   return (
     <>
       <JsonLd
@@ -83,7 +80,7 @@ export default function TutorialsPage() {
                     </span>
                   </div>
                   <p className="mt-4 text-sm font-bold text-brass-700 tabular-nums">
-                    Bölüm {t.no}
+                    Bölüm {shownNo(t)}
                   </p>
                   <h2 className="mt-1 text-xl font-semibold group-hover:text-brand">
                     {t.title}
@@ -111,7 +108,7 @@ export default function TutorialsPage() {
                     </span>
                   </div>
                   <p className="mt-4 text-sm font-bold text-brass-700 tabular-nums">
-                    Bölüm {String(lastNo + i + 1).padStart(2, "0")}
+                    Bölüm {String(tutorials.length + i + 1).padStart(2, "0")}
                   </p>
                   <h2 className="mt-1 text-xl font-semibold group-hover:text-brand">
                     {listTitle(f)}

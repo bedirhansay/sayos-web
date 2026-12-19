@@ -17,6 +17,7 @@ import {
   chapters,
   clock,
   lessonStart,
+  shownNo,
   tutorialBySlug,
   tutorialDescription,
   tutorialMedia,
@@ -87,7 +88,7 @@ export default async function TutorialPage({
           { name: t.title, path: `/training/${t.slug}` },
         ]}
         title={t.title}
-        lead={`Bölüm ${t.no} · ${clock(t.seconds)} · ${t.lessons.length} işlem`}
+        lead={`Bölüm ${shownNo(t)} · ${clock(t.seconds)} · ${t.lessons.length} işlem`}
       />
       <VideoChapters playerId="oynatici">
         <section className="bg-paper pb-16 pt-10 md:pb-20">

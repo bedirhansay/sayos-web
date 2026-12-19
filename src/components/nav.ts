@@ -1,3 +1,4 @@
+import { trainingFilms } from "@/content/films";
 import { trainingVisible, tutorials } from "@/content/tutorials";
 import {
   BookOpen,
@@ -345,7 +346,7 @@ export const mainNav: NavGroup[] = [
             href: "/training",
             cta: "Eğitim videoları",
             icon: Play,
-            figure: `${tutorials.length} video`,
+            figure: `${tutorials.length + trainingFilms.length} video`,
           }
         : {
             eyebrow: "Rehberler",
