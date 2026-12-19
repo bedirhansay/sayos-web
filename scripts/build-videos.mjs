@@ -52,7 +52,7 @@ const FILMS = [
   {
     slug: "egitim-modulu",
     kind: "module",
-    dir: "tanitim-filmleri/sayos-egitim-filmi",
+    dir: "egitim-videolari/okul-yonetimi",
     name: "Sayos-Egitim-Filmi",
     title: "Eğitim",
     summary: "Öğrenci ve veli kaydından ödeme planına, yoklamadan veli portalına Eğitim modülü baştan sona.",
@@ -243,7 +243,16 @@ const OPENING_CARD_AT = 2.5;
 
 // ── Training videos ─────────────────────────────────────────────────────────────────────────────────────────────
 const NEW = promo("egitim-videolari/ofis-ogrenim");
-const renders = existsSync(NEW) ? readdirSync(NEW).filter((f) => /^\d\d-.+\.mp4$/.test(f)) : [];
+// The two portal episodes are the "all lessons" cuts kept with the parent / teacher lessons (owner 2026-12-20).
+const ELSEWHERE = {
+  "23-veli-portali": promo("egitim-videolari/veli/00-tum-dersler"),
+  "24-ogretmen-portali": promo("egitim-videolari/ogretmen/00-tum-dersler"),
+};
+const srcOf = (render) => ELSEWHERE[render] ?? join(NEW, render);
+const renders = [
+  ...(existsSync(NEW) ? readdirSync(NEW).filter((f) => /^\d\d-.+\.mp4$/.test(f)) : []),
+  ...Object.keys(ELSEWHERE).filter((r) => existsSync(`${ELSEWHERE[r]}.mp4`)).map((r) => `${r}.mp4`),
+];
 const fresh = new Map(readme(join(NEW, "BENIOKU.md")).map((t) => [t.no, t]));
 // The text already on the site (the last build's) is the base; a Sayos BENIOKU section replaces it video by video.
 const readJson = (p) => (existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : []);
@@ -258,12 +267,12 @@ for (const no of [...new Set([...old.keys(), ...fresh.keys()])].sort()) {
   if (HELD[no]) console.warn(`! ${no} · ${t.title}: held — ${HELD[no]}`);
   const entry = { no, slug: trainingSlug(t.title), title: t.title, lessons: t.lessons.map((l) => ({ title: l.title, steps: l.steps })), video: false, file: "", v: "", seconds: 0, captions: false, published: "" };
   if (render) {
-    const input = join(NEW, `${render}.mp4`);
+    const input = `${srcOf(render)}.mp4`;
     ffmpeg(input, ["-r", "15", ...h264(30, ["-tune", "stillimage", "-c:a", "aac", "-b:a", "64k", "-ac", "1"])], pub("media/egitim", `${render}.mp4`));
     const seconds = probe(input);
     // Cover = the opening card (chapter title + its lessons), the same on every video (owner 2026-12-10).
     await poster(input, pub("media/egitim", `${render}.webp`), { at: OPENING_CARD_AT });
-    const srt = join(NEW, `${render}.srt`);
+    const srt = `${srcOf(render)}.srt`;
     if (existsSync(srt)) {
       vtt(srt, pub("media/egitim", `${render}.vtt`));
       // Each lesson opens on a card with its name, which is also its first caption: that cue is the lesson's start.
