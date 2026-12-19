@@ -299,7 +299,7 @@ export const features: Feature[] = [
     faq: [
       {
         q: "Çalışanlarımın uygulama indirmesi gerekir mi?",
-        a: "Hayır. Sayos tarayıcıda çalışır. Telefonda ana ekrana eklenip uygulama gibi açılabilir.",
+        a: "Hayır. Sayos tarayıcıda çalışır. Telefonda ana ekrana eklenince mobil uygulamanız olarak cebinizde olur.",
       },
       {
         q: "İzne çıkan yöneticinin onayları ne olur?",

@@ -712,14 +712,14 @@
     "slug": "ogretmen-portali",
     "kind": "module",
     "place": "/solutions/education",
-    "v": "99d8d125",
+    "v": "e9d741bf",
     "title": "Öğretmen portalı",
     "summary": "Öğretmenin telefonunda okul günü: giriş, bugünkü dersler, yoklama, günlük karne, ödev, anı paylaşımı, veli mesajları, öğrenci teslimi ve işe geldim.",
     "addon": "education",
     "section": "ogretmen-portali",
     "captions": true,
-    "seconds": 142,
-    "published": "2026-12-18",
+    "seconds": 150,
+    "published": "2026-12-19",
     "chapters": [
       {
         "t": 0,

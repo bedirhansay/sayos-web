@@ -444,7 +444,7 @@ export const addons: Addon[] = [
       { term: "Bilgilerim", text: "Müşteri adını, telefonunu, adresini ve fatura bilgisini kendisi günceller; her değişiklik cari kartının geçmişinde görünür." },
       { term: "Belgeler ve teklifler", text: "Yalnız Portalda olarak işaretlediğiniz belgeler görünür; gönderdiğiniz teklifleri açıp yanıtlar." },
       { term: "Duyurular", text: "Müşterilerinize duyuru yayınlarsınız; önemli olanı üste sabitler, kimin okuduğunu görürsünüz." },
-      { term: "Firmanızın görünümü", text: "Portal firmanızın adı, logosu ve renginde açılır; telefonda uygulama gibi kullanılır." },
+      { term: "Firmanızın görünümü", text: "Portal firmanızın adı, logosu ve renginde açılır; ana ekrana eklenince mobil uygulamanız olarak cebinizde olur." },
       { term: "Eğitim kurumlarında", text: "Eğitim kullanan kurumlarda veli portalı fiyata dahildir; veli çocuğunun programını, yoklamasını ve notlarını da görür." },
     ],
     open: [

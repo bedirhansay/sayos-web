@@ -301,7 +301,7 @@ export const vsAccounting: readonly (readonly [string, string, string])[] = [
     "Var: e-posta kendiliğinden gider, WhatsApp mesajı gönderilmeye hazır olur",
     "Ürüne göre",
   ],
-  ["Telefonda uygulama gibi kullanım", "Var (ana ekrana eklenir, bildirim gelir)", "Ürüne göre"],
+  ["Telefonda mobil uygulama olarak kullanım", "Var (ana ekrana eklenir, bildirim gelir)", "Ürüne göre"],
   ["Kasa, banka ve kredi kartı bakiyesi", "Var (ücretli paketlerde): hesaplar elle açılır, banka ekstresi dosya olarak yüklenip işlenir", "Var"],
   ["Bankaya canlı bağlantı", "Yok", "Ürüne göre"],
   ["Fatura, e-Fatura, e-Arşiv", "Yok. Faturanız muhasebe programınızda ya da müşavirinizde kalır", "Var"],

@@ -267,10 +267,12 @@ for (const no of [...new Set([...old.keys(), ...fresh.keys()])].sort()) {
     if (existsSync(srt)) {
       vtt(srt, pub("media/egitim", `${render}.vtt`));
       // Each lesson opens on a card with its name, which is also its first caption: that cue is the lesson's start.
+      // The card may number it ("Dördüncü ders: Ödevler", 2026-12-19).
       const cues = srtCues(srt);
+      const isCard = (text, title) => text === title || (/^\S+( \S+)? ders: /.test(text) && text.endsWith(`: ${title}`));
       let from = 0;
       entry.lessons = t.lessons.map((l) => {
-        const cue = cues.find((c) => c.t >= from && c.text.trim() === l.title);
+        const cue = cues.find((c) => c.t >= from && isCard(c.text.trim(), l.title));
         if (!cue) return l;
         from = cue.t;
         return { ...l, t: cue.t };

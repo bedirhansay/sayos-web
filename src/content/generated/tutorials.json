@@ -1578,7 +1578,13 @@
           "Bağlantının süresi dolduysa, okula verdiğiniz e-posta adresini yazın; altı haneli bir kod gelir.",
           "Okul size bir erişim kodu verdiyse, ekranın altındaki erişim kodu satırına dokunun.",
           "Son olarak, Telefonunuza ekleyin kartında Ekle'ye dokunun.",
-          "Safari'de Paylaş'a, sonra Ana Ekrana Ekle'ye dokunun. Portal, uygulama gibi açılır; bildirimler de buraya gelir."
+          "Bağlantıyı telefonunuzun tarayıcısında açın; Paylaş düğmesine, sonra Ana Ekrana Ekle'ye dokunun. Portal artık mobil uygulamanız olarak cebinizde; bildirimler de buraya gelir.",
+          "Android telefonda portalı Chrome'da açın.",
+          "Sağ üstteki üç noktaya dokunun.",
+          "Menüde Ana ekrana ekle seçeneğine dokunun.",
+          "Yükle'yi seçin, açılan pencerede de onaylayın.",
+          "Son olarak Ana ekrana ekle'ye dokunun.",
+          "Okulunuz artık ana ekranda; dokununca mobil uygulamanız olarak açılır."
         ],
         "t": 6
       },
@@ -1592,7 +1598,7 @@
           "Okuldan haberler, duyuruları en yeniden başlayarak sıralar.",
           "Birden fazla çocuğunuz varsa, üstten çocuğu seçersiniz."
         ],
-        "t": 54
+        "t": 79
       },
       {
         "title": "Mesajlar",
@@ -1604,7 +1610,7 @@
           "Öğretmen değiştiyse, eski yazışma okunur ama yazılmaz.",
           "Yeni yazışma ile çocuğunuzun yeni öğretmenine yazarsınız."
         ],
-        "t": 91
+        "t": 115
       },
       {
         "title": "Anılar",
@@ -1614,11 +1620,11 @@
           "Üstteki halkalar hikâyelerdir; yirmi dört saat görünür, sonra kaybolur.",
           "Gönderilerde bir buçuk dakikaya kadar video da olabilir; dokununca oynar.",
           "Fotoğrafa dokunup büyütün, beğendiğinizi İndir ile telefonunuza kaydedin.",
-          "Anının altından bir emojiyle tepki verin; aynısına yeniden dokunursanız kalkar.",
+          "Paylaşımın altından bir emojiyle tepki verin; aynısına yeniden dokunursanız kalkar.",
           "Yorum yazın; öğretmen bildirimle görür ve size yanıt verebilir.",
           "Kendi yorumunuzu düzeltebilir ya da silebilirsiniz."
         ],
-        "t": 124
+        "t": 148
       },
       {
         "title": "Ödev ve karne",
@@ -1628,7 +1634,7 @@
           "Karneler'de dönem raporu yayımlanınca burada belirir.",
           "Raporda dersler, değerlendirmeler ve öğretmen görüşü tek sayfada."
         ],
-        "t": 173
+        "t": 195
       },
       {
         "title": "Etkinlikler",
@@ -1636,7 +1642,7 @@
           "Etkinlikler'de okulun gezi ve toplantıları durur; yanıt bekleyenler listenin başında.",
           "Katılacak ya da Katılmayacak'a dokunun; cevabınız okula hemen gider."
         ],
-        "t": 195
+        "t": 216
       },
       {
         "title": "Okul çıkışı",
@@ -1647,7 +1653,7 @@
           "Alacak kişinin adını kimliğindeki gibi yazın ve Kod oluştur deyin.",
           "Kodu, alacak kişiye gönderin; görevli teslimde bu kodu sorar."
         ],
-        "t": 210
+        "t": 230
       },
       {
         "title": "Belgeler",
@@ -1655,7 +1661,7 @@
           "Belgeler'de okulun sizinle paylaştığı dosyalar durur.",
           "Belgeye dokunup açın, gerekirse telefonunuza indirin."
         ],
-        "t": 240
+        "t": 260
       },
       {
         "title": "Bildirimler",
@@ -1665,7 +1671,7 @@
           "Telefon bildirimleri'nin yanındaki Aç'a dokunup telefonun sorduğu izni onaylayın.",
           "E-posta bildirimleri ayrıca açık kalabilir; giriş kodu her zaman e-postayla gelir."
         ],
-        "t": 252
+        "t": 272
       },
       {
         "title": "Günlük karne",
@@ -1673,13 +1679,33 @@
           "Öğretmen günün karnesini gönderince burada görünür, size bildirim gelir.",
           "Önceki günler altta durur; bir güne dokunup o günün karnesini açarsınız."
         ],
-        "t": 275
+        "t": 295
+      },
+      {
+        "title": "Yemek listesi ve alerji",
+        "steps": [
+          "Yemek menüsü, okulun bu haftaki kahvaltı, öğle ve ikindi yemeklerini gösterir.",
+          "Her yemeğin altında içindeki alerjenler yazar.",
+          "Sağdaki okla gelecek haftanın menüsüne geçin.",
+          "Çocuğunuzun alerjisi varsa yemeğin altında uyarı çıkar; burada Ece'nin yer fıstığı alerjisi."
+        ],
+        "t": 309
+      },
+      {
+        "title": "İlaç",
+        "steps": [
+          "İlaç takibi, çocuğunuzun okulda aldığı ilaçları gösterir; verilen dozu öğretmen saatiyle işaretler.",
+          "Okulun bir ilaç vermesini istiyorsanız İlaç iste düğmesine dokunun.",
+          "İlacın adını, dozunu ve saatini yazın.",
+          "Onay kutusunu işaretleyip gönderin; istek okula iletilir."
+        ],
+        "t": 332
       }
     ],
     "video": true,
     "file": "23-veli-portali",
-    "v": "53c300da",
-    "seconds": 294,
+    "v": "75f4ce79",
+    "seconds": 360,
     "captions": true,
     "published": "2026-12-19"
   },
@@ -1695,9 +1721,9 @@
           "Giriş yap'a dokunun.",
           "Öğretmen ekranı açılır: bugünkü dersleriniz ve sizi bekleyen işler.",
           "Telefonunuza ekleyin kartında Ekle'ye dokunun.",
-          "Safari'de Paylaş, sonra Ana Ekrana Ekle. Artık okul, cebinizdeki bir uygulama gibi açılır."
+          "Bağlantıyı telefonunuzun tarayıcısında açın; Paylaş düğmesine, sonra Ana Ekrana Ekle'ye dokunun. Okulunuz artık mobil uygulamanız olarak cebinizde."
         ],
-        "t": 7
+        "t": 6
       },
       {
         "title": "Bugün",
@@ -1706,7 +1732,7 @@
           "Bugünkü dersler listesinde yoklaması alınanlar Alındı diye işaretlenir.",
           "Sizi bekleyenler, okunmamış yazışmaları ve eksik karneleri gösterir."
         ],
-        "t": 36
+        "t": 37
       },
       {
         "title": "Yoklama",
@@ -1716,29 +1742,30 @@
           "Kaydedin; gelmeyen öğrencinin velisine haber gider.",
           "Ders listede Alındı olarak görünür."
         ],
-        "t": 54
+        "t": 55
       },
       {
         "title": "Ödevler",
         "steps": [
           "Ödevler'de Ödev ver'e dokunun.",
-          "Başlığı, son günü ve açıklamayı yazın; dilerseniz dosya ekleyin.",
+          "Başlığı yazın, sınıfı seçin; son günü ve açıklamayı girin.",
           "Ödev ver'e dokunun; veliler ödevi portalda hemen görür.",
           "Son gün gelince ödevi açın.",
           "Hepsi yaptı deyin, farklı olanları Eksik ya da Yapmadı diye işaretleyin.",
           "İşaretleri kaydedin."
         ],
-        "t": 73
+        "t": 74
       },
       {
         "title": "Anı paylaşma",
         "steps": [
-          "Anılar'da fotoğraf ya da en çok bir buçuk dakikalık bir video ekleyin.",
-          "Gönderi Anılar'da kalır, Hikâye yirmi dört saat görünür; kısa bir not yazın.",
-          "Fotoğraf izni gelmemiş çocuğun altında Beklemede yazar; o çocuğu fotoğrafa almayın.",
-          "Paylaşınca anı, sınıfın velilerinin portalına düşer."
+          "Anılar'da artıya dokunun; fotoğraf ya da en çok bir buçuk dakikalık bir video seçin.",
+          "Fotoğraf tam ekran açılır; kısa bir not yazın, altta kimlere gideceği yazar.",
+          "Hikâye yirmi dört saat görünür; kalıcı olsun diye Anı olarak paylaş düğmesine dokunun.",
+          "Ekran kapanır; yükleme arkada sürer, bu arada başka işe geçebilirsiniz.",
+          "Bitince kaç veliye gittiği yazar; paylaşım velilerin portalına düşer."
         ],
-        "t": 105
+        "t": 104
       },
       {
         "title": "Mesajlar",
@@ -1748,7 +1775,7 @@
           "Yeni bir veliye yazmak için Sınıflarım'dan sınıfı açın.",
           "Öğrencinin yanındaki Veliye yaz'a dokunun."
         ],
-        "t": 129
+        "t": 135
       },
       {
         "title": "Öğrenci teslim",
@@ -1756,18 +1783,18 @@
           "Öğrenci teslim, velisi Geldim diyen öğrencileri gösterir.",
           "Teslim et'e dokunun; veli, teslimi kendi kartında hemen görür."
         ],
-        "t": 148
+        "t": 154
       },
       {
         "title": "Karne",
         "steps": [
           "Karneler'de sınıfınızın raporları durur; öğrenciyi açın.",
           "Her satır için değerlendirmeyi seçin.",
-          "Öğretmen görüşünü yazın.",
+          "Öğretmen görüşünü yazıp kaydedin.",
           "Raporun velide nasıl görüneceğine Önizleme ile bakın.",
           "Onaya gönder'e dokunun; idare onaylayınca rapor veliye yayımlanır."
         ],
-        "t": 161
+        "t": 166
       },
       {
         "title": "Sayfam",
@@ -1776,7 +1803,7 @@
           "Çalıştığınız her gün, girdiğiniz derslerle ve tutarıyla listelenir.",
           "İzin istemek için İzin iste'ye dokunun; onay durumunu buradan izlersiniz."
         ],
-        "t": 184
+        "t": 190
       },
       {
         "title": "Görevler ve talepler",
@@ -1786,7 +1813,7 @@
           "Masraf, avans, malzeme ya da belge; türü seçip açıklayın.",
           "Gönderin; onaylanıp onaylanmadığını aynı sayfadan izlersiniz."
         ],
-        "t": 201
+        "t": 206
       },
       {
         "title": "Günlük karne",
@@ -1796,13 +1823,22 @@
           "Farklı olan öğrenciyi açıp değiştirin ya da not ekleyin. Gelmeyen öğrenciye karne yazılmaz.",
           "Velilere gönder'e dokunun; her veliye bir bildirim gider."
         ],
-        "t": 226
+        "t": 231
+      },
+      {
+        "title": "İlaç",
+        "steps": [
+          "İlaçlar sayfası, sınıfınızda bugün ilaç alacak öğrencileri saatine göre sıralar.",
+          "İlacı verince Verildi düğmesine dokunun; veremediyseniz Verilemedi düğmesine.",
+          "Saat ve adınız kaydolur; veli de portalında görür."
+        ],
+        "t": 255
       }
     ],
     "video": true,
     "file": "24-ogretmen-portali",
-    "v": "153d35c2",
-    "seconds": 256,
+    "v": "829755ef",
+    "seconds": 277,
     "captions": true,
     "published": "2026-12-19"
   }

@@ -15,7 +15,7 @@ export const generalFaq = [
   },
   {
     q: "Kurulum gerekir mi?",
-    a: "Hayır. Sayos tarayıcıda çalışır. Bilgisayardan, tabletten ve telefondan açılır. Telefonda ana ekrana ekleyip uygulama gibi kullanabilirsiniz.",
+    a: "Hayır. Sayos tarayıcıda çalışır. Bilgisayardan, tabletten ve telefondan açılır. Telefonda ana ekrana eklediğinizde mobil uygulamanız olarak cebinizde olur.",
   },
   {
     q: "Muhasebe programımı bırakmam gerekir mi?",
