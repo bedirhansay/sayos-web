@@ -1,4 +1,35 @@
 import type { NextConfig } from "next";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+// Portal lessons were single pages until 2026-12-19; now each is a chapter of one episode. The old address opens the
+// episode at that chapter (?t= is the chapter start the player seeks to).
+const PORTAL_LESSONS: Record<string, [episode: string, chapter: string]> = {
+  "parent-first-login": ["parent-portal", "Portala ilk giriş"], "parent-home": ["parent-portal", "Ana sayfa"],
+  "parent-messages": ["parent-portal", "Mesajlar"], "parent-memories": ["parent-portal", "Anılar"],
+  "parent-homework-and-report-cards": ["parent-portal", "Ödev ve karne"], "parent-events": ["parent-portal", "Etkinlikler"],
+  "parent-school-pickup": ["parent-portal", "Okul çıkışı"], "parent-documents": ["parent-portal", "Belgeler"],
+  "parent-notifications": ["parent-portal", "Bildirimler"], "parent-daily-reports": ["parent-portal", "Günlük karne"],
+  "teacher-first-login": ["teacher-portal", "İlk giriş"], "teacher-today": ["teacher-portal", "Bugün"],
+  "teacher-attendance": ["teacher-portal", "Yoklama"], "teacher-homework": ["teacher-portal", "Ödevler"],
+  "teacher-sharing-memories": ["teacher-portal", "Anı paylaşma"], "teacher-messages": ["teacher-portal", "Mesajlar"],
+  "teacher-student-pickup": ["teacher-portal", "Öğrenci teslim"], "teacher-report-cards": ["teacher-portal", "Karne"],
+  "teacher-my-page": ["teacher-portal", "Sayfam"], "teacher-tasks-and-requests": ["teacher-portal", "Görevler ve talepler"],
+  "teacher-daily-reports": ["teacher-portal", "Günlük karne"],
+};
+const portalRedirects = () => {
+  const list: { slug: string; lessons: { title: string; t?: number }[] }[] = JSON.parse(
+    readFileSync(join(process.cwd(), "src/content/generated/tutorials.json"), "utf8"),
+  );
+  return Object.entries(PORTAL_LESSONS).map(([old, [episode, chapter]]) => {
+    const t = list.find((x) => x.slug === episode)?.lessons.find((l) => l.title === chapter)?.t;
+    return {
+      source: `/training/${old}`,
+      destination: `/training/${episode}${t ? `?t=${Math.floor(t)}` : ""}`,
+      statusCode: 301 as const,
+    };
+  });
+};
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -37,7 +68,10 @@ const nextConfig: NextConfig = {
   // Retired pages, kept alive for old links (308). Ticari paket (Stok + Teklif) ended 2026-12-10 when Teklif joined
   // every paid package; Stok is the add-on left of it.
   async redirects() {
-    return [{ source: "/solutions/business-pack", destination: "/solutions/inventory", permanent: true }];
+    return [
+      { source: "/solutions/business-pack", destination: "/solutions/inventory", permanent: true },
+      ...portalRedirects(),
+    ];
   },
   async headers() {
     return [

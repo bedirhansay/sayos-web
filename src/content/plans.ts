@@ -65,7 +65,7 @@ export const educationIncludes = [
   "Öğrenci, sınıf, ders programı ve yoklama",
   "Sınav, ödev, karne, günlük karne, etkinlik ve duyuru",
   "Veli portalı ve mesajlar",
-  "Randevu: deneme dersi ve veli görüşmesi",
+  "Randevu: veli görüşmesi ve aday tanışması",
   "Taksit, tahsilat, kasa ve banka",
   "Teklif ve stok",
   "Görev, izin, puantaj ve raporlar",

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
-import { filmMedia, filmPath, moduleFilms as films } from "@/content/films";
+import { filmMedia, filmPath, moduleFilms } from "@/content/films";
 import {
   clock,
   tutorialMedia,
@@ -14,6 +14,12 @@ import {
   trainingVisible,
 } from "@/content/tutorials";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
+
+// Owner 2026-12-19: the portal films (a page section of /solutions/education) stay off this list, so the parent and
+// teacher episodes are not listed twice; their episode pages link the film. The module film gets a list name of its own.
+const films = moduleFilms.filter((f) => !f.section);
+const LIST_TITLE: Record<string, string> = { "egitim-modulu": "Eğitim modülü: kurulum" };
+const listTitle = (f: (typeof films)[number]) => LIST_TITLE[f.slug] ?? f.title;
 
 // The count and the topics follow what is published, video by video.
 export const metadata: Metadata = pageMetadata({
@@ -26,7 +32,8 @@ export const metadata: Metadata = pageMetadata({
 
 export default function TutorialsPage() {
   if (!trainingVisible) notFound();
-  const total = tutorials.reduce((s, t) => s + t.seconds, 0);
+  // The hero counts exactly the cards below: chapters and module films.
+  const total = [...tutorials, ...films].reduce((s, t) => s + t.seconds, 0);
   // Films follow the last chapter number (a chapter held back, e.g. an unreleased module, leaves a gap, not a clash).
   const lastNo = Math.max(0, ...tutorials.map((t) => Number(t.no)));
   return (
@@ -43,7 +50,7 @@ export default function TutorialsPage() {
             })),
             ...films.map((f) => ({
               url: absoluteUrl(filmPath(f)),
-              name: f.title,
+              name: listTitle(f),
             })),
           ].map((item, i) => ({
             "@type": "ListItem",
@@ -55,7 +62,7 @@ export default function TutorialsPage() {
       <PageHero
         crumbs={[{ name: "Eğitim", path: "/training" }]}
         title="Sayos’u adım adım öğrenin"
-        lead={`${tutorials.length} bölüm, toplam ${Math.round(total / 60)} dakika. Her bölüm uygulamanın gerçek kaydı. İşlemin adımları ekranın solunda numaralı olarak akar.`}
+        lead={`${tutorials.length + films.length} bölüm, toplam ${Math.round(total / 60)} dakika. Her bölüm uygulamanın gerçek kaydı. İşlemin adımları ekranın solunda numaralı olarak akar.`}
       />
       <section className="bg-paper">
         <div className="wrap py-16 md:py-24">
@@ -94,7 +101,7 @@ export default function TutorialsPage() {
                   <div className="frame relative aspect-video overflow-hidden">
                     <Img
                       src={filmMedia(f).poster}
-                      alt={`${f.title} kapağı`}
+                      alt={`${listTitle(f)} kapağı`}
                       fill
                       sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
                       className="object-cover transition-transform duration-700 ease-[var(--ease-out-quint)]"
@@ -107,7 +114,7 @@ export default function TutorialsPage() {
                     Bölüm {String(lastNo + i + 1).padStart(2, "0")}
                   </p>
                   <h2 className="mt-1 text-xl font-semibold group-hover:text-brand">
-                    {f.title}
+                    {listTitle(f)}
                   </h2>
                   <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">
                     {f.chapters.map((c) => c.title).join(", ")}

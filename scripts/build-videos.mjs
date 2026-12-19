@@ -101,18 +101,8 @@ const TRAINING_SLUGS = {
   "satis-firsatlari": "sales-opportunities",
   "satin-alma": "purchasing",
   "belge-kutusu": "document-inbox",
-  // Veli portalı lessons (2026-12-18).
-  "veliler-icin-ilk-giris": "parent-first-login", "veliler-icin-ana-sayfa": "parent-home",
-  "veliler-icin-okul-cikisi": "parent-school-pickup", "veliler-icin-bildirimler": "parent-notifications",
-  "veliler-icin-mesajlar": "parent-messages", "veliler-icin-anilar": "parent-memories",
-  "veliler-icin-odev-ve-karne": "parent-homework-and-report-cards", "veliler-icin-etkinlikler": "parent-events",
-  "veliler-icin-belgeler": "parent-documents", "veliler-icin-gunluk-karne": "parent-daily-reports",
-  "ogretmenler-icin-ilk-giris": "teacher-first-login", "ogretmenler-icin-bugun": "teacher-today",
-  "ogretmenler-icin-yoklama": "teacher-attendance", "ogretmenler-icin-odev": "teacher-homework",
-  "ogretmenler-icin-ani-paylasma": "teacher-sharing-memories", "ogretmenler-icin-mesajlar": "teacher-messages",
-  "ogretmenler-icin-ogrenci-teslim": "teacher-student-pickup", "ogretmenler-icin-karne": "teacher-report-cards",
-  "ogretmenler-icin-sayfam": "teacher-my-page", "ogretmenler-icin-gorevler-ve-talepler": "teacher-tasks-and-requests",
-  "ogretmenler-icin-gunluk-karne": "teacher-daily-reports",
+  // Portal episodes (2026-12-19): the 10 parent and 11 teacher lessons, one video each; old lesson pages 301 here.
+  "veli-portali": "parent-portal", "ogretmen-portali": "teacher-portal",
 };
 
 // Renders not to take yet although they are here: a module not on sale, or a re-render the video team has not signed

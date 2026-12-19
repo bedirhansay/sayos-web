@@ -11,6 +11,7 @@ import {
   VideoChapters,
 } from "@/components/VideoChapters";
 import { features } from "@/content/features";
+import { filmPath, films } from "@/content/films";
 import {
   anchor,
   chapters,
@@ -23,6 +24,9 @@ import {
   tutorials,
 } from "@/content/tutorials";
 import { pageMetadata, videoLd } from "@/lib/seo";
+
+// Owner 2026-12-19: the portal episodes link their short film (it plays on /solutions/education, not in the list).
+const INTRO_FILM: Record<string, string> = { "parent-portal": "veli-portali", "teacher-portal": "ogretmen-portali" };
 
 export function generateStaticParams() {
   return tutorialSlugs.map((slug) => ({ slug }));
@@ -54,6 +58,7 @@ export default async function TutorialPage({
   const { slug } = await params;
   const t = tutorialBySlug(slug);
   if (!t) notFound();
+  const introFilm = films.find((f) => f.slug === INTRO_FILM[t.slug]);
   const index = tutorials.indexOf(t);
   const prev = tutorials[index - 1];
   const next = tutorials[index + 1];
@@ -87,6 +92,13 @@ export default async function TutorialPage({
       <VideoChapters playerId="oynatici">
         <section className="bg-paper pb-16 pt-10 md:pb-20">
           <div className="wrap">
+            {introFilm ? (
+              <p className="mb-6 text-[0.95rem] text-muted">
+                <Link href={filmPath(introFilm)} className="link">
+                  Kısa tanıtım filmini izleyin ({clock(introFilm.seconds)})
+                </Link>
+              </p>
+            ) : null}
             <ChapteredPlayer
               id="oynatici"
               src={tutorialMedia(t).src}

@@ -518,7 +518,7 @@ export const addons: Addon[] = [
       },
       {
         q: "Veli portalı ayrıca mı alınır?",
-        a: "Hayır. Veli portalı Eğitim’e dahildir; velileri davet ettiğiniz an program, yoklama, not, duyuru ve taksitleri görürler. Randevu da dahildir: deneme dersi ve veli görüşmesi için kullanırsınız.",
+        a: "Hayır. Veli portalı Eğitim’e dahildir; velileri davet ettiğiniz an program, yoklama, not, duyuru ve taksitleri görürler. Randevu da dahildir: veli görüşmesi ve aday veliyle tanışma için kullanırsınız.",
       },
       {
         q: "Öğretmen velinin borcunu görür mü?",
@@ -560,7 +560,7 @@ export const addons: Addon[] = [
             title: "Kayıt ve sınıflar",
             shot: { kind: "screen", src: L + "yonetici-sinif-kit.webp", alt: "Sayos Eğitim: 3-A sınıfı; öğrenciler, velileri, ödeme durumu ve sınıf öğretmeni. Örnek veri." },
             items: [
-              { term: "Kayıt ve deneme dersi", text: "Adayı deneme dersine yazar, kesin kaydı açar; öğrenci velisinin carisine bağlanır, kardeşler aynı veli kaydında durur." },
+              { term: "Ön kayıt ve kesin kayıt", text: "Adayı ön kayda alır: öğrenci, veli ve ücret teklifi birlikte açılır, borç oluşmaz; kesinleşince kesin kayda çevrilir. Öğrenci velisinin carisine bağlanır, kardeşler aynı veli kaydında durur." },
               { term: "Sınıflar", text: "Sınıfı, sınıf öğretmenini ve dersine giren öğretmenleri belirler; öğrencileri Excel’den içe aktarır." },
               { term: "Ders programı", text: "Haftalık programı kurar; aynı saate düşen ders satırda uyarılır." },
             ],
@@ -616,7 +616,7 @@ export const addons: Addon[] = [
             items: [
               { term: "Ödev", text: "Öğretmenin verdiği ödevi, açıklamasını ve kaç gün kaldığını görür." },
               { term: "Sınav ve karne", text: "Kurum yayınladığında sınav sonucu ve karne portala düşer; bildirim gelir." },
-              { term: "Anılar", text: "Sınıftan paylaşılan fotoğrafları görür; hikâyeler 24 saat durur, beğeni ve yorum yoktur." },
+              { term: "Anılar", text: "Sınıftan paylaşılan fotoğrafları görür; hikâyeler 24 saat durur. Paylaşıma emojiyle tepki verir, öğretmene yorum yazar; yorumu varsayılan olarak yalnız öğretmen ve okul görür." },
             ],
           },
           {
@@ -668,7 +668,7 @@ export const addons: Addon[] = [
               { term: "Sayfam", text: "Ücretini, ayın hakedişini, çalıştığı günleri ve izin hakkını görür; izni buradan ister." },
               { term: "Görevlerim ve taleplerim", text: "Kendisine verilen işleri görür; talebini buradan iletir ve sonucunu izler." },
               { term: "Muhasebe", text: "Rolü izin verirse tahsilatı, taksitleri ve öğretmen hakedişini yönetir." },
-              { term: "Kayıt görevlisi", text: "Rolü izin verirse adayı deneme dersine yazar, kesin kaydı açar ve veliyi portala davet eder." },
+              { term: "Kayıt görevlisi", text: "Rolü izin verirse adayı ön kayda alır, kesin kayda çevirir ve veliyi portala davet eder." },
             ],
           },
         ],
@@ -751,7 +751,7 @@ export const addons: Addon[] = [
       },
       {
         q: "Eğitim kurumuyuz; Randevu ayrıca mı alınır?",
-        a: "Hayır. Eğitim kullanan kurumlarda Randevu dahildir: deneme dersi ve veli görüşmesi randevu sayfanızdan alınır.",
+        a: "Hayır. Eğitim kullanan kurumlarda Randevu dahildir: veli görüşmeleri ve aday veliyle tanışmalar randevu sayfanızdan alınır.",
       },
       {
         q: "Hizmet fiyatını herkes görür mü?",
