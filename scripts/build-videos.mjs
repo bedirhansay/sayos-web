@@ -3,8 +3,8 @@
 //
 // One rule for every video (owner 2026-12-09: "yenilendikçe koyalım ama hepsi aynı detaylı şekilde"):
 // a video goes on the site only when its deliverable is complete. Nothing is listed by hand per release.
-//   Training video NN: out/sayos-ogrenim/NN-*.mp4 + its "### NN · Title" section (lessons + numbered steps) in
-//     out/sayos-ogrenim/BENIOKU.md + a row in its table; NN-*.srt adds captions.
+//   Training video NN: out/egitim-videolari/ofis-ogrenim/NN-*.mp4 + its "### NN · Title" section (lessons + numbered steps) in
+//     out/egitim-videolari/ofis-ogrenim/BENIOKU.md + a row in its table; NN-*.srt adds captions.
 //   Film: out/<dir>/<name>.mp4 + <name>.srt (transcript; captions unless `burnedIn`) + bolumler.txt ("M:SS Chapter");
 //     kapak.jpg is the poster when present, else the opening title card.
 // Lesson text never disappears with a video: a tutorial without a Sayos render keeps its steps (the text already in
@@ -41,7 +41,7 @@ const FILMS = [
     // One promo film on two pages (owner 2026-12-10): the same files, its own heading on each page (`also`).
     slug: "sayos-tanitim",
     kind: "promo",
-    dir: "00-ornekler/reklam",
+    dir: "ornekler/reklam",
     name: "SAYOS-tanitim",
     title: "Sayos, 3 dakikada",
     summary: "Ofisinizi, müşterilerinizi, cari ve kasanızı ya da eğitim kurumunuzu yönetin: güne başladığınız ana sayfadan cari, kasa ve banka, teklif ve ödeme planlarına; personelden görevlere, stoktan araçlara, e-postadan randevuya, raporlardan Sayos AI'a Sayos'un ekranları.",
@@ -52,7 +52,7 @@ const FILMS = [
   {
     slug: "egitim-modulu",
     kind: "module",
-    dir: "sayos-egitim-filmi",
+    dir: "tanitim-filmleri/sayos-egitim-filmi",
     name: "Sayos-Egitim-Filmi",
     title: "Eğitim",
     summary: "Öğrenci ve veli kaydından ödeme planına, yoklamadan veli portalına Eğitim modülü baştan sona.",
@@ -66,7 +66,7 @@ const FILMS = [
   {
     slug: "veli-portali",
     kind: "module",
-    dir: "veli-portali-filmi",
+    dir: "tanitim-filmleri/veli-portali-filmi",
     name: "veli-portali",
     title: "Veli portalı",
     summary: "Velinin telefonunda okul günü: erişim koduyla giriş, çocukların bugünü, gelmeyecek bildirimi, okul çıkışı ve teslim, mesajlar, anılar, günlük karne, ödev ve karne, yemek menüsü ve ilaç, etkinlik ve öğretmen görüşmesi, ödemeler, duyuru ve belgeler.",
@@ -78,7 +78,7 @@ const FILMS = [
   {
     slug: "ogretmen-portali",
     kind: "module",
-    dir: "ogretmen-portali-filmi",
+    dir: "tanitim-filmleri/ogretmen-portali-filmi",
     name: "ogretmen-portali",
     title: "Öğretmen portalı",
     summary: "Öğretmenin telefonunda okul günü: giriş, bugünkü dersler, yoklama, günlük karne, ödev, anı paylaşımı, veli mesajları, öğrenci teslimi ve işe geldim.",
@@ -242,7 +242,7 @@ const mediaVersion = (...files) => {
 const OPENING_CARD_AT = 2.5;
 
 // ── Training videos ─────────────────────────────────────────────────────────────────────────────────────────────
-const NEW = promo("sayos-ogrenim");
+const NEW = promo("egitim-videolari/ofis-ogrenim");
 const renders = existsSync(NEW) ? readdirSync(NEW).filter((f) => /^\d\d-.+\.mp4$/.test(f)) : [];
 const fresh = new Map(readme(join(NEW, "BENIOKU.md")).map((t) => [t.no, t]));
 // The text already on the site (the last build's) is the base; a Sayos BENIOKU section replaces it video by video.
@@ -291,7 +291,7 @@ for (const no of [...new Set([...old.keys(), ...fresh.keys()])].sort()) {
 }
 for (const f of renders) {
   const no = f.slice(0, 2);
-  if (!fresh.has(no)) console.warn(`! ${f}: no "### ${no} · …" section in sayos-ogrenim/BENIOKU.md — not published`);
+  if (!fresh.has(no)) console.warn(`! ${f}: no "### ${no} · …" section in egitim-videolari/ofis-ogrenim/BENIOKU.md — not published`);
 }
 writeFileSync(gen("tutorials.json"), JSON.stringify(tutorials, null, 2) + "\n");
 
