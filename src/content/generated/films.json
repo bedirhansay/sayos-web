@@ -712,7 +712,7 @@
     "slug": "ogretmen-portali",
     "kind": "module",
     "place": "/solutions/education",
-    "v": "e9d741bf",
+    "v": "689d0110",
     "title": "Öğretmen portalı",
     "summary": "Öğretmenin telefonunda okul günü: giriş, bugünkü dersler, yoklama, günlük karne, ödev, anı paylaşımı, veli mesajları, öğrenci teslimi ve işe geldim.",
     "addon": "education",
@@ -746,15 +746,15 @@
         "title": "Anı paylaş"
       },
       {
-        "t": 91,
+        "t": 99,
         "title": "Mesajlar"
       },
       {
-        "t": 102,
+        "t": 110,
         "title": "Öğrenci teslim"
       },
       {
-        "t": 116,
+        "t": 124,
         "title": "İşe geldim"
       }
     ],
@@ -829,50 +829,54 @@
       },
       {
         "t": 78,
-        "text": "Sınıftan bir fotoğraf ekleyin."
+        "text": "Anılar'da artıya dokunup sınıftan bir fotoğraf seçin."
       },
       {
-        "t": 81,
-        "text": "Kısa bir not yazın; kimin velisinin göreceğini seçin."
+        "t": 82,
+        "text": "Kısa bir not yazın; altta kimlere gideceği yazar."
       },
       {
-        "t": 85,
-        "text": "Paylaş'a dokunun; anı, velilerin Anılar sayfasında."
+        "t": 87,
+        "text": "Anı olarak paylaş düğmesine dokunun; yükleme arkada sürer."
       },
       {
-        "t": 92,
+        "t": 93,
+        "text": "Bitince kaç veliye gittiği yazar; paylaşım velilerin Anılar sayfasına düşer."
+      },
+      {
+        "t": 100,
         "text": "Mesajlar'da velilerle yazışmalarınız durur; okunmamışların sayısı hemen görünür."
       },
       {
-        "t": 97,
+        "t": 105,
         "text": "Yazışmayı açın, yanıtınızı yazıp gönderin."
       },
       {
-        "t": 102,
+        "t": 110,
         "text": "Veli yola çıkınca Geliyorum der; öğrenci Öğrenci teslim'de öne çıkar."
       },
       {
-        "t": 107,
+        "t": 115,
         "text": "Veli kapıya gelince satırı belirir."
       },
       {
-        "t": 110,
+        "t": 118,
         "text": "Teslim et'e dokunun; veli teslimi kendi ekranında hemen görür."
       },
       {
-        "t": 116,
+        "t": 124,
         "text": "Sabah okula geldiğinizde, üstteki anahtara dokunun."
       },
       {
-        "t": 120,
+        "t": 128,
         "text": "Girişiniz saatiyle kaydedilir; çıkışta yine aynı anahtar."
       },
       {
-        "t": 126,
+        "t": 133,
         "text": "Ve dahası: ders programı, sınavlar, yemek menüsü, ilaç takibi ve Sayfam'da hakedişiniz. Hepsinin ayrıntısı derslerimizde."
       },
       {
-        "t": 135,
+        "t": 143,
         "text": "Sayos öğretmen portalı. Okulunuz hesabınızı açtığında hemen kullanabilirsiniz."
       }
     ]
