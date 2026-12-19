@@ -11,7 +11,8 @@ import { FaqHead } from "@/components/FaqHead";
 import { JsonLd } from "@/components/JsonLd";
 import { SectionJumps } from "@/components/SectionJumps";
 import { addons } from "@/content/addons";
-import { sectorBySlug, sectors } from "@/content/sectors";
+import { guideBySlug } from "@/content/guides";
+import { EGITIM_SECTORS, sectorBySlug, sectors } from "@/content/sectors";
 import { egitimOg, faqLd, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -32,6 +33,10 @@ const shots: Record<string, { src: string; alt: string; label: string; phone?: s
   project: { src: "/screens/project.webp", alt: "Sayos proje detayı: ilerleme, bütçe, ekip ve görevler. Örnek veri.", label: "proje", width: 2000, height: 1250 },
   // Shot in the live test firm (Lila Bahçe Okulları), aubergine like every Eğitim page.
   education: { src: "/media/egitim-modul/lila/yonetici-ogrenci-kit.webp", alt: "Sayos Eğitim: öğrenci kartı; sınıf, sağlık notu, veliler ve portal durumu, devam, son sınav, ödevler, ödeme ve bu haftanın programı. Örnek veri.", label: "öğrenci kartı", phone: "/media/egitim-modul/lila/veli-ana.webp", phoneAlt: "Veli portalı telefonda: iki çocuk, günün dersleri, devam, ödev, son sınav ve mesajlar. Örnek veri.", phoneTime: "08.15", width: 2400, height: 1500 },
+  // Kit (Lila Bahçe Okulları, sample data), 2026-12-19.
+  nursery: { src: "/media/egitim-modul/lila/yonetici-ilac-kit.webp", alt: "Sayos Eğitim: ilaç takibi; veliden gelen istekler saatiyle, verilen doz kimin verdiğiyle. Örnek veri.", label: "ilaç takibi", height: 1500 },
+  attendance: { src: "/media/egitim-modul/lila/yonetici-yoklama-kit.webp", alt: "Sayos Eğitim: sınıfın yoklaması, ders ders. Örnek veri.", label: "yoklama", height: 1500 },
+  courseFees: { src: "/media/egitim-modul/lila/yonetici-ucret.webp", alt: "Sayos’ta eğitmen ücret türleri: ders saati, etüt ve özel ders ücretleri. Örnek veri.", label: "ücret türleri", height: 1500 },
   contracts: { src: "/screens/contracts.webp", alt: "Sayos sözleşmeler listesi: bitiş tarihi ve kalan süre. Örnek veri.", label: "sözleşmeler", width: 2000, height: 1250 },
 };
 
@@ -47,7 +52,7 @@ export async function generateMetadata({ params }: PageProps<"/sectors/[slug]">)
     path: `/sectors/${s.slug}`,
     title: s.seo.title,
     description: s.seo.description,
-    ...(s.slug === "education-and-courses" ? { image: egitimOg } : {}),
+    ...(EGITIM_SECTORS.has(s.slug) ? { image: egitimOg } : {}),
   });
 }
 
@@ -68,7 +73,8 @@ export default async function SectorPage({ params }: PageProps<"/sectors/[slug]"
 
   const m = shots[s.mock];
   const tone = tones[sectors.indexOf(s) % tones.length];
-  const egitim = s.slug === "education-and-courses";
+  const egitim = EGITIM_SECTORS.has(s.slug);
+  const sectorGuides = (s.guides ?? []).map(guideBySlug).filter((g) => g !== undefined);
 
   return (
     <>
@@ -172,6 +178,29 @@ export default async function SectorPage({ params }: PageProps<"/sectors/[slug]"
           </div>
         </div>
       </section>
+
+      {sectorGuides.length > 0 && (
+        <section aria-labelledby="rehberler" className="bg-surface">
+          <div className="wrap grid gap-8 py-14 md:py-20 lg:grid-cols-[minmax(0,0.34fr)_minmax(0,0.66fr)] lg:gap-16">
+            <h2 id="rehberler" className="title">
+              Rehberler
+            </h2>
+            <ul className="grid gap-3">
+              {sectorGuides.map((g) => (
+                <li key={g.slug}>
+                  <Link
+                    href={`/guides/${g.slug}`}
+                    className="group block rounded-2xl border border-line bg-paper p-5 transition-colors hover:border-brand/40"
+                  >
+                    <span className="block font-semibold group-hover:text-brand">{g.title}</span>
+                    <span className="mt-1 block text-[0.95rem] leading-relaxed text-muted">{g.metaDescription}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* Owner 2026-12-09: the other sectors get their own band and cards, apart from the questions. */}
       <section aria-labelledby="diger-sektorler" className="bg-paper">

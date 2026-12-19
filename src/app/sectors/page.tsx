@@ -10,12 +10,12 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   path: "/sectors",
-  title: "Sektörlere göre ofis yönetim programı: 12 sektörde Sayos",
+  title: "Sektörlere göre ofis yönetim programı: 15 sektörde Sayos",
   description:
-    "Toptan ticaret, inşaat, nakliye, mali müşavir, hukuk, emlak ve 6 sektör daha: her sektörde Sayos’un hangi işi nasıl tuttuğunu görün.",
+    "Toptan ticaret, inşaat, nakliye, mali müşavir, hukuk, kreş ve kurs dahil 15 sektörde Sayos’un hangi işi nasıl tuttuğunu görün.",
 });
 
-/** The twelve sectors, grouped by the work that fills their day; each group has its own panel colour. */
+/** The sectors, grouped by the work that fills their day; each group has its own panel colour. */
 const groups: {
   id: string;
   title: string;
@@ -32,7 +32,7 @@ const groups: {
     tone: "cream",
     screen: { src: "/media/cozumler/stok.webp", alt: "Sayos’ta ürünler ve stok miktarları. Örnek veri." },
     phone: { src: "/media/home/s4-teklif-tel.webp", alt: "Telefonda kabul edilen teklif." },
-    slugs: ["wholesale-and-distribution", "manufacturing-workshops", "technical-service", "education-and-courses"],
+    slugs: ["wholesale-and-distribution", "manufacturing-workshops", "technical-service"],
   },
   {
     id: "saha",
@@ -42,6 +42,15 @@ const groups: {
     screen: { src: "/media/home/s5-puantaj.webp", alt: "Sayos’ta devam takibi: personelin çalıştığı günler. Örnek veri." },
     phone: { src: "/media/cozumler/ofis-izinler-tel.webp", alt: "Telefonda izin talepleri." },
     slugs: ["construction-and-subcontracting", "architecture-and-engineering", "logistics-and-transport", "security-and-cleaning"],
+  },
+  {
+    id: "egitim",
+    title: "Okul, kreş ve kurs",
+    lead: "Öğrencisi ve velisi olan kurumlar: kim geldi, kimin taksidi gecikti, veli neyi görüyor?",
+    tone: "pine",
+    screen: { src: "/media/egitim-modul/lila/yonetici-yoklama-kit.webp", alt: "Sayos Eğitim: sınıfın yoklaması, ders ders. Örnek veri.", width: 2400, height: 1500 },
+    phone: { src: "/media/egitim-modul/lila/veli-ana.webp", alt: "Telefonda veli portalı: çocuğun günü." },
+    slugs: ["education-and-courses", "nursery-and-preschool", "tutoring-and-study-centers", "language-art-and-sports-courses"],
   },
   {
     id: "musteri",

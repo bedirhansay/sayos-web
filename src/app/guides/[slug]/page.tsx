@@ -11,6 +11,7 @@ import { PageHero } from "@/components/PageHero";
 import { SectionJumps } from "@/components/SectionJumps";
 import { featureBySlug } from "@/content/features";
 import { guideBySlug, guides } from "@/content/guides";
+import { sectorBySlug } from "@/content/sectors";
 import { absoluteUrl, faqLd, pageMetadata, SITE_URL } from "@/lib/seo";
 
 /** A heading as an anchor id: "Seçerken bakılacak 7 şey" → "secerken-bakilacak-7-sey", the same every build. */
@@ -48,6 +49,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
     publisher: { "@id": `${SITE_URL}/#organization` },
   };
   const related = g.related.map(featureBySlug).filter((f) => f !== undefined);
+  const sector = g.sector ? sectorBySlug(g.sector) : undefined;
 
   return (
     <>
@@ -95,9 +97,23 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
               Son güncelleme: {new Date(g.updated).toLocaleDateString("tr-TR", { dateStyle: "long" })}
             </p>
           </div>
-          {related.length > 0 && (
+          {(related.length > 0 || sector) && (
             <aside aria-labelledby="ilgili" className="lg:sticky lg:top-28 lg:self-start">
-              <h2 id="ilgili" className="font-semibold">
+            {sector && (
+              <>
+                <h2 className="font-semibold">Sektör sayfası</h2>
+                <Link
+                  href={`/sectors/${sector.slug}`}
+                  className="mt-4 block rounded-xl border border-line bg-surface px-4 py-3 hover:border-brand"
+                >
+                  <span className="font-semibold">{sector.seo.h1}</span>
+                  <span className="mt-0.5 block text-sm text-muted">{sector.lead}</span>
+                </Link>
+              </>
+            )}
+            {related.length > 0 && (
+            <>
+              <h2 id="ilgili" className={sector ? "mt-8 font-semibold" : "font-semibold"}>
                 Sayos&apos;da ilgili özellikler
               </h2>
               <ul className="mt-4 grid gap-2">
@@ -113,6 +129,8 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
                   </li>
                 ))}
               </ul>
+            </>
+            )}
             </aside>
           )}
         </div>

@@ -14,6 +14,8 @@ import { SolutionHero } from "@/components/SolutionHero";
 import { StepPoints } from "@/components/StepPoints";
 import type { Addon } from "@/content/addons";
 import { filmForAddon, filmLd, filmsForAddon } from "@/content/films";
+import { guideBySlug } from "@/content/guides";
+import { sectorBySlug } from "@/content/sectors";
 import Image from "next/image";
 import { faqLd } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -151,6 +153,41 @@ export function AddonPage({ a }: { a: Addon }) {
         </div>
       </section>
       )}
+
+      {(a.sectors?.length || a.guides?.length) ? (
+        <section aria-labelledby="kurum-turu" className="bg-paper">
+          <div className="wrap grid gap-8 py-14 md:py-20 lg:grid-cols-[minmax(0,0.34fr)_minmax(0,0.66fr)] lg:gap-16">
+            <h2 id="kurum-turu" className="title">
+              Kurum türüne göre
+            </h2>
+            <div className="grid gap-8">
+              {[
+                { title: "Sektör sayfaları", items: (a.sectors ?? []).map(sectorBySlug).filter((x) => x !== undefined).map((x) => ({ href: `/sectors/${x.slug}`, name: x.seo.h1, text: x.lead })) },
+                { title: "Rehberler", items: (a.guides ?? []).map(guideBySlug).filter((x) => x !== undefined).map((x) => ({ href: `/guides/${x.slug}`, name: x.title, text: x.metaDescription })) },
+              ]
+                .filter((g) => g.items.length > 0)
+                .map((g) => (
+                  <div key={g.title}>
+                    <h3 className="font-semibold">{g.title}</h3>
+                    <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                      {g.items.map((it) => (
+                        <li key={it.href}>
+                          <Link
+                            href={it.href}
+                            className="group block h-full rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-brand/40"
+                          >
+                            <span className="block font-semibold group-hover:text-brand">{it.name}</span>
+                            <span className="mt-1 block text-[0.95rem] leading-relaxed text-muted">{it.text}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <section aria-labelledby="nasil-acilir" className="bg-surface">
         <div className="wrap grid gap-8 py-14 md:py-20 lg:grid-cols-[minmax(0,0.34fr)_minmax(0,0.66fr)] lg:gap-16">

@@ -15,6 +15,8 @@ export type Guide = {
   faq: { q: string; a: string }[];
   /** Feature slugs to read next. */
   related: string[];
+  /** The sector page this guide belongs to (src/content/sectors.ts), linked beside the related features. */
+  sector?: string;
   updated: string;
 };
 
@@ -262,6 +264,170 @@ export const guides: Guide[] = [
     ],
     related: ["accounts", "payment-plans", "reports"],
     updated: "2026-11-25",
+  },
+  {
+    slug: "how-to-inform-parents-in-nursery",
+    title: "Kreşte veli bilgilendirme nasıl yapılır?",
+    metaTitle: "Kreşte veli bilgilendirme nasıl yapılır?",
+    metaDescription:
+      "Günlük karne, sınıf fotoğrafları, yemek listesi ve ilaç saatleriyle velileri düzenli ve tek kanaldan bilgilendirmenin adımları.",
+    answer:
+      "Kreşte veli bilgilendirmenin en sağlam yolu, her bilginin tek kanaldan ve her gün aynı düzenle gitmesidir: gün sonunda günlük karne, haftanın yemek listesi, ilaç saatleri, sınıf fotoğrafları ve duyurular. Veli neyi nerede bulacağını bilince kurumu aramaz; öğretmen de aynı şeyi her veliye ayrı ayrı yazmaz.",
+    sections: [
+      {
+        heading: "Veliler neyi, ne zaman bilmek ister?",
+        body: ["Küçük yaştaki çocuğun velisi günü merak eder. Sorular çoğu kurumda aynıdır:"],
+        list: [
+          "Gün sonunda: Çocuğum yedi mi, uyudu mu, günü nasıl geçti?",
+          "Hafta başında: Bu hafta ne yenecek, alerjisine dokunan bir yemek var mı?",
+          "İlaç verilecekse: Saatinde verildi mi, kim verdi?",
+          "Çıkışta: Çocuğumu kim aldı, saat kaçta?",
+          "Gün içinde: Sınıfta ne yaptılar, paylaşılan bir fotoğraf var mı?",
+        ],
+      },
+      {
+        heading: "Mesaj grupları neden yetmez?",
+        body: [
+          "Sınıf grubu hızlı başlar, sonra karışır: duyuru sohbetin altında kalır, öğretmenin kişisel numarası herkese açılır, eski bir mesajı bulmak zorlaşır.",
+          "Fotoğraf paylaşımında ayrı bir sorun vardır: fotoğrafının paylaşılmasına izin vermeyen bir velinin çocuğu da gruba düşebilir. Bilgilendirme kurumun kendi kaydında durduğunda kimin neyi gördüğü ve hangi çocuğun fotoğraf izni olduğu bellidir.",
+        ],
+      },
+      {
+        heading: "Düzenli bilgilendirme için dört alışkanlık",
+        body: ["Program ne olursa olsun, şu düzen veliyi rahatlatır:"],
+        list: [
+          "Günlük karneyi her gün aynı saatte, aynı başlıklarla gönderin.",
+          "Haftanın yemek listesini hafta başında, içerdiği alerjenlerle birlikte paylaşın.",
+          "İlaç isteğini yazılı ve veli onaylı alın; verildiğinde saatiyle kaydedin.",
+          "Duyuruyu tek yerden yapın; veli eski duyuruları da orada bulsun.",
+        ],
+        screen: { src: "/media/egitim-modul/lila/yonetici-yemek-kit.webp", alt: "Sayos Eğitim: haftanın yemek listesi; öğünler ve içerdiği alerjenler. Örnek veri." },
+      },
+      {
+        heading: "Sayos’ta nasıl işler?",
+        body: [
+          "Sayos Eğitim’de öğretmen günlük karneyi telefondan doldurup gönderir; veli çocuğunun gününü veli portalında görür. Yemek listesi öğün öğün, alerjenleriyle girilir; bir yemek bir çocuğun kayıtlı alerjisine dokunursa sınıf öğretmeni ve yönetici uyarılır.",
+          "Veli ilacı, dozu ve saatiyle portaldan ister, onayını verir. Saati gelen ilaç öğretmenin listesine düşer; öğretmen Verildi ya da Verilemedi der, veli bunu saatiyle görür. Çıkışta teslim ve sınıf paylaşımları da aynı portaldadır.",
+        ],
+        screen: { src: "/media/egitim-modul/lila/yonetici-ilac-kit.webp", alt: "Sayos Eğitim: ilaç takibi; saati gelen ilaçlar ve verilen doz. Örnek veri." },
+      },
+    ],
+    faq: [
+      {
+        q: "Veli portalına girmek için uygulama indirmek gerekir mi?",
+        a: "Hayır. Veli portalı tarayıcıda açılır; veli e-postasına gelen kodla girer. Telefonun ana ekranına ekleyince mobil uygulaması olarak cebinde olur.",
+      },
+      {
+        q: "Fotoğraf izni vermeyen velinin çocuğu ne olur?",
+        a: "Öğrencinin kartında fotoğraf izni kayıtlıdır. İzni olmayan bir çocuk paylaşımda yer alıyorsa paylaşım, o çocuğun velisinin onayını bekler.",
+      },
+    ],
+    related: [],
+    sector: "nursery-and-preschool",
+    updated: "2026-12-19",
+  },
+  {
+    slug: "attendance-tracking-in-courses",
+    title: "Kurslarda yoklama ve devamsızlık takibi nasıl yapılır?",
+    metaTitle: "Kurslarda yoklama ve devamsızlık takibi nasıl yapılır?",
+    metaDescription:
+      "Ders ders yoklama almak, devamsızlığı veliye bildirmek ve öğrencinin devam durumunu dönem boyunca izlemek için adım adım yöntem.",
+    answer:
+      "Yoklama her dersin başında, birkaç saniyede ve tek yerde alınmalı; devamsızlık da o anda veliye görünür olmalı. Kâğıtta tutulan yoklama ay sonunda sayılır; geciken bilgi veliye de geç ulaşır.",
+    sections: [
+      {
+        heading: "Yoklama neden aksar?",
+        body: ["Kurslarda yoklama çoğu zaman şu nedenlerle düzensizleşir:"],
+        list: [
+          "Liste kâğıtta, öğretmenin çantasında kalır; devamsızlık ancak ay sonunda sayılır.",
+          "Her öğretmen kendi tablosunu tutar; öğrencinin bütün derslerdeki durumu tek yerde görünmez.",
+          "Veli, çocuğunun gelmediğini günler sonra öğrenir.",
+        ],
+      },
+      {
+        heading: "İyi bir yoklama düzeni",
+        body: ["Yoklama düzeni sade olduğunda her derste alınır:"],
+        list: [
+          "Yoklama ders programına bağlı olsun: öğretmen dersini açınca sınıf listesi hazır gelsin.",
+          "Herkes Geldi olarak gelsin, yalnız gelmeyen işaretlensin; yoklama saniyeler sürsün.",
+          "Veli çocuğunun devam durumunu kendisi görebilsin.",
+          "Devamsızlık öğrencinin kartında birikip dönem boyunca izlenebilsin.",
+        ],
+      },
+      {
+        heading: "Sayos’ta yoklama",
+        body: [
+          "Sayos Eğitim’de sınıfın ders programı bir kez girilir. Öğretmen telefondan dersini açar; herkes Geldi gelir, yalnız gelmeyene dokunur. Veli, çocuğunun hangi derse gelmediğini veli portalında görür.",
+          "Yönetici bütün sınıfların yoklamasını ders ders görür; öğrencinin kartında devam durumu, son sınavı, ödevleri ve ödemesi yan yanadır.",
+        ],
+        screen: { src: "/media/egitim-modul/lila/yonetici-yoklama-kit.webp", alt: "Sayos Eğitim: sınıfın yoklaması, ders ders. Örnek veri." },
+      },
+    ],
+    faq: [
+      {
+        q: "Yoklamayı kim alır?",
+        a: "Dersin öğretmeni, telefondan. Yönetici bütün sınıfların yoklamasını bilgisayardan da görür.",
+      },
+      {
+        q: "Veli devamsızlığı nasıl görür?",
+        a: "Veli portalında. Veli e-postasına gelen kodla girer, çocuğunun yoklamasını, programını ve duyuruları görür.",
+      },
+    ],
+    related: [],
+    sector: "tutoring-and-study-centers",
+    updated: "2026-12-19",
+  },
+  {
+    slug: "how-to-track-course-installments",
+    title: "Kurs taksitleri nasıl takip edilir?",
+    metaTitle: "Kurs taksitleri nasıl takip edilir?",
+    metaDescription:
+      "Kayıtta ödeme planı kurmak, vadesi gelen taksitleri görmek, veliye otomatik hatırlatma göndermek ve tahsilatı işlemek için pratik düzen.",
+    answer:
+      "Kurs taksitlerini takip etmenin yolu, ödeme planını kayıt anında kurmak ve her taksidin vadesini, ödenen ve kalan tutarını aynı kayıtta tutmaktır. Böylece vadesi gelen taksit kendiliğinden önünüze çıkar, veliye hatırlatma zamanında gider.",
+    sections: [
+      {
+        heading: "Taksitler neden karışır?",
+        body: ["Taksit takibi çoğu kursta bir tabloyla başlar ve şu noktalarda zorlaşır:"],
+        list: [
+          "Taksitler elle hesaplanır; indirim ya da ara ödeme olunca tablo bozulur.",
+          "Hangi taksidin geciktiği, tablo açılıp satır satır bakılınca anlaşılır.",
+          "Veliye hatırlatma, biri hatırlarsa yapılır.",
+        ],
+      },
+      {
+        heading: "Adım adım taksit takibi",
+        body: ["Düzenli bir taksit takibi şu adımlardan oluşur:"],
+        list: [
+          "Kayıtta ödeme planını kurun: toplam tutar, taksit sayısı ve vadeler bir kerede oluşsun.",
+          "Vadesi gelen ve geçen taksitleri tek listede görün.",
+          "Vadesi yaklaşan taksit için veliye hatırlatma gitsin.",
+          "Ödeme gelince tahsilatı işleyin; kalan tutar kendiliğinden güncellensin.",
+          "Veli kendi taksitlerini, ödediklerini ve kalanı görebilsin.",
+        ],
+      },
+      {
+        heading: "Sayos’ta ödeme planı",
+        body: [
+          "Sayos’ta her öğrenci ya da veli bir cari kayıttır. Kayıt ücreti ödeme planıyla taksitlere bölünür; vadesi geçen taksit Ana Sayfa’da gün sayısıyla görünür. Vadesi yaklaşan taksit için veliye e-postayla hatırlatma gider.",
+          "Veli taksitlerini veli portalında görür. Kartla online ödeme yoktur; tahsilatı aldığınız yoldan işlersiniz.",
+        ],
+        screen: { src: "/media/cozumler/finans-planlar.webp", alt: "Sayos’ta tahsilat planları: sıradaki taksit, tahsil edilen ve kalan. Örnek veri." },
+      },
+    ],
+    faq: [
+      {
+        q: "Veli taksitlerini görebilir mi?",
+        a: "Evet, veli portalında. Veli e-postasına gelen kodla girer; taksitlerini, ödediklerini ve kalanı kendisi görür.",
+      },
+      {
+        q: "Veliye hatırlatma otomatik mi gider?",
+        a: "Evet. Hatırlatmalar’da müşterilere giden hatırlatmayı açtığınızda, vadesi yaklaşan taksit için veliye e-postayla hatırlatma gider.",
+      },
+    ],
+    related: ["payment-plans", "accounts"],
+    sector: "language-art-and-sports-courses",
+    updated: "2026-12-19",
   },
 ];
 

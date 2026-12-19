@@ -15,9 +15,11 @@ export type Sector = {
   /** "Bugün nerede takılıyor → Sayos’ta nasıl" rows; each fix is a feature the app has, linked to its page. */
   rows: { pain: string; term: string; text: string; href: string }[];
   uses: { solution: Solution["slug"]; points: Point[] }[];
+  /** Guide slugs (src/content/guides.ts) this sector links to. */
+  guides?: string[];
   /** Add-ons that matter for this sector. */
   addons?: string[];
-  mock: "task" | "meetings" | "plan" | "education" | "stock" | "cari" | "cariList" | "package" | "offer" | "approvals" | "fleet" | "project" | "contracts";
+  mock: "task" | "meetings" | "plan" | "education" | "stock" | "cari" | "cariList" | "package" | "offer" | "approvals" | "fleet" | "project" | "contracts" | "nursery" | "attendance" | "courseFees";
   /** What Sayos does not do for this sector, said plainly on the page. */
   /** Work a sector keeps doing in the program it already uses; said as "yan yana çalışır", never "yok" (owner 2026-12-09). */
   notDone: string[];
@@ -479,6 +481,7 @@ export const sectors: Sector[] = [
         points: [{ term: "İzin ve duyurular", text: "eğitmen izni telefondan, duyuru tüm ekibe tek yerden." }],
       },
     ],
+    guides: ["how-to-inform-parents-in-nursery", "attendance-tracking-in-courses", "how-to-track-course-installments"],
     addons: ["E-posta"],
     mock: "education",
     notDone: ["Kartla online ödeme", "e-Okul"],
@@ -494,6 +497,155 @@ export const sectors: Sector[] = [
       {
         q: "Veliler kendi bilgilerini görebilir mi?",
         a: "Evet, veli portalıyla; Eğitim’e dahildir. Veli e-postasına gelen kodla girer, şifre gerekmez; çocuğunun programını, yoklamasını, notlarını, taksitlerini ve duyurularınızı görür; öğretmene oradan yazar. İki çocuğu olan veli tek hesapla ikisini de görür.",
+      },
+    ],
+  },
+  {
+    slug: "nursery-and-preschool",
+    name: "Kreş ve anaokulları",
+    tab: "Kreş ve anaokulu",
+    seo: {
+      title: "Kreş ve anaokulu yönetim programı, veli uygulaması",
+      h1: "Kreş ve anaokulları için Sayos",
+      description:
+        "Günlük karne, yemek listesi ve alerjen uyarısı, ilaç takibi, güvenli öğrenci teslimi ve veli portalı tek programda. Veliler her şeyi telefondan izler.",
+    },
+    lead: "Gün sonunda velilere giden karne, haftanın yemek listesi, veliden gelen ilaç istekleri, çıkışta güvenli teslim ve bunların hepsini telefondan gören veliler.",
+    rows: [
+      { pain: "Gün sonunda her çocuğun günü velilere tek tek mesajla yazılıyor.", term: "Günlük karne", text: "öğretmen sınıfın günlük karnesini telefondan doldurup velilere gönderir; veli o günü portalda görür.", href: "/solutions/education" },
+      { pain: "Yemek listesi panoya asılıyor, kimin neye alerjisi olduğu akılda tutuluyor.", term: "Yemek listesi ve alerjen", text: "haftanın menüsü öğün öğün, içerdiği alerjenlerle girilir ve veli portalda görür. Bir yemek bir çocuğun alerjisine dokunursa sınıf öğretmeni ve yönetici uyarılır.", href: "/solutions/education" },
+      { pain: "İlaç notu çantadan çıkıyor, saati gelince unutuluyor.", term: "İlaç takibi", text: "veli ilacı, dozu ve saatiyle portaldan ister, onayını verir. Saati gelen ilaç öğretmenin listesinde; öğretmen Verildi ya da Verilemedi der, veli bunu saatiyle görür.", href: "/solutions/education" },
+      { pain: "Çıkışta çocuğu kimin aldığı telefonla, sözlü konuşuluyor.", term: "Öğrenci teslim", text: "veli portaldan Geliyorum der, personel listede görür ve teslim eder; başkası alacaksa o güne özel kod. Her teslim kayıtta, veliler bildirim alır.", href: "/solutions/education" },
+      { pain: "Etkinlik fotoğrafları kişisel telefonlardan mesaj gruplarına atılıyor.", term: "Sınıf paylaşımları", text: "öğretmen fotoğrafı sınıfın velileriyle paylaşır; fotoğraf izni olmayan çocuk varsa paylaşım velisinin onayını bekler.", href: "/solutions/education" },
+      { pain: "Veliler borcunu, programı ve duyuruyu öğrenmek için kurumu arıyor.", term: "Veli portalı", text: "veli e-postasına gelen kodla girer; programı, yoklamayı, notları, taksitleri ve duyuruları kendisi görür.", href: "/solutions/customer-portal" },
+    ],
+    uses: [
+      {
+        solution: "finance",
+        points: [
+          { term: "Taksit planı", text: "kayıt ücreti taksitlere bölünür, taksitler tek seferde oluşur." },
+          { term: "Vadesi geçenler", text: "geciken taksit Ana Sayfa’da, gün sayısıyla." },
+        ],
+      },
+      {
+        solution: "office-management",
+        points: [{ term: "İzin ve duyurular", text: "öğretmen izni telefondan, duyuru tüm ekibe tek yerden." }],
+      },
+    ],
+    guides: ["how-to-inform-parents-in-nursery"],
+    addons: ["E-posta"],
+    mock: "nursery",
+    notDone: ["Kartla online ödeme", "e-Okul"],
+    faq: [
+      {
+        q: "Yemek listesinde alerjen uyarısı var mı?",
+        a: "Evet. Menü girilirken her öğünün içerdiği alerjenler (gluten, süt, yumurta, yer fıstığı gibi) seçilir. Öğrencinin kartında alerjisi kayıtlıysa, ona dokunan yemek sınıf öğretmenine ve yöneticiye uyarı olarak görünür. Veli haftanın menüsünü portalda görür.",
+      },
+      {
+        q: "Veli ilaç isteğini nasıl iletir?",
+        a: "Veli portalda İlaç iste’ye dokunur; ilacın adını, dozunu ve verilecek saati yazar, okulun ilacı vermesine onay verir. İstek öğretmenin İlaçlar ekranına düşer; öğretmen verince Verildi işaretler, veli bunu saatiyle görür.",
+      },
+      {
+        q: "Günlük karne velilere nasıl ulaşır?",
+        a: "Öğretmen gün sonunda sınıfın günlük karnesini telefondan doldurur ve gönderir. Her veli kendi çocuğunun gününü portalda görür; geçmiş günler de orada durur.",
+      },
+    ],
+  },
+  {
+    slug: "tutoring-and-study-centers",
+    name: "Dershane, etüt ve kurs merkezleri",
+    tab: "Dershane ve etüt",
+    seo: {
+      title: "Dershane ve etüt merkezi takip programı",
+      h1: "Dershane, etüt ve kurs merkezleri için Sayos",
+      description:
+        "Yoklama, deneme sınavı netleri, ödev takibi, taksitler ve veli portalı tek yerde. Devamsızlık ve sınav sonucu veliye portaldan ulaşır.",
+    },
+    lead: "Ders ders yoklama, sık yapılan deneme sınavları, ödev takibi, taksitli kayıtlar ve sonuçları kendisi gören veliler.",
+    rows: [
+      { pain: "Yoklama kâğıtta tutuluyor, devamsızlık ay sonunda sayılıyor.", term: "Yoklama", text: "öğretmen telefondan alır; herkes Geldi gelir, yalnız gelmeyene dokunulur. Veli portaldan görür.", href: "/solutions/education" },
+      { pain: "Deneme sınavı netleri tabloda hesaplanıp velilere tek tek gönderiliyor.", term: "Sınav ve net", text: "sonuçlar ders ders girilir ya da Excel’den alınır, netler hesaplanır; yayınladığınız an veli portalda görür.", href: "/solutions/education" },
+      { pain: "Ödevi kimin yaptığı defterde işaretleniyor.", term: "Ödev", text: "öğretmen ödevi sınıfa verir, veli portalda görür; son gün öğretmen Yaptı, Eksik ya da Yapmadı diye işaretler.", href: "/solutions/education" },
+      { pain: "Kayıt ücretinin taksitleri elle hesaplanıp tabloya yazılıyor.", term: "Taksit planı", text: "kayıt ücreti taksitlere bölünür, taksitler tek seferde oluşur.", href: "/solutions/finance" },
+      { pain: "Taksit günü gelen veli tek tek aranıyor.", term: "Vade hatırlatması", text: "vadesi yaklaşan taksit için veliye e-postayla hatırlatma gider; geciken taksit Ana Sayfa’da, gün sayısıyla.", href: "/solutions/finance" },
+      { pain: "Veliler borcunu, programı ve duyuruyu öğrenmek için kurumu arıyor.", term: "Veli portalı", text: "veli e-postasına gelen kodla girer; programı, yoklamayı, notları, taksitleri ve duyuruları kendisi görür.", href: "/solutions/customer-portal" },
+    ],
+    uses: [
+      {
+        solution: "finance",
+        points: [
+          { term: "Taksit planı", text: "kayıt ücreti taksitlere bölünür, taksitler tek seferde oluşur." },
+          { term: "Vadesi geçenler", text: "geciken taksit Ana Sayfa’da, gün sayısıyla." },
+        ],
+      },
+      {
+        solution: "crm",
+        points: [{ term: "Aday görüşmeleri", text: "her görüşme kayıtta, takip günü gelen aday önünüze çıkar." }],
+      },
+    ],
+    guides: ["attendance-tracking-in-courses", "how-to-track-course-installments"],
+    addons: ["E-posta"],
+    mock: "attendance",
+    notDone: ["Kartla online ödeme", "e-Okul"],
+    faq: [
+      {
+        q: "Deneme sınavı sonuçlarını Excel’den alabilir miyim?",
+        a: "Evet. Sınavın bölümlerini (dersler) bir kez tanımlarsınız; sonuçları tek tek girebilir ya da Excel dosyasından alabilirsiniz. Netler hesaplanır, yayınladığınızda veli çocuğunun sonucunu portalda görür.",
+      },
+      {
+        q: "Veli devamsızlığı görebilir mi?",
+        a: "Evet. Öğretmen yoklamayı telefondan alır; veli portalda çocuğunun hangi derse gelmediğini görür. Siz de öğrencinin kartında devam durumunu izlersiniz.",
+      },
+      {
+        q: "Taksitler nasıl takip edilir?",
+        a: "Kayıtta ödeme planı kurulur, taksitler vadeleriyle oluşur. Vadesi gelen taksit Ana Sayfa’da görünür; veliye e-postayla hatırlatma gider, ödeme gelince tahsilatı işlersiniz.",
+      },
+    ],
+  },
+  {
+    slug: "language-art-and-sports-courses",
+    name: "Dil, sanat ve spor kursları",
+    tab: "Dil, sanat, spor",
+    seo: {
+      title: "Dil, sanat ve spor kursları için kurs yönetim programı",
+      h1: "Dil, sanat ve spor kursları için Sayos",
+      description:
+        "Ders programı, gruplar, taksit takibi ve eğitmen hakedişi tek programda. Hangi öğrenci hangi grupta, kimin taksidi gecikti, hepsi bir bakışta.",
+    },
+    lead: "Haftanın ders programı, seviyeye ya da yaşa göre gruplar, taksitli kayıtlar ve derse giren eğitmenlerin hakedişi.",
+    rows: [
+      { pain: "Ders programı Excel’de hazırlanıp velilere tek tek gönderiliyor.", term: "Ders programı", text: "gruba girilen program her öğrencinin programına düşer; eğitmen ya da salon çakışırsa satırda uyarılır.", href: "/solutions/education" },
+      { pain: "Hangi öğrencinin hangi grupta olduğu ayrı listelerde.", term: "Gruplar", text: "öğrenciler gruplara ayrılır; grubun programı, yoklaması ve velileri bir arada.", href: "/solutions/education" },
+      { pain: "Yoklama kâğıtta tutuluyor, devamsızlık ay sonunda sayılıyor.", term: "Yoklama", text: "eğitmen telefondan alır; herkes Geldi gelir, yalnız gelmeyene dokunulur. Veli portaldan görür.", href: "/solutions/education" },
+      { pain: "Eğitmen ücreti ay sonunda ders saatleri sayılarak çıkarılıyor.", term: "Eğitmen hakedişi", text: "işlenen her ders, eğitmenin ders başı ya da süreye göre ücretiyle hakedişe yazılır; eğitmen bu ayki hakedişini kendi ekranında görür.", href: "/solutions/education" },
+      { pain: "Hangi öğrencinin taksidi gecikti, tek tek bakılıyor.", term: "Vadesi geçenler", text: "geciken taksit Ana Sayfa’da, gün sayısıyla.", href: "/solutions/finance" },
+      { pain: "Veliler borcunu, programı ve duyuruyu öğrenmek için kurumu arıyor.", term: "Veli portalı", text: "veli e-postasına gelen kodla girer; programı, yoklamayı, notları, taksitleri ve duyuruları kendisi görür.", href: "/solutions/customer-portal" },
+    ],
+    uses: [
+      {
+        solution: "finance",
+        points: [
+          { term: "Taksit planı", text: "kayıt ücreti taksitlere bölünür, taksitler tek seferde oluşur." },
+          { term: "Vadesi geçenler", text: "geciken taksit Ana Sayfa’da, gün sayısıyla." },
+        ],
+      },
+      {
+        solution: "office-management",
+        points: [{ term: "İzin ve duyurular", text: "eğitmen izni telefondan, duyuru tüm ekibe tek yerden." }],
+      },
+    ],
+    guides: ["how-to-track-course-installments", "attendance-tracking-in-courses"],
+    addons: ["E-posta"],
+    mock: "courseFees",
+    notDone: ["Kartla online ödeme"],
+    faq: [
+      {
+        q: "Eğitmen ücretini derse göre hesaplıyor mu?",
+        a: "Evet. Ders türüne eğitmenin ücretini ders başı ya da süreye göre tanımlarsınız; işlenen her ders hakedişe satır olarak yazılır. Eğitmen bu ayki hakedişini kendi ekranında görür.",
+      },
+      {
+        q: "Veliler ödeme durumunu görebilir mi?",
+        a: "Evet, veli portalında. Veli taksitlerini, ödediklerini ve kalanı görür; duyurularınızı okur, eğitmene oradan yazar.",
       },
     ],
   },
@@ -602,3 +754,6 @@ export const featuredSectors = [
 ];
 
 export const sectorBySlug = (slug: string) => sectors.find((s) => s.slug === slug);
+
+/** Eğitim’s sectors: their pages wear the module’s aubergine (`.tema-egitim`). */
+export const EGITIM_SECTORS: ReadonlySet<string> = new Set(["education-and-courses", "nursery-and-preschool", "tutoring-and-study-centers", "language-art-and-sports-courses"]);

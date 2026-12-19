@@ -35,6 +35,9 @@ export type Addon = {
   /** "Nasıl açılır": the steps, in order. */
   open: string[];
   faq: { q: string; a: string }[];
+  /** Sector pages (src/content/sectors.ts) and guides (src/content/guides.ts) linked under "Kurum türüne göre". */
+  sectors?: string[];
+  guides?: string[];
   /** The feature page that explains the add-on in depth, when there is one. */
   more?: { href: string; label: string };
   cta: { title: string; body: string };
@@ -550,6 +553,8 @@ export const addons: Addon[] = [
       },
     ],
     theme: "egitim",
+    sectors: ["nursery-and-preschool", "tutoring-and-study-centers", "language-art-and-sports-courses", "education-and-courses"],
+    guides: ["how-to-inform-parents-in-nursery", "attendance-tracking-in-courses", "how-to-track-course-installments"],
     personas: [
       {
         key: "yonetici",
