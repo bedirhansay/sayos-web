@@ -39,6 +39,7 @@ const sectorsShort: [string, string][] = [
 const chapters: PlatformItem[] = [
   {
     id: "ofis",
+    tone: "ofis",
     label: "Ofis yönetimi",
     lead: "Bugün kim ne yapıyor, hangi onay kimde bekliyor.",
     rest: "İzin telefondan istenir, tek dokunuşla onaylanır; görev kişiye ya da takıma verilir.",
@@ -53,6 +54,7 @@ const chapters: PlatformItem[] = [
   },
   {
     id: "musteri",
+    tone: "musteri",
     label: "Müşteri takibi",
     lead: "Her görüşme kayıtta, takip günü ana sayfada.",
     rest: "Görüşme notu müşterinin kartında durur; takip günü gelen görüşme önünüze çıkar.",
@@ -67,6 +69,7 @@ const chapters: PlatformItem[] = [
   },
   {
     id: "finans",
+    tone: "finans",
     label: "Finans ve cari",
     lead: "Kim ne borçlu, kimden ne zaman tahsilat var.",
     rest: "Vadesi geçen ana sayfanıza düşer; ekstreyi müşterinize linkle gönderirsiniz.",
@@ -81,6 +84,7 @@ const chapters: PlatformItem[] = [
   },
   {
     id: "egitim",
+    tone: "egitim",
     label: "Eğitim kurumları",
     lead: "Kayıt, sınıf, yoklama ve ücret tek yerde.",
     rest: "Yönetici okulun bütününü bilgisayardan yürütür; günün yoklamaları tek ekranda.",
@@ -95,6 +99,7 @@ const chapters: PlatformItem[] = [
   },
   {
     id: "uygulama",
+    tone: "egitim",
     label: "Veli ve öğretmen",
     lead: "Veli cebinden izler, öğretmen sınıftan yazar.",
     rest: "Veli çocuğunun dersini, devamını ve ödevini görür; öğretmen yoklamayı telefondan alır.",
@@ -231,7 +236,7 @@ export default function HomePage() {
       </section>
 
       {/* 3. The 3-minute film: the same story on the real screens. */}
-      {film && <FilmSection film={film} rail />}
+      {film && <FilmSection film={film} rail band />}
 
       {/* 4. How to start: three steps, ruled apart. */}
       <section aria-labelledby="nasil-baslanir" className="border-t border-line">
@@ -242,8 +247,8 @@ export default function HomePage() {
           <ol className="mt-12 grid md:grid-cols-3">
             {steps.map((s, i) => (
               <li key={s.h} className="border-t border-line py-6 md:border-l md:border-t-0 md:px-8 md:py-2 md:first:border-l-0 md:first:pl-0">
-                <span className="text-sm font-semibold text-brand tabular-nums">0{i + 1}</span>
-                <h3 className="mt-2 text-lg font-semibold">{s.h}</h3>
+                <span className="tone-ofis plat-badge text-sm font-semibold tabular-nums">{i + 1}</span>
+                <h3 className="mt-3 text-lg font-semibold">{s.h}</h3>
                 <p className="mt-2 leading-relaxed text-muted">{s.d}</p>
               </li>
             ))}

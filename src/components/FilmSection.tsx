@@ -18,11 +18,14 @@ export function FilmSection({
   film,
   id = "film",
   rail = false,
+  band = false,
 }: {
   film: Film;
   id?: string;
   /** The home's narrower framed column instead of the page width. */
   rail?: boolean;
+  /** A full-width light green band behind it (the home). */
+  band?: boolean;
 }) {
   const media = filmMedia(film);
   const chaptered = film.chapters.length > 0;
@@ -85,7 +88,7 @@ export function FilmSection({
       <section
         id={id}
         aria-labelledby={`${id}-baslik`}
-        className="scroll-mt-28 bg-paper"
+        className={band ? "scroll-mt-28 band-mint" : "scroll-mt-28 bg-paper"}
       >
         <div className={rail ? "rail py-16 md:py-24" : "wrap py-14 md:py-20"}>
           {chaptered ? (

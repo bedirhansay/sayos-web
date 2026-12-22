@@ -1,5 +1,6 @@
 "use client";
 
+import { ClipboardCheck, GraduationCap, MessagesSquare, Smartphone, Wallet, type LucideIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type CSSProperties } from "react";
@@ -7,8 +8,28 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { PhoneFrame } from "@/components/PhoneFrame";
 import { cn } from "@/lib/cn";
 
+/** Each chapter's calm tone (the site's own greens, Eğitim's aubergine) and its small icon badge. */
+export type PlatformTone = "ofis" | "musteri" | "finans" | "egitim";
+const ICONS: Record<string, LucideIcon> = {
+  ofis: ClipboardCheck,
+  musteri: MessagesSquare,
+  finans: Wallet,
+  egitim: GraduationCap,
+  uygulama: Smartphone,
+};
+
+function Badge({ id }: { id: string }) {
+  const Icon = ICONS[id] ?? ClipboardCheck;
+  return (
+    <span aria-hidden className="plat-badge">
+      <Icon size={15} strokeWidth={2} />
+    </span>
+  );
+}
+
 export type PlatformItem = {
   id: string;
+  tone: PlatformTone;
   label: string;
   /** The sentence's first, dark half. */
   lead: string;
@@ -60,8 +81,9 @@ export function Platform({ items }: { items: PlatformItem[] }) {
               <a
                 href={`#${it.id}`}
                 aria-current={active === it.id ? "true" : undefined}
-                className="plat-link"
+                className={cn("plat-link", `tone-${it.tone}`)}
               >
+                <Badge id={it.id} />
                 {it.label}
               </a>
             </li>
@@ -74,10 +96,13 @@ export function Platform({ items }: { items: PlatformItem[] }) {
             key={it.id}
             id={it.id}
             aria-labelledby={`${it.id}-baslik`}
-            className={cn("scroll-mt-24", i > 0 && "border-t border-line", it.egitim && "tema-egitim")}
+            className={cn("scroll-mt-24", i > 0 && "border-t border-line", it.egitim && "tema-egitim", `tone-${it.tone}`)}
           >
             <div className="px-0 pt-12 pb-8 md:pt-16 lg:px-12">
-              <p className="text-sm font-semibold text-brand lg:hidden">{it.label}</p>
+              <p className="flex items-center gap-2 text-sm font-semibold text-brand lg:hidden">
+                <Badge id={it.id} />
+                {it.label}
+              </p>
               <h3 id={`${it.id}-baslik`} className="plat-sentence mt-2 lg:mt-0">
                 {it.lead} <span className="text-muted">{it.rest}</span>
               </h3>

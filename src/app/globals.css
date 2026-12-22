@@ -880,12 +880,15 @@ body:has(main > [data-tema="egitim"]) :is(header, #mobil-menu) .btn-brass {
   text-wrap: pretty;
 }
 /* the opening screen: a soft grey ground falls behind its lower half */
+/* the opening screen stands on a soft Sayos green ground that fades out downwards (owner 2026-12-22: "çok renksiz") */
 .hero-stage {
   position: relative;
-  border: 1px solid var(--color-line);
-  border-radius: 18px;
-  background: var(--color-mist);
-  padding: clamp(6px, 1vw, 14px);
+  border-radius: 22px;
+  background: linear-gradient(180deg, #d6ebe2 0%, #e9f4ef 55%, #f6faf8 100%);
+  padding: clamp(10px, 2.6vw, 40px) clamp(10px, 2.6vw, 40px) 0;
+}
+.hero-stage > :last-child {
+  margin-bottom: clamp(10px, 2.6vw, 40px);
 }
 .hero-screen {
   position: relative;
@@ -939,10 +942,51 @@ body:has(main > [data-tema="egitim"]) :is(header, #mobil-menu) .btn-brass {
 .plat-link:hover {
   color: var(--color-ink);
 }
+.plat-link {
+  gap: 0.6rem;
+}
 .plat-link[aria-current] {
   color: var(--color-ink);
-  background: var(--color-mist);
-  box-shadow: inset 2px 0 0 var(--color-brass);
+  background: var(--tone-bg);
+  box-shadow: inset 2px 0 0 var(--tone-ink);
+}
+/* Chapter tones: Sayos green and its lighter neighbours from the palette (brass, sage, mint), Eğitim's aubergine. */
+.tone-ofis {
+  /* Sayos green (brass #127a65) */
+  --tone-bg: #d9efe5;
+  --tone-ink: #127a65;
+}
+.tone-musteri {
+  /* petrol #0f4c47, the cool neighbour */
+  --tone-bg: #dbe8e8;
+  --tone-ink: #0f4c47;
+}
+.tone-finans {
+  /* sage #6fa58d, the soft neighbour */
+  --tone-bg: #e2eee6;
+  --tone-ink: #3d7a62;
+}
+.tone-egitim {
+  --tone-bg: #f3eaf3;
+  --tone-ink: #6e2a71;
+}
+.plat-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  border-radius: 7px;
+  background: var(--tone-bg);
+  color: var(--tone-ink);
+}
+.plat-link[aria-current] .plat-badge {
+  background: #fff;
+}
+/* the home film: one full-width light green band (never dark) */
+.band-mint {
+  background: #eef6f2;
+  border-block: 1px solid rgb(18 122 101 / 0.12);
 }
 .plat-sentence {
   font-family: var(--font-display);
@@ -955,7 +999,7 @@ body:has(main > [data-tema="egitim"]) :is(header, #mobil-menu) .btn-brass {
 }
 .plat-stage {
   display: block;
-  background: var(--color-mist);
+  background: var(--tone-bg, var(--color-mist));
   border-top: 1px solid var(--color-line);
   padding: clamp(1rem, 3vw, 2.5rem);
   margin-inline: -1.25rem;
