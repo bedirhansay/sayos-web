@@ -267,7 +267,7 @@ export default function HomePage() {
       </section>
 
       {/* 6. The way in. */}
-      <section aria-labelledby="kapanis" className="border-t border-line">
+      <section aria-labelledby="kapanis" className="band-mint">
         <div className="rail py-20 text-center md:py-28">
           <h2 id="kapanis" className="home-title mx-auto">
             Ofisinizi ya da okulunuzu Sayos’a taşıyın.

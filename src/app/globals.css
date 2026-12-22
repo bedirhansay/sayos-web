@@ -953,17 +953,17 @@ body:has(main > [data-tema="egitim"]) :is(header, #mobil-menu) .btn-brass {
 /* Chapter tones: Sayos green and its lighter neighbours from the palette (brass, sage, mint), Eğitim's aubergine. */
 .tone-ofis {
   /* Sayos green (brass #127a65) */
-  --tone-bg: #d9efe5;
+  --tone-bg: #cdeedd;
   --tone-ink: #127a65;
 }
 .tone-musteri {
   /* petrol #0f4c47, the cool neighbour */
-  --tone-bg: #dbe8e8;
+  --tone-bg: #d0e1e5;
   --tone-ink: #0f4c47;
 }
 .tone-finans {
   /* sage #6fa58d, the soft neighbour */
-  --tone-bg: #e2eee6;
+  --tone-bg: #e3ebdf;
   --tone-ink: #3d7a62;
 }
 .tone-egitim {
