@@ -24,9 +24,10 @@ const known: Record<string, Set<string>> = {
 export function proxy(request: NextRequest) {
   const [, section, slug, ...rest] = request.nextUrl.pathname.split("/");
   const slugs = known[section];
-  // The training videos' own files: a saved link to the mp4 must not keep working while the section is closed.
-  const closedMedia = !TRAINING_PUBLIC && section === "media" && slug === "egitim";
-  if (closedMedia || (slugs && slug && rest.length === 0 && !slugs.has(decodeURIComponent(slug)))) {
+  // The training videos' own files: a saved link to the mp4 must not keep working while the section is closed. Their
+  // versioned address (/media/v/<version>/egitim/…) is closed in next.config.ts, where that rewrite lives.
+  if (!TRAINING_PUBLIC && section === "media" && slug === "egitim") return new NextResponse(null, { status: 404 });
+  if (slugs && slug && rest.length === 0 && !slugs.has(decodeURIComponent(slug))) {
     // A path no route owns: Next serves the prerendered not-found page with status 404.
     const url = request.nextUrl.clone();
     url.pathname = "/_sayos/not-found";

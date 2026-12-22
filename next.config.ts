@@ -63,7 +63,9 @@ const nextConfig: NextConfig = {
   },
   // `/media/v/<version>/…` is the file itself (src/content/media.ts): the version only changes the URL.
   async rewrites() {
-    return [{ source: "/media/v/:v/:path*", destination: "/media/:path*" }];
+    // Not the training videos (/media/egitim): they are off the public site (owner 2026-12-22, TRAINING_PUBLIC in
+    // src/content/tutorials.ts). Reopening the section means dropping this exclusion too.
+    return [{ source: "/media/v/:v/:path((?!egitim/).*)", destination: "/media/:path" }];
   },
   // Retired pages, kept alive for old links (308). Ticari paket (Stok + Teklif) ended 2026-12-10 when Teklif joined
   // every paid package; Stok is the add-on left of it.
