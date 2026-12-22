@@ -144,7 +144,7 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
       {related.length > 0 && (
         <section id="ozellikler" aria-labelledby="ozellikler-baslik" className="scroll-mt-28 bg-mist">
           <div className="wrap py-14 md:py-20">
-            <div data-wm="İçinde" className="wm grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
+            <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
               <h2 id="ozellikler-baslik" className="title">
                 {s.name}: içinde neler var
               </h2>
@@ -182,7 +182,7 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
         <div className="wrap py-14 md:py-20">
           {usedBy.length > 0 && (
             <>
-              <div data-wm="Sektörler" className="wm grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
+              <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
                 <h2 id="sektorler-baslik" className="title">
                   Bu çözümü kullanan sektörler
                 </h2>

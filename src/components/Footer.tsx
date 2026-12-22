@@ -56,10 +56,10 @@ const columns = [
 
 export function Footer() {
   return (
-    <footer className="on-dark border-t border-line bg-paper text-muted">
+    <footer className="border-t border-line bg-paper text-muted">
       <div className="wrap grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.3fr_repeat(5,1fr)]">
         <div className="max-w-xs">
-          <Logo />
+          <Logo tone="dark" />
           <p className="mt-5 text-[0.95rem] leading-relaxed">
             Ofisinizin bütün parçaları, bir arada.
           </p>

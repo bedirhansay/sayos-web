@@ -26,13 +26,14 @@
   --color-brass-700: #8a6420;
 
   /* Site surfaces: light, as the app. The night pine values return inside .on-dark / .band-dark and .ui. */
-  --color-paper: #f5f7f6;
+  /* 2026-12-22 (owner: "kurumsal bir hava"): white ground, near-black type, neutral greys; green only as the accent. */
+  --color-paper: #ffffff;
   --color-surface: #ffffff;
-  --color-mist: #e9efec;
-  --color-ink: #0c1f1c;
-  --color-muted: #52645e;
+  --color-mist: #f5f6f5;
+  --color-ink: #111514;
+  --color-muted: #5f6866;
   /* Every rule and divider: 1px of pine green at low contrast (owner 2026-11-11: "siyah çizgiler göz yoruyor"). */
-  --color-line: rgb(20 98 91 / 0.16);
+  --color-line: rgb(17 21 20 / 0.09);
   --color-brand: #14625b;
   --color-brand-50: rgb(20 98 91 / 0.06);
   --color-brand-100: rgb(20 98 91 / 0.12);
@@ -246,11 +247,7 @@ body {
   }
   /* Opening of inner pages: the night page lit from the top corners */
   .hero-tint {
-    background:
-      radial-gradient(900px 600px at 12% -8%, rgb(18 122 101 / 0.12), transparent 70%),
-      radial-gradient(700px 520px at 92% 18%, rgb(227 178 97 / 0.1), transparent 70%),
-      var(--color-paper);
-    background-repeat: no-repeat;
+    background: var(--color-paper);
   }
   /* The soft panel product pictures sit on */
   /* The header floats over the page's opening (nothing behind it until the page scrolls), so the first block
@@ -260,22 +257,17 @@ body {
     padding-top: 72px;
   }
   /* The header: a floating capsule, glass with a hairline; a little firmer once the page scrolls. */
+  /* The header: a plain full-width bar (2026-12-22); a hairline and white ground once the page scrolls. */
   .hdr-pill {
-    border: 1px solid rgb(12 31 28 / 0.08);
-    background: rgb(255 255 255 / 0.62);
-    /* avoid-ai-design-ignore: K3 -- blur only on the header, which floats over scrolling content. */
-    backdrop-filter: blur(18px) saturate(1.3);
-    -webkit-backdrop-filter: blur(18px) saturate(1.3); /* avoid-ai-design-ignore: K3 */
-    box-shadow: 0 1px 2px rgb(12 31 28 / 0.04);
+    border-bottom: 1px solid transparent;
+    background: rgb(255 255 255 / 0);
     transition:
-      background-color 0.4s,
-      border-color 0.4s,
-      box-shadow 0.4s;
+      background-color 0.3s,
+      border-color 0.3s;
   }
   [data-scrolled] .hdr-pill {
-    background: rgb(255 255 255 / 0.9);
-    border-color: rgb(12 31 28 / 0.1);
-    box-shadow: 0 18px 40px -24px rgb(12 31 28 / 0.35);
+    background: rgb(255 255 255 / 0.96);
+    border-color: var(--color-line);
   }
   /* Section labels: a small capsule with a lit dot, above the heading. */
   .chip {
@@ -388,34 +380,6 @@ body {
   main > section.chapter {
     margin-top: clamp(24px, 4vw, 64px);
   }
-  main > section.chapter::before {
-    content: "";
-    position: absolute;
-    top: -260px;
-    left: 50%;
-    width: 1100px;
-    height: 640px;
-    translate: -50% 0;
-    z-index: -1;
-    pointer-events: none;
-    background: repeating-radial-gradient(circle at 50% 40%, transparent 0 79px, rgb(12 31 28 / 0.05) 80px 81px);
-    mask-image: radial-gradient(closest-side at 50% 40%, #000 30%, transparent);
-  }
-  main > section.chapter::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: min(1200px, 100%);
-    height: 560px;
-    translate: -50% 0;
-    z-index: -1;
-    pointer-events: none;
-    background:
-      conic-gradient(from 180deg at 50% 0%, transparent 152deg, rgb(18 122 101 / 0.05) 172deg, rgb(18 122 101 / 0.08) 180deg, rgb(18 122 101 / 0.05) 188deg, transparent 208deg),
-      radial-gradient(40% 60% at 50% 0%, rgb(18 122 101 / 0.07), transparent 70%);
-    mask-image: linear-gradient(#000 10%, transparent);
-  }
 
   .btn-light {
     background: #fff;
@@ -447,7 +411,7 @@ body {
     border-radius: var(--radius-frame);
     background: var(--color-paper);
     border: 1px solid var(--color-line);
-    box-shadow: 0 40px 80px -40px rgb(12 31 28 / 0.35);
+    box-shadow: 0 1px 2px rgb(17 21 20 / 0.04), 0 24px 48px -32px rgb(17 21 20 / 0.22);
     overflow: hidden;
   }
   .frame-dark {
@@ -455,78 +419,6 @@ body {
   }
 }
 
-/*
- * The home opening: night pine ground, one wide sage plane cutting in from the bottom right under a faint grid, and
- * the app's real screen in a laptop. Nothing here moves except the slides' cross-fade (HomeHero.tsx).
- */
-.home-hero {
-  background: linear-gradient(160deg, #101a19, #070c0c 70%);
-}
-.home-hero-plane {
-  position: absolute;
-  z-index: -1;
-  right: -8%;
-  bottom: -18%;
-  width: 62%;
-  height: 78%;
-  background: linear-gradient(135deg, rgb(111 165 141 / 0.38), rgb(111 165 141 / 0.16));
-  clip-path: polygon(38% 0, 100% 0, 100% 100%, 0 100%);
-  pointer-events: none;
-}
-.home-hero-grid {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    linear-gradient(rgb(191 218 200 / 0.06) 1px, transparent 1px) 0 0 / 48px 48px,
-    linear-gradient(90deg, rgb(191 218 200 / 0.06) 1px, transparent 1px) 0 0 / 48px 48px;
-  mask-image: radial-gradient(70% 80% at 75% 55%, #000 20%, transparent 75%);
-}
-@media (max-width: 1023px) {
-  .home-hero-plane {
-    width: 90%;
-    height: 34%;
-    bottom: 0;
-  }
-}
-/* A laptop drawn in CSS: a dark bezel round the screen, a thin base under it. */
-.home-laptop {
-  position: relative;
-}
-/* avoid-ai-design-ignore: K2 -- the device frame is the one surface that keeps a shadow (maestro 2026-11-11). */
-.home-laptop-screen {
-  overflow: hidden;
-  border: clamp(6px, 0.9vw, 12px) solid #0a1413;
-  border-radius: 14px 14px 4px 4px;
-  background: #fff;
-  box-shadow:
-    0 0 0 1px rgb(191 218 200 / 0.18),
-    0 40px 80px -30px rgb(0 0 0 / 0.6);
-}
-.home-laptop-base {
-  height: clamp(8px, 1.1vw, 14px);
-  margin-inline: -5%;
-  border-radius: 0 0 14px 14px;
-  background: linear-gradient(#a9b6b2, #6f7d79);
-  box-shadow: 0 18px 30px -18px rgb(0 0 0 / 0.7);
-}
-.home-event {
-  position: absolute;
-  left: -4%;
-  bottom: 18%;
-  min-width: 13rem;
-  padding: 0.8rem 1rem;
-  border: 1px solid var(--color-line);
-  border-radius: 12px;
-  background: var(--color-surface);
-}
-@media (max-width: 639px) {
-  .home-event {
-    position: static;
-    margin-top: 1rem;
-  }
-}
 /*
  * One iPhone for every phone on the site (hero and "Bir ofis günü"). All measures are shares of the phone's width
  * (cqw), taken from a 393 pt iPhone: ~4% bezel, screen corner ~13% of the width, the Dynamic Island 126 × 37 pt
@@ -582,52 +474,6 @@ body {
   border-radius: 1cqw;
   background: #0a1413 content-box;
 }
-/* "Bir ofis günü": three phones, the picked hour's in front and the other two a little behind and lower. */
-.day-phones {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding-top: 1rem;
-}
-.day-phone {
-  transition: translate 0.2s ease-out;
-}
-.day-phone:hover {
-  translate: 0 -4px;
-}
-.day-phone-mid {
-  position: relative;
-  z-index: 2;
-  width: min(68%, 260px);
-}
-.day-phone-side {
-  position: relative;
-  z-index: 1;
-  width: min(30%, 210px);
-  margin-bottom: 2.5rem;
-  opacity: 0.92;
-}
-.day-phone-side:first-child {
-  margin-right: -2.5rem;
-}
-.day-phone-side:last-child {
-  margin-left: -2.5rem;
-}
-@media (max-width: 639px) {
-  .day-phone-side {
-    display: none;
-  }
-}
-/* Beside the laptop on wide screens: the phone stands in front of its right edge. */
-@media (min-width: 1024px) {
-  .home-phone-front {
-    position: absolute;
-    right: -3%;
-    bottom: -6%;
-    width: 27%;
-  }
-}
-
 /*
  * Site motion (owner 2026-11-11: "a little touch, not zero"): one calm moment on the first paint (the home opening's
  * words and device rise 12px in 360ms; an inner page's opening rises in 300ms), the hero slides crossfade, and what
@@ -651,33 +497,10 @@ body {
   main > section.hero-tint > .wrap {
     animation: home-rise 0.3s ease-out both;
   }
-  .home-hero .home-in {
-    animation: home-rise 0.36s ease-out both;
-  }
-  .home-hero figure.home-in {
-    animation: home-in 0.36s ease-out 0.08s both;
-  }
   /* a tap on "Tümünü gör" answers with the folded rows rising in */
   .reveal-in {
     animation: home-in 0.2s ease-out both;
   }
-}
-main :is(a.group, li > a[class*='rounded'], article[class*='rounded']) {
-  position: relative;
-  isolation: isolate;
-}
-main :is(a.group, li > a[class*='rounded'], article[class*='rounded'])::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s;
-  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--color-brass) 9%, transparent), transparent 70%);
-}
-main :is(a.group, li > a[class*='rounded'], article[class*='rounded']):hover::after {
-  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -690,40 +513,6 @@ main :is(a.group, li > a[class*='rounded'], article[class*='rounded']):hover::af
     animation: none !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-/*
- * Paket G (owner 2026-11-11, softmoor rhythm): the home hero's ground (pine gradient, faint grid, one diagonal light
- * plane) is the site's only dark texture. It carries the closing call band and the pine case panel; no new colour.
- */
-.pine-tex {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background: linear-gradient(160deg, #101a19, #070c0c 70%);
-}
-.pine-tex::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  right: -8%;
-  bottom: -18%;
-  width: 62%;
-  height: 78%;
-  background: linear-gradient(135deg, rgb(111 165 141 / 0.38), rgb(111 165 141 / 0.16));
-  clip-path: polygon(38% 0, 100% 0, 100% 100%, 0 100%);
-  pointer-events: none;
-}
-.pine-tex::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    linear-gradient(rgb(191 218 200 / 0.06) 1px, transparent 1px) 0 0 / 48px 48px,
-    linear-gradient(90deg, rgb(191 218 200 / 0.06) 1px, transparent 1px) 0 0 / 48px 48px;
-  mask-image: radial-gradient(70% 80% at 75% 55%, #000 20%, transparent 75%);
 }
 
 /* Case rows: a coloured panel holding a real screen, beside its text; panels take turns left and right. */
@@ -739,18 +528,11 @@ main :is(a.group, li > a[class*='rounded'], article[class*='rounded']):hover::af
     aspect-ratio: 16 / 10;
   }
 }
-.case-panel-pine {
-  background: linear-gradient(160deg, #101a19, #070c0c 70%);
-}
-.case-panel-sage {
-  background: color-mix(in oklab, var(--color-sage) 34%, var(--color-surface));
-}
-.case-panel-cream {
-  /* The third panel tone: pale petrol, no yellow (owner 2026-11-12). The class name stays for the content files. */
-  background: color-mix(in oklab, var(--color-petrol) 15%, var(--color-surface));
-}
-.case-panel-mist {
+/* 2026-12-22: one quiet ground for every panel (the tone names stay in the content files): neutral grey with a
+   hairline, so screens sit on the page instead of on alternating dark / green / light slabs. */
+:is(.case-panel-pine, .case-panel-sage, .case-panel-cream, .case-panel-mist) {
   background: var(--color-mist);
+  box-shadow: inset 0 0 0 1px var(--color-line);
 }
 /* an add-on tile's stage: the phone rises from below and is cut by the stage's bottom edge */
 .addon-stage {
@@ -767,10 +549,15 @@ main :is(a.group, li > a[class*='rounded'], article[class*='rounded']):hover::af
 }
 .addon-stage .addon-phone {
   position: absolute;
-  top: 1.75rem;
+  top: 1rem;
   left: 50%;
-  width: min(46%, 11rem);
+  width: 4.8rem;
   translate: -50% 0;
+}
+@media (min-width: 640px) {
+  .addon-stage .addon-phone {
+    width: min(36%, 6.25rem);
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .addon-stage .addon-phone {
@@ -794,14 +581,14 @@ main :is(a.group, li > a[class*='rounded'], article[class*='rounded']):hover::af
 }
 .mega-stage .mega-phone {
   position: absolute;
-  top: 1.1rem;
+  top: 0.75rem;
   left: 50%;
-  width: 8rem;
+  width: 3.9rem;
   translate: -50% 0;
 }
 .mega-stage .mega-phone-lg {
-  top: 1.25rem;
-  width: 8.5rem;
+  top: 0.6rem;
+  width: 3.8rem;
 }
 @media (prefers-reduced-motion: no-preference) {
   .mega-stage .mega-phone {
@@ -881,11 +668,12 @@ a.mega-go:is(:hover, :focus-visible)::after {
   background: #fff;
   box-shadow: 0 30px 60px -30px rgb(3 17 16 / 0.55);
 }
+/* the phone stands whole in front of the screen (owner 2026-12-22: no cut phones) */
 .case-panel .phone {
   position: absolute;
-  right: 7%;
-  bottom: -14%;
-  width: 27%;
+  right: 6%;
+  bottom: 5%;
+  width: 24%;
 }
 @media (prefers-reduced-motion: no-preference) {
   .case-panel .case-shot {
@@ -919,34 +707,6 @@ a.mega-go:is(:hover, :focus-visible)::after {
   color: var(--color-brand);
 }
 
-/*
- * Owner 2026-12-09 ("çok sade, arka plan yazıları ekleyelim"): a section's own word, huge and faint, behind its
- * heading. Decoration only (aria-hidden by being generated content), never moving.
- */
-.wm {
-  position: relative;
-  isolation: isolate;
-}
-.wm::before {
-  content: attr(data-wm);
-  position: absolute;
-  z-index: -1;
-  top: -0.42em;
-  left: -0.05em;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(4.5rem, 2.5rem + 9vw, 11rem);
-  line-height: 1;
-  letter-spacing: -0.055em;
-  white-space: nowrap;
-  color: color-mix(in oklab, var(--color-ink) 4%, transparent);
-  pointer-events: none;
-  user-select: none;
-}
-.wm-center::before {
-  left: 50%;
-  translate: -50% 0;
-}
 /* The logo's three drops as one ink: mint → bright mint → green, for one line of a headline. */
 .text-logo-grad {
   background: linear-gradient(95deg, #bfdac8, #4fd6aa 45%, #8fd8bd);
@@ -1047,32 +807,8 @@ video::cue {
     radial-gradient(45% 70% at 92% 0%, rgb(110 42 113 / 0.32), transparent 70%),
     #150616;
 }
-:is(.tema-egitim, main:has(> [data-tema="egitim"])) .hero-tint,
-.tema-egitim.hero-tint {
-  background:
-    radial-gradient(900px 600px at 12% -8%, rgb(110 42 113 / 0.12), transparent 70%),
-    radial-gradient(700px 520px at 92% 18%, rgb(181 106 183 / 0.1), transparent 70%),
-    var(--color-paper);
-  background-repeat: no-repeat;
-}
-:is(.tema-egitim, main:has(> [data-tema="egitim"])) section.chapter::after {
-  background:
-    conic-gradient(from 180deg at 50% 0%, transparent 152deg, rgb(110 42 113 / 0.05) 172deg, rgb(110 42 113 / 0.08) 180deg, rgb(110 42 113 / 0.05) 188deg, transparent 208deg),
-    radial-gradient(40% 60% at 50% 0%, rgb(110 42 113 / 0.07), transparent 70%);
-}
 :is(.tema-egitim, main:has(> [data-tema="egitim"])) .card-dark {
   background: linear-gradient(180deg, rgb(74 21 75 / 0.55), rgb(44 11 45 / 0.35));
-}
-:is(.tema-egitim, main:has(> [data-tema="egitim"])) :is(.pine-tex, .case-panel-pine) {
-  background: linear-gradient(160deg, #1f0b21, #0d040e 70%);
-}
-:is(.tema-egitim, main:has(> [data-tema="egitim"])) .pine-tex::before {
-  background: linear-gradient(135deg, rgb(181 106 183 / 0.38), rgb(181 106 183 / 0.16));
-}
-:is(.tema-egitim, main:has(> [data-tema="egitim"])) .pine-tex::after {
-  background:
-    linear-gradient(rgb(230 192 230 / 0.06) 1px, transparent 1px) 0 0 / 48px 48px,
-    linear-gradient(90deg, rgb(230 192 230 / 0.06) 1px, transparent 1px) 0 0 / 48px 48px;
 }
 :is(.tema-egitim, main:has(> [data-tema="egitim"])) .text-logo-grad {
   background: linear-gradient(95deg, #e6c0e6, #d197d2 45%, #f3dff3);
@@ -1086,4 +822,162 @@ body:has(main > [data-tema="egitim"]) :is(header, #mobil-menu) .btn-brass {
   --color-cta: #6e2a71;
   --color-cta-hover: #4a154b;
   --color-cta-ink: #ffffff;
+}
+
+/*
+ * Home, 2026-12-22 (owner: "içine çekmiyor, kurumsal bir hava vermiyor"; measure: attio.com's rhythm, not its look):
+ * white ground, a framed column with hairlines at its sides, one short heading, one large real screen, chapters as
+ * one sentence and one screen each. The only motion: a query typed into the opening screen's search box.
+ */
+.rail {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) {
+  .rail {
+    padding-inline: 2.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .rail-lines {
+    border-inline: 1px solid var(--color-line);
+  }
+}
+.home-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  padding: 0 0.8rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  transition: border-color 0.15s;
+}
+.home-note:hover {
+  border-color: color-mix(in oklab, var(--color-ink) 25%, transparent);
+}
+.home-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 1.4rem + 3.6vw, 4.5rem);
+  line-height: 1.02;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  max-width: 15ch;
+}
+.home-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.6rem);
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+}
+/* the opening screen: a soft grey ground falls behind its lower half */
+.hero-stage {
+  position: relative;
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
+  background: var(--color-mist);
+  padding: clamp(6px, 1vw, 14px);
+}
+.hero-screen {
+  position: relative;
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--color-line);
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(17 21 20 / 0.05), 0 40px 80px -48px rgb(17 21 20 / 0.35);
+}
+/* sits on the real search box of the screenshot (s2-gorev, 2400 × 1520): covers its placeholder */
+.hero-search {
+  position: absolute;
+  left: 9.6%;
+  top: 19.3%;
+  width: 86.6%;
+  height: 2.3%;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  font-family: system-ui, sans-serif;
+  font-size: 1.12cqw;
+  color: #1d2423;
+  white-space: nowrap;
+}
+.hero-caret {
+  display: inline-block;
+  width: 1px;
+  height: 1.2em;
+  margin-left: 1px;
+  background: currentColor;
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+.plat-link {
+  display: flex;
+  align-items: center;
+  min-height: 2.5rem;
+  border-radius: 6px;
+  padding: 0 0.75rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+.plat-link:hover {
+  color: var(--color-ink);
+}
+.plat-link[aria-current] {
+  color: var(--color-ink);
+  background: var(--color-mist);
+  box-shadow: inset 2px 0 0 var(--color-brass);
+}
+.plat-sentence {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.85rem);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  max-width: 34ch;
+  text-wrap: pretty;
+}
+.plat-stage {
+  display: block;
+  background: var(--color-mist);
+  border-top: 1px solid var(--color-line);
+  padding: clamp(1rem, 3vw, 2.5rem);
+  margin-inline: -1.25rem;
+}
+@media (min-width: 768px) {
+  .plat-stage {
+    margin-inline: 0;
+    border: 1px solid var(--color-line);
+    border-radius: 16px;
+    margin-bottom: 3rem;
+  }
+}
+@media (min-width: 1024px) {
+  .plat-stage {
+    margin: 0 3rem 3.5rem;
+  }
+}
+.plat-shot {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--color-line);
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(17 21 20 / 0.05), 0 30px 60px -40px rgb(17 21 20 / 0.3);
 }

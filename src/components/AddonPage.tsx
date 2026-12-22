@@ -95,8 +95,8 @@ export function AddonPage({ a }: { a: Addon }) {
         <div className="wrap py-14 md:py-20">
           {/* The large faint word behind the heading is dropped where "Kim ne yapar" precedes it: there it read as a clash. */}
           <div
-            data-wm={a.personas ? undefined : "Ne zaman"}
-            className={a.personas ? "max-w-2xl" : "wm max-w-2xl"}
+           
+            className="max-w-2xl"
           >
             <h2 id="ne-zaman" className="title">
               Ne zaman gerekir
@@ -311,8 +311,8 @@ function Shot({ shot }: { shot: GroupShot }) {
       <CasePanel tone="pine" screen={{ src: shot.src, alt: shot.alt, width: 2400, height: 1500 }} className="aspect-[16/11]" />
     );
   return (
-    <div className="case-panel case-panel-cream grid aspect-[4/3] grid-cols-1 place-items-center overflow-hidden lg:aspect-[16/11]">
-      <PhoneFrame time={shot.time} className="!static !w-[46%] translate-y-[16%] lg:!w-[38%]">
+    <div className="case-panel case-panel-mist grid aspect-[4/3] grid-cols-1 place-items-center overflow-hidden lg:aspect-[16/11]">
+      <PhoneFrame time={shot.time} className="!static !w-[28%] lg:!w-[25%]">
         <Image src={shot.src} alt={shot.alt} width={1170} height={2532} sizes="240px" className="block h-auto w-full" />
       </PhoneFrame>
     </div>

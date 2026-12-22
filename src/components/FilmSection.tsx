@@ -17,9 +17,12 @@ const clock = (s: number) =>
 export function FilmSection({
   film,
   id = "film",
+  rail = false,
 }: {
   film: Film;
   id?: string;
+  /** The home's narrower framed column instead of the page width. */
+  rail?: boolean;
 }) {
   const media = filmMedia(film);
   const chaptered = film.chapters.length > 0;
@@ -84,7 +87,7 @@ export function FilmSection({
         aria-labelledby={`${id}-baslik`}
         className="scroll-mt-28 bg-paper"
       >
-        <div className="wrap py-14 md:py-20">
+        <div className={rail ? "rail py-16 md:py-24" : "wrap py-14 md:py-20"}>
           {chaptered ? (
             <>
               {head}

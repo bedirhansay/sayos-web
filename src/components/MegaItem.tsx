@@ -17,7 +17,7 @@ export function MegaItem({ children }: { children: ReactNode }) {
 
   return (
     <li
-      className="group flex h-[56px] items-center"
+      className="group flex h-[72px] items-center"
       data-closed={closed || undefined}
       onKeyDown={onKeyDown}
       onPointerLeave={() => setClosed(false)}

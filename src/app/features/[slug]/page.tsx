@@ -173,7 +173,7 @@ export default async function FeaturePage({ params }: PageProps<"/features/[slug
       {/* Owner 2026-12-09 ("diğer özellikleri ayırmamışsın, dümdüz"): its own band and cards, apart from the questions. */}
       <section aria-labelledby="diger-ozellikler" className="bg-mist">
         <div className="wrap py-14 md:py-20">
-          <div data-wm="Özellikler" className="wm grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
             <h2 id="diger-ozellikler" className="title">
               Diğer özellikler
             </h2>

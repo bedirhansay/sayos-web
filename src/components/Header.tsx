@@ -20,8 +20,8 @@ export function Header() {
         İçeriğe geç
       </a>
       {/* Logo | menu in the true centre | sign-in and start, like a product's own bar. */}
-      <div className="wrap pt-2.5">
-        <div className="hdr-pill relative grid h-[56px] grid-cols-[1fr_auto] items-center gap-6 rounded-[18px] pl-4 pr-1.5 xl:grid-cols-[1fr_auto_1fr] lg:pl-5">
+      <div className="hdr-pill">
+        <div className="wrap relative grid h-[72px] grid-cols-[1fr_auto] items-center gap-6 xl:grid-cols-[1fr_auto_1fr]">
           <Logo tone="dark" compact />
           <nav aria-label="Ana menü" className="hidden xl:block">
             <ul className="flex items-center gap-1 whitespace-nowrap text-[0.95rem] font-medium text-ink/70">
@@ -47,7 +47,7 @@ export function Header() {
                     <MegaPanel menu={item.mega} id={`mega-${item.href.slice(1)}`} />
                   </MegaItem>
                 ) : (
-                  <li key={item.href} className="flex h-[56px] items-center">
+                  <li key={item.href} className="flex h-[72px] items-center">
                     {link}
                   </li>
                 );

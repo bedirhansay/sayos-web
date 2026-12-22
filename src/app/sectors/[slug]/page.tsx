@@ -207,8 +207,8 @@ export default async function SectorPage({ params }: PageProps<"/sectors/[slug]"
         <div className="wrap py-14 md:py-20">
           {/* No large faint word behind the heading on Eğitim's page: there it read as a clash (owner 2026-12-17). */}
           <div
-            data-wm={egitim ? undefined : "Sektörler"}
-            className={`${egitim ? "" : "wm "}grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end`}
+           
+            className={`grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end`}
           >
             <h2 id="diger-sektorler" className="title">
               Diğer sektörler

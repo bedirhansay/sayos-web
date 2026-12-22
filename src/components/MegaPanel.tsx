@@ -122,8 +122,8 @@ function ChipRow({ item, tint }: { item: NavLink; tint: string }) {
 function Feature({ feature }: { feature: NonNullable<MegaMenu["feature"]> }) {
   const Icon = feature.icon;
   return (
-    <Link href={feature.href} className="group/f band-dark flex flex-col overflow-hidden rounded-[16px] ring-1 ring-line">
-      <div className="mega-stage mega-stage-tall pine-tex">
+    <Link href={feature.href} className="group/f flex flex-col overflow-hidden rounded-[16px] bg-surface ring-1 ring-line">
+      <div className="mega-stage mega-stage-tall bg-mist">
         {feature.phone ? (
           <Phone phone={feature.phone} className="mega-phone-lg" />
         ) : (
