@@ -70,6 +70,10 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/solutions/business-pack", destination: "/solutions/inventory", permanent: true },
+      // Closed modules (Filmler PRD FM-1, 2026-12-22): Satın alma (ST-0) and Satış fırsatları (SA-0).
+      { source: "/solutions/purchasing", destination: "/solutions/inventory", permanent: true },
+      { source: "/training/purchasing", destination: "/training/stock", permanent: true },
+      { source: "/training/sales-opportunities", destination: "/training", permanent: true },
       ...portalRedirects(),
     ];
   },

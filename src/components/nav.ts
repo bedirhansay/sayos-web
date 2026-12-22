@@ -205,7 +205,6 @@ const featureIcons: Record<string, LucideIcon> = {
 const addonFeatures = new Set<string>([
   "quotes",
   "inventory",
-  "purchasing",
   "document-inbox",
   "fleet",
   "education",
@@ -226,7 +225,7 @@ const featureGroups: { title: string; slugs: string[] }[] = [
   },
   {
     title: "Modüller",
-    slugs: ["education", "quotes", "appointments", "customer-portal", "inventory", "purchasing", "document-inbox", "fleet"],
+    slugs: ["education", "quotes", "appointments", "customer-portal", "inventory", "document-inbox", "fleet"],
   },
 ];
 

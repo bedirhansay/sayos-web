@@ -8,7 +8,6 @@ import {
   FileSignature,
   GraduationCap,
   ScanText,
-  ShoppingCart,
   Sparkles,
   type LucideIcon,
 } from "lucide-react";
@@ -19,7 +18,6 @@ import type { Addon } from "@/content/addons";
 export const addonIcons: Record<Addon["slug"], LucideIcon> = {
   email: AtSign,
   inventory: Boxes,
-  purchasing: ShoppingCart,
   "document-inbox": ScanText,
   quotes: FileSignature,
   "sayos-ai": Sparkles,

@@ -110,17 +110,12 @@ export const solutions: Solution[] = [
       lead: "Görüşmeyi kim yaptıysa müşteri kartına yazar. Ertesi gün telefonu başka biri açsa da konu kaldığı yerden devam eder.",
       points: [
         { term: "Müşteri kartı", text: "iletişim bilgileri, kişiler, notlar ve görüşme geçmişi aynı yerde." },
-        { term: "Satış fırsatları", text: "aşama aşama pano; kazanılan aday tek adımda cari olur, web formundan gelen başvuru fırsata düşer." },
         { term: "Teklif", text: "kendi antetinizle hazırlayın, müşteri linkten açıp kabul etsin. Ücretli paketlerde dahil." },
         { term: "E-posta", text: "müşterinin e-postaları kartında görünür. Ek hizmet." },
       ],
     },
     features: ["accounts", "email"],
     faq: [
-      {
-        q: "Sayos’un CRM’i satış hunisi (pipeline) içeriyor mu?",
-        a: "Evet. Satış fırsatları panosunda her aşama bir sütundur; kartı sürükleyerek ilerletir, kazanınca ya da kaybedince kapatırsınız. Web formundan gelen başvuru panoya yeni fırsat olarak düşer; huni, kazanma oranı, kayıp nedenleri ve aylık tahmin raporları hazırdır.",
-      },
       {
         q: "Takip günü gelen müşteriyi nasıl görürüm?",
         a: "Görüşmeye takip günü yazarsınız. O gün geldiğinde görüşme Son görüşmeler listesinde önünüze çıkar.",

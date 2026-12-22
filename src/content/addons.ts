@@ -10,7 +10,6 @@ export type Addon = {
   slug:
     | "email"
     | "inventory"
-    | "purchasing"
     | "document-inbox"
     | "quotes"
     | "sayos-ai"
@@ -172,64 +171,6 @@ export const addons: Addon[] = [
       },
     ],
     cta: { title: "Ürün listenizle başlayalım", body: "Excel’deki ürün listenizi gönderin, içe aktarmayı birlikte yapalım." },
-  },
-  {
-    slug: "purchasing",
-    name: "Satın alma",
-    short: "Tedarikçi siparişi, mal kabul ve faturası tek zincirde.",
-    seo: {
-      title: "Satın alma ek hizmeti: tedarikçi siparişi ve mal kabul",
-      description:
-        "Tedarikçiye siparişi yazın, onaya gönderin, e-postayla iletin. Mal gelince mal kabulle stoğa alın, reddedileni nedeniyle girin; fatura geldiğinde mal kabule bağlayın, fark varsa görün.",
-    },
-    title: "Siparişten faturaya, tedarikçiyle her adım kayıtta",
-    lead: "Tedarikçiye verdiğiniz siparişi yazar, gerekiyorsa onaya gönderir ve tedarikçiye iletirsiniz. Mal gelince mal kabulle stoğa alır, faturayı geldiğinde mal kabule bağlarsınız; fark varsa gösterilir.",
-    screen: {
-      src: "/media/cozumler/satin-alma.webp",
-      alt: "Sayos’ta satın alma siparişleri: tedarikçi, durum, beklenen tarih ve tutar; biri gecikmiş. Örnek veri.",
-      width: 2400,
-      height: 1500,
-    },
-    phone: { src: "/media/cozumler/satin-alma-tel.webp", alt: "Sayos telefonda: kısmen teslim alınan sipariş; her kalemde sipariş, gelen ve kalan miktar. Örnek veri.", time: "11.05" },
-    when: [
-      "Siparişi telefonla veriyorsunuz, neyin geleceği kimsenin kaydında yok.",
-      "Gelen mal eksik ya da kusurlu çıkıyor, kalanın peşine düşen olmuyor.",
-      "Fatura geldiğinde siparişle aynı mı, kimse karşılaştırmıyor.",
-    ],
-    has: [
-      { term: "Sipariş", text: "Taslak → Onay bekliyor → Onaylı → Gönderildi → Kısmen ya da tamamen teslim alındı." },
-      {
-        term: "Onay",
-        text: "Ayarlar › Onay kurallarında satın alma için kural varsa “Onaya gönder” talep açar; onaylanınca sipariş Onaylı olur. Kural yoksa sipariş doğrudan onaylanır.",
-      },
-      { term: "Tedarikçiye gönder", text: "Sipariş PDF olarak e-postayla gider ya da “Elle gönderdim” diye işaretlersiniz." },
-      {
-        term: "Mal kabul",
-        text: "Gelen kadarını kabule yazarsınız, kusurlu olanı nedeniyle reddedersiniz. Kabul edilen stoğa girer; kalan siparişte açık kalır.",
-      },
-      { term: "Gecikenler", text: "Beklenen teslim günü geçmiş kalemler üstte ve kırmızıdır; “Teslim al” mal kabulü açar." },
-      {
-        term: "Fatura eşleştirme",
-        text: "Alış hareketinde “Mal kabulden ekle” satırları getirir, stok ikinci kez girmez. Miktar ya da fiyat farklıysa satır kırmızı görünür ve siparişi verene bildirim gider.",
-      },
-    ],
-    open: [request, "Ayarlar › Modüller’den Satın alma’yı açın; Stok da açık olmalı.", "İsterseniz Ayarlar › Onay kurallarında satın alma için onay sırası tanımlayın."],
-    faq: [
-      {
-        q: "Sipariş verince stok artar mı?",
-        a: "Hayır. Stok yalnız mal kabulle girer. Sipariş neyin ne kadar beklendiğini tutar; Bekleyen teslimler gelmeyen kalemleri gösterir.",
-      },
-      {
-        q: "Malın bir kısmı gelirse?",
-        a: "Gelen kadarını kabule yazarsınız; kalan miktar siparişte açık kalır. Gelmeyecekse siparişte “Kalanı kapat”ı kullanırsınız.",
-      },
-      {
-        q: "Onaylanan siparişi değiştirebilir miyim?",
-        a: "Onaylı siparişte yalnız miktar, beklenen tarih ve not değişir; fiyat ve satırlar sabit kalır.",
-      },
-    ],
-    more: { href: "/solutions/inventory", label: "Stok" },
-    cta: { title: "Tedarikçi siparişlerinizle başlayalım", body: "Düzenli sipariş verdiğiniz tedarikçileri ve ürünleri birlikte kuralım." },
   },
   {
     slug: "document-inbox",

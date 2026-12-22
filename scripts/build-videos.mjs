@@ -89,6 +89,13 @@ const HELD = {
   "15": "Kasa ve banka: sahip satışa açana kadar gizli (2026-12-10)",
 };
 
+// Closed modules (Filmler PRD FM-1, 2026-12-22): the topic leaves the site for good, its files stay on disk and its
+// old address redirects (next.config.ts). Satış fırsatları closed with SA-0, Satın alma with ST-0.
+const RETIRED = {
+  "20": "Satış fırsatları kapandı (SA-0)",
+  "21": "Satın alma kapandı (ST-0)",
+};
+
 // Deliverables may still say Kâhya in places; the site says Sayos.
 const SUFFIX = { "da": "ta", "daki": "taki", "dan": "tan", "yı": "u", "ya": "a", "nın": "un", "yla": "la" };
 const brand = (s) =>
@@ -249,6 +256,7 @@ const live = (files) => files.every((f) => existsSync(pub(f)));
 
 const tutorials = [];
 for (const no of [...new Set([...old.keys(), ...fresh.keys()])].sort()) {
+  if (RETIRED[no]) continue;
   const t = fresh.get(no) ?? old.get(no);
   const n = fresh.get(no);
   const render = n?.file && renders.includes(`${n.file}.mp4`) && !HELD[no] ? n.file : null;

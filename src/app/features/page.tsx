@@ -37,7 +37,7 @@ export const metadata: Metadata = pageMetadata({
 
 /** Add-on pages that are not already a feature above (E-posta and Sayos AI are); Teklif is in every paid package. */
 const addonCards = (
-  ["education", "quotes", "customer-portal", "appointments", "inventory", "purchasing", "document-inbox", "fleet"] as const
+  ["education", "quotes", "customer-portal", "appointments", "inventory", "document-inbox", "fleet"] as const
 )
   .map((slug) => addonBySlug(slug))
   .filter((a): a is Addon & { screen: NonNullable<Addon["screen"]> } =>
