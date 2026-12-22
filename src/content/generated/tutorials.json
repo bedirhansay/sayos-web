@@ -1794,7 +1794,7 @@
           "Raporun velide nasıl görüneceğine Önizleme ile bakın.",
           "Onaya gönder'e dokunun; idare onaylayınca rapor veliye yayımlanır."
         ],
-        "t": 166
+        "t": 167
       },
       {
         "title": "Sayfam",
@@ -1813,7 +1813,7 @@
           "Masraf, avans, malzeme ya da belge; türü seçip açıklayın.",
           "Gönderin; onaylanıp onaylanmadığını aynı sayfadan izlersiniz."
         ],
-        "t": 206
+        "t": 207
       },
       {
         "title": "Günlük karne",
@@ -1823,7 +1823,7 @@
           "Farklı olan öğrenciyi açıp değiştirin ya da not ekleyin. Gelmeyen öğrenciye karne yazılmaz.",
           "Velilere gönder'e dokunun; her veliye bir bildirim gider."
         ],
-        "t": 231
+        "t": 232
       },
       {
         "title": "İlaç",
@@ -1837,9 +1837,9 @@
     ],
     "video": true,
     "file": "24-ogretmen-portali",
-    "v": "1dacc1b8",
+    "v": "4dc37598",
     "seconds": 277,
     "captions": true,
-    "published": "2026-12-19"
+    "published": "2026-12-22"
   }
 ]
