@@ -54,6 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       page(`/guides/${g.slug}`, 0.6, { lastModified: new Date(g.updated) }),
     ),
     page("/faq", 0.6),
+    page("/delete-account", 0.2),
     page("/contact", 0.4),
   ];
 }
