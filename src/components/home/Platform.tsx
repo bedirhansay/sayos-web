@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 
 import { PhoneFrame } from "@/components/PhoneFrame";
 import { cn } from "@/lib/cn";
@@ -18,10 +18,12 @@ export type PlatformItem = {
   cta: string;
   /** Eğitim's rows wear its aubergine, like every Eğitim place on the site. */
   egitim?: boolean;
-  screen?: { src: string; alt: string };
+  /** `crop`: the part that matters, at a readable size (scale = how many times wider than the frame, x / y = the
+      image's share left of / above the frame's corner). */
+  screen?: { src: string; alt: string; crop?: { scale: number; x: number; y: number } };
   /** The same screen on a phone, shown instead of the desktop one on small screens. */
   phone?: { src: string; alt: string; time: string };
-  phones?: { src: string; alt: string; time: string; label: string }[];
+  phones?: { src: string; alt: string; time: string; label: string; line: string }[];
 };
 
 /**
@@ -90,25 +92,39 @@ export function Platform({ items }: { items: PlatformItem[] }) {
                 </PhoneFrame>
               )}
               {it.screen && (
-                <div className={cn("plat-shot", it.phone && "max-md:hidden")}>
+                <div
+                  className={cn("plat-shot", it.phone && "max-md:hidden", it.screen.crop && "plat-crop")}
+                  style={
+                    it.screen.crop
+                      ? ({
+                          "--s": it.screen.crop.scale,
+                          "--x": it.screen.crop.x,
+                          "--y": it.screen.crop.y,
+                        } as CSSProperties)
+                      : undefined
+                  }
+                >
                   <Image
                     src={it.screen.src}
                     alt={it.screen.alt}
                     width={2400}
                     height={1500}
-                    sizes="(min-width: 1280px) 900px, 100vw"
+                    sizes="(min-width: 1280px) 1300px, 100vw"
                     className="block h-auto w-full"
                   />
                 </div>
               )}
               {it.phones && (
-                <div className="flex flex-wrap items-end justify-center gap-6 sm:gap-12">
+                <div className="grid grid-cols-2 items-start justify-items-center gap-5 sm:gap-12">
                   {it.phones.map((p) => (
-                    <figure key={p.src} className="w-[44%] max-w-[15rem] min-w-[9.5rem]">
+                    <figure key={p.src} className="w-full max-w-[19rem]">
                       <PhoneFrame time={p.time}>
                         <Image src={p.src} alt={p.alt} width={1170} height={2532} sizes="240px" className="block h-auto w-full" />
                       </PhoneFrame>
-                      <figcaption className="mt-4 text-center text-sm font-medium text-muted">{p.label}</figcaption>
+                      <figcaption className="mt-5 text-center">
+                        <span className="block font-semibold">{p.label}</span>
+                        <span className="mt-1 block text-sm leading-snug text-muted">{p.line}</span>
+                      </figcaption>
                     </figure>
                   ))}
                 </div>

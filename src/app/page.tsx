@@ -47,6 +47,7 @@ const chapters: PlatformItem[] = [
     screen: {
       src: "/screens/izinler.webp",
       alt: "Sayos’ta izinler listesi: personel, izin türü, tarihler, gün sayısı ve Onayla düğmesi. Örnek veri.",
+      crop: { scale: 1.45, x: 0.07, y: 0.03 },
     },
     phone: { src: "/media/cozumler/ofis-izinler-tel.webp", alt: "Sayos telefonda: izinler listesi. Örnek veri.", time: "09.10" },
   },
@@ -60,6 +61,7 @@ const chapters: PlatformItem[] = [
     screen: {
       src: "/media/home/s3-gorusme.webp",
       alt: "Sayos’ta bir müşterinin görüşmeleri: ziyaret, telefon ve e-posta kayıtları. Örnek veri.",
+      crop: { scale: 1.45, x: 0.065, y: 0.03 },
     },
     phone: { src: "/media/home/s3-gorusme-tel.webp", alt: "Sayos telefonda: müşterinin görüşmeler sekmesi. Örnek veri.", time: "14.00" },
   },
@@ -73,6 +75,7 @@ const chapters: PlatformItem[] = [
     screen: {
       src: "/media/home/s1-cari.webp",
       alt: "Sayos’ta bir müşterinin cari kartı: bakiye, gecikmiş ödeme, sonraki vade ve işlem geçmişi. Örnek veri.",
+      crop: { scale: 1.45, x: 0.065, y: 0.03 },
     },
     phone: { src: "/media/home/s1-cari-tel.webp", alt: "Sayos telefonda: cari kartında bakiye ve son tahsilat. Örnek veri.", time: "17.45" },
   },
@@ -87,6 +90,7 @@ const chapters: PlatformItem[] = [
     screen: {
       src: "/media/egitim-modul/lila/yonetici-yoklama-kit.webp",
       alt: "Sayos Eğitim’de günün yoklamaları: ders, sınıf, öğretmen ve yoklamanın alınıp alınmadığı. Örnek veri.",
+      crop: { scale: 1.45, x: 0.24, y: 0.0 },
     },
   },
   {
@@ -99,16 +103,18 @@ const chapters: PlatformItem[] = [
     egitim: true,
     phones: [
       {
-        src: "/media/egitim-modul/lila/veli-ana.webp",
-        alt: "Veli telefonda: iki çocuk, günün dersleri, devam, ödev, son sınav ve mesajlar. Örnek veri.",
-        time: "08.15",
+        src: "/media/egitim-modul/veli-teslim-tel.webp",
+        alt: "Veli telefonda: okul çıkışı kartında Geliyorum ve Geldim düğmeleri, günün dersi ve ödev. Örnek veri.",
+        time: "17.05",
         label: "Veli",
+        line: "Dersi, devamı ve ödevi görür; çıkışta Geliyorum, kapıda Geldim der.",
       },
       {
         src: "/media/egitim-modul/lila/ogretmen-ana-kit2.webp",
         alt: "Öğretmen telefonda: şu anki ders, Yoklama al düğmesi ve günün dersleri. Örnek veri.",
         time: "10.42",
         label: "Öğretmen",
+        line: "Yoklamayı telefondan alır, ödevi verir, veliye yazar.",
       },
     ],
   },
@@ -181,7 +187,7 @@ export default function HomePage() {
           </div>
         </div>
         <nav aria-label="Sayos’un hazır geldiği sektörler" className="mt-14 border-y border-line md:mt-20">
-          <div className="rail flex flex-wrap items-center justify-center gap-x-6 gap-y-1 py-3 text-[0.92rem]">
+          <div className="rail flex items-center gap-x-6 gap-y-1 overflow-x-auto whitespace-nowrap py-3 text-[0.92rem] [scrollbar-width:none] sm:flex-wrap sm:justify-center sm:overflow-visible">
             <span className="text-muted">Hazır gelir:</span>
             {sectorsShort.map(([slug, name]) => (
               <Link key={slug} href={`/sectors/${slug}`} className="min-h-11 content-center text-ink/80 hover:text-ink">
@@ -259,7 +265,7 @@ export default function HomePage() {
       <section aria-labelledby="kapanis" className="border-t border-line">
         <div className="rail py-20 text-center md:py-28">
           <h2 id="kapanis" className="home-title mx-auto">
-            Ofisinizi Sayos’a taşıyın.
+            Ofisinizi ya da okulunuzu Sayos’a taşıyın.
           </h2>
           <p className="lead mx-auto mt-4 max-w-xl text-muted">
             Hesabınızı birkaç dakikada açarsınız. Sorunuz varsa bize yazın, biz döneriz.

@@ -981,3 +981,15 @@ body:has(main > [data-tema="egitim"]) :is(header, #mobil-menu) .btn-brass {
   background: #fff;
   box-shadow: 0 1px 2px rgb(17 21 20 / 0.05), 0 30px 60px -40px rgb(17 21 20 / 0.3);
 }
+/* a cropped screen: the frame keeps 16:10 and shows only the part that matters, larger */
+.plat-crop {
+  position: relative;
+  aspect-ratio: 16 / 10;
+}
+.plat-crop > img {
+  position: absolute;
+  width: calc(var(--s) * 100%);
+  max-width: none;
+  left: calc(var(--x) * var(--s) * -100%);
+  top: calc(var(--y) * var(--s) * -100%);
+}
