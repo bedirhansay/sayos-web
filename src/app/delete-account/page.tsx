@@ -12,9 +12,9 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const parentSteps = [
-  "Uygulamada sağ üstteki profil simgesine dokunun.",
+  "Uygulamanın ana sayfasında sağ üstteki profil simgesine dokunun.",
   "Hesabımı sil satırını açın.",
-  "Kayıtlı e-posta adresinizi yazıp onaylayın. Hesabınız hemen silinir.",
+  "Kayıtlı e-posta adresinizi yazıp onaylayın (okulunuz sizi e-postasız eklediyse yalnız onaylarsınız). Hesabınız hemen silinir.",
 ];
 
 const parts = [
@@ -33,7 +33,7 @@ const parts = [
     items: [
       "Çocuğunuzun kaydı ve okulun sizin için tuttuğu veli bilgileri",
       "Okulla aranızdaki ödeme kayıtları",
-      "Öğretmenlerle yazışmalarınız; adınızın yerinde “Veli” yazar",
+      "Öğretmenlerle yazışmalarınız, etkinlik yanıtlarınız ve okul çıkışı kayıtları; adınızın yerinde “Veli” yazar",
     ],
     note: "Bu kayıtların sahibi okuldur. Silinmesini istiyorsanız okulunuza başvurun.",
   },
