@@ -8,10 +8,17 @@ const all: Tutorial[] = data;
 export const tutorialSlugs = all.map((t) => t.slug);
 
 /**
- * Published training videos: only those with a Sayos render (scripts/build-videos.mjs sets `video`). Each one appears
- * on its own, as it is delivered; the hub, links and sitemap follow this list, never a hand-set switch.
+ * Owner 2026-12-22: the training videos leave the public site and move into the app ("Eğitim merkezi"), because they
+ * show the whole product to anyone passing by. While false, no training video is published here: the hub, the
+ * players, the links, the sitemap and the files under /media/egitim all answer as if they did not exist.
  */
-export const tutorials: Tutorial[] = all.filter((t) => t.video);
+export const TRAINING_PUBLIC = false;
+
+/**
+ * Published training videos: only those with a Sayos render (scripts/build-videos.mjs sets `video`). Each one appears
+ * on its own, as it is delivered; the hub, links and sitemap follow this list, never a hand-set switch per place.
+ */
+export const tutorials: Tutorial[] = TRAINING_PUBLIC ? all.filter((t) => t.video) : [];
 /** The number shown on the site: 1–n without gaps (a held chapter, e.g. an unreleased module, takes its place back
  * when it is published). Addresses and file names keep the source number `no`. */
 export const shownNo = (t: Tutorial) => String(tutorials.indexOf(t) + 1).padStart(2, "0");

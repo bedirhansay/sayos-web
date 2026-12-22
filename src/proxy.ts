@@ -5,7 +5,7 @@ import { features } from "@/content/features";
 import { guides } from "@/content/guides";
 import { sectors } from "@/content/sectors";
 import { solutions } from "@/content/solutions";
-import { tutorials } from "@/content/tutorials";
+import { TRAINING_PUBLIC, tutorials } from "@/content/tutorials";
 
 /**
  * Every slug under these sections is known at build time. With `cacheComponents` on, a page cannot opt out of
@@ -24,7 +24,9 @@ const known: Record<string, Set<string>> = {
 export function proxy(request: NextRequest) {
   const [, section, slug, ...rest] = request.nextUrl.pathname.split("/");
   const slugs = known[section];
-  if (slugs && slug && rest.length === 0 && !slugs.has(decodeURIComponent(slug))) {
+  // The training videos' own files: a saved link to the mp4 must not keep working while the section is closed.
+  const closedMedia = !TRAINING_PUBLIC && section === "media" && slug === "egitim";
+  if (closedMedia || (slugs && slug && rest.length === 0 && !slugs.has(decodeURIComponent(slug)))) {
     // A path no route owns: Next serves the prerendered not-found page with status 404.
     const url = request.nextUrl.clone();
     url.pathname = "/_sayos/not-found";
@@ -34,5 +36,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/solutions/:slug", "/features/:slug", "/sectors/:slug", "/guides/:slug", "/training/:slug"],
+  matcher: ["/solutions/:slug", "/features/:slug", "/sectors/:slug", "/guides/:slug", "/training/:slug", "/media/egitim/:path*"],
 };

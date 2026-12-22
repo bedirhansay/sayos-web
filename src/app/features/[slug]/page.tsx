@@ -13,7 +13,7 @@ import { Frame } from "@/components/Frame";
 import { JsonLd } from "@/components/JsonLd";
 import { SectionJumps } from "@/components/SectionJumps";
 import { featureBySlug, features } from "@/content/features";
-import { clock, lessonsBySlug } from "@/content/tutorials";
+import { clock, lessonsBySlug, tutorialBySlug } from "@/content/tutorials";
 import { faqLd, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -45,6 +45,8 @@ export default async function FeaturePage({ params }: PageProps<"/features/[slug
 
   const lessons = f.tutorials.map(lessonsBySlug).filter((t) => t !== undefined);
   const main = lessons[0];
+  /** The lesson text stays on the page; its video is linked only while it is published on the site. */
+  const video = main ? tutorialBySlug(main.slug) : undefined;
   const others = features.filter((o) => o.slug !== f.slug);
 
   return (
@@ -66,10 +68,10 @@ export default async function FeaturePage({ params }: PageProps<"/features/[slug
                 <a href={site.app.register} className="btn btn-petrol">
                   Ücretsiz başlayın
                 </a>
-                {main?.video && (
-                  <Link href={`/training/${main.slug}`} className="btn btn-line">
+                {video && (
+                  <Link href={`/training/${video.slug}`} className="btn btn-line">
                     <PlayCircle size={18} aria-hidden />
-                    Nasıl kullanılır, {clock(main.seconds)}
+                    Nasıl kullanılır, {clock(video.seconds)}
                   </Link>
                 )}
               </div>
@@ -129,12 +131,12 @@ export default async function FeaturePage({ params }: PageProps<"/features/[slug
             </h2>
             <p className="lead mt-4 max-w-2xl text-muted">
               Uygulamadaki gerçek adımlar.
-              {main.video && (
+              {video && (
                 <>
                   {" "}
                   Tamamını{" "}
-                  <Link href={`/training/${main.slug}`} className="link">
-                    {main.title}
+                  <Link href={`/training/${video.slug}`} className="link">
+                    {video.title}
                   </Link>{" "}
                   eğitim videosunda izleyin.
                 </>
