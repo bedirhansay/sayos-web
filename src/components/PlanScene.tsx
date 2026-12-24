@@ -158,8 +158,7 @@ export function PlanScene({ name }: { name: PlanSceneName }) {
     <svg
       aria-hidden
       viewBox="0 0 280 156"
-      preserveAspectRatio="xMidYMax slice"
-      className="block h-40 w-full"
+      className="block h-auto w-full"
     >
       <defs>
         <linearGradient id={sky} x1="0" y1="0" x2="0" y2="1">
