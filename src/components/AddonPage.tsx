@@ -67,7 +67,7 @@ export function AddonPage({ a }: { a: Addon }) {
                 {a.name} için talep edin
               </a>
               <Link href={a.slug === "education" ? "/pricing#egitim" : "/pricing#paketler"} className="btn btn-line">
-                {a.slug === "education" ? "Eğitim fiyatları" : "Hangi pakette olduğu"}
+                {a.slug === "education" ? "Eğitim paketleri" : "Hangi pakette olduğu"}
               </Link>
             </>
           )

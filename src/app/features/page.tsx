@@ -24,7 +24,7 @@ import { SectionJumps } from "@/components/SectionJumps";
 import { addonBySlug, type Addon } from "@/content/addons";
 import { features } from "@/content/features";
 import { filmForPlace, filmLd } from "@/content/films";
-import { educationTiers, lira } from "@/content/plans";
+import { educationTiersText } from "@/content/plans";
 import { extras } from "@/content/solutions";
 import { pageMetadata } from "@/lib/seo";
 
@@ -45,12 +45,12 @@ const addonCards = (
   )
   .map((a) => ({
     ...a,
-    // Eğitim is its own product, priced by students (owner 2026-12-16), not an add-on: its card says so itself.
+    // Eğitim is its own product, sized by students, not an add-on: its card says so itself (no price on the site).
     extra:
       a.slug === "education"
         ? {
             body: "Kurslar ve eğitim kurumları için: öğrenci ve sınıflar, ders programı, telefondan yoklama, sınav, ödev ve karne. Veli portaldan çocuğunun programını, notlarını ve taksitlerini görür.",
-            plan: `Öğrenci sayısına göre yıllık; ${educationTiers[0].students} öğrenciye kadar ${lira(educationTiers[0].price)} + KDV. Veli portalı ve randevu dahil.`,
+            plan: `Öğrenci sayısına göre paketler: ${educationTiersText}. Veli portalı ve randevu dahil.`,
           }
         : extras.find((e) => e.name === a.name),
   }));

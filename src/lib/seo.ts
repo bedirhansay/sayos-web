@@ -122,7 +122,7 @@ export function softwareLd(): WithContext<WebApplication> {
       absoluteUrl(`/screens/${n}.webp`),
     ),
     featureList: features.map((f) => f.name),
-    // The Ücretsiz package and the Eğitim tiers carry a list price; the paid office packages are quoted, so they carry none.
+    // No price is published (owner 2026-12-24): only the free package is stated, as free.
     offers: [
       {
         "@type": "Offer",
@@ -131,23 +131,6 @@ export function softwareLd(): WithContext<WebApplication> {
         priceCurrency: "TRY",
         url: absoluteUrl("/pricing"),
       },
-      ...educationTiers.map(
-        (t): Offer => ({
-          "@type": "Offer",
-          name: `Sayos Eğitim, ${t.students} öğrenciye kadar`,
-          price: String(t.price),
-          priceCurrency: "TRY",
-          priceSpecification: {
-            "@type": "UnitPriceSpecification",
-            price: String(t.price),
-            priceCurrency: "TRY",
-            unitText: "yıl",
-            referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "ANN" },
-            valueAddedTaxIncluded: false,
-          },
-          url: absoluteUrl("/pricing#egitim"),
-        }),
-      ),
     ],
     publisher: { "@id": orgId },
   };

@@ -1,4 +1,4 @@
-import { educationExtra, educationTiers, lira } from "./plans";
+import { educationTiersText } from "./plans";
 
 /** H14 §1 (owner decision 2026-11-11): support hours and response times; also in llms.txt. */
 export const supportAnswer =
@@ -47,14 +47,10 @@ export const generalFaq = [
   },
 ];
 
-/** "50 öğrenciye kadar 14.990 ₺, …" from the one price list. */
-const tiersText = `${educationTiers.map((t) => `${t.students} öğrenciye kadar ${lira(t.price)} (${t.storageGb} GB dosya alanı)`).join(", ")}, yıllık ve KDV hariç`;
-const extraText = `${educationTiers[educationTiers.length - 1].students} öğrenciden fazlası için her ek ${educationExtra.students} öğrenci yıllık ${lira(educationExtra.price)}, KDV hariç.`;
-
 export const pricingFaq = [
   {
     q: "Fiyat neye göre belirlenir?",
-    a: `Ofis için kullanıcı sayısına göre: Ücretsiz, Başlangıç, Ekip, Büyüyen ve Kurumsal; bize yazın, ihtiyacınıza uyan paketi ve fiyatını iletelim. Eğitim kurumları için öğrenci sayısına göre ve fiyat açık: ${tiersText}. ${extraText} Veli portalı, randevu ve tahsilat dahildir; öğretmen ve personel sayısı sınırsızdır.`,
+    a: `Ofis için kullanıcı sayısına göre: Ücretsiz, Başlangıç, Ekip, Büyüyen ve Kurumsal; bize yazın, ihtiyacınıza uyan paketi ve fiyatını iletelim. Eğitim kurumları için öğrenci sayısına göre: ${educationTiersText}; daha büyük kurumlar için de yazmanız yeter. Veli portalı, randevu ve tahsilat dahildir; öğretmen ve personel sayısı sınırsızdır.`,
   },
   {
     q: "Deneme süresi var mı?",

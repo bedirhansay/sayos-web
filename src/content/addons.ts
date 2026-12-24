@@ -3,7 +3,7 @@
  * (web src/components/help/help-topics.ts) or from the feature pages; nothing here is promised ahead.
  * Package facts (which plan carries what) live only on /pricing, so each page links there.
  */
-import { educationExtra, educationTiers, lira } from "./plans";
+import { educationTiersText } from "./plans";
 import { FLEET_NAME } from "./module-names";
 
 export type Addon = {
@@ -73,9 +73,6 @@ export type Addon = {
 
 /** Eğitim screens shot in the live test firm (Lila Bahçe Okulları, read only), 2026-12-17. */
 const L = "/media/egitim-modul/lila/";
-/** "50 öğrenciye kadar 14.990 ₺, …" from the one price list in plans.ts. */
-const educationTiersText = `${educationTiers.map((t) => `${t.students} öğrenciye kadar ${lira(t.price)} (${t.storageGb} GB dosya alanı)`).join(", ")}; fiyatlar KDV hariç. ${educationTiers[educationTiers.length - 1].students} öğrenciden fazlası için her ek ${educationExtra.students} öğrenci ${lira(educationExtra.price)}`;
-
 const request =
   "Uygulamada Ayarlar › Modüller’den talep edin ya da bize yazın. Ödeme gelince ek hizmet firmanızda açılır.";
 
@@ -347,7 +344,7 @@ export const addons: Addon[] = [
     faq: [
       {
         q: `${FLEET_NAME} modülü hangi pakette?`,
-        a: `${FLEET_NAME} modülü ek hizmettir; hangi paketlere eklendiği Paketler ve fiyatlar sayfasında yazar.`,
+        a: `${FLEET_NAME} modülü ek hizmettir; hangi paketlere eklendiği Paketler sayfasında yazar.`,
       },
       {
         q: "Sefer girmeden kullanabilir miyim?",
@@ -490,7 +487,7 @@ export const addons: Addon[] = [
       },
       {
         q: "Kurs yönetim programının ücreti ne kadar?",
-        a: `Öğrenci sayınıza göre yıllık: ${educationTiersText}. Veli portalı, randevu ve tahsilat dahildir; öğretmen ve personel sayısı sınırsızdır. E-posta, Sayos AI, SMS ve ek dosya alanını isterseniz ayrıca alırsınız.`,
+        a: `Öğrenci sayınıza göre: paketler ${educationTiersText}; fiyat için bize yazın, kurumunuza uyan paketi iletelim. Veli portalı, randevu ve tahsilat dahildir; öğretmen ve personel sayısı sınırsızdır. E-posta, Sayos AI, SMS ve ek dosya alanını isterseniz ayrıca alırsınız.`,
       },
     ],
     theme: "egitim",

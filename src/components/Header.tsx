@@ -10,7 +10,7 @@ const links = [
   { href: "/solutions/education", label: "Eğitim" },
   { href: "/solutions/office-management", label: "Ofis" },
   { href: "/features", label: "Modüller" },
-  { href: "/pricing", label: "Ücretler" },
+  { href: "/pricing", label: "Paketler" },
 ];
 
 /** A plain bar in the page's flow: logo, links, the dark "Ücretsiz başlayın". On a phone: logo, start, the menu. */

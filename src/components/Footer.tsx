@@ -14,7 +14,7 @@ const columns = [
       { href: "/solutions/office-management", label: "Sayos Ofis" },
       { href: "/solutions/crm", label: "Sayos CRM" },
       { href: "/features", label: "Modüller" },
-      { href: "/pricing", label: "Ücretler" },
+      { href: "/pricing", label: "Paketler" },
     ],
   },
   {

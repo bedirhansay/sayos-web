@@ -44,21 +44,20 @@ export const planRows: { label: string; hint?: string; href?: string; cells: [Pl
 ];
 
 /**
- * Eğitim: its own product, priced by the number of students, yearly, VAT not included (owner 2026-12-16). Every
- * number on the site (cards, FAQ, llms.txt, structured data) is read from here; never type a price anywhere else.
+ * Eğitim: its own product, sized by the number of students. No price is published anywhere on the site (owner
+ * 2026-12-24: "paketler kalsın, fiyat yazmayın"): the packages are shown under the product's own names (API plan-seed), the price is quoted on request.
  */
 export const educationTiers = [
-  { students: 50, price: 14990, storageGb: 10 },
-  { students: 100, price: 24990, storageGb: 20 },
-  { students: 200, price: 44990, storageGb: 40 },
-  { students: 350, price: 69990, storageGb: 70 },
+  { name: "Fidan", students: 50, storageGb: 10 },
+  { name: "Filiz", students: 100, storageGb: 20 },
+  { name: "Çınar", students: 200, storageGb: 40 },
+  { name: "Orman", students: 350, storageGb: 70 },
 ] as const;
 
-/** Above the largest tier: every further 50 students, yearly, VAT not included. */
-export const educationExtra = { students: 50, price: 8990 } as const;
-
-/** Extra file space on any tier (live addon `extra-storage`): every 50 GB, yearly, VAT not included. */
-export const educationExtraStorage = { gb: 50, price: 1490 } as const;
+/** "Fidan (50 öğrenciye kadar), Filiz (100), …" — the packages in one line, for the texts that name them. */
+export const educationTiersText = educationTiers
+  .map((t, i) => `${t.name} (${t.students}${i === 0 ? " öğrenciye kadar" : ""})`)
+  .join(", ");
 
 /** What every Eğitim tier carries (owner 2026-12-16): the school's whole work, the office modules of Büyüyen, unlimited staff. */
 export const educationIncludes = [
@@ -72,9 +71,6 @@ export const educationIncludes = [
   "Sınırsız öğretmen ve personel kullanıcısı",
 ] as const;
 
-/** Formats 14990 as "14.990 ₺" (whole liras; the tiers carry no kuruş). */
-export const lira = (n: number) => `${n.toLocaleString("tr-TR")} ₺`;
-
 /** Taken on top of an Eğitim tier, on request. The fleet module (Araçlar) is deliberately absent from the school's texts. */
-export const educationSeparate = ["E-posta", "Sayos AI", "SMS", `Ek dosya alanı: her ${educationExtraStorage.gb} GB yıllık ${lira(educationExtraStorage.price)}`] as const;
+export const educationSeparate = ["E-posta", "Sayos AI", "SMS", "Ek dosya alanı"] as const;
 

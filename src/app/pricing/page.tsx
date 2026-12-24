@@ -16,32 +16,32 @@ import { faqLd, pageMetadata, softwareLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   path: "/pricing",
-  title: "Paketler ve fiyatlar",
+  title: "Paketler",
   description:
-    "Ofis için Sayos paketleri kullanıcı sayısına göre: Ücretsiz, Başlangıç, Ekip, Büyüyen, Kurumsal. Eğitim kurumları için öğrenci sayısına göre yıllık fiyat; veli portalı, randevu ve tahsilat dahil.",
+    "Ofis için Sayos paketleri kullanıcı sayısına göre: Ücretsiz, Başlangıç, Ekip, Büyüyen, Kurumsal. Eğitim kurumları için öğrenci sayısına göre: Fidan, Filiz, Çınar, Orman; veli portalı, randevu ve tahsilat dahil. Fiyat talep üzerine iletilir.",
 });
 
 const quote = (what: string) => `/contact?konu=fiyat&cozum=${encodeURIComponent(what)}`;
 
 /**
  * The one place for package facts, in two parts (owner 2026-12-16): Ofis by users (quoted on request) and Eğitim by
- * students (prices shown). Then the promises with what Sayos does not do, and the buying questions.
+ * students (named packages; no price on the site, owner 2026-12-24). Then the promises with what Sayos does not do, and the buying questions.
  */
 export default function PricingPage() {
   return (
     <>
       <JsonLd data={[softwareLd(), faqLd(pricingFaq)]} />
       <PageHero
-        crumbs={[{ name: "Fiyatlar", path: "/pricing" }]}
-        title="Paketler ve fiyatlar"
-        lead="Ofis paketleri kullanıcı sayısına göre ayrılır, fiyatını ekibinize göre veririz. Eğitim kurumları öğrenci sayısına göre yıllık öder; veli portalı, randevu ve tahsilat dahildir. İkisi de 30 gün denenir."
+        crumbs={[{ name: "Paketler", path: "/pricing" }]}
+        title="Paketler"
+        lead="Ofis paketleri kullanıcı sayısına göre ayrılır, fiyatını ekibinize göre veririz. Eğitim paketleri öğrenci sayısına göre ayrılır; veli portalı, randevu ve tahsilat dahildir. İkisinin de fiyatını yazınca iletiriz; ikisi de 30 gün denenir."
       >
         <div className="mt-8 flex flex-wrap gap-3">
           <a href={quote("Paket")} className="btn btn-petrol">
             Fiyat talep edin
           </a>
           <Link href="#egitim" className="btn btn-line">
-            Eğitim fiyatları
+            Eğitim paketleri
           </Link>
         </div>
         <SectionJumps
@@ -78,7 +78,7 @@ export default function PricingPage() {
           </details>
           <div className="mt-5 grid gap-2 text-sm leading-relaxed text-muted md:grid-cols-2 md:gap-10">
             <p>
-              Ücretli paketlerin hepsinde Ofis yönetimi, CRM ile Finans ve cari açılır. Eğitim kurumlarının fiyatı{" "}
+              Ücretli paketlerin hepsinde Ofis yönetimi, CRM ile Finans ve cari açılır. Eğitim kurumlarının paketleri{" "}
               <Link href="#egitim" className="link">
                 aşağıda
               </Link>
@@ -104,7 +104,7 @@ export default function PricingPage() {
             Eğitim kurumları: öğrenci sayısına göre
           </h2>
           <p className="mb-8 mt-3 max-w-2xl leading-relaxed text-muted">
-            Kurs, etüt merkezi ve okullar için yıllık fiyat. Veli portalı, randevu ve tahsilat fiyata dahildir; öğretmen ve
+            Kurs, etüt merkezi ve okullar için dört paket. Veli portalı, randevu ve tahsilat pakete dahildir; öğretmen ve
             personel sayısı sınırsızdır. Kayıt olan kurum 30 gün boyunca Eğitim paketinin tamamını dener.
           </p>
           <EducationPlans quoteHref={quote} />

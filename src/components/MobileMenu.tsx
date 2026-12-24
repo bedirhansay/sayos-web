@@ -13,7 +13,7 @@ const links = [
   { href: "/solutions/office-management", label: "Sayos Ofis", hint: "Ofisler ve işletmeler" },
   { href: "/solutions/crm", label: "Sayos CRM", hint: "Satış ekipleri" },
   { href: "/features", label: "Modüller" },
-  { href: "/pricing", label: "Ücretler" },
+  { href: "/pricing", label: "Paketler" },
   { href: "/guides", label: "Rehberler" },
   { href: "/faq", label: "Yardım merkezi" },
   { href: "/contact", label: "İletişim" },
