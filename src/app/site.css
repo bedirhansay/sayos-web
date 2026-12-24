@@ -29,6 +29,8 @@
   --sy-acc-tint: var(--sy-tint1);
   --sy-acc-dim: #b7acec;
   --sy-acc-glow: rgba(91, 67, 201, 0.26);
+  /* Small coloured TEXT: the accent itself, except CRM's orange, a tone darker to pass AA (icons, lines keep --sy-acc). */
+  --sy-acc-text: var(--sy-acc);
   background: #ffffff;
   color: var(--sy-ink);
   font-family: var(--font-body), system-ui, sans-serif;
@@ -36,6 +38,7 @@
 }
 .sy [data-tone="egitim"],
 .sy[data-tone="egitim"] {
+  --sy-acc-text: var(--sy-okul);
   --sy-acc: var(--sy-okul);
   --sy-acc-tint: var(--sy-tint1);
   --sy-acc-dim: #b7acec;
@@ -43,6 +46,7 @@
 }
 .sy [data-tone="ofis"],
 .sy[data-tone="ofis"] {
+  --sy-acc-text: var(--sy-ofis);
   --sy-acc: var(--sy-ofis);
   --sy-acc-tint: var(--sy-tint2);
   --sy-acc-dim: #9ccbbd;
@@ -50,6 +54,7 @@
 }
 .sy [data-tone="crm"],
 .sy[data-tone="crm"] {
+  --sy-acc-text: #9a5716;
   --sy-acc: var(--sy-crm);
   --sy-acc-tint: var(--sy-tint3);
   --sy-acc-dim: #e6c9a3;
@@ -297,7 +302,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--sy-acc);
+  color: var(--sy-acc-text);
 }
 .sy-pill {
   font-size: 13px;
@@ -308,7 +313,7 @@
   border-radius: 8px;
 }
 .sy-pill[data-tone] {
-  color: var(--sy-acc);
+  color: var(--sy-acc-text);
   background: var(--sy-acc-tint);
 }
 
@@ -558,7 +563,7 @@
   font-style: normal;
   font-size: 15px;
   font-weight: 700;
-  color: var(--sy-acc);
+  color: var(--sy-acc-text);
 }
 
 /* ── Bölüm ───────────────────────────────────────────────────────────────── */
@@ -762,7 +767,7 @@
 .sy-step > span:nth-child(2) {
   font-size: 13px;
   font-weight: 700;
-  color: var(--sy-acc);
+  color: var(--sy-acc-text);
   font-variant-numeric: tabular-nums;
 }
 .sy-step > span:nth-child(3) {
@@ -955,7 +960,7 @@
   border-color: var(--sy-acc);
 }
 .sy-pipe-col[data-hot] > b {
-  color: var(--sy-acc);
+  color: var(--sy-acc-text);
 }
 .sy-pipe-col > span {
   display: flex;
@@ -1029,7 +1034,7 @@
   font-size: 12.5px;
   font-weight: 800;
   letter-spacing: 0.08em;
-  color: var(--sy-acc);
+  color: var(--sy-acc-text);
 }
 .sy-stepcard-body b {
   font-size: 20px;
