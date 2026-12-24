@@ -17,11 +17,11 @@
   --color-sage: #6fa58d;
   --color-mint: #bfdac8;
   /* "brass" is the site's accent: Sayos green. The logo's gold stays only on the main call to action. */
-  --color-brass: #127a65;
-  --color-brass-300: #0e6b58;
+  --color-brass: #0e5a55;
+  --color-brass-300: #0b4a46;
   /* The call to action takes the logo's green (owner 2026-12-09: the gold is gone with the new logo). */
-  --color-cta: #127a65;
-  --color-cta-hover: #0e6b58;
+  --color-cta: #0e5a55;
+  --color-cta-hover: #0b4a46;
   --color-cta-ink: #ffffff;
   --color-brass-700: #8a6420;
 
@@ -29,15 +29,15 @@
   /* 2026-12-22 (owner: "kurumsal bir hava"): white ground, near-black type, neutral greys; green only as the accent. */
   --color-paper: #ffffff;
   --color-surface: #ffffff;
-  --color-mist: #f5f6f5;
+  --color-mist: #f4f5f7;
   /* 2026-12-24 (new site design): the design's ink, running-text grey and hairline. */
   --color-ink: #0f1b2b;
   --color-muted: #4b5868;
   /* Every rule and divider: 1px of pine green at low contrast (owner 2026-11-11: "siyah çizgiler göz yoruyor"). */
   --color-line: #e3e7ec;
-  --color-brand: #14625b;
-  --color-brand-50: rgb(20 98 91 / 0.06);
-  --color-brand-100: rgb(20 98 91 / 0.12);
+  --color-brand: #0e5a55;
+  --color-brand-50: rgb(14 90 85 / 0.06);
+  --color-brand-100: rgb(14 90 85 / 0.12);
   /* Form errors and warnings. */
   --color-danger: #b42318;
 
@@ -45,10 +45,11 @@
   --font-display: var(--font-body), ui-sans-serif, system-ui, sans-serif;
 
   /* Every inner page h1: one step under the home opening (about 52px at 1440, 32px on a phone). */
-  --text-display: clamp(2rem, 1.25rem + 2.2vw, 3.25rem);
-  --text-display--line-height: 1.06;
-  --text-title: clamp(1.85rem, 1.35rem + 1.7vw, 2.75rem);
-  --text-title--line-height: 1.04;
+  /* The new design's scale: h1 up to 56 px, h2 up to 40 px. */
+  --text-display: clamp(2.125rem, 1.3rem + 2.6vw, 3.5rem);
+  --text-display--line-height: 1.04;
+  --text-title: clamp(1.7rem, 1.3rem + 1.4vw, 2.5rem);
+  --text-title--line-height: 1.1;
   --text-lead: clamp(1.05rem, 1rem + 0.3vw, 1.22rem);
   --text-lead--line-height: 1.6;
 
@@ -148,15 +149,15 @@ body {
   .display {
     font-size: var(--text-display);
     line-height: var(--text-display--line-height);
-    font-weight: 700;
-    letter-spacing: -0.03em;
+    font-weight: 800;
+    letter-spacing: -0.035em;
     text-wrap: balance;
   }
   .title {
     font-size: var(--text-title);
     line-height: var(--text-title--line-height);
-    font-weight: 650;
-    letter-spacing: -0.035em;
+    font-weight: 800;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
   .lead {
@@ -171,10 +172,10 @@ body {
     justify-content: center;
     gap: 0.5rem;
     min-height: 2.75rem;
-    padding: 0.6rem 1.1rem;
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: 0.95rem;
+    padding: 0.7rem 1.25rem;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.97rem;
     transition:
       background-color 150ms ease,
       color 150ms ease,
@@ -746,71 +747,72 @@ video::cue {
  * bands brand #e6c0e6 / accent #d197d2 / muted #c9b3ca on #1c061d all ≥ 7.5.
  */
 :is(.tema-egitim, main:has(> [data-tema="egitim"])) {
-  --color-pine-950: #1c061d;
-  --color-pine-900: #2c0b2d;
-  --color-pine-800: #3b103c;
-  --color-petrol: #4a154b;
-  --color-petrol-600: #6e2a71;
-  --color-sage: #b56ab7;
-  --color-mint: #e6c0e6;
-  --color-brass: #8e3f91;
-  --color-brass-300: #6e2a71;
-  --color-cta: #6e2a71;
-  --color-cta-hover: #4a154b;
+  /* 2026-12-24 (new site design): Eğitim is the design's purple #5B43C9 (the aubergine family is retired). */
+  --color-pine-950: #17123d;
+  --color-pine-900: #221a5c;
+  --color-pine-800: #2e2478;
+  --color-petrol: #5b43c9;
+  --color-petrol-600: #4a35ad;
+  --color-sage: #9c8ce6;
+  --color-mint: #d9d2fb;
+  --color-brass: #5b43c9;
+  --color-brass-300: #4a35ad;
+  --color-cta: #5b43c9;
+  --color-cta-hover: #4a35ad;
   --color-cta-ink: #ffffff;
-  --color-paper: #f9f6f9;
+  --color-paper: #ffffff;
   --color-surface: #ffffff;
-  --color-mist: #f3eaf3;
-  --color-ink: #1f0f20;
-  --color-muted: #5e4b60;
-  --color-line: rgb(110 42 113 / 0.16);
-  --color-brand: #6e2a71;
-  --color-brand-50: rgb(110 42 113 / 0.06);
-  --color-brand-100: rgb(110 42 113 / 0.12);
+  --color-mist: #f6f4ff;
+  --color-ink: #0f1b2b;
+  --color-muted: #4b5868;
+  --color-line: #e3e7ec;
+  --color-brand: #5b43c9;
+  --color-brand-50: rgb(91 67 201 / 0.06);
+  --color-brand-100: rgb(91 67 201 / 0.12);
 }
 :is(.tema-egitim, main:has(> [data-tema="egitim"])) :is(.on-dark, .band-dark),
 .tema-egitim:is(.on-dark, .band-dark),
 :is(.on-dark, .band-dark) .tema-egitim {
-  --color-paper: #1c061d;
-  --color-surface: #220a24;
-  --color-mist: #2c0b2d;
-  --color-ink: #f6eef6;
-  --color-muted: #c9b3ca;
-  --color-line: rgb(230 192 230 / 0.13);
-  --color-brand: #e6c0e6;
-  --color-brand-50: rgb(230 192 230 / 0.09);
-  --color-brand-100: rgb(230 192 230 / 0.16);
-  --color-brass: #d197d2;
-  --color-brass-300: #f3dff3;
-  --color-cta: #d197d2;
-  --color-cta-hover: #e6c0e6;
-  --color-cta-ink: #2c0b2d;
+  --color-paper: #17123d;
+  --color-surface: #1d1650;
+  --color-mist: #221a5c;
+  --color-ink: #f1effc;
+  --color-muted: #bdb6dd;
+  --color-line: rgb(217 210 251 / 0.13);
+  --color-brand: #d9d2fb;
+  --color-brand-50: rgb(217 210 251 / 0.09);
+  --color-brand-100: rgb(217 210 251 / 0.16);
+  --color-brass: #b7acec;
+  --color-brass-300: #ece8fd;
+  --color-cta: #b7acec;
+  --color-cta-hover: #d9d2fb;
+  --color-cta-ink: #221a5c;
 }
 :is(.tema-egitim, main:has(> [data-tema="egitim"])) :is(.ui, .frame) {
-  --color-paper: #1d0b1f;
-  --color-surface: #26102a;
-  --color-mist: #2f1532;
-  --color-ink: #f6eef6;
-  --color-muted: #c9b3ca;
+  --color-paper: #191345;
+  --color-surface: #211a58;
+  --color-mist: #2a216b;
+  --color-ink: #f1effc;
+  --color-muted: #bdb6dd;
   --color-line: rgb(255 255 255 / 0.08);
-  --color-brand: #d197d2;
-  --color-brand-50: rgb(209 151 210 / 0.1);
-  --color-brand-100: rgb(209 151 210 / 0.18);
-  --color-brass: #d197d2;
-  --color-brass-300: #f3dff3;
+  --color-brand: #b7acec;
+  --color-brand-50: rgb(183 172 236 / 0.1);
+  --color-brand-100: rgb(183 172 236 / 0.18);
+  --color-brass: #b7acec;
+  --color-brass-300: #ece8fd;
 }
 :is(.tema-egitim, main:has(> [data-tema="egitim"])) .band-dark,
 .tema-egitim.band-dark {
   background:
-    radial-gradient(50% 70% at 12% 100%, rgb(209 151 210 / 0.1), transparent 70%),
-    radial-gradient(45% 70% at 92% 0%, rgb(110 42 113 / 0.32), transparent 70%),
-    #150616;
+    radial-gradient(50% 70% at 12% 100%, rgb(183 172 236 / 0.1), transparent 70%),
+    radial-gradient(45% 70% at 92% 0%, rgb(91 67 201 / 0.32), transparent 70%),
+    #120e33;
 }
 :is(.tema-egitim, main:has(> [data-tema="egitim"])) .card-dark {
-  background: linear-gradient(180deg, rgb(74 21 75 / 0.55), rgb(44 11 45 / 0.35));
+  background: linear-gradient(180deg, rgb(91 67 201 / 0.4), rgb(34 26 92 / 0.35));
 }
 :is(.tema-egitim, main:has(> [data-tema="egitim"])) .text-logo-grad {
-  background: linear-gradient(95deg, #e6c0e6, #d197d2 45%, #f3dff3);
+  background: linear-gradient(95deg, #d9d2fb, #b7acec 45%, #ece8fd);
   -webkit-background-clip: text;
   background-clip: text;
 }
@@ -818,8 +820,8 @@ video::cue {
 /* The header's (and phone menu's) "Ücretsiz başlayın" on an Eğitim page: aubergine like the page's own buttons, so a
    green and a purple main button never stand side by side (owner 2026-12-17). The logo keeps its green. */
 body:has(main > [data-tema="egitim"]) :is(header, #mobil-menu) .btn-brass {
-  --color-cta: #6e2a71;
-  --color-cta-hover: #4a154b;
+  --color-cta: #5b43c9;
+  --color-cta-hover: #4a35ad;
   --color-cta-ink: #ffffff;
 }
 

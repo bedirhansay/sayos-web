@@ -52,7 +52,7 @@ export default async function FeaturePage({ params }: PageProps<"/features/[slug
   return (
     <>
       <JsonLd data={faqLd(f.faq)} />
-      <section className="hero-tint pb-12 pt-[104px] md:pb-16 md:pt-[120px]">
+      <section className="hero-tint pb-12 pt-10 md:pb-16 md:pt-14">
         <div className="wrap">
           <Breadcrumbs
             items={[

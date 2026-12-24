@@ -81,7 +81,7 @@ export default async function SectorPage({ params }: PageProps<"/sectors/[slug]"
       {/* Eğitim's sector page wears the module's aubergine (owner 2026-12-17; `.tema-egitim` in globals.css). */}
       {egitim && <span hidden data-tema="egitim" />}
       <JsonLd data={faqLd(faq)} />
-      <section className="hero-tint pb-14 pt-[104px] md:pb-20 md:pt-[120px]">
+      <section className="hero-tint pb-14 pt-10 md:pb-20 md:pt-14">
         <div className="wrap grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
           <div>
             <Breadcrumbs
