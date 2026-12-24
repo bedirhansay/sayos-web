@@ -1,4 +1,5 @@
-import type { SyChip, SyModule, SyMoment, SyRole, SyShot, SyStep, SyTeamMember, SyTone } from "@/components/site/parts";
+import type { SyChip, SyModule, SyMoment, SyRole, SyShot, SyStep, SyTone } from "@/components/site/parts";
+import { stepSamples, type SyStepSample } from "./site-samples";
 
 import { addonBySlug } from "./addons";
 import { shots } from "./site-shots";
@@ -17,7 +18,7 @@ export type SolutionRow = {
   visual:
     | { kind: "browser"; shot: SyShot }
     | { kind: "phones"; shots: SyShot[] }
-    | { kind: "pipeline"; stages: { title: string; cards: number; hot?: boolean }[]; phone: SyShot };
+    | { kind: "pipeline" };
 };
 
 export type SolutionPageContent = {
@@ -28,7 +29,7 @@ export type SolutionPageContent = {
   rows: SolutionRow[];
   day: { eyebrow: string; title: string; text: string; moments: SyMoment[] };
   modules: { title: string; text: string; items: SyModule[] };
-  steps: { text: string; items: [SyStep, SyStep, SyStep]; team: SyTeamMember[] };
+  steps: { text: string; items: [SyStep, SyStep, SyStep]; sample: SyStepSample };
   faq: { q: string; a: string }[];
   closing: { title: string; text: string };
 };
@@ -151,11 +152,7 @@ export const solutionPages: SolutionPageContent[] = [
         { title: "Verinizi aktarın", text: "Öğrencileri Excel’den içe aktarırsınız; isterseniz listenizi gönderin, aktarımı birlikte yapalım." },
         { title: "Öğretmen ve velileri davet edin", text: "Öğretmen ve veli kendi telefonundan, kendi rolüyle girer." },
       ],
-      team: [
-        { icon: "clip", label: "Öğretmen" },
-        { icon: "users", label: "Veli" },
-        { icon: "chart", label: "Yönetici", green: true },
-      ],
+      sample: stepSamples.education,
     },
     faq: education.faq,
     closing: { title: "Okulunuzu Sayos’a taşıyın.", text: "30 gün ücretsiz deneyin; aktarımı birlikte yaparız." },
@@ -257,11 +254,7 @@ export const solutionPages: SolutionPageContent[] = [
         { title: "Verinizi aktarın", text: "Müşteri, tedarikçi ve açılış bakiyelerini Excel şablonuyla içe aktarırsınız; isterseniz birlikte taşırız." },
         { title: "Ekibinizi davet edin", text: "Herkes kendi telefonundan, kendi rolüyle girer." },
       ],
-      team: [
-        { icon: "chart", label: "Yönetici" },
-        { icon: "task", label: "Ekip" },
-        { icon: "card", label: "Muhasebe" },
-      ],
+      sample: stepSamples.office,
     },
     faq: office.faq,
     closing: { title: "Ofisinizi Sayos’a taşıyın.", text: "30 gün ücretsiz deneyin; aktarımı birlikte yaparız." },
@@ -312,15 +305,7 @@ export const solutionPages: SolutionPageContent[] = [
           "Takip günü gelince ana sayfanıza düşer",
           "Satış fırsatları aşama aşama izlenir, teklif tek dokunuşla hazırlanır",
         ],
-        visual: {
-          kind: "pipeline",
-          stages: [
-            { title: "Görüşme", cards: 3 },
-            { title: "Teklif", cards: 2 },
-            { title: "Kazanıldı", cards: 1, hot: true },
-          ],
-          phone: shots.customerCard,
-        },
+        visual: { kind: "pipeline" },
       },
       {
         eyebrow: "Teklif",
@@ -366,11 +351,7 @@ export const solutionPages: SolutionPageContent[] = [
         { title: "Verinizi aktarın", text: "Müşteri listenizi birlikte taşırız." },
         { title: "Ekibinizi davet edin", text: "Herkes kendi telefonundan, kendi rolüyle girer." },
       ],
-      team: [
-        { icon: "chat", label: "Satış" },
-        { icon: "users", label: "Ekip" },
-        { icon: "chart", label: "Yönetici" },
-      ],
+      sample: stepSamples.crm,
     },
     faq: crm.faq,
     closing: { title: "Satış ekibinizi Sayos’a taşıyın.", text: "30 gün ücretsiz deneyin; aktarımı birlikte yaparız." },

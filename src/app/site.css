@@ -919,70 +919,183 @@
   min-width: 0;
 }
 
-/* Satış aşamaları çizimi (CRM) */
+/* Çizilmiş ekranlarda kişi: baş harfleri */
+.sy-ava {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+  background: var(--sy-tint1);
+  color: var(--sy-okul);
+}
+.sy-ava[data-at="1"] {
+  background: var(--sy-tint2);
+  color: var(--sy-ofis);
+}
+.sy-ava[data-at="2"] {
+  background: var(--sy-tint3);
+  color: #9a5716;
+}
+
+/* Satış panosu çizimi (CRM) */
 .sy-pipe {
   width: 100%;
   box-sizing: border-box;
   border-radius: 24px;
   background: var(--sy-acc-tint);
-  padding: 32px;
+  padding: 32px 24px;
+}
+.sy-board {
+  border-radius: 14px;
+  background: var(--sy-card);
+  border: 1px solid var(--sy-line);
+  box-shadow: 0 18px 40px rgba(12, 18, 32, 0.12);
+}
+.sy-board-top {
   display: flex;
   align-items: center;
-  gap: 22px;
-  --sy-pw: 168px;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--sy-line);
+  font-size: 12px;
+  color: var(--sy-sub);
 }
-.sy-pipe .sy-phone {
-  box-shadow: 0 18px 40px rgba(12, 18, 32, 0.18);
+.sy-board-top > b {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--sy-ink);
 }
-.sy-pipe-cols {
-  flex: 1 1 0;
-  min-width: 0;
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
+.sy-board-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--sy-chrome);
+  border-radius: 0 0 13px 13px;
 }
-.sy-pipe-col {
-  flex: 1 1 0;
+.sy-board-col {
   min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 12px;
-  border-radius: 12px;
-  background: var(--sy-card);
-  border: 1px solid var(--sy-line);
+  padding: 12px 8px 16px;
 }
-.sy-pipe-col > b {
+.sy-board-col + .sy-board-col {
+  border-left: 1px solid var(--sy-line);
+}
+.sy-board-col > b {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 4px 2px;
   font-size: 12.5px;
   font-weight: 800;
-  color: var(--sy-sub);
+  color: var(--sy-ink);
 }
-.sy-pipe-col[data-hot] {
-  border-color: var(--sy-acc);
+.sy-board-col > b::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sy-dot);
 }
-.sy-pipe-col[data-hot] > b {
-  color: var(--sy-acc-text);
+.sy-board-col[data-stage="1"] > b::before {
+  background: var(--sy-crm);
 }
-.sy-pipe-col > span {
+.sy-board-col[data-stage="2"] > b::before {
+  background: var(--sy-ofis);
+}
+.sy-deal {
   display: flex;
   flex-direction: column;
+  gap: 2px;
+  padding: 11px 10px 10px;
+  border-radius: 10px;
+  background: var(--sy-card);
+  border: 1px solid var(--sy-line);
+  box-shadow: 0 1px 2px rgba(12, 18, 32, 0.05);
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--sy-sub);
+}
+.sy-deal > b {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sy-ink);
+}
+.sy-deal > strong {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--sy-ink);
+}
+.sy-deal > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 6px;
-  padding: 10px;
-  border-radius: 8px;
-  background: var(--sy-acc-tint);
+  margin-top: 6px;
+  min-height: 28px;
+  font-weight: 600;
 }
-.sy-pipe-col > span > i {
-  display: block;
-  height: 7px;
-  border-radius: 7px;
-  background: var(--sy-acc);
-  opacity: 0.55;
+.sy-deal > div > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  line-height: 1.25;
 }
-.sy-pipe-col > span > i + i {
-  width: 60%;
-  height: 6px;
-  background: var(--sy-line);
-  opacity: 1;
+.sy-deal[data-won] > div > span:first-child {
+  color: var(--sy-ofis);
+}
+.sy-deal[data-won] svg {
+  flex: none;
+}
+/* Kabul edilen teklif bir sütun sağa geçer: iki sütun boşluğu (8 + 8) ve çizgi (1). */
+@media (min-width: 601px) {
+  .sy-deal[data-moves] {
+    position: relative;
+    z-index: 1;
+    animation: sy-deal-move 9s ease-in-out infinite;
+  }
+}
+@keyframes sy-deal-move {
+  0%,
+  26% {
+    transform: none;
+    box-shadow: 0 1px 2px rgba(12, 18, 32, 0.05);
+    opacity: 1;
+  }
+  34% {
+    transform: translate(0, -4px) rotate(1.2deg);
+    box-shadow: 0 16px 30px rgba(12, 18, 32, 0.18);
+  }
+  46% {
+    transform: translate(calc(100% + 17px), -4px) rotate(1.2deg);
+    box-shadow: 0 16px 30px rgba(12, 18, 32, 0.18);
+  }
+  52%,
+  90% {
+    transform: translate(calc(100% + 17px), 0);
+    box-shadow: 0 1px 2px rgba(12, 18, 32, 0.05);
+    opacity: 1;
+  }
+  95% {
+    transform: translate(calc(100% + 17px), 0);
+    opacity: 0;
+  }
+  96% {
+    transform: none;
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
 }
 
 /* Üç adım */
@@ -1002,7 +1115,7 @@
 .sy-stepcard-arrow {
   position: absolute;
   right: -27px;
-  top: 78px;
+  top: 127px;
   z-index: 1;
   width: 34px;
   height: 34px;
@@ -1017,7 +1130,7 @@
 }
 .sy-stepcard-art {
   position: relative;
-  height: 190px;
+  height: 288px;
   border-radius: var(--sy-r) var(--sy-r) 0 0;
   background: var(--sy-acc-tint);
   display: flex;
@@ -1047,124 +1160,229 @@
   line-height: 1.55;
   color: var(--sy-sub);
 }
-/* Adım çizimlerinin parçaları */
-.sy-art-bar {
-  display: block;
-  height: 6px;
-  border-radius: 6px;
-  background: var(--sy-line);
-}
-.sy-art-form {
-  width: 190px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 14px;
+/* Adım çizimlerinin parçaları: küçük, dolu ekranlar */
+.sy-art-card {
+  box-sizing: border-box;
   border-radius: 12px;
   background: var(--sy-card);
   border: 1px solid var(--sy-line);
-  box-shadow: 0 10px 24px rgba(12, 18, 32, 0.08);
+  box-shadow: 0 14px 30px rgba(12, 18, 32, 0.12);
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--sy-sub);
 }
-.sy-art-form > i {
-  display: block;
-  height: 26px;
-  border-radius: 7px;
-  background: var(--sy-card);
-  border: 1px solid var(--sy-line);
-}
-.sy-art-form > b {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 28px;
-  border-radius: 7px;
-  background: var(--sy-acc);
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 700;
-}
-.sy-art-tag {
-  position: absolute;
-  right: 26px;
-  top: 18px;
-  padding: 5px 10px;
-  border-radius: 8px;
-  background: var(--sy-tint2);
-  color: var(--sy-ofis);
-  font-size: 12px;
-  font-weight: 800;
-}
-.sy-art-move {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--sy-acc);
-}
-.sy-art-sheet {
-  width: 104px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 10px;
-  background: var(--sy-card);
-  border: 1px solid var(--sy-line);
-  box-shadow: 0 10px 24px rgba(12, 18, 32, 0.08);
-}
-.sy-art-sheet > span {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--sy-acc);
-}
-.sy-art-sheet > span > i {
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  background: var(--sy-sub);
-}
-.sy-art-team {
-  display: flex;
-  align-items: flex-start;
-  gap: 22px;
-}
-.sy-art-team > div {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
+.sy-art-card b {
   font-weight: 700;
   color: var(--sy-ink);
 }
-.sy-art-team > div > span {
+.sy-art-form {
+  width: 236px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 16px;
+}
+.sy-art-form > b {
+  font-size: 14px;
+}
+.sy-art-form > label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 600;
+}
+.sy-art-form > label > span {
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--sy-line);
+  font-size: 12.5px;
+  color: var(--sy-ink);
+}
+.sy-art-form > label > span[data-focus] {
+  border-color: var(--sy-acc);
+  box-shadow: 0 0 0 3px var(--sy-acc-tint);
+}
+.sy-art-form > label > span[data-focus]::after {
+  content: "";
+  display: inline-block;
+  width: 1.5px;
+  height: 13px;
+  margin-left: 2px;
+  vertical-align: -2px;
+  background: var(--sy-acc);
+  animation: sy-caret 1.1s steps(1) infinite;
+}
+@keyframes sy-caret {
+  50% {
+    opacity: 0;
+  }
+}
+.sy-art-form > strong {
+  margin-top: 2px;
+  padding: 9px;
+  border-radius: 8px;
+  background: var(--sy-acc-text);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: center;
+}
+.sy-art-form > small {
+  font-size: 11px;
+  text-align: center;
+}
+.sy-art-move {
   position: relative;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: var(--sy-card);
-  color: var(--sy-acc);
+  width: 304px;
+  height: 218px;
+}
+.sy-art-sheet {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 206px;
+  overflow: hidden;
+}
+.sy-art-sheet > b {
+  display: block;
+  padding: 8px 10px;
+  background: #1f7246;
+  color: #fff;
+  font-size: 11.5px;
+}
+.sy-art-sheet > div > span {
+  display: grid;
+  grid-template-columns: 24px 1fr 62px;
+}
+.sy-art-sheet i {
+  padding: 5px 7px;
+  border-right: 1px solid var(--sy-line);
+  border-bottom: 1px solid var(--sy-line);
+  font-style: normal;
+  white-space: nowrap;
+}
+.sy-art-sheet i:first-child {
+  padding: 5px 0;
+  text-align: center;
+  background: var(--sy-chrome);
+}
+.sy-art-sheet [data-head] i {
+  font-weight: 700;
+  color: var(--sy-ink);
+}
+.sy-art-list {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 186px;
+}
+.sy-art-list > span,
+.sy-art-team > span {
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--sy-line);
 }
-.sy-art-team > div > span[data-green] {
+.sy-art-list > span > span:nth-child(2),
+.sy-art-team > span > span:nth-child(2) {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 10.5px;
+}
+.sy-art-card > span > span > b {
+  display: block;
+  font-size: 12px;
+}
+.sy-art-list svg {
+  flex: none;
+  color: var(--sy-ofis);
+  animation: sy-tick 6s ease-out infinite;
+}
+.sy-art-list > span:nth-child(2) svg {
+  animation-name: sy-tick2;
+}
+.sy-art-list > span:nth-child(3) svg {
+  animation-name: sy-tick3;
+}
+@keyframes sy-tick {
+  0%,
+  6% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  11%,
+  96% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes sy-tick2 {
+  0%,
+  16% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  21%,
+  96% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes sy-tick3 {
+  0%,
+  26% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  31%,
+  96% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.sy-art-list > strong {
+  display: block;
+  padding: 8px 12px;
+  font-size: 11.5px;
+  font-weight: 700;
   color: var(--sy-ofis);
 }
-.sy-art-team > div > span > i {
-  position: absolute;
-  right: -3px;
-  bottom: -3px;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: var(--sy-ofis);
-  border: 2px solid var(--sy-acc-tint);
-  box-sizing: border-box;
-  color: #ffffff;
-  display: flex;
+.sy-art-team {
+  width: 296px;
+}
+.sy-art-team > b {
+  display: block;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--sy-line);
+  font-size: 13.5px;
+}
+.sy-art-team > span {
+  padding: 9px 14px;
+}
+.sy-art-team > span:last-child {
+  border-bottom: 0;
+}
+.sy-art-team em {
+  flex: none;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
+  gap: 4px;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 11px;
+}
+.sy-art-team em[data-joined] {
+  color: var(--sy-ofis);
 }
 
 /* Kapanış */
@@ -2026,6 +2244,14 @@
     grid-column: 1 / -1;
   }
 }
+@media (max-width: 1080px) {
+  .sy-steps {
+    grid-template-columns: 1fr;
+  }
+  .sy-stepcard-arrow {
+    display: none;
+  }
+}
 @media (max-width: 600px) {
   .sy-wrap,
   .sy-foot-in {
@@ -2070,22 +2296,19 @@
   .sy-band-visual .sy-phone {
     display: none;
   }
+  /* Telefonda pano alt alta: her aşama kendi başlığıyla. */
   .sy-pipe {
-    padding: 20px 14px;
-    gap: 12px;
-    --sy-pw: 104px;
+    padding: 18px 14px;
   }
-  .sy-pipe-cols {
-    gap: 6px;
+  .sy-board-cols {
+    grid-template-columns: 1fr;
   }
-  .sy-pipe-col {
-    padding: 8px;
+  .sy-board-col {
+    padding: 12px;
   }
-  .sy-pipe-col > b {
-    font-size: 11px;
-  }
-  .sy-pipe-col > span {
-    padding: 7px;
+  .sy-board-col + .sy-board-col {
+    border-left: 0;
+    border-top: 1px solid var(--sy-line);
   }
   .sy-foot-base {
     flex-direction: column;
@@ -2102,7 +2325,10 @@
   .sy-step > span,
   .sy-tile,
   .sy-sw,
-  .sy-sw > i {
+  .sy-sw > i,
+  .sy-deal,
+  .sy-art-list svg,
+  .sy-art-form > label > span::after {
     animation: none !important;
   }
   .sy-prog {

@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 
 import { SyBadge, SyIcon, type SyIconName } from "./icons";
+import { salesBoard, type SyStepSample } from "@/content/site-samples";
 
 /**
  * The site's shared blocks (design 2026-12-24, src/app/site.css). Pages give content only; a block's colour comes
@@ -401,91 +402,125 @@ export function SyBand({
   );
 }
 
-/** Satış fırsatları as a drawing: stage columns with cards (no real screen yet), a phone beside them. */
-export function SyPipeline({ stages, phone }: { stages: { title: string; cards: number; hot?: boolean }[]; phone: SyShot }) {
-  const widths = ["78%", "64%", "86%"];
+const initials = (name: string) =>
+  name
+    .split(" ")
+    .map((w) => w[0])
+    .join("");
+const SyAvatar = ({ name, at = 0 }: { name: string; at?: number }) => (
+  <span className="sy-ava" data-at={at % 3}>
+    {initials(name)}
+  </span>
+);
+
+/** Satış fırsatları as a drawing: a stage board with sample deals; one offer moves on to "Kazanıldı" (not on phones). */
+export function SyPipeline() {
   return (
     <div className="sy-pipe">
-      <div className="sy-pipe-cols" role="img" aria-label={`Satış aşamaları: ${stages.map((s) => s.title).join(", ")}`}>
-        {stages.map((s) => (
-          <div key={s.title} className="sy-pipe-col" data-hot={s.hot || undefined}>
-            <b>{s.title}</b>
-            {widths.slice(0, s.cards).map((w) => (
-              <span key={w}>
-                <i style={{ width: w }} />
-                <i />
-              </span>
-            ))}
-          </div>
-        ))}
+      <div className="sy-board" role="img" aria-label={`Satış aşamaları: ${salesBoard.map((s) => s.title).join(", ")}. Örnek veri.`}>
+        <div className="sy-board-top">
+          <b>Satış fırsatları</b>
+          <span>Örnek veri</span>
+        </div>
+        <div className="sy-board-cols">
+          {salesBoard.map((stage, i) => (
+            <div key={stage.title} className="sy-board-col" data-stage={i}>
+              <b>{stage.title}</b>
+              {stage.deals.map((d, n) => (
+                <div key={d.firm} className="sy-deal" data-won={d.won || undefined} data-moves={(i === 1 && n === stage.deals.length - 1) || undefined}>
+                  <b>{d.firm}</b>
+                  <span>{d.what}</span>
+                  <strong>{d.amount}</strong>
+                  <div>
+                    <span>
+                      {d.won && <SyIcon name="check" size={12} />}
+                      {d.next}
+                    </span>
+                    <SyAvatar name={d.owner} at={d.owner === "Selin Arca" ? 0 : 1} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
-      <SyPhone shot={phone} />
     </div>
   );
 }
 
-const bar = (width: string, h = 6, color?: string) => (
-  <span className="sy-art-bar" style={{ width, height: h, borderRadius: h, ...(color && { background: color }) }} />
-);
-/** The three step drawings: a sign-up form, a list carried over, the team invited. */
-const stepArt = {
-  account: (
-    <>
-      <div className="sy-art-form">
-        {bar("46%", 7, "var(--sy-sub)")}
-        <i />
-        <i />
-        <b>Hesap aç</b>
-      </div>
-      <span className="sy-art-tag">30 gün ücretsiz</span>
-    </>
-  ),
-  transfer: (
+/** The three step drawings, each a small real-looking screen: the sign-up form, a spreadsheet carried over, the invited team. */
+function AccountArt({ org }: { org: SyStepSample["org"] }) {
+  return (
+    <div className="sy-art-card sy-art-form">
+      <b>Hesabınızı açın</b>
+      <label>
+        {org.label}
+        <span>{org.name}</span>
+      </label>
+      <label>
+        E-posta
+        <span data-focus>{org.mail}</span>
+      </label>
+      <strong>30 gün ücretsiz deneyin</strong>
+      <small>Kart bilgisi istenmez</small>
+    </div>
+  );
+}
+function TransferArt({ list }: { list: SyStepSample["list"] }) {
+  return (
     <div className="sy-art-move">
-      <div className="sy-art-sheet">
-        {[0, 1, 2, 3].map((n) => (
-          <span key={n}>
-            <i />
-            {bar("70px")}
-          </span>
-        ))}
+      <div className="sy-art-card sy-art-sheet">
+        <b>{list.file}</b>
+        <div>
+          {[list.heads, ...list.rows].map((row, i) => (
+            <span key={row[0]} data-head={i === 0 || undefined}>
+              <i>{i + 1}</i>
+              <i>{row[0]}</i>
+              <i>{row[1]}</i>
+            </span>
+          ))}
+        </div>
       </div>
-      <svg width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M1 7h30M26 2l5 5-5 5" />
-      </svg>
-      <div className="sy-art-sheet">
-        {[0, 1, 2, 3].map((n) => (
-          <span key={n}>
-            <SyIcon name="check" size={12} />
-            {bar("58px")}
+      <div className="sy-art-card sy-art-list">
+        {list.rows.map((row, i) => (
+          <span key={row[0]}>
+            <SyAvatar name={row[0]} at={i} />
+            <span>
+              <b>{row[0]}</b>
+              {row[1]}
+            </span>
+            <SyIcon name="check" size={14} />
           </span>
         ))}
+        <strong>{list.done}</strong>
       </div>
     </div>
-  ),
-};
-export type SyTeamMember = { icon: SyIconName; label: string; green?: boolean };
-function TeamArt({ team }: { team: SyTeamMember[] }) {
+  );
+}
+function TeamArt({ team }: { team: SyStepSample["team"] }) {
   return (
-    <div className="sy-art-team">
-      {team.map((t) => (
-        <div key={t.label}>
-          <span data-green={t.green || undefined}>
-            <SyIcon name={t.icon} />
-            <i>
-              <SyIcon name="check" size={10} />
-            </i>
+    <div className="sy-art-card sy-art-team">
+      <b>Ekip</b>
+      {team.map((m, i) => (
+        <span key={m.name}>
+          <SyAvatar name={m.name} at={i} />
+          <span>
+            <b>{m.name}</b>
+            {m.role}
           </span>
-          {t.label}
-        </div>
+          <em data-joined={m.joined || undefined}>
+            {m.joined && <SyIcon name="check" size={12} />}
+            {m.joined ? "Katıldı" : "Davet gönderildi"}
+          </em>
+        </span>
       ))}
     </div>
   );
 }
 export type SyStep = { title: string; text: string };
 /** "Üç adım": account, transfer, invite — drawn, with an arrow between the cards. */
-export function SySteps({ steps, team }: { steps: [SyStep, SyStep, SyStep]; team: SyTeamMember[] }) {
-  const art = [stepArt.account, stepArt.transfer, <TeamArt key="t" team={team} />];
+export function SySteps({ steps, sample }: { steps: [SyStep, SyStep, SyStep]; sample: SyStepSample }) {
+  const art = [<AccountArt key="a" org={sample.org} />, <TransferArt key="l" list={sample.list} />, <TeamArt key="t" team={sample.team} />];
   return (
     <ol className="sy-steps" style={{ margin: 0, padding: 0, listStyle: "none" }}>
       {steps.map((s, i) => (

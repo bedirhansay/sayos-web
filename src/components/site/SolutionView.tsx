@@ -42,7 +42,7 @@ export function SolutionView({ page }: { page: SolutionPageContent }) {
           ) : row.visual.kind === "phones" ? (
             <SyStage phones={row.visual.shots} />
           ) : (
-            <SyPipeline stages={row.visual.stages} phone={row.visual.phone} />
+            <SyPipeline />
           )}
         </SyRow>
       ))}
@@ -59,7 +59,7 @@ export function SolutionView({ page }: { page: SolutionPageContent }) {
 
       <SySection>
         <SyHead center eyebrow="Başlamak" title="Üç adımda kullanıma hazır." text={page.steps.text} />
-        <SySteps steps={page.steps.items} team={page.steps.team} />
+        <SySteps steps={page.steps.items} sample={page.steps.sample} />
       </SySection>
 
       <SySection>

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import type {
   BreadcrumbList,
   FAQPage,
-  Offer,
   Organization,
   VideoObject,
   WebApplication,
@@ -11,7 +10,6 @@ import type {
 } from "schema-dts";
 
 import { features } from "@/content/features";
-import { educationTiers } from "@/content/plans";
 import { site } from "@/lib/site";
 
 export const SITE_URL = site.url.replace(/\/$/, "");

@@ -23,6 +23,7 @@ import { shots } from "@/content/site-shots";
 import { generalFaq } from "@/content/faq";
 import { faqLd, pageMetadata, softwareLd } from "@/lib/seo";
 import { site } from "@/lib/site";
+import { stepSamples } from "@/content/site-samples";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -213,14 +214,7 @@ export default function HomePage() {
           "Satış fırsatları aşama aşama izlenir, teklif tek dokunuşla hazırlanır",
         ]}
       >
-        <SyPipeline
-          stages={[
-            { title: "Görüşme", cards: 3 },
-            { title: "Teklif", cards: 2 },
-            { title: "Kazanıldı", cards: 1, hot: true },
-          ]}
-          phone={shots.customerCard}
-        />
+        <SyPipeline />
       </SyRow>
 
       <SySection>
@@ -236,11 +230,7 @@ export default function HomePage() {
             { title: "Verinizi aktarın", text: "Öğrenci, veli ya da müşteri listenizi birlikte taşırız." },
             { title: "Ekibinizi davet edin", text: "Öğretmen ve veli kendi telefonundan, kendi rolüyle girer." },
           ]}
-          team={[
-            { icon: "clip", label: "Öğretmen" },
-            { icon: "users", label: "Veli" },
-            { icon: "task", label: "Ekip", green: true },
-          ]}
+          sample={stepSamples.education}
         />
       </SySection>
 
