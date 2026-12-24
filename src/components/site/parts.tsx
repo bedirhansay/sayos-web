@@ -524,6 +524,23 @@ export function SyClosing({ title, text, primary, secondary }: { title: string; 
   );
 }
 
+/** Sık sorulanlar: a plain list that opens in place (native <details>, no script). */
+export function SyFaq({ items }: { items: { q: string; a: string }[] }) {
+  return (
+    <div className="sy-faq">
+      {items.map((item) => (
+        <details key={item.q}>
+          <summary>
+            {item.q}
+            <i aria-hidden="true" />
+          </summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  );
+}
+
 /** The page ground of the new design: white, Manrope, the content column. */
 export function SyPage({ tone, children }: { tone?: SyTone; children: ReactNode }) {
   return (

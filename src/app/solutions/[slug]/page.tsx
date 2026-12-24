@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { AddonPage } from "@/components/AddonPage";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CasePanel, type CaseScreen, type CaseTone } from "@/components/CaseRow";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
@@ -12,7 +11,8 @@ import { FeatureIcon } from "@/components/FeatureIcon";
 import { FeatureRow } from "@/components/FeatureRow";
 import { JsonLd } from "@/components/JsonLd";
 import { SolutionHero } from "@/components/SolutionHero";
-import { SectionJumps } from "@/components/SectionJumps";
+import { SolutionView } from "@/components/site/SolutionView";
+import { solutionPageBySlug } from "@/content/solution-pages";
 import { addonBySlug, addons } from "@/content/addons";
 import { featureBySlug } from "@/content/features";
 import { sectors } from "@/content/sectors";
@@ -80,6 +80,17 @@ export async function generateMetadata({ params }: PageProps<"/solutions/[slug]"
 
 export default async function SolutionPage({ params }: PageProps<"/solutions/[slug]">) {
   const { slug } = await params;
+  // The three solution pages of the new design (2026-12-24); the rest keep their own page until they move over.
+  const view = solutionPageBySlug(slug);
+  if (view) {
+    const questions = view.faq;
+    return (
+      <>
+        <JsonLd data={faqLd(questions)} />
+        <SolutionView page={view} />
+      </>
+    );
+  }
   const a = addonBySlug(slug);
   if (a) return <AddonPage a={a} />;
   const s = solutionBySlug(slug);

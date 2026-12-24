@@ -6,6 +6,7 @@ import {
   SyBrowser,
   SyClosing,
   SyDay,
+  SyFaq,
   SyHead,
   SyHero,
   SyModules,
@@ -19,7 +20,8 @@ import {
   SySteps,
 } from "@/components/site/parts";
 import { shots } from "@/content/site-shots";
-import { pageMetadata, softwareLd } from "@/lib/seo";
+import { generalFaq } from "@/content/faq";
+import { faqLd, pageMetadata, softwareLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -36,11 +38,13 @@ export const metadata: Metadata = {
 const start = { href: site.app.register, label: "Ücretsiz başlayın" };
 const demo = { href: "/contact", label: "Tanıtım isteyin" };
 
+const faq = generalFaq.slice(0, 6);
+
 /** The home page (design 2026-12-24): content only; every block is a shared part (src/components/site). */
 export default function HomePage() {
   return (
     <SyPage>
-      <JsonLd data={[softwareLd()]} />
+      <JsonLd data={[softwareLd(), faqLd(faq)]} />
 
       <SyHero
         pill="Ofisler, okullar ve kurslar için"
@@ -238,6 +242,11 @@ export default function HomePage() {
             { icon: "task", label: "Ekip", green: true },
           ]}
         />
+      </SySection>
+
+      <SySection tone="ofis">
+        <SyHead center eyebrow="Sık sorulanlar" title="Merak edilenler." />
+        <SyFaq items={faq} />
       </SySection>
 
       <SyClosing title="Kurumunuzu Sayos’a taşıyın." text="30 gün ücretsiz deneyin; aktarımı birlikte yaparız." primary={start} secondary={demo} />

@@ -105,6 +105,157 @@
   gap: 10px;
 }
 
+/* Telefon menüsü: düğme ve beyaz tam ekran sayfa */
+.sy-menu-btn {
+  position: relative;
+  z-index: 60;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: var(--sy-pr);
+  border: 1px solid #d5dae1;
+  background: #ffffff;
+  color: var(--sy-ink);
+  cursor: pointer;
+}
+.sy-menu-btn > span {
+  position: absolute;
+  left: 12px;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.2s ease;
+}
+.sy-menu-btn > span:first-child {
+  top: 16px;
+}
+.sy-menu-btn > span:last-child {
+  top: 24px;
+}
+.sy-menu-btn[data-open] > span:first-child {
+  transform: translateY(4px) rotate(45deg);
+}
+.sy-menu-btn[data-open] > span:last-child {
+  transform: translateY(-4px) rotate(-45deg);
+}
+.sy-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 84px 20px 0;
+  background: #ffffff;
+}
+.sy-menu nav {
+  flex: 1 1 auto;
+}
+.sy-menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sy-menu li + li {
+  border-top: 1px solid var(--sy-line);
+}
+.sy-menu li a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: 56px;
+  padding: 10px 0;
+  color: var(--sy-ink);
+}
+.sy-menu li b {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.sy-menu li span {
+  font-size: 14px;
+  color: var(--sy-sub);
+}
+.sy-menu li a[aria-current] b {
+  color: var(--sy-ofis);
+}
+.sy-menu-foot {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  gap: 10px;
+  margin: 24px -20px 0;
+  padding: 14px 20px calc(20px + env(safe-area-inset-bottom));
+  background: #ffffff;
+  border-top: 1px solid var(--sy-line);
+  text-align: center;
+}
+
+/* Sık sorulanlar: sade açılır liste (yerel <details>) */
+.sy-faq {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  border-top: 1px solid var(--sy-line);
+}
+.sy-faq details {
+  border-bottom: 1px solid var(--sy-line);
+}
+.sy-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 60px;
+  padding: 14px 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--sy-ink);
+}
+.sy-faq summary::-webkit-details-marker {
+  display: none;
+}
+.sy-faq summary > i {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--sy-acc-tint);
+  color: var(--sy-acc);
+}
+.sy-faq summary > i::before,
+.sy-faq summary > i::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 13px;
+  width: 12px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.sy-faq summary > i::after {
+  transform: rotate(90deg);
+  transition: transform 0.2s ease;
+}
+.sy-faq details[open] summary > i::after {
+  transform: none;
+}
+.sy-faq details p {
+  margin: 0;
+  padding: 0 44px 20px 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--sy-sub);
+}
+
 /* ── Yazı ────────────────────────────────────────────────────────────────── */
 .sy-h1 {
   margin: 0;
@@ -1952,6 +2103,10 @@
     transform: none;
   }
   .sy-lift {
+    transition: none;
+  }
+  .sy-menu-btn > span,
+  .sy-faq summary > i::after {
     transition: none;
   }
   .sy-hub-lines svg .sy-beam {
