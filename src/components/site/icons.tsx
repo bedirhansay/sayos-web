@@ -1,0 +1,117 @@
+import type { ReactNode } from "react";
+
+/** The site's own 24×24 stroke icons (design 2026-12-24): one weight, round joins. */
+const paths = {
+  check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
+  users: (
+    <>
+      <circle cx="9" cy="8" r="3.2" />
+      <path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5" />
+      <path d="M16 5.2a3 3 0 010 5.6M18 14.5c1.7.7 2.7 2.2 3 4.5" />
+    </>
+  ),
+  cal: (
+    <>
+      <rect x="4" y="5.5" width="16" height="14" rx="2.5" />
+      <path d="M8 3.5v4M16 3.5v4M4 10h16" />
+    </>
+  ),
+  chat: <path d="M5 6.5h14a1.5 1.5 0 011.5 1.5v8a1.5 1.5 0 01-1.5 1.5h-7l-4.5 3v-3H5A1.5 1.5 0 013.5 16V8A1.5 1.5 0 015 6.5z" />,
+  card: (
+    <>
+      <rect x="3.5" y="6" width="17" height="12" rx="2.5" />
+      <path d="M3.5 10.5h17M7 14.5h4" />
+    </>
+  ),
+  img: (
+    <>
+      <rect x="4" y="5" width="16" height="14" rx="2.5" />
+      <circle cx="9" cy="10" r="1.6" />
+      <path d="M5 17l4.5-4 3.5 3 2.5-2 3.5 3" />
+    </>
+  ),
+  book: (
+    <>
+      <path d="M5 5.5h9a3 3 0 013 3v10H8a3 3 0 01-3-3z" />
+      <path d="M8 18.5a3 3 0 010-6h9" />
+    </>
+  ),
+  chart: (
+    <>
+      <path d="M5 19V5M5 19h14" />
+      <path d="M9 16v-5M13 16V8M17 16v-3" />
+    </>
+  ),
+  clip: (
+    <>
+      <rect x="6" y="5" width="12" height="15" rx="2" />
+      <path d="M9.5 5V4h5v1M9 10h6M9 13.5h6M9 17h3" />
+    </>
+  ),
+  shield: (
+    <>
+      <path d="M12 3.5l7 2.5v5.5c0 4.2-2.9 7.4-7 9-4.1-1.6-7-4.8-7-9V6z" />
+      <path d="M9 12l2.2 2.2L15 10" />
+    </>
+  ),
+  bell: (
+    <>
+      <path d="M6.5 16.5V11a5.5 5.5 0 0111 0v5.5l1.5 2h-14z" />
+      <path d="M10 20.5a2 2 0 004 0" />
+    </>
+  ),
+  task: (
+    <>
+      <path d="M5 7l1.5 1.5L9 6M5 13l1.5 1.5L9 12M5 19l1.5 1.5L9 18" />
+      <path d="M12 7.5h7M12 13.5h7M12 19.5h7" />
+    </>
+  ),
+  bag: (
+    <>
+      <path d="M5 8.5h14l-1 11H6z" />
+      <path d="M9 8.5V7a3 3 0 016 0v1.5" />
+    </>
+  ),
+  door: (
+    <>
+      <path d="M7 20V5.5A1.5 1.5 0 018.5 4h7A1.5 1.5 0 0117 5.5V20M4.5 20h15" />
+      <circle cx="13.6" cy="12.5" r=".8" />
+    </>
+  ),
+  fork: <path d="M7 4v7a2 2 0 004 0V4M9 11v9M16.5 4c-1.7 1.6-2.5 3.8-2.5 6.5h3V20" />,
+  pill: (
+    <>
+      <rect x="3.5" y="9" width="17" height="7" rx="3.5" transform="rotate(-35 12 12.5)" />
+      <path d="M9.6 8.1l4.8 6.9" />
+    </>
+  ),
+} satisfies Record<string, ReactNode>;
+
+export type SyIconName = keyof typeof paths;
+
+export function SyIcon({ name, size = 22 }: { name: SyIconName; size?: number }) {
+  return (
+    <svg
+      aria-hidden="true"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {paths[name]}
+    </svg>
+  );
+}
+
+/** The icon in its tinted square (44 px, or 38 px `sm`); `fill` is the solid accent with a white icon. */
+export function SyBadge({ name, size, fill }: { name: SyIconName; size?: "sm"; fill?: boolean }) {
+  return (
+    <span className="sy-badge" data-size={size} data-fill={fill || undefined}>
+      <SyIcon name={name} size={size === "sm" ? 19 : 22} />
+    </span>
+  );
+}

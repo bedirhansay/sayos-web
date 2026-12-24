@@ -1,9 +1,5 @@
-import { trainingVisible } from "@/content/tutorials";
 import Link from "next/link";
 
-import { features } from "@/content/features";
-import { featuredSectors, sectors } from "@/content/sectors";
-import { solutions } from "@/content/solutions";
 import { site } from "@/lib/site";
 
 import { ConsentLink } from "./Consent";
@@ -14,95 +10,68 @@ const columns = [
   {
     title: "Çözümler",
     links: [
-      ...solutions.map((s) => ({ href: `/solutions/${s.slug}`, label: s.name })),
-      { href: "/solutions", label: "Ek hizmetler ve hizmetler" },
-      { href: "/pricing", label: "Paketler ve fiyatlar" },
+      { href: "/solutions/education", label: "Sayos Eğitim" },
+      { href: "/solutions/office-management", label: "Sayos Ofis" },
+      { href: "/solutions/crm", label: "Sayos CRM" },
+      { href: "/features", label: "Modüller" },
+      { href: "/pricing", label: "Ücretler" },
     ],
   },
   {
-    title: "Sektörler",
+    title: "Kaynaklar",
     links: [
-      ...featuredSectors.map((slug) => ({
-        href: `/sectors/${slug}`,
-        label: sectors.find((s) => s.slug === slug)!.name,
-      })),
-      { href: "/sectors", label: "Tüm sektörler" },
-    ],
-  },
-  {
-    title: "Özellikler",
-    links: features.slice(0, 6).map((f) => ({ href: `/features/${f.slug}`, label: f.name })),
-  },
-  {
-    title: "Sayos",
-    links: [
-      { href: "/features/sayos-ai", label: "Sayos AI" },
-      ...(trainingVisible ? [{ href: "/training", label: "Eğitim videoları" }] : []),
       { href: "/guides", label: "Rehberler" },
-      { href: "/faq", label: "Sık sorulanlar" },
+      { href: "/faq", label: "Yardım merkezi" },
+      { href: "/contact", label: "Tanıtım isteyin" },
+    ],
+  },
+  {
+    title: "Şirket",
+    links: [
+      { href: "/sectors", label: "Sektörler" },
       { href: "/contact", label: "İletişim" },
     ],
   },
   {
     title: "Yasal",
     links: [
-      { href: site.legal.privacy, label: "Gizlilik politikası" },
-      { href: site.legal.kvkk, label: "KVKK aydınlatma metni" },
-      { href: site.legal.terms, label: "Kullanım koşulları" },
-      { href: site.legal.cookies, label: "Çerez politikası" },
+      { href: site.legal.kvkk, label: "KVKK Aydınlatma Metni" },
+      { href: site.legal.privacy, label: "Gizlilik Politikası" },
+      { href: site.legal.terms, label: "Kullanım Koşulları" },
+      { href: site.legal.cookies, label: "Çerez Politikası" },
     ],
   },
 ];
 
+/** The dark footer with columns (design 2026-12-24). */
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-paper text-muted">
-      <div className="wrap grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.3fr_repeat(5,1fr)]">
-        <div className="max-w-xs">
-          <Logo tone="dark" />
-          <p className="mt-5 text-[0.95rem] leading-relaxed">
-            Ofisinizin bütün parçaları, bir arada.
-          </p>
-          <Link
-            href="/contact"
-            className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl border border-line px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-brass/50"
-          >
-            İletişim, bize yazın
-          </Link>
-          <p className="mt-3 text-sm">
-            <PlainEmail />
-          </p>
-        </div>
-        {columns.map((col, n) => (
-          <div key={col.title}>
-            <p id={`footer-col-${n}`} className="text-sm font-bold text-ink">
-              {col.title}
-            </p>
-            <ul aria-labelledby={`footer-col-${n}`} className="mt-4 space-y-2.5 text-[0.93rem]">
+    <footer className="sy sy-foot">
+      <div className="sy-foot-in">
+        <div className="sy-foot-grid">
+          <div className="sy-foot-brand">
+            <Logo tone="light" />
+            <p>Okullar, ofisler ve satış ekipleri için iş yönetimi: kayıt, ekip, müşteri ve tahsilat tek sistemde.</p>
+            <span className="sy-foot-mail">
+              <PlainEmail link />
+            </span>
+          </div>
+          {columns.map((col, n) => (
+            <ul key={col.title} className="sy-foot-col" aria-labelledby={`footer-col-${n}`}>
+              <li id={`footer-col-${n}`}>{col.title}</li>
               {col.links.map((l) => (
-                <li key={l.href}>
-                  {l.href.startsWith("http") ? (
-                    <a href={l.href} className="hover:text-ink">
-                      {l.label}
-                    </a>
-                  ) : (
-                    <Link href={l.href} className="hover:text-ink">
-                      {l.label}
-                    </Link>
-                  )}
+                <li key={l.label}>
+                  {l.href.startsWith("http") ? <a href={l.href}>{l.label}</a> : <Link href={l.href}>{l.label}</Link>}
                 </li>
               ))}
             </ul>
-          </div>
-        ))}
-      </div>
-      <div className="border-t border-line">
-        <div className="wrap flex flex-col gap-2 py-6 text-sm sm:flex-row sm:items-center sm:justify-between">
-          <p>© Sayos</p>
-          <p className="flex flex-wrap items-center gap-x-4">
-            Görüntülerdeki firma ve kişiler örnek veridir.
-            <ConsentLink className="min-h-11 underline-offset-4 hover:text-ink hover:underline" />
-          </p>
+          ))}
+        </div>
+        <div className="sy-foot-base">
+          <span>© 2026 Sayos. Tüm hakları saklıdır.</span>
+          <span>
+            Görüntülerdeki kurum ve kişiler örnek verilerdir. <ConsentLink />
+          </span>
         </div>
       </div>
     </footer>

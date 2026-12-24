@@ -30,10 +30,11 @@
   --color-paper: #ffffff;
   --color-surface: #ffffff;
   --color-mist: #f5f6f5;
-  --color-ink: #111514;
-  --color-muted: #5f6866;
+  /* 2026-12-24 (new site design): the design's ink, running-text grey and hairline. */
+  --color-ink: #0f1b2b;
+  --color-muted: #4b5868;
   /* Every rule and divider: 1px of pine green at low contrast (owner 2026-11-11: "siyah çizgiler göz yoruyor"). */
-  --color-line: rgb(17 21 20 / 0.09);
+  --color-line: #e3e7ec;
   --color-brand: #14625b;
   --color-brand-50: rgb(20 98 91 / 0.06);
   --color-brand-100: rgb(20 98 91 / 0.12);
@@ -41,7 +42,7 @@
   --color-danger: #b42318;
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bricolage), var(--font-body), sans-serif;
+  --font-display: var(--font-body), ui-sans-serif, system-ui, sans-serif;
 
   /* Every inner page h1: one step under the home opening (about 52px at 1440, 32px on a phone). */
   --text-display: clamp(2rem, 1.25rem + 2.2vw, 3.25rem);
@@ -253,9 +254,6 @@ body {
   /* The header floats over the page's opening (nothing behind it until the page scrolls), so the first block
      starts under it with room for it. */
   /* (the first section or block: structured-data scripts may come before it) */
-  main > :is(section, div):not(:is(section, div) ~ *) {
-    padding-top: 72px;
-  }
   /* The header: a floating capsule, glass with a hairline; a little firmer once the page scrolls. */
   /* The header: a plain full-width bar (2026-12-22); a hairline and white ground once the page scrolls. */
   .hdr-pill {

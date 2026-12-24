@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
+import { Manrope } from "next/font/google";
 
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -10,17 +10,13 @@ import { organizationLd, SITE_URL, websiteLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 import "./globals.css";
+import "./site.css";
 
-// Headings: a grotesque with some ink in it. Running text: a calm, open sans.
-const display = Bricolage_Grotesque({
+// One family for headings and running text (design 2026-12-24): Manrope. Preloaded: on phones the LCP element is the
+// hero's lead paragraph.
+const body = Manrope({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-bricolage",
-  display: "swap",
-});
-
-// Preloaded: on phones the LCP element is the hero's lead paragraph, set in this font.
-const body = Instrument_Sans({
-  subsets: ["latin", "latin-ext"],
+  weight: ["500", "600", "700", "800"],
   variable: "--font-body",
   display: "swap",
 });
@@ -57,14 +53,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#061b19",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="tr" className={`${display.variable} ${body.variable}`}>
+    <html lang="tr" className={body.variable}>
       <body className="flex min-h-dvh flex-col">
         <JsonLd data={[organizationLd(), websiteLd()]} />
         <Header />
