@@ -3,8 +3,8 @@
 //
 // One rule for every video (owner 2026-12-09: "yenilendikçe koyalım ama hepsi aynı detaylı şekilde"):
 // a video goes on the site only when its deliverable is complete. Nothing is listed by hand per release.
-//   Training video NN: medya/egitim-videolari/NN-ad/NN-ad.mp4 + its "### NN · Title" section (lessons + numbered steps) in
-//     medya/egitim-videolari/BENIOKU.md + a row in its table; NN-ad.srt next to it adds captions.
+//   Training video NN: medya/egitim/ofis/NN-ad/NN-ad.mp4 + its "### NN · Title" section (lessons + numbered steps) in
+//     medya/egitim/BENIOKU.md + a row in its table; NN-ad.srt next to it adds captions.
 //   Film: medya/<dir>/<name>.mp4 + <name>.srt (transcript; captions unless `burnedIn`) + bolumler.txt ("M:SS Chapter");
 //     kapak.jpg is the poster when present, else the opening title card.
 // Lesson text never disappears with a video: a tutorial without a Sayos render keeps its steps (the text already in
@@ -44,8 +44,9 @@ const FILMS = [
     // One promo film on two pages (owner 2026-12-10): the same files, its own heading on each page (`also`).
     slug: "sayos-tanitim",
     kind: "promo",
-    dir: "tanitim-filmleri/sayos-tanitim",
-    name: "SAYOS-tanitim",
+    dir: "tanitim/genel/sayos-tanitim",
+    name: "genel-sayos-tanitim",
+    cover: "genel-sayos-tanitim-kapak",
     title: "Sayos, 3 dakikada",
     summary: "Ofisinizi, müşterilerinizi, cari ve kasanızı ya da eğitim kurumunuzu yönetin: güne başladığınız ana sayfadan cari, kasa ve banka, teklif ve ödeme planlarına; personelden görevlere, stoktan araçlara, e-postadan randevuya, raporlardan Sayos AI'a Sayos'un ekranları.",
     place: "/",
@@ -55,8 +56,8 @@ const FILMS = [
   {
     slug: "egitim-modulu",
     kind: "module",
-    dir: "egitim-videolari/25-eğitim-modülü",
-    name: "25-eğitim-modülü",
+    dir: "egitim/okul/25-egitim-modulu",
+    name: "25-egitim-modulu",
     title: "Eğitim",
     summary: "Öğrenci ve veli kaydından ödeme planına, yoklamadan veli portalına Eğitim modülü baştan sona.",
     addon: "education",
@@ -233,22 +234,21 @@ const OPENING_CARD_AT = 2.5;
 const TITLE = { "23": "Veli portalı: tüm dersler", "24": "Öğretmen portalı: tüm dersler" };
 
 // ── Training videos ─────────────────────────────────────────────────────────────────────────────────────────────
-const NEW = promo("egitim-videolari");
+const NEW = promo("egitim/ofis");
 // The two portal episodes are the "all lessons" cuts kept with the parent / teacher lessons (owner 2026-12-20).
 const ELSEWHERE = {
-  "23-veli-portali": promo("egitim-videolari/23-veli-tum-dersler/23-veli-tum-dersler"),
-  "24-ogretmen-portali": promo("egitim-videolari/24-ogretmen-tum-dersler/24-ogretmen-tum-dersler"),
+  "23-veli-portali": promo("egitim/okul/23-veli-tum-dersler/23-veli-tum-dersler"),
+  "24-ogretmen-portali": promo("egitim/okul/24-ogretmen-tum-dersler/24-ogretmen-tum-dersler"),
 };
-// Each lesson sits in its own folder (owner 2026-12-20): egitim-videolari/NN-ad/NN-ad.{mp4,srt}; BENIOKU.md at the root.
-// Numbered folders that are not office lessons by their own name: 23/24 are read through ELSEWHERE (their site
-// address stays 23-veli-portali / 24-ogretmen-portali), 25 is the Eğitim film (FILMS). Folder names may be NFD on disk.
-const NOT_LESSONS = new Set(["23-veli-tum-dersler", "24-ogretmen-tum-dersler", "25-eğitim-modülü"].map((d) => d.normalize("NFC")));
+// Each lesson sits in its own folder (owner 2026-12-20): egitim/ofis/NN-ad/NN-ad.{mp4,srt}; BENIOKU.md in egitim/.
+// The school videos are in egitim/okul: 23/24 are read through ELSEWHERE (their site address stays 23-veli-portali /
+// 24-ogretmen-portali), 25 is the Eğitim film (FILMS).
 const srcOf = (render) => ELSEWHERE[render] ?? join(NEW, render, render);
 const renders = [
-  ...(existsSync(NEW) ? readdirSync(NEW).filter((d) => /^\d\d-/.test(d) && !NOT_LESSONS.has(d.normalize("NFC")) && existsSync(join(NEW, d, `${d}.mp4`))).map((d) => `${d}.mp4`) : []),
+  ...(existsSync(NEW) ? readdirSync(NEW).filter((d) => /^\d\d-/.test(d) && existsSync(join(NEW, d, `${d}.mp4`))).map((d) => `${d}.mp4`) : []),
   ...Object.keys(ELSEWHERE).filter((r) => existsSync(`${ELSEWHERE[r]}.mp4`)).map((r) => `${r}.mp4`),
 ];
-const fresh = new Map(readme(join(NEW, "BENIOKU.md")).map((t) => [t.no, t]));
+const fresh = new Map(readme(promo("egitim/BENIOKU.md")).map((t) => [t.no, t]));
 // The text already on the site (the last build's) is the base; a Sayos BENIOKU section replaces it video by video.
 const readJson = (p) => (existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : []);
 const old = new Map(readJson(gen("tutorials.json")).map((t) => [t.no, t]));
@@ -296,7 +296,7 @@ for (const no of [...new Set([...old.keys(), ...fresh.keys()])].sort()) {
 }
 for (const f of renders) {
   const no = f.slice(0, 2);
-  if (!fresh.has(no)) console.warn(`! ${f}: no "### ${no} · …" section in egitim-videolari/BENIOKU.md — not published`);
+  if (!fresh.has(no)) console.warn(`! ${f}: no "### ${no} · …" section in egitim/BENIOKU.md — not published`);
 }
 writeFileSync(gen("tutorials.json"), JSON.stringify(tutorials, null, 2) + "\n");
 
