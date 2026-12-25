@@ -93,8 +93,8 @@ export default function HomePage() {
         <SyHead
           center
           eyebrow="Sayos Eğitim"
-          title="Üç rol, tek kayıt."
-          text="Biri işaretler, diğerleri anında görür. Herkes yalnız kendi yetkisi kadarını."
+          title="Yoklama alınır, veli haberdar olur."
+          text="Öğretmen sınıfta işaretler; yönetici listesinde, veli telefonunda görür. Okul çıkışına ve aidata da sekmelerden bakın: herkes yalnız kendi yetkisi kadarını görür."
         />
         <SyRoleStory tone="egitim" />
       </SySection>
