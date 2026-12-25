@@ -4,6 +4,7 @@
  * Package facts (which plan carries what) live only on /pricing, so each page links there.
  */
 import { educationTiersText } from "./plans";
+import { still } from "./media";
 import { FLEET_NAME } from "./module-names";
 
 export type Addon = {
@@ -71,8 +72,8 @@ export type Addon = {
   theme?: "egitim";
 };
 
-/** Eğitim screens shot in the live test firm (Lila Bahçe Okulları, read only), 2026-12-17. */
-const L = "/media/egitim-modul/lila/";
+/** Eğitim screens, shot in the demo school (Lila Bahçe Okulları) with the app of 2026-12-25: the logo wears the firm's colour. */
+const L = still("/media/egitim-modul/lila/");
 const request =
   "Uygulamada Ayarlar › Modüller’den talep edin ya da bize yazın. Ödeme gelince ek hizmet firmanızda açılır.";
 
@@ -422,7 +423,7 @@ export const addons: Addon[] = [
     title: "Yoklama telefondan, not ve taksit velinin cebinde",
     lead: "Öğrencilerinizi, sınıflarınızı ve ders programınızı Sayos’ta tutarsınız. Öğretmen yoklamayı telefondan alır, sınav ve ödevi girer; veli çocuğunun programını, yoklamasını, notlarını ve taksitlerini portaldan görür.",
     screen: { src: L + "yonetici-ogrenci-kit.webp", alt: "Sayos Eğitim: öğrenci kartı; sınıf, sağlık notu, veliler ve portal durumu, devam, son sınav, ödevler, ödeme ve bu haftanın programı. Örnek veri.", width: 2400, height: 1500 },
-    phone: { src: L + "veli-etkinlik.webp", alt: "Veli portalı telefonda: Yılbaşı Gösterisi daveti; saat, yer ve Katılacak, Katılmayacak. Örnek veri.", time: "08.15" },
+    phone: { src: L + "veli-etkinlik.webp", alt: "Veli portalı telefonda: 23 Nisan gösterisi daveti; saat, yer ve Katılacak, Katılmayacak. Örnek veri.", time: "08.15" },
     when: [
       "Yoklama kâğıtta, devamsızlığı ay sonunda sayıyorsunuz.",
       "Sınav sonucunu velilere tek tek mesajla yazıyorsunuz.",
@@ -501,7 +502,7 @@ export const addons: Addon[] = [
         groups: [
           {
             title: "Kayıt ve sınıflar",
-            shot: { kind: "screen", src: L + "yonetici-sinif-kit.webp", alt: "Sayos Eğitim: 3-A sınıfı; öğrenciler, velileri, ödeme durumu ve sınıf öğretmeni. Örnek veri." },
+            shot: { kind: "screen", src: L + "yonetici-sinif-kit.webp", alt: "Sayos Eğitim: Papatya 3-C sınıfı; öğrenciler, velileri, ödeme durumu ve sınıf öğretmeni. Örnek veri." },
             items: [
               { term: "Ön kayıt ve kesin kayıt", text: "Adayı ön kayda alır: öğrenci, veli ve ücret teklifi birlikte açılır, borç oluşmaz; kesinleşince kesin kayda çevrilir. Öğrenci velisinin carisine bağlanır, kardeşler aynı veli kaydında durur." },
               { term: "Sınıflar", text: "Sınıfı, sınıf öğretmenini ve dersine giren öğretmenleri belirler; öğrencileri Excel’den içe aktarır." },
@@ -520,7 +521,7 @@ export const addons: Addon[] = [
           },
           {
             title: "Para",
-            shot: { kind: "screen", src: L + "yonetici-ucret.webp", alt: "Sayos ayarlarında personel ücret türleri: ders saati, etüt saati, kulüp saati ve özel ders saati ücretleri. Örnek veri." },
+            shot: { kind: "screen", src: L + "yonetici-ucret.webp", alt: "Sayos ayarlarında personel ücret türleri: grup dersi, birebir ders, etüt nöbeti, kulüp saati ve kurs dersi ücretleri. Örnek veri." },
             items: [
               { term: "Ödeme planı ve tahsilat", text: "Kayıt ücretini öğrenciye bağlı taksitlere böler; tahsilat cari bakiyesine işlenir, geciken taksit sınıf ve öğrenci kartında görünür." },
               { term: "Etkinlik ücreti", text: "Ücretli etkinlikte Borç yaz ile katılanların carisine borç işlenir." },
@@ -546,7 +547,7 @@ export const addons: Addon[] = [
         groups: [
           {
             title: "Her gün",
-            shot: { kind: "phone", src: L + "veli-ana.webp", alt: "Veli portalı telefonda: iki çocuk, sıradaki ders, günün dersleri, devam, ödev, son sınav ve mesajlar. Örnek veri.", time: "08.15" },
+            shot: { kind: "phone", src: L + "veli-ana.webp", alt: "Veli portalı telefonda: iki çocuk, sıradaki ders, okul çıkışı, devam ve ödev. Örnek veri.", time: "08.15" },
             items: [
               { term: "Ana sayfa", text: "Çocuğunun bugünkü dersleri, devamı, ödevi, son sınavı ve okunmamış mesajı açılışta görünür." },
               { term: "Duyurular ve etkinlikler", text: "Kurumun duyurularını okur; gezi ya da gösteriye katılıp katılmayacağını portaldan bildirir." },
@@ -564,7 +565,7 @@ export const addons: Addon[] = [
           },
           {
             title: "Öğretmenle iletişim ve çıkış",
-            shot: { kind: "phone", src: L + "veli-mesaj-kit.webp", alt: "Veli portalı telefonda: çocuğun öğretmenleri ve öğretmenden gelen okunmamış mesaj. Örnek veri.", time: "22.20" },
+            shot: { kind: "phone", src: L + "veli-mesaj-kit.webp", alt: "Veli portalı telefonda: çocuğun öğretmenleri ve öğretmenden gelen okunmamış mesaj. Örnek veri.", time: "08.15" },
             items: [
               { term: "Mesajlar", text: "Çocuğunun öğretmenlerinden birine dokunup yazar; yazışma öğrenciye bağlı kalır." },
               { term: "Geliyorum / Geldim", text: "Çıkışta yola çıktığını ve kapıya vardığını bildirir; sınıf öğretmeni ve görevli çocuğu hazırlar." },
@@ -606,7 +607,7 @@ export const addons: Addon[] = [
           },
           {
             title: "Sayfam ve öteki roller",
-            shot: { kind: "phone", src: L + "ogretmen-sayfam.webp", alt: "Öğretmen portalında Sayfam: alacağı tutar, ayın hakedişi ve çalıştığı günler ders ders. Örnek veri.", time: "08.20" },
+            shot: { kind: "phone", src: L + "ogretmen-sayfam.webp", alt: "Öğretmen portalında Sayfam: alacağı tutar, ayın hakedişi ve çalıştığı günler. Örnek veri.", time: "08.20" },
             items: [
               { term: "Sayfam", text: "Ücretini, ayın hakedişini, çalıştığı günleri ve izin hakkını görür; izni buradan ister." },
               { term: "Görevlerim ve taleplerim", text: "Kendisine verilen işleri görür; talebini buradan iletir ve sonucunu izler." },

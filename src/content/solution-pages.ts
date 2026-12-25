@@ -54,8 +54,8 @@ export const solutionPages: SolutionPageContent[] = [
       desk: shots.schoolOverview,
       phone: shots.parentHome,
       chips: [
-        { icon: "clip", tone: "egitim", title: "Yoklama alındı", text: "Papatya 3-C · 12 öğrenci" },
-        { icon: "door", tone: "egitim", title: "Okul çıkışı 15.40", text: "Veli geliyor" },
+        { icon: "clip", tone: "egitim", title: "Yoklama alındı", text: "Papatya 3-C · 5 öğrenci" },
+        { icon: "door", tone: "egitim", title: "Okul çıkışı", text: "Veli geliyor" },
       ],
     },
     roles: {

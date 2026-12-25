@@ -56,7 +56,7 @@ export default function HomePage() {
         desk={shots.officeHome}
         phone={shots.parentHome}
         chips={[
-          { icon: "clip", tone: "egitim", title: "Yoklama alındı", text: "Papatya 3-C · 12 öğrenci" },
+          { icon: "clip", tone: "egitim", title: "Yoklama alındı", text: "Papatya 3-C · 5 öğrenci" },
           { icon: "task", tone: "ofis", title: "Onay bekliyor", text: "Masraf talebi" },
         ]}
       />

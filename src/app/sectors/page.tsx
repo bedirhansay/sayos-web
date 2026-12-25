@@ -5,6 +5,7 @@ import { CasePanel, CaseRow, type CaseTone } from "@/components/CaseRow";
 import { CtaBand } from "@/components/CtaBand";
 import { PageHero } from "@/components/PageHero";
 import { SectionJumps } from "@/components/SectionJumps";
+import { still } from "@/content/media";
 import { sectorBySlug } from "@/content/sectors";
 import { pageMetadata } from "@/lib/seo";
 
@@ -48,8 +49,8 @@ const groups: {
     title: "Okul, kreş ve kurs",
     lead: "Öğrencisi ve velisi olan kurumlar: kim geldi, kimin taksidi gecikti, veli neyi görüyor?",
     tone: "pine",
-    screen: { src: "/media/egitim-modul/lila/yonetici-yoklama-kit.webp", alt: "Sayos Eğitim: sınıfın yoklaması, ders ders. Örnek veri.", width: 2400, height: 1500 },
-    phone: { src: "/media/egitim-modul/lila/veli-ana.webp", alt: "Telefonda veli portalı: çocuğun günü." },
+    screen: { src: still("/media/egitim-modul/lila/yonetici-yoklama-kit.webp"), alt: "Sayos Eğitim: sınıfın yoklaması, ders ders. Örnek veri.", width: 2400, height: 1500 },
+    phone: { src: still("/media/egitim-modul/lila/veli-ana.webp"), alt: "Telefonda veli portalı: çocuğun günü." },
     slugs: ["education-and-courses", "nursery-and-preschool", "tutoring-and-study-centers", "language-art-and-sports-courses"],
   },
   {

@@ -1,10 +1,12 @@
 import type { SyShot } from "@/components/site/parts";
 
+import { still } from "./media";
+
 /**
  * The stills of the new design (public/media/site). Sample data: the demo office and the Lila Bahçe school cast.
- * Re-shot stills replace the files under the same names.
+ * Re-shot stills replace the files under the same names; bump STILLS in ./media then.
  */
-const at = (file: string) => `/media/site/${file}.webp`;
+const at = (file: string) => still(`/media/site/${file}.webp`);
 
 export const shots = {
   officeHome: { src: at("ofis-ana-sayfa"), alt: "Sayos Ofis ana sayfası: bugünün görevleri, bekleyen onaylar ve tahsilat özeti. Örnek veri." },

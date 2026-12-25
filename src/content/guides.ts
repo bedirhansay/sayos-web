@@ -1,3 +1,5 @@
+import { still } from "./media";
+
 /**
  * Guides: plain answers to the questions an office asks before choosing software. The first paragraph answers the
  * question in a sentence or two (search and AI answers quote it). Sayos claims follow src/content/features.ts and
@@ -301,7 +303,7 @@ export const guides: Guide[] = [
           "İlaç isteğini yazılı ve veli onaylı alın; verildiğinde saatiyle kaydedin.",
           "Duyuruyu tek yerden yapın; veli eski duyuruları da orada bulsun.",
         ],
-        screen: { src: "/media/egitim-modul/lila/yonetici-yemek-kit.webp", alt: "Sayos Eğitim: haftanın yemek listesi; öğünler ve içerdiği alerjenler. Örnek veri." },
+        screen: { src: still("/media/egitim-modul/lila/yonetici-yemek-kit.webp"), alt: "Sayos Eğitim: haftanın yemek listesi; öğünler ve içerdiği alerjenler. Örnek veri." },
       },
       {
         heading: "Sayos’ta nasıl işler?",
@@ -309,7 +311,7 @@ export const guides: Guide[] = [
           "Sayos Eğitim’de öğretmen günlük karneyi telefondan doldurup gönderir; veli çocuğunun gününü veli portalında görür. Yemek listesi öğün öğün, alerjenleriyle girilir; bir yemek bir çocuğun kayıtlı alerjisine dokunursa sınıf öğretmeni ve yönetici uyarılır.",
           "Veli ilacı, dozu ve saatiyle portaldan ister, onayını verir. Saati gelen ilaç öğretmenin listesine düşer; öğretmen Verildi ya da Verilemedi der, veli bunu saatiyle görür. Çıkışta teslim ve sınıf paylaşımları da aynı portaldadır.",
         ],
-        screen: { src: "/media/egitim-modul/lila/yonetici-ilac-kit.webp", alt: "Sayos Eğitim: ilaç takibi; saati gelen ilaçlar ve verilen doz. Örnek veri." },
+        screen: { src: still("/media/egitim-modul/lila/yonetici-ilac-kit.webp"), alt: "Sayos Eğitim: ilaç takibi; saati gelen ilaçlar ve verilen doz. Örnek veri." },
       },
     ],
     faq: [
@@ -360,7 +362,7 @@ export const guides: Guide[] = [
           "Sayos Eğitim’de sınıfın ders programı bir kez girilir. Öğretmen telefondan dersini açar; herkes Geldi gelir, yalnız gelmeyene dokunur. Veli, çocuğunun hangi derse gelmediğini veli portalında görür.",
           "Yönetici bütün sınıfların yoklamasını ders ders görür; öğrencinin kartında devam durumu, son sınavı, ödevleri ve ödemesi yan yanadır.",
         ],
-        screen: { src: "/media/egitim-modul/lila/yonetici-yoklama-kit.webp", alt: "Sayos Eğitim: sınıfın yoklaması, ders ders. Örnek veri." },
+        screen: { src: still("/media/egitim-modul/lila/yonetici-yoklama-kit.webp"), alt: "Sayos Eğitim: sınıfın yoklaması, ders ders. Örnek veri." },
       },
     ],
     faq: [

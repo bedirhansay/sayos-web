@@ -12,6 +12,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { SectionJumps } from "@/components/SectionJumps";
 import { addons } from "@/content/addons";
 import { guideBySlug } from "@/content/guides";
+import { still } from "@/content/media";
 import { EGITIM_SECTORS, sectorBySlug, sectors } from "@/content/sectors";
 import { egitimOg, faqLd, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -32,11 +33,11 @@ const shots: Record<string, { src: string; alt: string; label: string; phone?: s
   fleet: { src: "/media/cozumler/filo.webp", alt: "Sayos’ta araç ve sefer kârlılığı. Örnek veri.", label: "araçlar" },
   project: { src: "/screens/project.webp", alt: "Sayos proje detayı: ilerleme, bütçe, ekip ve görevler. Örnek veri.", label: "proje", width: 2000, height: 1250 },
   // Shot in the live test firm (Lila Bahçe Okulları), aubergine like every Eğitim page.
-  education: { src: "/media/egitim-modul/lila/yonetici-ogrenci-kit.webp", alt: "Sayos Eğitim: öğrenci kartı; sınıf, sağlık notu, veliler ve portal durumu, devam, son sınav, ödevler, ödeme ve bu haftanın programı. Örnek veri.", label: "öğrenci kartı", phone: "/media/egitim-modul/lila/veli-ana.webp", phoneAlt: "Veli portalı telefonda: iki çocuk, günün dersleri, devam, ödev, son sınav ve mesajlar. Örnek veri.", phoneTime: "08.15", width: 2400, height: 1500 },
+  education: { src: still("/media/egitim-modul/lila/yonetici-ogrenci-kit.webp"), alt: "Sayos Eğitim: öğrenci kartı; sınıf, sağlık notu, veliler ve portal durumu, devam, son sınav, ödevler, ödeme ve bu haftanın programı. Örnek veri.", label: "öğrenci kartı", phone: still("/media/egitim-modul/lila/veli-ana.webp"), phoneAlt: "Veli portalı telefonda: iki çocuk, sıradaki ders, okul çıkışı, devam ve ödev. Örnek veri.", phoneTime: "08.15", width: 2400, height: 1500 },
   // Kit (Lila Bahçe Okulları, sample data), 2026-12-19.
-  nursery: { src: "/media/egitim-modul/lila/yonetici-ilac-kit.webp", alt: "Sayos Eğitim: ilaç takibi; veliden gelen istekler saatiyle, verilen doz kimin verdiğiyle. Örnek veri.", label: "ilaç takibi", height: 1500 },
-  attendance: { src: "/media/egitim-modul/lila/yonetici-yoklama-kit.webp", alt: "Sayos Eğitim: sınıfın yoklaması, ders ders. Örnek veri.", label: "yoklama", height: 1500 },
-  courseFees: { src: "/media/egitim-modul/lila/yonetici-ucret.webp", alt: "Sayos’ta eğitmen ücret türleri: ders saati, etüt ve özel ders ücretleri. Örnek veri.", label: "ücret türleri", height: 1500 },
+  nursery: { src: still("/media/egitim-modul/lila/yonetici-ilac-kit.webp"), alt: "Sayos Eğitim: ilaç takibi; veliden gelen istekler saatiyle, verilen doz kimin verdiğiyle. Örnek veri.", label: "ilaç takibi", height: 1500 },
+  attendance: { src: still("/media/egitim-modul/lila/yonetici-yoklama-kit.webp"), alt: "Sayos Eğitim: sınıfın yoklaması, ders ders. Örnek veri.", label: "yoklama", height: 1500 },
+  courseFees: { src: still("/media/egitim-modul/lila/yonetici-ucret.webp"), alt: "Sayos’ta eğitmen ücret türleri: grup dersi, birebir ders, etüt nöbeti ve kurs dersi ücretleri. Örnek veri.", label: "ücret türleri", height: 1500 },
   contracts: { src: "/screens/contracts.webp", alt: "Sayos sözleşmeler listesi: bitiş tarihi ve kalan süre. Örnek veri.", label: "sözleşmeler", width: 2000, height: 1250 },
 };
 
