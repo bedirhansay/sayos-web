@@ -206,7 +206,7 @@ const News = ({ c }: { c?: string }) => (
       Personel duyuruları
     </h5>
     <b className="s13">Yılbaşı çalışma saatleri</b>
-    <small>Müge Arslan, 24 Ara, 6 kişi okudu</small>
+    <small>Nilay Soylu, 24 Ara, 6 kişi okudu</small>
   </div>
 );
 const Talks = ({ c }: { c?: string }) => (
@@ -375,7 +375,7 @@ export function CustomerDesk() {
             <span className="cta line">Satış ekle</span>
             <div className="bal kvs">
               <div className="kv">
-                Sorumlu<b>Müge Arslan</b>
+                Sorumlu<b>Nilay Soylu</b>
               </div>
               <div className="kv fx" data-m="portal">
                 Portal<b className="up">Davet kabul edildi</b>
@@ -458,7 +458,7 @@ const PhoneFrame = ({ title, on, back, children }: { title: string; on: "home" |
       {title}
       <span>
         <LineIcon name="bell" />
-        <b>MA</b>
+        <b>NS</b>
       </span>
     </div>
     <div className="oh" data-scroll tabIndex={0} role="group" aria-label={title}>
@@ -468,9 +468,9 @@ const PhoneFrame = ({ title, on, back, children }: { title: string; on: "home" |
       <div className="back" data-act="home" />
       <div className="panel">
         <div className="who">
-          <span className="av">MA</span>
+          <span className="av">NS</span>
           <div>
-            <b>Müge Arslan</b>İşletme sahibi
+            <b>Nilay Soylu</b>İşletme sahibi
           </div>
         </div>
         <div className="pages">

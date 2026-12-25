@@ -54,7 +54,7 @@ export const TopBar = ({ children }: { children: ReactNode }) => (
     <LineIcon name="circle-help" />
     <LineIcon name="bell" />
     <span className="me">
-      <b>MA</b>Müge Arslan
+      <b>NS</b>Nilay Soylu
     </span>
   </div>
 );
