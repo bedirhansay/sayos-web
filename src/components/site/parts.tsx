@@ -195,72 +195,6 @@ export function SySection({ tone, id, children }: { tone?: SyTone; id?: string; 
   );
 }
 
-/* The roles diagram: one pill, three lines down to three cards; a light runs along each line (SVG <animate>). */
-const HUB = { w: 1120, h: 64, m: 30, r: 14, xs: [180, 560, 940] };
-const hubPaths = (() => {
-  const { h, m, r, xs } = HUB;
-  const c = xs[1];
-  return {
-    left: `M${c} 0 V${m - r} Q${c} ${m} ${c - r} ${m} H${xs[0] + r} Q${xs[0]} ${m} ${xs[0]} ${m + r} V${h}`,
-    mid: `M${c} 0 V${h}`,
-    right: `M${c} 0 V${m - r} Q${c} ${m} ${c + r} ${m} H${xs[2] - r} Q${xs[2]} ${m} ${xs[2]} ${m + r} V${h}`,
-  };
-})();
-function Beam({ d, len, begin }: { d: string; len: number; begin: string }) {
-  return (
-    <path
-      className="sy-beam"
-      d={d}
-      pathLength={100}
-      stroke="var(--sy-acc)"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeDasharray={`${len} ${100 - len}`}
-      strokeDashoffset={len}
-      opacity="0"
-      vectorEffect="non-scaling-stroke"
-    >
-      <animate attributeName="stroke-dashoffset" values={`${len};-100;-100`} keyTimes="0;0.8;1" dur="3.2s" begin={begin} repeatCount="indefinite" />
-      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.08;0.68;0.8;1" dur="3.2s" begin={begin} repeatCount="indefinite" />
-    </path>
-  );
-}
-export type SyRole = { icon: SyIconName; title: string; text: string };
-export function SyRoles({ pill, roles }: { pill: string; roles: [SyRole, SyRole, SyRole] }) {
-  return (
-    <div className="sy-hub">
-      <div className="sy-hub-top">
-        <div className="sy-hub-pill">
-          <SyIcon name="shield" size={18} />
-          {pill}
-        </div>
-        <div className="sy-hub-lines" aria-hidden="true">
-          <svg viewBox={`0 0 ${HUB.w} ${HUB.h}`} preserveAspectRatio="none" fill="none">
-            {[hubPaths.left, hubPaths.mid, hubPaths.right].map((d) => (
-              <path key={d} d={d} stroke="var(--sy-line)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
-            ))}
-            <Beam d={hubPaths.left} len={9} begin="0s" />
-            <Beam d={hubPaths.mid} len={34} begin="0.2s" />
-            <Beam d={hubPaths.right} len={9} begin="0s" />
-          </svg>
-          {HUB.xs.map((x) => (
-            <i key={x} style={{ left: `${(x / HUB.w) * 100}%` }} />
-          ))}
-        </div>
-      </div>
-      <div className="sy-hub-nodes">
-        {roles.map((r) => (
-          <div key={r.title} className="sy-node">
-            <SyBadge name={r.icon} />
-            <b>{r.title}</b>
-            <span>{r.text}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 /** A feature row: eyebrow, title, a paragraph and ticked points beside its picture (`flip` puts the picture first). */
 export function SyRow({
   tone,
@@ -332,27 +266,7 @@ export function SyDay({ moments }: { moments: SyMoment[] }) {
   );
 }
 
-export type SyModule = { icon: SyIconName; title: string; text: string };
-/** The module tiles; their switches turn on one after another. */
-export function SyModules({ modules }: { modules: SyModule[] }) {
-  return (
-    <div className="sy-mods">
-      {modules.map((m, i) => (
-        <div key={m.title} className="sy-tile sy-lift" style={{ "--sy-d": `${(i * 0.35).toFixed(2)}s` } as CSSProperties}>
-          <SyBadge name={m.icon} />
-          <div>
-            <b>{m.title}</b>
-            <span>{m.text}</span>
-          </div>
-          <span className="sy-sw" aria-hidden="true">
-            <i />
-          </span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
+export type SyPoint = { icon: SyIconName; title: string; text: string };
 /** The dark green band: heading and a link, three points, then the desktop screen with a phone beside it. */
 export function SyBand({
   eyebrow,
@@ -367,7 +281,7 @@ export function SyBand({
   title: string;
   text: string;
   action?: SyAction;
-  points: SyModule[];
+  points: SyPoint[];
   desk: SyShot;
   phone?: SyShot;
 }) {

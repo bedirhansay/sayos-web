@@ -1,6 +1,7 @@
 import type { SolutionPageContent } from "@/content/solution-pages";
 import { site } from "@/lib/site";
 
+import { SyModuleDemo, SyRoleStory } from "./live";
 import {
   SyBrowser,
   SyClosing,
@@ -8,10 +9,8 @@ import {
   SyFaq,
   SyHead,
   SyHero,
-  SyModules,
   SyPage,
   SyPipeline,
-  SyRoles,
   SyRow,
   SySection,
   SyStage,
@@ -32,7 +31,7 @@ export function SolutionView({ page }: { page: SolutionPageContent }) {
 
       <SySection>
         <SyHead center eyebrow={page.roles.eyebrow} title={page.roles.title} text={page.roles.text} />
-        <SyRoles pill={page.roles.pill} roles={page.roles.items} />
+        <SyRoleStory tone={page.tone} />
       </SySection>
 
       {page.rows.map((row, i) => (
@@ -54,7 +53,7 @@ export function SolutionView({ page }: { page: SolutionPageContent }) {
 
       <SySection>
         <SyHead center eyebrow="Modüller" title={page.modules.title} text={page.modules.text} />
-        <SyModules modules={page.modules.items} />
+        <SyModuleDemo show={page.tone} />
       </SySection>
 
       <SySection>

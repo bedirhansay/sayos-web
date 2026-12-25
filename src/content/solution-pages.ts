@@ -1,4 +1,4 @@
-import type { SyChip, SyModule, SyMoment, SyRole, SyShot, SyStep, SyTone } from "@/components/site/parts";
+import type { SyChip, SyMoment, SyShot, SyStep, SyTone } from "@/components/site/parts";
 import { stepSamples, type SyStepSample } from "./site-samples";
 
 import { addonBySlug } from "./addons";
@@ -25,10 +25,10 @@ export type SolutionPageContent = {
   slug: string;
   tone: SyTone;
   hero: { pill: string; title: string; lead: string; desk: SyShot; phone: SyShot; chips: [SyChip, SyChip] };
-  roles: { eyebrow: string; title: string; text: string; pill: string; items: [SyRole, SyRole, SyRole] };
+  roles: { eyebrow: string; title: string; text: string };
   rows: SolutionRow[];
   day: { eyebrow: string; title: string; text: string; moments: SyMoment[] };
-  modules: { title: string; text: string; items: SyModule[] };
+  modules: { title: string; text: string };
   steps: { text: string; items: [SyStep, SyStep, SyStep]; sample: SyStepSample };
   faq: { q: string; a: string }[];
   closing: { title: string; text: string };
@@ -60,14 +60,8 @@ export const solutionPages: SolutionPageContent[] = [
     },
     roles: {
       eyebrow: "Sayos Eğitim",
-      title: "Üç rol, tek sistem.",
-      text: "Yönetici, öğretmen ve veli aynı kaydı görür; herkes yalnız kendi yetkisi kadarını.",
-      pill: "Tek kayıt, tek yetki düzeni",
-      items: [
-        { icon: "chart", title: "Yönetici", text: "Kayıt, sınıf, aidat ve raporları bilgisayardan yönetir. Kimin neyi göreceğini belirler." },
-        { icon: "clip", title: "Öğretmen", text: "Yoklamayı, günlük karneyi, ödevi ve notu telefonundan girer." },
-        { icon: "users", title: "Veli", text: "Çocuğunun gününü, ödemelerini ve okulun duyurularını telefonundan takip eder." },
-      ],
+      title: "Üç rol, tek kayıt.",
+      text: "Biri işaretler, diğerleri anında görür. Herkes yalnız kendi yetkisi kadarını.",
     },
     rows: [
       {
@@ -129,21 +123,7 @@ export const solutionPages: SolutionPageContent[] = [
     },
     modules: {
       title: "İhtiyacınız olanı açın.",
-      text: "Her modül tek tek açılıp kapanır. Kullanmadığınız, ekranda yer tutmaz.",
-      items: [
-        { icon: "clip", title: "Yoklama", text: "Ders ders, sınıf sınıf" },
-        { icon: "book", title: "Günlük karne", text: "Yemek, uyku, etkinlik" },
-        { icon: "img", title: "Anılar", text: "Fotoğraf izniyle paylaşım" },
-        { icon: "chat", title: "Mesajlar", text: "Veli ve öğretmen yazışması" },
-        { icon: "task", title: "Ödev", text: "Verme ve kontrol" },
-        { icon: "chart", title: "Sınav ve karne", text: "Sonuç, ortalama, dönem karnesi" },
-        { icon: "cal", title: "Etkinlik ve takvim", text: "Katılım yanıtı" },
-        { icon: "fork", title: "Yemek menüsü", text: "Alerjen uyarısıyla" },
-        { icon: "pill", title: "İlaç takibi", text: "İstek ve verildi kaydı" },
-        { icon: "door", title: "Öğrenci teslim", text: "Kapıda kim bekliyor" },
-        { icon: "card", title: "Aidat ve taksit", text: "Plan, tahsilat, dekont" },
-        { icon: "bell", title: "Duyuru ve anket", text: "Okul sorar, veli yanıtlar" },
-      ],
+      text: "Modülleri açıp kapatın, ekranlar karşınızda değişsin. Kullanmadığınız modül hiçbir ekranda yer tutmaz.",
     },
     steps: {
       text: "Kurulum yok; Sayos tarayıcıda çalışır, telefonda ana ekrana eklenir.",
@@ -175,12 +155,6 @@ export const solutionPages: SolutionPageContent[] = [
       eyebrow: "Sayos Ofis",
       title: "Bütün ekip içeride.",
       text: "Sayos yalnız yöneticinin değil, bütün ekibin aracı. Herkes kendi işini kendi ekranından yürütür.",
-      pill: "Tek kayıt, tek yetki düzeni",
-      items: [
-        { icon: "chart", title: "Yönetici", text: "Kim kaç iş bitirdi, nerede gecikme var, hangi onay kimde bekliyor: raporlardan görür, onayı tek listeden verir." },
-        { icon: "task", title: "Ekip", text: "Görevini kendi ekranından yürütür; izin, avans ve masraf talebini telefondan gönderir." },
-        { icon: "card", title: "Muhasebe", text: "Cari bakiyeleri, tahsilat ve ödeme planlarını, kasa ve bankayı izler." },
-      ],
     },
     rows: [
       {
@@ -231,21 +205,7 @@ export const solutionPages: SolutionPageContent[] = [
     },
     modules: {
       title: "İhtiyacınız olanı açın.",
-      text: "Her modül tek tek açılıp kapanır. Kullanmadığınız, ekranda yer tutmaz.",
-      items: [
-        { icon: "task", title: "Görevler", text: "Kişiye ya da takıma" },
-        { icon: "cal", title: "Takvim", text: "Ekip aynı panoda" },
-        { icon: "users", title: "Personel ve izin", text: "İzin talebi telefondan" },
-        { icon: "clip", title: "Puantaj", text: "Giriş-çıkış ve yevmiye" },
-        { icon: "shield", title: "Talepler ve onaylar", text: "Avans, masraf, satın alma" },
-        { icon: "bag", title: "Projeler", text: "İlerleme, bütçe, geçmiş" },
-        { icon: "book", title: "Belgeler ve sözleşmeler", text: "Sözleşme ne zaman bitiyor" },
-        { icon: "card", title: "Tahsilat planları", text: "Taksit, kira, aidat" },
-        { icon: "door", title: "Kasa ve banka", text: "Para hangi hesapta" },
-        { icon: "chat", title: "Teklif", text: "Kendi antetinizle" },
-        { icon: "chart", title: "Raporlar", text: "Alacak, nakit, müşavir paketi" },
-        { icon: "bell", title: "Duyurular", text: "Ekibe tek yerden" },
-      ],
+      text: "Modülleri açıp kapatın, ekranlar karşınızda değişsin. Kullanmadığınız modül hiçbir ekranda yer tutmaz.",
     },
     steps: {
       text: "Kurulum yok; Sayos tarayıcıda çalışır, telefonda ana ekrana eklenir.",
@@ -277,12 +237,6 @@ export const solutionPages: SolutionPageContent[] = [
       eyebrow: "Sayos CRM",
       title: "Müşteri bilgisi bir kişinin aklında kalmaz.",
       text: "Görüşmeyi kim yaptıysa müşteri kartına yazar. Ertesi gün telefonu başka biri açsa da konu kaldığı yerden devam eder.",
-      pill: "Tek müşteri kartı, ortak kayıt",
-      items: [
-        { icon: "chat", title: "Görüşen", text: "Görüşmeyi kişisi ve notuyla müşteri kartına yazar, takip gününü seçer." },
-        { icon: "users", title: "Ekip", text: "Kim bakarsa baksın aynı bilgiyi görür: iletişim bilgileri, kişiler, notlar ve görüşme geçmişi." },
-        { icon: "chart", title: "Yönetici", text: "Kimle en son ne konuşuldu, sırada ne var: Ana Sayfa’daki Son görüşmeler listesinde görür." },
-      ],
     },
     rows: [
       {
@@ -332,17 +286,7 @@ export const solutionPages: SolutionPageContent[] = [
     },
     modules: {
       title: "İhtiyacınız olanı açın.",
-      text: "Her modül tek tek açılıp kapanır. Kullanmadığınız, ekranda yer tutmaz.",
-      items: [
-        { icon: "users", title: "Müşteri kartı", text: "Kişiler, notlar, geçmiş" },
-        { icon: "chat", title: "Görüşmeler", text: "Kişisi ve notuyla" },
-        { icon: "cal", title: "Takip günü", text: "Günü gelen önünüzde" },
-        { icon: "chart", title: "Satış fırsatları", text: "Aşama aşama" },
-        { icon: "clip", title: "Teklif", text: "Kendi antetinizle" },
-        { icon: "bell", title: "Randevu", text: "Boş saatten verilir" },
-        { icon: "book", title: "E-posta", text: "Müşterinin kartında, ek hizmet" },
-        { icon: "door", title: "Müşteri portalı", text: "Ekstresini kendisi görür" },
-      ],
+      text: "Modülleri açıp kapatın, ekranlar karşınızda değişsin. Kullanmadığınız modül hiçbir ekranda yer tutmaz.",
     },
     steps: {
       text: "Kurulum yok; Sayos tarayıcıda çalışır, telefonda ana ekrana eklenir.",

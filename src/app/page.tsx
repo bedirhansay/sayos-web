@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { JsonLd } from "@/components/JsonLd";
+import { SyModuleDemo, SyRoleStory } from "@/components/site/live";
 import {
   SyBand,
   SyBrowser,
@@ -9,10 +10,8 @@ import {
   SyFaq,
   SyHead,
   SyHero,
-  SyModules,
   SyPage,
   SyPipeline,
-  SyRoles,
   SyRow,
   SySection,
   SySolutionCards,
@@ -94,17 +93,10 @@ export default function HomePage() {
         <SyHead
           center
           eyebrow="Sayos Eğitim"
-          title="Üç rol, tek sistem."
-          text="Yönetici, öğretmen ve veli aynı kaydı görür; herkes yalnız kendi yetkisi kadarını."
+          title="Üç rol, tek kayıt."
+          text="Biri işaretler, diğerleri anında görür. Herkes yalnız kendi yetkisi kadarını."
         />
-        <SyRoles
-          pill="Tek kayıt, tek yetki düzeni"
-          roles={[
-            { icon: "chart", title: "Yönetici", text: "Kayıt, sınıf, aidat ve raporları bilgisayardan yönetir. Kimin neyi göreceğini belirler." },
-            { icon: "clip", title: "Öğretmen", text: "Yoklamayı, günlük karneyi, ödevi ve notu telefonundan girer." },
-            { icon: "users", title: "Veli", text: "Çocuğunun gününü, ödemelerini ve okulun duyurularını telefonundan takip eder." },
-          ]}
-        />
+        <SyRoleStory tone="egitim" />
       </SySection>
 
       <SyRow
@@ -168,24 +160,9 @@ export default function HomePage() {
           center
           eyebrow="Modüller"
           title="İhtiyacınız olanı açın."
-          text="Her modül tek tek açılıp kapanır. Kullanmadığınız, ekranda yer tutmaz."
+          text="Kreş, okul, kurs ya da ofis: kendinize yakın olanı seçin, modülleri açıp kapatın. Kullanmadığınız modül hiçbir ekranda yer tutmaz."
         />
-        <SyModules
-          modules={[
-            { icon: "clip", title: "Yoklama", text: "Ders ders, sınıf sınıf" },
-            { icon: "book", title: "Günlük karne", text: "Yemek, uyku, etkinlik" },
-            { icon: "img", title: "Anılar", text: "Fotoğraf izniyle paylaşım" },
-            { icon: "chat", title: "Mesajlar", text: "Veli ve öğretmen yazışması" },
-            { icon: "task", title: "Ödev", text: "Verme ve kontrol" },
-            { icon: "chart", title: "Sınav ve karne", text: "Sonuç, ortalama, dönem karnesi" },
-            { icon: "cal", title: "Etkinlik ve takvim", text: "Katılım yanıtı" },
-            { icon: "fork", title: "Yemek menüsü", text: "Alerjen uyarısıyla" },
-            { icon: "pill", title: "İlaç takibi", text: "İstek ve verildi kaydı" },
-            { icon: "door", title: "Öğrenci teslim", text: "Kapıda kim bekliyor" },
-            { icon: "card", title: "Aidat ve taksit", text: "Plan, tahsilat, dekont" },
-            { icon: "bell", title: "Duyuru ve anket", text: "Okul sorar, veli yanıtlar" },
-          ]}
-        />
+        <SyModuleDemo show="all" />
       </SySection>
 
       <SyBand
