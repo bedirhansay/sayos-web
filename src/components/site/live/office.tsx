@@ -3,6 +3,8 @@ import type { CSSProperties, ReactNode } from "react";
 
 import logo from "@/assets/brand/sayos-lockup.svg";
 
+import { FLEET_NAME } from "@/content/module-names";
+
 import { LineIcon, type LineIconName } from "./app-icons";
 import { Nav, Panel, TopBar } from "./school";
 
@@ -19,13 +21,13 @@ const Side = ({ on }: { on: "home" | "customers" }) => (
     <Nav icon="mail" m="eposta">
       E-posta
     </Nav>
-    <div className="fx" data-m="gorev takvim duyuru belge sozlesme">
+    <div className="fx" data-m="gorev takvim duyuru belge sozlesme demirbas">
       <p>GÜNLÜK</p>
     </div>
     <Nav icon="list-todo" m="gorev takvim duyuru">
       İşler
     </Nav>
-    <Nav icon="folder-open" m="belge sozlesme">
+    <Nav icon="folder-open" m="belge sozlesme demirbas">
       Ofis
     </Nav>
     <p>KAYITLAR</p>
@@ -37,12 +39,25 @@ const Side = ({ on }: { on: "home" | "customers" }) => (
       Personel
     </Nav>
     <Nav icon="chart-column">Raporlar</Nav>
-    <div className="fx" data-m="portal teklif randevu stok">
+    <div className="sub">
+      <Nav icon="chart-column-stacked" m="rapor">
+        Gelir / gider
+      </Nav>
+      <Nav icon="file-down" m="aktar">
+        Mali müşavir paketi
+      </Nav>
+    </div>
+    <div className="fx" data-m="portal teklif randevu stok belgekutusu arac">
       <p>MODÜLLER</p>
     </div>
     <Nav icon="door-open" m="portal">
       Portal
     </Nav>
+    <div className="sub">
+      <Nav icon="clipboard-list" m="anket">
+        Anketler
+      </Nav>
+    </div>
     <Nav icon="receipt-text" m="teklif">
       Teklifler
     </Nav>
@@ -51,6 +66,12 @@ const Side = ({ on }: { on: "home" | "customers" }) => (
     </Nav>
     <Nav icon="package" m="stok">
       Stok
+    </Nav>
+    <Nav icon="scan-text" m="belgekutusu">
+      Belge kutusu
+    </Nav>
+    <Nav icon="truck" m="arac">
+      {FLEET_NAME}
     </Nav>
   </div>
 );
@@ -95,46 +116,46 @@ const Kpi = ({ name, value, diff, before, down }: { name: string; value: string;
 const Focus = ({ phone }: { phone?: boolean }) => {
   const mark = (k: string) => (phone ? k : undefined);
   return (
-    <Panel icon="target" title="Odak" link="Tümü" m="talep tahsilat gorev belge sozlesme">
+    <Panel icon="target" title="Odak" link="Tümü" m="talep ozet+tahsilat ozet+gorev ozet+belge ozet+sozlesme">
       <Item m="talep" c={mark("talep")} face="AŞ" title="Ahmet Şahin, avans talebi" sub="Fuar yolculuğu, ₺7.500,00">
         <Do full>Onayla</Do>
       </Item>
-      <Item m="tahsilat" c={mark("tahsilat")} icon="receipt-text" title="Toros Enerji, 2. taksit" sub="₺12.000,00, 11 gün gecikti">
+      <Item m="ozet+tahsilat" c={mark("tahsilat")} icon="receipt-text" title="Toros Enerji, 2. taksit" sub="₺12.000,00, 11 gün gecikti">
         <Do>Tahsil et</Do>
       </Item>
-      <Item m="gorev" c={mark("gorev")} icon="list-todo" title="Yeni ofis internet bağlantısı" sub="Yüksek öncelik, 2 gün gecikti">
+      <Item m="ozet+gorev" c={mark("gorev")} icon="list-todo" title="Yeni ofis internet bağlantısı" sub="Yüksek öncelik, 2 gün gecikti">
         <Do>Aç</Do>
       </Item>
-      <Item m="belge" c={mark("belge")} icon="file-text" title="İSG eğitim sertifikası" sub="Ali Yılmaz, geçerliliği doldu">
+      <Item m="ozet+belge" c={mark("belge")} icon="file-text" title="İSG eğitim sertifikası" sub="Ali Yılmaz, geçerliliği doldu">
         <Do>İncele</Do>
       </Item>
-      <Item m="sozlesme" c={mark("sozlesme")} icon="file-text" title="Ofis kira sözleşmesi" sub="30 gün içinde bitiyor">
+      <Item m="ozet+sozlesme" c={mark("sozlesme")} icon="file-text" title="Ofis kira sözleşmesi" sub="30 gün içinde bitiyor">
         <Do>İncele</Do>
       </Item>
     </Panel>
   );
 };
 const Week = ({ c }: { c?: string }) => (
-  <div className="pn fx" data-m="takvim" data-c={c}>
+  <div className="pn fx" data-m="ozet" data-c={c}>
     <h5>
       <span style={{ background: "#f0ebfe", color: "#6938ef" }}>
         <LineIcon name="calendar-days" />
       </span>
       Bu hafta
-      <em>Takvim</em>
+      <em data-m="takvim">Takvim</em>
     </h5>
     <div className="week">
       {[
-        ["Pzt", "21", "Bütçe toplantısı", "#0e4f48"],
-        ["Sal", "22", "Ofisnet ödemesi", "#f79009"],
+        ["Pzt", "21", "Bütçe toplantısı", "#0e4f48", "toplanti"],
+        ["Sal", "22", "Ofisnet ödemesi", "#f79009", "tahsilat"],
         ["Çar", "23", "", ""],
-        ["Per", "24", "Saha ziyareti", "#0e4f48"],
-        ["Cum", "25", "Toros görüşmesi", "#6938ef"],
-      ].map(([day, n, text, color]) => (
+        ["Per", "24", "Saha ziyareti", "#0e4f48", "takvim"],
+        ["Cum", "25", "Toros görüşmesi", "#6938ef", "takvim"],
+      ].map(([day, n, text, color, m]) => (
         <div key={n} className={n === "25" ? "now" : undefined}>
           {day}
           <b>{n}</b>
-          {text && <span style={{ "--c": color } as CSSProperties}>{text}</span>}
+          {text && <span data-m={m} style={{ "--c": color } as CSSProperties}>{text}</span>}
         </div>
       ))}
     </div>
@@ -160,6 +181,11 @@ const Team = ({ c }: { c?: string }) => (
       </div>
     </div>
   </div>
+);
+const Fleet = ({ c }: { c?: string }) => (
+  <Panel icon="truck" title={FLEET_NAME} link="Tümü" m="arac" c={c} bg="#fff3e6" fg="#c4530a">
+    <Item icon="truck" title="34 ABC 12" sub="Muayene 12 Ocak" />
+  </Panel>
 );
 const Safe = ({ c }: { c?: string }) => (
   <div className="pn fx" data-m="kasa" data-c={c}>
@@ -257,6 +283,7 @@ export function OfficeDesk() {
               </Item>
             </Panel>
             <Safe />
+            <Fleet />
             <Team />
             <Talks />
             <Visits />
@@ -437,19 +464,27 @@ export function CustomerDesk() {
 const sheet: [LineIconName, string, string][] = [
   ["list-todo", "Görevler", "gorev"],
   ["calendar-days", "Takvim", "takvim"],
+  ["users-round", "Toplantılar", "toplanti"],
   ["folder-kanban", "Projeler", "proje"],
   ["clipboard-check", "Talepler", "talep"],
   ["user-check", "Personel", "personel"],
   ["megaphone", "Duyurular", "duyuru"],
   ["folder-open", "Dokümanlar", "belge"],
   ["file-text", "Sözleşmeler", "sozlesme"],
+  ["monitor", "Demirbaşlar", "demirbas"],
   ["wallet", "Planlar", "tahsilat"],
   ["landmark", "Kasa ve banka", "kasa"],
   ["receipt-text", "Teklifler", "teklif"],
   ["calendar-check", "Randevular", "randevu"],
   ["door-open", "Portal", "portal"],
+  ["clipboard-list", "Anketler", "anket"],
   ["mail", "E-posta", "eposta"],
   ["package", "Stok", "stok"],
+  ["scan-text", "Belge kutusu", "belgekutusu"],
+  ["truck", FLEET_NAME, "arac"],
+  ["chart-column-stacked", "Gelir / gider", "rapor"],
+  ["file-down", "Mali müşavir paketi", "aktar"],
+  ["workflow", "Otomasyon", "otomasyon"],
 ];
 const PhoneFrame = ({ title, on, back, children }: { title: string; on: "home" | "customers"; back?: boolean; children: ReactNode }) => (
   <>
@@ -518,9 +553,10 @@ export function OfficePhone() {
         <Kpi name="Bu ay gider" value="₺370.640" diff="%10,0" before="₺336.815" down />
       </div>
       <Focus phone />
-      <Week c="takvim" />
+      <Week c="ozet takvim toplanti" />
       <Projects c="proje" />
       <Safe c="kasa" />
+      <Fleet c="arac" />
       <Team c="personel" />
       <Talks c="gorusme" />
       <Visits c="randevu" />

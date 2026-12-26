@@ -5,15 +5,19 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type 
 import type { SyTone } from "../parts";
 
 export type DemoModule = { key: string; icon: ReactNode; title: string; note?: string; needs?: string };
+/** Modules that belong together, under one short heading. */
+export type DemoGroup = { title: string; modules: DemoModule[] };
 /** A row of the chooser: its drawing, the screens it opens and the modules we suggest for it. */
 export type DemoKind = { key: string; title: string; drawing: ReactNode; view: string; modules: string[] };
-/** One set of screens. In them: `data-m="a b"` shows a part while one of its modules is on, `data-not="a"` while it is
- *  off, `data-c="a"` marks a module's own card, `data-tab="a"` a candidate for the phone's bar, `data-act="menu|home"`
+/** One set of screens; `ready` names what needs no switch. In them: `data-m="a b"` shows a part while one of its modules
+ *  is on ("a+b": while both are), `data-not="a"` while it is off, `data-c="a"` marks a module's own card, `data-tab="a"` a candidate for the phone's bar, `data-act="menu|home"`
  *  the bar's buttons. */
-export type DemoView = { key: string; tone: SyTone; modules: DemoModule[]; desk: ReactNode; phone: ReactNode; deskLabel: string; phoneLabel: string };
+export type DemoView = { key: string; tone: SyTone; groups: DemoGroup[]; ready: string; desk: ReactNode; phone: ReactNode; deskLabel: string; phoneLabel: string };
 
 const EASE = "cubic-bezier(.22,1,.36,1)";
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** "a+b" asks for both. */
+const open = (word: string, on: Set<string>) => word.split("+").every((k) => on.has(k));
 const words = (v?: string) => (v ? v.split(" ") : []);
 
 /** Choose an institution, switch modules: the app's own screens change with it. Shows each kind in turn until touched. */
@@ -21,7 +25,7 @@ export function ModuleDemo({ kinds, views, className }: { kinds: DemoKind[]; vie
   const [state, setState] = useState(() => ({ kind: kinds[0].key as string | null, view: kinds[0].view, on: kinds[0].modules }));
   const [menu, setMenu] = useState(false);
   const [idle, setIdle] = useState(true);
-  const [target, setTarget] = useState<{ key: string } | null>(null);
+  const [target, setTarget] = useState<{ key: string; on: boolean } | null>(null);
   const stage = useRef<HTMLDivElement>(null);
   const shown = useRef("");
   const view = views.find((v) => v.key === state.view) ?? views[0];
@@ -38,14 +42,14 @@ export function ModuleDemo({ kinds, views, className }: { kinds: DemoKind[]; vie
     const on = new Set(state.on);
     if (on.has(m.key)) {
       on.delete(m.key);
-      view.modules.forEach((x) => x.needs === m.key && on.delete(x.key));
+      view.groups.forEach((g) => g.modules.forEach((x) => x.needs === m.key && on.delete(x.key)));
     } else {
       on.add(m.key);
       if (m.needs) on.add(m.needs);
     }
     const same = kinds.find((k) => k.view === state.view && k.modules.length === on.size && k.modules.every((x) => on.has(x)));
     setState({ kind: same?.key ?? null, view: state.view, on: [...on] });
-    setTarget({ key: m.key });
+    setTarget({ key: m.key, on: on.has(m.key) });
   };
 
   // The screens are server-drawn; a module's parts are hidden here, and what stays slides to its new place.
@@ -59,14 +63,14 @@ export function ModuleDemo({ kinds, views, className }: { kinds: DemoKind[]; vie
     const old = new Map(moved ? parts.filter(visible).map((e) => [e, [e.offsetLeft, e.offsetTop]] as const) : []);
     root.querySelectorAll<HTMLElement>("[data-m],[data-not]").forEach((e) => {
       const { m, not } = e.dataset;
-      e.hidden = m ? !words(m).some((k) => on.has(k)) : words(not).some((k) => on.has(k));
+      e.hidden = m ? !words(m).some((k) => open(k, on)) : words(not).some((k) => on.has(k));
     });
     root.querySelectorAll<HTMLElement>("[data-tabs]").forEach((bar) => {
-      let free = [2, 4];
+      let free = [1, 2, 4];
       bar.querySelectorAll<HTMLElement>("[data-tab]").forEach((e) => {
-        const open = free.length > 0 && on.has(e.dataset.tab ?? "");
-        e.hidden = !open;
-        if (!open) return;
+        const shows = free.length > 0 && on.has(e.dataset.tab ?? "");
+        e.hidden = !shows;
+        if (!shows) return;
         e.style.gridColumn = String(free[0]);
         free = free.slice(1);
       });
@@ -91,19 +95,19 @@ export function ModuleDemo({ kinds, views, className }: { kinds: DemoKind[]; vie
     shown.current = state.view;
   }, [state]);
 
-  // After a switch: bring the module's card into the phone's view, or open Menü when it lives there.
+  // After a switch: bring the module's card into the phone's view, or open Menü when it lives there (or its card waits for another module).
   useEffect(() => {
     if (!target || !stage.current) return;
     const screen = stage.current.querySelector<HTMLElement>("[data-view]:not([hidden]) .screen");
-    const card = screen?.querySelector<HTMLElement>(`[data-c="${target.key}"]`);
+    const card = screen?.querySelector<HTMLElement>(`[data-c~="${target.key}"]`);
     const list = screen?.querySelector<HTMLElement>("[data-scroll]");
-    const open = requestAnimationFrame(() => setMenu(!card));
+    const frame = requestAnimationFrame(() => setMenu(!card || (target.on && card.hidden)));
     if (card && !card.hidden && list && screen) {
       let top = 0;
       for (let n: HTMLElement | null = card; n && n !== screen; n = n.offsetParent as HTMLElement | null) top += n.offsetTop;
       list.scrollTo({ top: Math.max(0, top - 300), behavior: still() ? "auto" : "smooth" });
     }
-    return () => cancelAnimationFrame(open);
+    return () => cancelAnimationFrame(frame);
   }, [target]);
 
   useEffect(() => {
@@ -150,17 +154,25 @@ export function ModuleDemo({ kinds, views, className }: { kinds: DemoKind[]; vie
         <p aria-live={idle ? "off" : "polite"}>
           <b>{state.on.length} modül açık.</b> {kind ? `${kind.title} için önerimiz bu; istediğinizi değiştirin.` : "Bu düzen size özel."}
         </p>
-        <div className="mods" style={{ "--rows": Math.max(...views.map((v) => Math.ceil(v.modules.length / 4))) } as CSSProperties}>
-          {view.modules.map((m) => (
-            <button key={m.key} type="button" role="switch" aria-checked={state.on.includes(m.key)} onClick={() => toggle(m)}>
-              {m.icon}
-              <span>
-                {m.title}
-                {m.note && <em>{m.note}</em>}
-              </span>
-              <i />
-            </button>
-          ))}
+        <div className="list" style={{ "--rows": Math.max(...views.flatMap((v) => v.groups.map((g) => g.modules.length))) } as CSSProperties}>
+          <div className="mods">
+            {view.groups.map((g) => (
+              <div key={g.title} role="group" aria-label={g.title}>
+                <h3>{g.title}</h3>
+                {g.modules.map((m) => (
+                  <button key={m.key} type="button" role="switch" aria-checked={state.on.includes(m.key)} onClick={() => toggle(m)}>
+                    {m.icon}
+                    <span>
+                      {m.title}
+                      {m.note && <em>{m.note}</em>}
+                    </span>
+                    <i />
+                  </button>
+                ))}
+              </div>
+            ))}
+          </div>
+          <p className="ready">{view.ready}</p>
         </div>
       </div>
       <div className="stage" ref={stage}>

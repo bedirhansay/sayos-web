@@ -92,6 +92,16 @@ export default function HomePage() {
       <SySection>
         <SyHead
           center
+          eyebrow="Modüller"
+          title="İhtiyacınız olanı açın."
+          text="Kreş, okul, kurs ya da ofis: kendinize yakın olanı seçin, modülleri açıp kapatın. Kullanmadığınız modül hiçbir ekranda yer tutmaz."
+        />
+        <SyModuleDemo show="all" />
+      </SySection>
+
+      <SySection>
+        <SyHead
+          center
           eyebrow="Sayos Eğitim"
           title="Yoklama alınır, veli haberdar olur."
           text="Öğretmen sınıfta işaretler; yönetici listesinde, veli telefonunda görür. Okul çıkışına ve aidata da sekmelerden bakın: herkes yalnız kendi yetkisi kadarını görür."
@@ -153,16 +163,6 @@ export default function HomePage() {
             { time: "Akşam", icon: "card", title: "Ödev ve aidat", text: "Ödev listesi ve sıradaki taksit tek ekranda." },
           ]}
         />
-      </SySection>
-
-      <SySection>
-        <SyHead
-          center
-          eyebrow="Modüller"
-          title="İhtiyacınız olanı açın."
-          text="Kreş, okul, kurs ya da ofis: kendinize yakın olanı seçin, modülleri açıp kapatın. Kullanmadığınız modül hiçbir ekranda yer tutmaz."
-        />
-        <SyModuleDemo show="all" />
       </SySection>
 
       <SyBand

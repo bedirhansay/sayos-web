@@ -1,9 +1,11 @@
 import { Plus_Jakarta_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 
+import { FLEET_NAME } from "@/content/module-names";
+
 import { SyIcon, type SyIconName } from "../icons";
 import type { SyTone } from "../parts";
-import { ModuleDemo, type DemoKind, type DemoModule, type DemoView } from "./ModuleDemo";
+import { ModuleDemo, type DemoGroup, type DemoKind, type DemoModule, type DemoView } from "./ModuleDemo";
 import { CustomerDesk, CustomerPhone, OfficeDesk, OfficePhone } from "./office";
 import { RoleStory } from "./RoleStory";
 import { ParentPhone, SchoolDesk } from "./school";
@@ -29,38 +31,103 @@ const mod = (key: string, icon: SyIconName, title: string, extra?: Pick<DemoModu
   title,
   ...extra,
 });
-const schoolModules = [
-  mod("yoklama", "clip", "Yoklama"),
-  mod("gunluk", "book", "Günlük karne"),
-  mod("ani", "img", "Anılar"),
-  mod("mesaj", "chat", "Mesajlar"),
-  mod("odev", "task", "Ödev"),
-  mod("sinav", "chart", "Sınav ve karne"),
-  mod("etkinlik", "cal", "Etkinlik ve takvim"),
-  mod("yemek", "fork", "Yemek menüsü"),
-  mod("ilac", "pill", "İlaç takibi"),
-  mod("teslim", "door", "Öğrenci teslim"),
-  mod("aidat", "card", "Aidat ve taksit"),
-  mod("duyuru", "bell", "Duyuru ve anket"),
+/**
+ * Every module of the app that a firm can open, from its own module definition (web `src/apis/module-registry.ts`, read
+ * 2026-12-26). Four school rows (Duyurular, Veli görüşmesi, Talep ve
+ * belge, Öğrenci teslim) are sections of the parents' portal, switched in Portal ayarları; "Tahsilat ve taksit" is `payment_plans`. Not listed: Satın alma and Satış
+ * fırsatları (`adminOnly`: a firm cannot open them) and Eğitim itself (it is the kinds above).
+ */
+const schoolGroups: DemoGroup[] = [
+  {
+    title: "Sınıf ve ders",
+    modules: [
+      mod("program", "clock", "Ders programı"),
+      mod("yoklama", "clip", "Yoklama"),
+      mod("odev", "task", "Ödevler"),
+      mod("sinav", "chart", "Sınavlar"),
+      mod("karne", "award", "Karneler"),
+      mod("plan", "note", "Eğitim planı"),
+    ],
+  },
+  {
+    title: "Çocuğun günü",
+    modules: [
+      mod("gunluk", "book", "Günlük karne"),
+      mod("ani", "img", "Sınıf anıları"),
+      mod("yemek", "fork", "Yemek menüsü"),
+      mod("ilac", "pill", "İlaç takibi"),
+      mod("boykilo", "ruler", "Boy ve kilo takibi"),
+    ],
+  },
+  {
+    title: "Veli iletişimi",
+    modules: [
+      mod("mesaj", "chat", "Mesajlar"),
+      mod("duyuru", "bell", "Duyurular"),
+      mod("etkinlik", "cal", "Etkinlikler"),
+      mod("anket", "poll", "Anket"),
+      mod("gorusme", "users", "Veli görüşmesi"),
+      mod("talep", "send", "Talep ve belge"),
+    ],
+  },
+  {
+    title: "Çıkış ve ödeme",
+    modules: [
+      mod("teslim", "door", "Öğrenci teslim"),
+      mod("servis", "bus", "Servis takibi", { note: `${FLEET_NAME} ile` }),
+      mod("tahsilat", "card", "Tahsilat ve taksit"),
+    ],
+  },
 ];
-const officeModules = [
-  mod("gorev", "task", "Görevler"),
-  mod("proje", "bag", "Projeler", { needs: "gorev" }),
-  mod("takvim", "cal", "Takvim"),
-  mod("talep", "shield", "Talep ve onay"),
-  mod("personel", "users", "Personel ve izin"),
-  mod("duyuru", "bell", "Duyurular"),
-  mod("belge", "book", "Belgeler"),
-  mod("sozlesme", "clip", "Sözleşmeler"),
-  mod("tahsilat", "card", "Tahsilat planları"),
-  mod("kasa", "bank", "Kasa ve banka"),
-  mod("gorusme", "chat", "Görüşmeler"),
-  mod("teklif", "bill", "Teklif"),
-  mod("randevu", "clock", "Randevu"),
-  mod("portal", "door", "Müşteri portalı"),
-  mod("eposta", "mail", "E-posta", { note: "ek hizmet" }),
-  mod("stok", "box", "Stok", { note: "ek hizmet" }),
+const officeGroups: DemoGroup[] = [
+  {
+    title: "İş ve planlama",
+    modules: [
+      mod("ozet", "home", "Ana sayfa özeti"),
+      mod("gorev", "task", "Görevler"),
+      mod("proje", "bag", "Projeler", { needs: "gorev" }),
+      mod("takvim", "cal", "Takvim"),
+      mod("toplanti", "clock", "Toplantılar", { needs: "takvim" }),
+      mod("otomasyon", "flow", "Otomasyon kuralları"),
+    ],
+  },
+  {
+    title: "Ekip ve kayıtlar",
+    modules: [
+      mod("talep", "shield", "Talepler"),
+      mod("personel", "users", "İnsan kaynakları"),
+      mod("duyuru", "bell", "Duyurular"),
+      mod("belge", "book", "Dokümanlar"),
+      mod("sozlesme", "clip", "Sözleşmeler"),
+      mod("demirbas", "screen", "Demirbaşlar"),
+      mod("arac", "truck", FLEET_NAME, { note: "ek hizmet" }),
+    ],
+  },
+  {
+    title: "Para ve raporlar",
+    modules: [
+      mod("tahsilat", "card", "Tahsilat ve ödeme planları"),
+      mod("kasa", "bank", "Kasa ve banka"),
+      mod("teklif", "bill", "Teklifler"),
+      mod("stok", "box", "Stok", { note: "ek hizmet" }),
+      mod("belgekutusu", "scan", "Belge kutusu", { note: "ek hizmet" }),
+      mod("rapor", "chart", "Gelişmiş raporlar"),
+      mod("aktar", "down", "Dışa aktarma"),
+    ],
+  },
+  {
+    title: "Müşteri",
+    modules: [
+      mod("gorusme", "chat", "Görüşmeler"),
+      mod("randevu", "clock", "Randevu"),
+      mod("portal", "door", "Müşteri portalı", { note: "ek hizmet" }),
+      mod("anket", "poll", "Anket", { needs: "portal" }),
+      mod("eposta", "mail", "E-posta", { note: "ek hizmet" }),
+    ],
+  },
 ];
+/** The customer's card has no home page to sum up. */
+const crmGroups = officeGroups.map((g) => ({ ...g, modules: g.modules.filter((m) => m.key !== "ozet") }));
 
 const drawing = (children: ReactNode) => (
   <svg viewBox="0 0 56 48" fill="none" aria-hidden="true">
@@ -72,7 +139,24 @@ const kinds: Record<string, DemoKind> = {
     key: "kres",
     title: "Kreş",
     view: "okul",
-    modules: ["yoklama", "gunluk", "ani", "mesaj", "etkinlik", "yemek", "ilac", "teslim", "aidat", "duyuru"],
+    modules: [
+      "yoklama",
+      "plan",
+      "gunluk",
+      "ani",
+      "yemek",
+      "ilac",
+      "boykilo",
+      "mesaj",
+      "duyuru",
+      "etkinlik",
+      "anket",
+      "gorusme",
+      "talep",
+      "teslim",
+      "servis",
+      "tahsilat",
+    ],
     drawing: drawing(
       <>
         <rect x="4" y="25" width="21" height="21" rx="4" fill="#ffc53d" />
@@ -87,7 +171,24 @@ const kinds: Record<string, DemoKind> = {
     key: "okul",
     title: "Okul",
     view: "okul",
-    modules: ["yoklama", "ani", "mesaj", "odev", "sinav", "etkinlik", "yemek", "teslim", "aidat", "duyuru"],
+    modules: [
+      "program",
+      "yoklama",
+      "odev",
+      "sinav",
+      "karne",
+      "ani",
+      "yemek",
+      "mesaj",
+      "duyuru",
+      "etkinlik",
+      "anket",
+      "gorusme",
+      "talep",
+      "teslim",
+      "servis",
+      "tahsilat",
+    ],
     drawing: drawing(
       <>
         <path d="M28 2v12" stroke="#4b5868" strokeWidth="2" />
@@ -103,7 +204,7 @@ const kinds: Record<string, DemoKind> = {
     key: "kurs",
     title: "Kurs",
     view: "okul",
-    modules: ["yoklama", "mesaj", "odev", "sinav", "aidat", "duyuru"],
+    modules: ["program", "yoklama", "odev", "sinav", "mesaj", "duyuru", "anket", "gorusme", "tahsilat"],
     drawing: drawing(
       <>
         <rect x="3" y="4" width="50" height="32" rx="4" fill="#3b2a8c" />
@@ -117,7 +218,23 @@ const kinds: Record<string, DemoKind> = {
     key: "ofis",
     title: "Ofis",
     view: "ofis",
-    modules: ["gorev", "proje", "takvim", "talep", "personel", "duyuru", "belge", "sozlesme", "tahsilat", "kasa"],
+    modules: [
+      "ozet",
+      "gorev",
+      "proje",
+      "takvim",
+      "toplanti",
+      "talep",
+      "personel",
+      "duyuru",
+      "belge",
+      "sozlesme",
+      "demirbas",
+      "tahsilat",
+      "kasa",
+      "rapor",
+      "aktar",
+    ],
     drawing: drawing(
       <>
         <path d="M19 15v-5a4 4 0 014-4h10a4 4 0 014 4v5" stroke="#ffc53d" strokeWidth="4" />
@@ -141,11 +258,16 @@ const kinds: Record<string, DemoKind> = {
     ),
   },
 };
+/** What comes without a switch: said under the list, so nobody looks for it there. */
+const schoolReady =
+  "Öğrenci ve veli kayıtları, ön kayıt istekleri, sınıflar ve eğitim raporları Eğitim ile hazır gelir. Personel, kasa ve banka, randevu, teklif ve stok gibi ofis modülleri de okulda açılır. Servis takibi, Araçlar modülüyle birlikte çalışır.";
+const officeReady = "Cari kartlar, gelir ve gider kayıtları, ekstre ve temel raporlar hazır gelir.";
 const views: Record<string, () => DemoView> = {
   okul: () => ({
     key: "okul",
     tone: "egitim",
-    modules: schoolModules,
+    groups: schoolGroups,
+    ready: schoolReady,
     desk: <SchoolDesk />,
     phone: <ParentPhone />,
     deskLabel: "Okulun bilgisayarı, örnek ekran",
@@ -154,7 +276,8 @@ const views: Record<string, () => DemoView> = {
   ofis: () => ({
     key: "ofis",
     tone: "ofis",
-    modules: officeModules,
+    groups: officeGroups,
+    ready: officeReady,
     desk: <OfficeDesk />,
     phone: <OfficePhone />,
     deskLabel: "Ofisin ana sayfası, örnek ekran",
@@ -163,7 +286,8 @@ const views: Record<string, () => DemoView> = {
   crm: () => ({
     key: "crm",
     tone: "crm",
-    modules: officeModules,
+    groups: crmGroups,
+    ready: officeReady,
     desk: <CustomerDesk />,
     phone: <CustomerPhone />,
     deskLabel: "Müşteri kartı, örnek ekran",

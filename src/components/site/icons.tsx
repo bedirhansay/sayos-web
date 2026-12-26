@@ -116,6 +116,65 @@ const paths = {
       <path d="M9.6 8.1l4.8 6.9" />
     </>
   ),
+  award: (
+    <>
+      <circle cx="12" cy="9" r="5" />
+      <path d="M9 13.2L7.5 20l4.5-2.3 4.5 2.3-1.5-6.8" />
+    </>
+  ),
+  note: (
+    <>
+      <rect x="5" y="4" width="14" height="16" rx="2.5" />
+      <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4" />
+    </>
+  ),
+  ruler: (
+    <>
+      <rect x="3.5" y="8" width="17" height="8" rx="2" />
+      <path d="M7.5 8v3M12 8v4M16.5 8v3" />
+    </>
+  ),
+  poll: (
+    <>
+      <rect x="4" y="4.5" width="16" height="15" rx="2.5" />
+      <path d="M7.5 9.5l1.2 1.2 2-2.2M7.5 14.8l1.2 1.2 2-2.2M13.5 10h3M13.5 15.2h3" />
+    </>
+  ),
+  send: (
+    <>
+      <path d="M13 4H7.5A1.5 1.5 0 006 5.5v13A1.5 1.5 0 007.5 20h9a1.5 1.5 0 001.5-1.5V9z" />
+      <path d="M13 4v5h5M9 14.5h6M12.8 12.3l2.2 2.2-2.2 2.2" />
+    </>
+  ),
+  bus: (
+    <>
+      <rect x="4.5" y="4.5" width="15" height="13" rx="2.5" />
+      <path d="M4.5 11.5h15M8 14.5h.01M16 14.5h.01M7 17.5v2M17 17.5v2" />
+    </>
+  ),
+  truck: (
+    <>
+      <path d="M5 16.5H3.5v-9A1.5 1.5 0 015 6h8.5v10.5h-4M13.5 9.5h4l3 3.5v3.5h-1.5M13.5 16.5h1" />
+      <circle cx="7.2" cy="17" r="2" />
+      <circle cx="16.8" cy="17" r="2" />
+    </>
+  ),
+  home: <path d="M4 11l8-6.5 8 6.5M6 9.5V19h12V9.5M10 19v-5h4v5" />,
+  flow: (
+    <>
+      <rect x="4" y="4.5" width="6.5" height="6.5" rx="1.5" />
+      <rect x="13.5" y="13" width="6.5" height="6.5" rx="1.5" />
+      <path d="M7.2 11v3.8a1.5 1.5 0 001.5 1.5h4.8" />
+    </>
+  ),
+  screen: (
+    <>
+      <rect x="3.5" y="5" width="17" height="11" rx="2" />
+      <path d="M9 19.5h6M12 16v3.5" />
+    </>
+  ),
+  scan: <path d="M4 8V5.5A1.5 1.5 0 015.5 4H8M16 4h2.5A1.5 1.5 0 0120 5.5V8M20 16v2.5a1.5 1.5 0 01-1.5 1.5H16M8 20H5.5A1.5 1.5 0 014 18.5V16M8 9h8M8 12h8M8 15h5" />,
+  down: <path d="M12 4v10.5M8 11l4 4 4-4M5 19.5h14" />,
 } satisfies Record<string, ReactNode>;
 
 export type SyIconName = keyof typeof paths;
